@@ -184,6 +184,33 @@ def attach_races(races, places):
     return out
 
 
+CIRCUIT_RE = r'경기장|서킷|트랙|레이스|대회|클래스|챌린지|컵|아지트|레이싱|오픈'
+SHOP_RE = r'몰\b|몰$|mall|판매|구매|구입|살수있|부품'
+
+
+def assign_roles(places, races):
+    """경기장: 트랙이 있고 경기·대회를 하는 곳 (타미야 공인 경기장, 공식 대회 장소, 정기 경기, 메모·이름의 트랙/대회 내용).
+    매장: 한국타미야 매장(팩토리·대리점·취급점)으로 등록됐거나, 쇼핑몰이 있거나 물건을 파는 곳.
+    둘 다 맞으면 둘 다 표시. 캠핑장·키즈카페는 원래 종류를 그대로 두고 표시만 더함."""
+    rv = {r['p'] for r in races if r.get('p')}
+    for p in places:
+        man = MANUAL['places'].get(p['n'], {})
+        ks = {o['k'] for o in p.get('off', [])}
+        tx = ' '.join([p['n'], p.get('d', ''), p.get('m', '')])
+        roles = []
+        if 'circuit' in ks or p['id'] in rv or p.get('wk') or re.search(CIRCUIT_RE, tx, re.I):
+            roles.append('c')
+        if ks & {'factory', 'dealer', 'store'} or man.get('mall') or re.search(SHOP_RE, tx, re.I):
+            roles.append('s')
+        if 'roles' in man:
+            roles = list(man['roles'])
+        if p['t'] in ('k', 'f'):
+            p['ts'] = [p['t']] + roles
+        else:
+            p['ts'] = roles or [p['t']]
+            p['t'] = p['ts'][0]
+
+
 def akey(a):
     """주소 비교용 열쇠: 도로명(또는 동) + 번지."""
     a = re.sub(r'\(.*?\)', ' ', a).replace(',', ' ')
@@ -342,6 +369,7 @@ def main():
         data = {'checked': now, 'folder': {'name': folder['name'].strip(), 'by': (folder.get('placeUserProfile') or {}).get('nick', '')},
                 'gone': gone, 'places': places,
                 'races': attach_races(cache.get('club_races', []) + cache.get('cal_races', []), places)}
+        assign_roles(places, data['races'])
         json.dump(data, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
         print(f"공식 대회 {len(data['races'])}개")
         print(f"장소 {len(places)}곳 (네이버 {len(bm)}, 타미야 공식 {len(official)}건 합침), 목록에서 빠진 곳 {len(gone)}")

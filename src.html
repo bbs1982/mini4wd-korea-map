@@ -276,6 +276,7 @@ const t=k=>L()[k];
 const place=id=>{const p=P.find(x=>x.id===id);return {...p,...(edits[id]||{})}};
 const nm=p=>st.lang==='en'?p.ne:p.n;
 const verified=id=>claims.some(c=>c.pid===id&&c.st==='ok');
+const tags=p=>(p.ts||[p.t]).map(x=>`<span class="tag t-${x}">${t(x)}</span>`).join('');
 const isNew=p=>p.c>0&&Date.now()-p.c<45*864e5;
 const revOf=id=>reviews.filter(r=>r.pid===id);
 const avg=id=>{const r=revOf(id);return r.length?(r.reduce((a,x)=>a+x.s,0)/r.length).toFixed(1):null};
@@ -300,7 +301,7 @@ return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label=""><rect width="${w}"
 const thumb=p=>(p.ph&&p.ph[0])?`<img src="${esc(p.ph[0])}" alt="" style="width:72px;height:56px;object-fit:cover;border-radius:10px;display:block">`:art(p,0,144,112);
 
 /* filters + map + list */
-function visible(){const rt=racingToday();return P.filter(p=>!hidden.includes(p.id)).map(p=>place(p.id)).filter(p=>st.f==='all'||(st.f==='today'?rt.has(p.id):st.f==='fav'?favs.includes(p.id):p.t===st.f))}
+function visible(){const rt=racingToday();return P.filter(p=>!hidden.includes(p.id)).map(p=>place(p.id)).filter(p=>st.f==='all'||(st.f==='today'?rt.has(p.id):st.f==='fav'?favs.includes(p.id):(p.ts||[p.t]).includes(st.f)))}
 function drawFilters(){
 const o=[['all',t('all')],['c',t('c'),COL.c],['s',t('s'),COL.s],['k',t('k'),COL.k],['f',t('f'),COL.f],['today',t('today'),'#ffd200'],['fav','★ '+t('fav')]];
 $('filters').innerHTML=o.map(([k,l,c])=>`<button class="chip" data-f="${k}" aria-pressed="${st.f===k}">${c?`<span class="dot" style="background:${c}"></span>`:''}${esc(l)}</button>`).join('');
@@ -320,7 +321,7 @@ function drawList(){
 const [bl,bg]=baseLL(),rt=racingToday();
 const ps=visible().map(p=>({...p,km:dist(bl,bg,p.lat,p.lng)})).sort((a,c)=>a.km-c.km);
 $('baseNote').textContent=`${t('from')}: ${st.base.gps?t('myLoc'):BASES[st.base.i||0][st.lang==='en'?1:0]} · ${ps.length}`;
-$('list').innerHTML=ps.length?ps.map(p=>{const o=openNow(p),fv=favs.includes(p.id);return `<div class="item"><button class="main" data-p="${p.id}">${thumb(p)}<div><h3>${esc(nm(p))}</h3><span class="tag t-${p.t}">${t(p.t)}</span>${rt.has(p.id)?`<span class="tag" style="background:#ffd200;color:#1a1400">${t('today')}</span>`:''}${isNew(p)?`<span class="tag k-open">${t('newT')}</span>`:''}${verified(p.id)?`<span class="tag ok">${t('ver')}</span>`:''}${avg(p.id)?`<small style="color:#f5a000;font-weight:700">★ ${avg(p.id)} · ${t('revCnt')(revOf(p.id).length)}</small>`:''}${o===null?'':`<small><span class="${o?'open':'closed'}">${o?t('open'):t('closed')}</span> · ${t('todayH')} ${hrs(p.h[new Date().getDay()])}</small>`}${st.lang==='ko'&&p.d?`<small>${esc(p.d)}</small>`:''}<small>${esc(st.lang==='en'?p.ae:p.a)}</small></div></button>
+$('list').innerHTML=ps.length?ps.map(p=>{const o=openNow(p),fv=favs.includes(p.id);return `<div class="item"><button class="main" data-p="${p.id}">${thumb(p)}<div><h3>${esc(nm(p))}</h3>${tags(p)}${rt.has(p.id)?`<span class="tag" style="background:#ffd200;color:#1a1400">${t('today')}</span>`:''}${isNew(p)?`<span class="tag k-open">${t('newT')}</span>`:''}${verified(p.id)?`<span class="tag ok">${t('ver')}</span>`:''}${avg(p.id)?`<small style="color:#f5a000;font-weight:700">★ ${avg(p.id)} · ${t('revCnt')(revOf(p.id).length)}</small>`:''}${o===null?'':`<small><span class="${o?'open':'closed'}">${o?t('open'):t('closed')}</span> · ${t('todayH')} ${hrs(p.h[new Date().getDay()])}</small>`}${st.lang==='ko'&&p.d?`<small>${esc(p.d)}</small>`:''}<small>${esc(st.lang==='en'?p.ae:p.a)}</small></div></button>
 <div class="side"><button class="star" data-fav="${p.id}" aria-pressed="${fv}" aria-label="${t('fav')}">${fv?'★':'☆'}</button><a class="km" href="${gDir(p)}" target="_blank" rel="noopener">${p.km<10?p.km.toFixed(1):Math.round(p.km)}km<small>${t('route')}</small></a></div></div>`}).join(''):`<p class="empty">—</p>`;
 }
 
@@ -331,7 +332,7 @@ $('sTitle').textContent=nm(p);
 $('sBody').innerHTML=`
 <div class="gal" tabindex="0">${(p.ph||[]).length?p.ph.map(src=>`<div class="ph"><img src="${esc(src)}" alt=""></div>`).join(''):`<div class="ph">${art(p,0)}</div>`}</div>
 ${(p.ph||[]).length?'':`<p class="src" style="margin:-8px 0 0">${t('noPh')}</p>`}
-<div class="row sp"><div class="row"><span class="tag t-${p.t}">${t(p.t)}</span>${v?`<span class="tag ok">${t('ver')}</span>`:''}${o===null?'':`<span class="${o?'open':'closed'}">${o?t('open'):t('closed')}</span>`}</div>
+<div class="row sp"><div class="row">${tags(p)}${v?`<span class="tag ok">${t('ver')}</span>`:''}${o===null?'':`<span class="${o?'open':'closed'}">${o?t('open'):t('closed')}</span>`}</div>
 <div class="row"><button class="star" data-fav="${id}" aria-pressed="${fv}" aria-label="${t('fav')}">${fv?'★':'☆'}</button><button class="btn ghost" data-share="${id}">${t('share')}</button></div></div>
 ${st.lang==='en'?`<p style="margin:0;color:var(--mut)">${esc(p.n)}</p>`:''}
 ${st.lang==='ko'&&p.d?`<p style="margin:0;font-weight:700">${esc(p.d)}</p>`:''}
@@ -414,7 +415,7 @@ function drawNews(){
 const KN={open:t('nOpen'),upd:t('nUpd')};
 $('newsF').innerHTML=[['all',t('all')],...Object.entries(KN)].map(([k,l])=>`<button class="chip" data-nf="${k}" aria-pressed="${st.nf===k}">${l}</button>`).join('');
 const items=P.filter(p=>!hidden.includes(p.id)).flatMap(p=>[{p:p.id,k:'open',t:p.c},...(p.up-p.c>864e5?[{p:p.id,k:'upd',t:p.up}]:[])]).sort((a,b)=>b.t-a.t).filter(n=>st.nf==='all'||n.k===st.nf).slice(0,25);
-$('news').innerHTML=items.map(n=>{const p=place(n.p);return `<button class="nw" data-p="${n.p}"><div class="row"><span class="tag k-${n.k}">${KN[n.k]}</span><span class="tag t-${p.t}">${t(p.t)}</span><span class="src">${ymd(new Date(n.t))}</span></div><h3>${esc(nm(p))}</h3><span class="src">${esc(st.lang==='en'?p.ae:(p.d||p.m||p.a))}</span></button>`}).join('');
+$('news').innerHTML=items.map(n=>{const p=place(n.p);return `<button class="nw" data-p="${n.p}"><div class="row"><span class="tag k-${n.k}">${KN[n.k]}</span>${tags(p)}<span class="src">${ymd(new Date(n.t))}</span></div><h3>${esc(nm(p))}</h3><span class="src">${esc(st.lang==='en'?p.ae:(p.d||p.m||p.a))}</span></button>`}).join('');
 }
 
 /* owner + admin */

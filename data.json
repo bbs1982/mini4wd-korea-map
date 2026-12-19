@@ -59,6 +59,9 @@
 "off",
 "kd",
 "wk"
+],
+"ts": [
+"c"
 ]
 },
 {
@@ -110,6 +113,9 @@
 "ae": "729 Gyeonggi-daero, Osan-si, Gyeonggi-do, Korea",
 "g": [
 "wk"
+],
+"ts": [
+"c"
 ]
 },
 {
@@ -132,7 +138,10 @@
 ],
 "ne": "AG Team Hideout",
 "ae": "257-4 Samsong-ro, Deogyang-gu, Goyang-si, Gyeonggi-do, Korea",
-"g": []
+"g": [],
+"ts": [
+"c"
+]
 },
 {
 "id": "b4078145333",
@@ -173,6 +182,10 @@
 "ts",
 "pt",
 "kd"
+],
+"ts": [
+"c",
+"s"
 ]
 },
 {
@@ -212,6 +225,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -251,6 +267,10 @@
 "off",
 "ts",
 "pt"
+],
+"ts": [
+"c",
+"s"
 ]
 },
 {
@@ -291,6 +311,10 @@
 "ts",
 "pk",
 "pt"
+],
+"ts": [
+"c",
+"s"
 ]
 },
 {
@@ -315,6 +339,9 @@
 "ae": "10 Jungang-ro 557beon-gil, Deogyang-gu, Goyang-si, Gyeonggi-do, Korea",
 "g": [
 "pk"
+],
+"ts": [
+"c"
 ]
 },
 {
@@ -348,6 +375,9 @@
 "g": [
 "off",
 "5l"
+],
+"ts": [
+"c"
 ]
 },
 {
@@ -370,7 +400,10 @@
 ],
 "ne": "Kkoma Jadongcha",
 "ae": "3F, 132 Samgaksan-ro, Gangbuk-gu, Seoul, Korea",
-"g": []
+"g": [],
+"ts": [
+"c"
+]
 },
 {
 "id": "b4874821665",
@@ -392,7 +425,10 @@
 ],
 "ne": "Masan Mini 4WD Circuit",
 "ae": "210 Susan2-gil, Masanhappo-gu, Changwon-si, Gyeongsangnam-do, Korea",
-"g": []
+"g": [],
+"ts": [
+"c"
+]
 },
 {
 "id": "b4527642109",
@@ -443,6 +479,9 @@
 "ae": "2F, 718-44 Poeun-daero, Gwangju-si, Gyeonggi-do, Korea",
 "g": [
 "wk"
+],
+"ts": [
+"c"
 ]
 },
 {
@@ -476,6 +515,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -515,6 +557,10 @@
 "off",
 "ts",
 "pt"
+],
+"ts": [
+"c",
+"s"
 ]
 },
 {
@@ -537,7 +583,10 @@
 ],
 "ne": "Green House Pension Camping",
 "ae": "91-6 Daehyeon-gil, Sannae-myeon, Gyeongju-si, Gyeongsangbuk-do, Korea",
-"g": []
+"g": [],
+"ts": [
+"k"
+]
 },
 {
 "id": "b4078100145",
@@ -584,6 +633,10 @@
 "g": [
 "pk",
 "wk"
+],
+"ts": [
+"c",
+"s"
 ]
 },
 {
@@ -616,6 +669,10 @@
 "ae": "38 Suyeong-ro, Nam-gu, Busan, Korea",
 "g": [
 "off"
+],
+"ts": [
+"c",
+"s"
 ]
 },
 {
@@ -638,7 +695,10 @@
 ],
 "ne": "Rainbow Farm Camping",
 "ae": "1034 Mulhangyegok-ro, Sangchon-myeon, Yeongdong-gun, Chungcheongbuk-do, Korea",
-"g": []
+"g": [],
+"ts": [
+"k"
+]
 },
 {
 "id": "b4590758405",
@@ -660,7 +720,10 @@
 ],
 "ne": "Haemi Mokkoji Camping",
 "ae": "458 Gwanteo-ro, Haemi-myeon, Seosan-si, Chungcheongnam-do, Korea",
-"g": []
+"g": [],
+"ts": [
+"k"
+]
 },
 {
 "id": "b4590750143",
@@ -682,7 +745,10 @@
 ],
 "ne": "Campground Hwaon",
 "ae": "512-37 Goryongsan-ro, Yeongin-myeon, Asan-si, Chungcheongnam-do, Korea",
-"g": []
+"g": [],
+"ts": [
+"k"
+]
 },
 {
 "id": "b4578093940",
@@ -706,6 +772,10 @@
 "ae": "102 Hangeulbiseok-ro, Nowon-gu, Seoul, Korea",
 "g": [
 "kd"
+],
+"ts": [
+"f",
+"c"
 ]
 },
 {
@@ -739,6 +809,10 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"c",
+"s"
 ]
 },
 {
@@ -761,7 +835,10 @@
 ],
 "ne": "Busan Yeongdo LPG Circuit",
 "ae": "811 Hana-gil, Yeongdo-gu, Busan, Korea",
-"g": []
+"g": [],
+"ts": [
+"c"
+]
 },
 {
 "id": "b4078133359",
@@ -783,7 +860,10 @@
 ],
 "ne": "MAIN Mini 4WD",
 "ae": "334 Seongseogongdan-ro, Dalseo-gu, Daegu, Korea",
-"g": []
+"g": [],
+"ts": [
+"c"
+]
 },
 {
 "id": "b4078321711",
@@ -805,7 +885,10 @@
 ],
 "ne": "Jinju Nolbang",
 "ae": "17 Ena-ro 128beon-gil, Jinju-si, Gyeongsangnam-do, Korea",
-"g": []
+"g": [],
+"ts": [
+"c"
+]
 },
 {
 "id": "b4078157717",
@@ -827,7 +910,10 @@
 ],
 "ne": "Gwangju GS Circuit",
 "ae": "260 Cheonbyeonjwa-ro, Seo-gu, Gwangju, Korea",
-"g": []
+"g": [],
+"ts": [
+"c"
+]
 },
 {
 "id": "b4078145978",
@@ -873,6 +959,10 @@
 "ts",
 "5l",
 "pt"
+],
+"ts": [
+"c",
+"s"
 ]
 },
 {
@@ -897,6 +987,9 @@
 "ae": "1 Sinwol-ro 15-gil, Yangcheon-gu, Seoul, Korea",
 "g": [
 "pk"
+],
+"ts": [
+"c"
 ]
 },
 {
@@ -921,6 +1014,9 @@
 "ae": "54 Seohanam-ro, Hanam-si, Gyeonggi-do, Korea",
 "g": [
 "in"
+],
+"ts": [
+"c"
 ]
 },
 {
@@ -943,7 +1039,10 @@
 ],
 "ne": "Happy Picnic Camping",
 "ae": "902-15 Manisan-ro, Hwado-myeon, Ganghwa-gun, Incheon, Korea",
-"g": []
+"g": [],
+"ts": [
+"k"
+]
 },
 {
 "id": "b4292771361",
@@ -965,7 +1064,10 @@
 ],
 "ne": "Eomdun Valley Camping",
 "ae": "145 Eomdun-gil, Mureungdowon-myeon, Yeongwol-gun, Gangwon-do, Korea",
-"g": []
+"g": [],
+"ts": [
+"k"
+]
 },
 {
 "id": "b4272136039",
@@ -989,6 +1091,10 @@
 "ae": "3F, 29 Seounsandan-ro, Gyeyang-gu, Incheon, Korea",
 "g": [
 "kd"
+],
+"ts": [
+"f",
+"c"
 ]
 },
 {
@@ -1011,7 +1117,10 @@
 ],
 "ne": "Mini 4WD Racing Cafe Mireka",
 "ae": "7F #703, 73 Nongogae-ro, Namdong-gu, Incheon, Korea",
-"g": []
+"g": [],
+"ts": [
+"c"
+]
 },
 {
 "id": "b4272158785",
@@ -1035,6 +1144,9 @@
 "ae": "2F, 236-12 Byeongjeom1-ro, Byeongjeom-gu, Hwaseong-si, Gyeonggi-do, Korea",
 "g": [
 "kd"
+],
+"ts": [
+"f"
 ]
 },
 {
@@ -1074,6 +1186,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -1106,6 +1221,9 @@
 "g": [
 "pk",
 "wk"
+],
+"ts": [
+"c"
 ]
 },
 {
@@ -1128,7 +1246,10 @@
 ],
 "ne": "TPR Yeonsan Circuit",
 "ae": "19 Oncheoncheon-ro 285beon-gil, Dongnae-gu, Busan, Korea",
-"g": []
+"g": [],
+"ts": [
+"c"
+]
 },
 {
 "id": "b4078143430",
@@ -1168,6 +1289,10 @@
 "off",
 "ts",
 "pt"
+],
+"ts": [
+"c",
+"s"
 ]
 },
 {
@@ -1192,6 +1317,9 @@
 "ae": "171 Ebeoraendeu-ro 376beon-gil, Pogok-eup, Cheoin-gu, Yongin-si, Gyeonggi-do, Korea",
 "g": [
 "kd"
+],
+"ts": [
+"f"
 ]
 },
 {
@@ -1231,6 +1359,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -1270,6 +1401,10 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"c",
+"s"
 ]
 },
 {
@@ -1310,6 +1445,10 @@
 "off",
 "ts",
 "pt"
+],
+"ts": [
+"c",
+"s"
 ]
 },
 {
@@ -1350,6 +1489,10 @@
 "off",
 "ts",
 "pt"
+],
+"ts": [
+"c",
+"s"
 ]
 },
 {
@@ -1383,6 +1526,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -1416,6 +1562,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -1438,7 +1587,11 @@
 ],
 "ne": "Wonju Sannori Camping",
 "ae": "50 Jaesadong-gil, Sillim-myeon, Wonju-si, Gangwon-do, Korea",
-"g": []
+"g": [],
+"ts": [
+"k",
+"c"
+]
 },
 {
 "id": "b4079492123",
@@ -1462,6 +1615,10 @@
 "ae": "1087-12 Buhang-ro, Buhang-myeon, Gimcheon-si, Gyeongsangbuk-do, Korea",
 "g": [
 "in"
+],
+"ts": [
+"k",
+"c"
 ]
 },
 {
@@ -1486,6 +1643,10 @@
 "ae": "43 Hogyehwanggol-gil, Sagok-myeon, Gongju-si, Chungcheongnam-do, Korea",
 "g": [
 "in"
+],
+"ts": [
+"k",
+"c"
 ]
 },
 {
@@ -1508,7 +1669,10 @@
 ],
 "ne": "Supssok Camping",
 "ae": "29-44 Beolgok-ro 330beon-gil, Beolgok-myeon, Nonsan-si, Chungcheongnam-do, Korea",
-"g": []
+"g": [],
+"ts": [
+"k"
+]
 },
 {
 "id": "b4078644955",
@@ -1532,6 +1696,9 @@
 "ae": "1 Bangnamhoe-gil, Yeosu-si, Jeollanam-do, Korea",
 "g": [
 "kd"
+],
+"ts": [
+"f"
 ]
 },
 {
@@ -1557,6 +1724,11 @@
 "g": [
 "pt",
 "kd"
+],
+"ts": [
+"f",
+"c",
+"s"
 ]
 },
 {
@@ -1579,7 +1751,10 @@
 ],
 "ne": "The Haruman Camping",
 "ae": "6-10 Goesallosangsin5-gil, Cheongcheon-myeon, Goesan-gun, Chungcheongbuk-do, Korea",
-"g": []
+"g": [],
+"ts": [
+"k"
+]
 },
 {
 "id": "b4078142001",
@@ -1612,6 +1787,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -1645,6 +1823,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -1677,6 +1858,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -1709,6 +1893,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -1741,6 +1928,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -1773,6 +1963,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -1805,6 +1998,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -1837,6 +2033,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -1869,6 +2068,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -1901,6 +2103,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -1933,6 +2138,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -1965,6 +2173,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -1997,6 +2208,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2029,6 +2243,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2061,6 +2278,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2093,6 +2313,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2125,6 +2348,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2157,6 +2383,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2189,6 +2418,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2221,6 +2453,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2253,6 +2488,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2285,6 +2523,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2317,6 +2558,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2349,6 +2593,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2381,6 +2628,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2413,6 +2663,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2445,6 +2698,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2477,6 +2733,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2509,6 +2768,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2541,6 +2803,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2573,6 +2838,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2605,6 +2873,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2637,6 +2908,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2669,6 +2943,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2701,6 +2978,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2733,6 +3013,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2765,6 +3048,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2797,6 +3083,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2830,6 +3119,9 @@
 "ts",
 "pt",
 "kd"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2862,6 +3154,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2894,6 +3189,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2926,6 +3224,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2958,6 +3259,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -2990,6 +3294,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -3027,6 +3334,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -3059,6 +3369,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -3091,6 +3404,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 },
 {
@@ -3123,6 +3439,9 @@
 "g": [
 "ts",
 "pt"
+],
+"ts": [
+"s"
 ]
 }
 ],
