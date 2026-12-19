@@ -8,7 +8,7 @@
 
 필요한 접속 허용 주소: pages.map.naver.com, tamiya.co.kr
 """
-import datetime, difflib, html, json, os, re, sys, urllib.parse, urllib.request
+import datetime, difflib, time, html, json, os, re, sys, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -28,8 +28,14 @@ def get(url, data=None, referer=None):
         h['Content-Type'] = 'application/x-www-form-urlencoded'
         h['X-Requested-With'] = 'XMLHttpRequest'
     req = urllib.request.Request(url, data=data, headers=h)
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode('utf-8', 'replace')
+    for i in range(4):  # 접속이 가끔 끊겨서 몇 번 다시 시도
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read().decode('utf-8', 'replace')
+        except Exception:
+            if i == 3:
+                raise
+            time.sleep(5 * (i + 1))
 
 
 def text(s):
@@ -200,7 +206,14 @@ def main():
     path = os.path.join(ROOT, 'data.json')
     if '--build' not in sys.argv:
         folder, bm = fetch_naver()
-        official, coords = fetch_tamiya()
+        cache = os.path.join(HERE, 'tamiya_cache.json')
+        try:  # 타미야 사이트는 해외(GitHub 서버)에서 막힐 때가 있어, 실패하면 마지막으로 받은 목록을 씀
+            official, coords = fetch_tamiya()
+            json.dump({'official': official, 'coords': coords}, open(cache, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+        except Exception as e:
+            print('타미야 사이트 접속 실패, 마지막 목록 사용:', e)
+            c = json.load(open(cache, encoding='utf-8'))
+            official, coords = c['official'], {k: tuple(v) for k, v in c['coords'].items()}
         places = build_places(folder, bm, official, coords)
         now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m-%d')
         old = {}
