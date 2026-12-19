@@ -72,13 +72,19 @@
    "ne": "Tamiya Big Box"
   },
   "다람쥐과학": {
-   "ne": "Daramjwi Science"
+   "ne": "Daramjwi Science",
+   "mall": true,
+   "roles": [
+    "c",
+    "s"
+   ]
   },
   "브이엑스알": {
    "ne": "VXR"
   },
   "꼬마자동차": {
-   "ne": "Kkoma Jadongcha"
+   "ne": "Kkoma Jadongcha",
+   "mall": true
   },
   "경남 창원시 마산합포구 수산2길 210": {
    "ne": "Masan Mini 4WD Circuit"
