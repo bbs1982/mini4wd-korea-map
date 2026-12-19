@@ -102,3 +102,4 @@ body.admin-on nav.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
 .searchbar input{flex:1;min-width:0;border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card);min-height:48px}
 .searchbar select{flex:none;max-width:42%}
 
+.item h3,.item small{overflow-wrap:anywhere}

@@ -65,5 +65,34 @@ def addr(a):
     s=' '.join(x for x in [num,road] if x)
     out=', '.join([x for x in [' '.join(extra)] if x]+[s]+adm[::-1]+([prov] if prov else []))
     return out+', Korea'
+# 영어 단어를 한글로 적은 말은 발음이 아니라 영어 그대로 (외국인이 읽기 쉽게)
+LOAN = [('브이티엑스', 'VTX'), ('플라모델', 'Plamodel'), ('미니카', 'Mini 4WD'), ('타미야', 'Tamiya'), ('아카데미', 'Academy'), ('인터내셔널', 'International'),
+        ('팩토리', 'Factory'), ('하비', 'Hobby'), ('알씨', 'RC'), ('토이', 'Toy'), ('몰', 'Mall'), ('월드', 'World'),
+        ('사이언스', 'Science'), ('과학', 'Science'), ('스카이', 'Sky'), ('브라더', 'Brother'), ('마트', 'Mart'), ('코리아', 'Korea'),
+        ('티엑스', 'TX'), ('브이', 'V'), ('이디', 'ED'), ('엠제이', 'MJ'), ('캠핑장', 'Camping'), ('캠핑', 'Camping'), ('경기장', 'Track'),
+        ('랜드', 'Land'), ('포커스', 'Focus'), ('비스타', 'Vista'), ('네이버', 'Naver'), ('롯데', 'Lotte'), ('모형', 'Model'),
+        ('점', 'Branch')]
+
+
+def _word(w):
+    # 단어 안에서 영어식 낱말을 먼저 바꾸고 나머지만 발음으로 적음
+    out, i = [], 0
+    while i < len(w):
+        for k, v in LOAN:
+            if w.startswith(k, i):
+                out.append(v)
+                i += len(k)
+                break
+        else:
+            j = i
+            while j < len(w) and not any(w.startswith(k, j) for k, _ in LOAN):
+                j += 1
+            out.append(rr(w[i:j]).capitalize())
+            i = j
+    return ' '.join(out)
+
+
 def name(n):
-    return re.sub(r'[가-힣]+',lambda m:rr(m.group(0)).capitalize(),n).replace('Tamiya','Tamiya')
+    s = re.sub(r'[가-힣]+', lambda m: ' ' + _word(m.group(0)) + ' ', n)
+    s = re.sub(r'\s*([()])\s*', lambda m: (' (' if m.group(1) == '(' else ') '), s)
+    return re.sub(r'\s+', ' ', s).replace('( ', '(').replace(' )', ')').strip()
