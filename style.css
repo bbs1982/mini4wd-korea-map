@@ -29,7 +29,7 @@ main{max-width:1240px;margin:auto;padding:16px}
 .list{display:grid;gap:10px}
 .item{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;width:100%}
 .item svg{width:72px;height:56px;border-radius:10px;display:block}
-.item h3{font-size:18px;margin-bottom:2px}
+.item h3{font-size:18px;margin-bottom:2px;overflow-wrap:anywhere}
 .item small{color:var(--mut);display:block;font-size:13px}
 .km{font-weight:700;color:var(--blue2);font-size:15px;text-align:end}
 .open{color:#0a8a3a;font-weight:700}.closed{color:var(--red);font-weight:700}
@@ -110,3 +110,5 @@ body.admin-on nav.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
 .teamModes .chip{width:100%;padding:10px 6px}
 .teamCards{display:grid;gap:10px}
 @media(min-width:900px){.teamCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+a.tag{color:#fff;text-decoration:underline}
