@@ -136,18 +136,19 @@
 <h2 class="sec" data-t="teamT"></h2>
 <p class="src" style="margin-top:-6px" data-t="teamSub"></p>
 <p class="src" id="rkInfo" style="margin-top:-4px"></p>
+<div class="row" style="margin-bottom:12px"><input id="postQ" type="search" style="flex:1;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:8px 14px"></div>
 <div class="chips" id="teamF"></div>
 <div class="row" style="margin-bottom:12px"><select id="teamSel" aria-label="팀"></select></div>
 <div class="grid two">
-<div><div class="panel" style="margin-bottom:12px"><h3 style="font-size:20px">팀</h3><div id="teamList2"></div><form class="form" id="teamForm"><label>팀 이름<input id="tmName" required maxlength="30"></label><label>활동 지역<input id="tmRegion" placeholder="예: 경기 고양시"></label><label>팀 소개<textarea id="tmIntro" maxlength="500"></textarea></label><label>팀 로고 (선택)<input type="file" id="tmLogo" accept="image/*"></label><button class="btn red" type="submit">팀 만들기 (로그인 필요)</button></form></div><div class="news" id="posts"></div></div>
+<div><div class="panel" style="margin-bottom:12px"><button class="btn ghost" type="button" id="teamFoldBtn" aria-expanded="false" style="width:100%"></button><div id="teamFold" hidden><div id="teamList2" style="margin-top:10px"></div><form class="form" id="teamForm"><label>팀 이름<input id="tmName" required maxlength="30"></label><label>활동 지역<input id="tmRegion" placeholder="예: 경기 고양시"></label><label>팀 소개<textarea id="tmIntro" maxlength="500"></textarea></label><label>팀 로고 (선택)<input type="file" id="tmLogo" accept="image/*"></label><button class="btn red" type="submit">팀 만들기 (로그인 필요)</button></form></div></div><div class="news" id="posts"></div></div>
 <form class="panel form" id="postForm">
-<h3 style="font-size:22px" data-t="pWrite"></h3>
+<h3 style="font-size:22px" data-t="pWrite"></h3><div id="postLoginNote"></div>
 <label><span data-t="pNick"></span><input id="pNick" required maxlength="20"></label>
 <label><span data-t="pTeam"></span><input id="pTeam" required maxlength="30" list="teamList"><datalist id="teamList"></datalist></label>
 <label><span data-t="pCat"></span><select id="pCat"></select></label>
 <label><span data-t="pTitle"></span><input id="pTitle" required maxlength="60"></label>
 <label><span data-t="pBody"></span><textarea id="pBody" required maxlength="2000"></textarea></label>
-<label><span data-t="pPh"></span><input type="file" id="pPh" accept="image/*"></label>
+<label><span data-t="pPh"></span><input type="file" id="pPh" accept="image/*" multiple></label><div id="pPhPrev" class="row" style="gap:8px"></div>
 <button class="btn red" type="submit" data-t="pSend"></button>
 </form>
 </div>
@@ -244,7 +245,7 @@ ownT:'이곳 사장님이세요?',ownP:'인증을 요청하면 관리자가 확�
 calT:'전국 경기 달력',calWarn:'경기 일정은 참고용입니다. 변동이 있을 수 있으니 참가 전에 해당 경기장에 꼭 문의하시기 바랍니다.',calOwnT:'사장님, 대회를 이 달력에 올리는 방법',calOwn1:'네이버 카페 "미니카붐" 최근 글의 경기 일정은 하루 한 번 확인해 이 달력에 반영합니다. 카페에 대회 글을 올리시면 달력에도 올라가요.',calOwn2:'한국타미야 공식 일정과 네이버 지도 메모에 적힌 정기 경기도 함께 표시됩니다.',calOwn3:'매주 같은 정기 경기는 "사장님" 메뉴에서 운영자 인증 뒤 등록할 수 있어요.',calOwnNote:'',calSub:'네이버 카페 "미니카붐" 경기 일정(하루 한 번 확인해 반영)과 한국타미야 공식 대회, 정기 경기를 모았어요.',monN:(y,m)=>`${y}년 ${m}월`,dayN:(m,d)=>`${m}월 ${d}일 경기`,monCnt:(m,n)=>`${m}월 전국 경기 ${n}개`,noDay:'이날은 경기가 없어요.',weekly:w=>`매주 ${w}요일`,ownEv:'운영자 등록',offEv:'한국타미야 공식',cafeEv:'네이버 카페',cfAll:'모든 경기',cfOnly:'대회만',offLink:'한국타미야 공지 보기 ›',cafeLink:'카페 글 보기 ›',
 newsT:'새 소식',newsSub:'네이버 지도 "타미야 미동여지도"에 새로 추가되거나 고쳐진 장소입니다. 카페·블로그 소식 연동은 준비 중입니다.',nOpen:'새로 추가',nUpd:'정보 수정',
 tipT:'새 경기장 · 트랙 제보',tipSub:'지도에 없는 곳을 알려 주세요. 관리자가 확인하고 넣습니다.',tipName:'장소 이름',tipAddr:'주소 또는 위치',tipMemo:'알려 줄 내용 (영업시간, 트랙 종류, 대회 등)',tipSend:'제보 보내기',tipOk:'제보를 보냈어요. 고마워요!',
-tTeam:'게시판',teamT:'게시판',teamSub:'전국 미니카 팀들이 팀 소식, 팀 대회, 여행·모임, 팀원 모집을 올리는 곳이에요.',pWrite:'글쓰기',pNick:'닉네임',rkT:'등급',rkNames:['루키','브론즈','실버','골드','플래티넘','다이아몬드'],pTeam:'팀 이름',pCat:'분류',pTitle:'제목',pBody:'내용',pPh:'사진 (선택)',pSend:'올리기',pOk:'글을 올렸어요.',pNone:'아직 글이 없어요. 첫 소식을 올려 보세요.',allTeams:'모든 팀',pc:{news:'팀 소식',race:'팀 대회',join:'팀원 모집',info:'미니카 정보 공유',qna:'질문·답변',used:'중고 거래',free:'자유게시판',trip:'팀 소식'},
+tTeam:'게시판',teamT:'게시판',teamSub:'전국 미니카 팀들이 팀 소식, 팀 대회, 여행·모임, 팀원 모집을 올리는 곳이에요.',pWrite:'글쓰기',pNick:'닉네임',rkT:'등급',rkNames:['루키','브론즈','실버','골드','플래티넘','다이아몬드'],pTeam:'팀 이름',pCat:'분류',pTitle:'제목',pBody:'내용',pPh:'사진 (선택)',pSend:'올리기',pOk:'글을 올렸어요.',pNone:'아직 글이 없어요. 첫 소식을 올려 보세요.',allTeams:'모든 팀',pSearchPh:'제목·내용으로 글 검색',pHot:'인기글',pLike:'좋아요',pComment:'댓글',pReply:'답글',pCmtPh:'댓글을 입력하세요',pCmtSend:'댓글 달기',pLoginWrite:'글쓰기는 로그인한 회원만 할 수 있어요.',pLoginGo:'로그인 / 회원가입',pEdit:'수정',pDel:'삭제',pDelSure:'한 번 더 누르면 삭제돼요',pSave:'수정 저장',pCancel:'취소',pTeamShow:'팀 목록 펼치기',pTeamHide:'팀 목록 접기',pNoSearch:'검색 결과가 없어요.',pPrev:'이전 사진',pNext:'다음 사진',pc:{news:'팀 소식',race:'팀 대회',join:'팀원 모집',info:'미니카 정보 공유',qna:'질문·답변',used:'중고 거래',free:'자유게시판',trip:'팀 소식'},
 tMap:'지도',tCal:'대회일정',tNews:'경기장 새소식',tOwner:'로그인',tInfo:'미니카 정보 공유',tAdmin:'관리자',
 g:{off:'타미야 공인',l5:'5레인',in:'실내 트랙',pk:'주차 안내',pt:'부품 구매',kd:'아이와 함께',wk:'정기 경기',ts:'타미야 공식 판매점'},
 days:['일','월','화','수','목','금','토']},
@@ -261,7 +262,7 @@ ownT:'Do you run this place?',ownP:'Ask to be verified and the admin will review
 calT:'Race calendar for all of Korea',calWarn:'Race times are for reference only and may change. Please check with the venue before you go.',calOwnT:'For owners: how to get your race on this calendar',calOwn1:'Race schedules from recent "Mini4WD Boom" Naver cafe posts are checked once a day and reflected on this calendar.',calOwn2:'Official Tamiya Korea races and weekly races from the Naver Map notes are shown together.',calOwn3:'Weekly races can be entered in the Owners menu after owner verification.',calOwnNote:'',calSub:'Naver cafe race schedules (checked hourly), official Tamiya Korea races, and weekly races in one calendar.',monN:(y,m)=>new Date(y,m-1,1).toLocaleDateString('en',{year:'numeric',month:'long'}),dayN:(m,d)=>`Races on ${new Date(2000,m-1,d).toLocaleDateString('en',{month:'short',day:'numeric'})}`,monCnt:(m,n)=>`${n} races in ${new Date(2000,m-1,1).toLocaleDateString('en',{month:'long'})}`,noDay:'No races on this day.',weekly:w=>`Every ${w}`,ownEv:'added by owner',offEv:'Tamiya Korea official',cafeEv:'Naver cafe',cfAll:'All races',cfOnly:'only',offLink:'Tamiya Korea notice ›',cafeLink:'Cafe post ›',
 newsT:'What’s new',newsSub:'Places recently added or changed in the Naver Map list. Cafe and blog news are coming later.',nOpen:'Added',nUpd:'Updated',
 tipT:'Tell us about a track',tipSub:'Know a place that is not on the map? The admin will check it and add it.',tipName:'Place name',tipAddr:'Address or location',tipMemo:'Details (hours, track type, races)',tipSend:'Send',tipOk:'Thanks! Your tip was sent.',
-tTeam:'Teams',teamT:'Korea team board',teamSub:'Mini 4WD teams across Korea share news, team races, trips and meetups, and look for new members.',pWrite:'New post',pNick:'Nickname',rkT:'Rank',rkNames:['Rookie','Bronze','Silver','Gold','Platinum','Diamond'],pTeam:'Team name',pCat:'Category',pTitle:'Title',pBody:'Post',pPh:'Photo (optional)',pSend:'Post',pOk:'Posted.',pNone:'No posts yet. Share the first one.',allTeams:'All teams',pc:{news:'Team news',race:'Team race',join:'Recruiting',info:'Info sharing',qna:'Q&A',used:'Used market',free:'Free board',trip:'Team news'},
+tTeam:'Teams',teamT:'Korea team board',teamSub:'Mini 4WD teams across Korea share news, team races, trips and meetups, and look for new members.',pWrite:'New post',pNick:'Nickname',rkT:'Rank',rkNames:['Rookie','Bronze','Silver','Gold','Platinum','Diamond'],pTeam:'Team name',pCat:'Category',pTitle:'Title',pBody:'Post',pPh:'Photo (optional)',pSend:'Post',pOk:'Posted.',pNone:'No posts yet. Share the first one.',allTeams:'All teams',pSearchPh:'Search posts by title or text',pHot:'Popular',pLike:'Like',pComment:'Comments',pReply:'Reply',pCmtPh:'Write a comment',pCmtSend:'Comment',pLoginWrite:'Only logged-in members can write posts.',pLoginGo:'Log in / Sign up',pEdit:'Edit',pDel:'Delete',pDelSure:'Tap again to delete',pSave:'Save changes',pCancel:'Cancel',pTeamShow:'Show teams',pTeamHide:'Hide teams',pNoSearch:'No posts match your search.',pPrev:'Previous photo',pNext:'Next photo',pc:{news:'Team news',race:'Team race',join:'Recruiting',info:'Info sharing',qna:'Q&A',used:'Used market',free:'Free board',trip:'Team news'},
 tMap:'Map',tCal:'Races',tNews:'New',tOwner:'Owners',tInfo:'Info sharing',tAdmin:'Admin',
 g:{off:'Official Tamiya',l5:'5-lane track',in:'Indoor track',pk:'Parking info',pt:'Parts for sale',kd:'Kid-friendly',wk:'Weekly races',ts:'Official Tamiya dealer'},
 days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']}};
@@ -290,7 +291,7 @@ function syncAcct(){acct=(session&&session.user)?{uid:session.user.id,name:(prof
 syncAcct();
 let added=load('mc-added',[]);added.forEach(p=>{if(!P.some(x=>x.id===p.id))P.push(p)});
 let pickLL=null;
-let postPh='';
+let postPh='';let postPhs=[],editPostId=null,comments=load('mc-comments',[]),likeCnt={},myLikes=new Set(load('mc-mylikes',[])),openCmt=new Set(),replyTo={},phIdx={};
 let hidden=load('mc-hidden',[]);
 const RS={closed:'문을 닫았어요',moved:'다른 곳으로 이사했어요',wrong:'정보가 틀려요'};
 T.ja=Object.assign({},T.en,{tMap:'地図',tCal:'大会日程',tNews:'サーキット新着',tTeam:'掲示板',tOwner:'ログイン',c:'サーキット',s:'ショップ',all:'すべて',today:'今日のレース',weekend:'今週末のレース',fav:'お気に入り',searchPh:'名前・住所・地域で検索',allRegion:'すべての地域',sub:'韓国のミニ四駆サーキットと大会を一度に',siteShare:'このサイトを共有'});
@@ -303,7 +304,16 @@ Object.assign(T.id,{tMap:'Peta',tCal:'Jadwal Lomba',tNews:'Info Trek',tTeam:'For
 Object.assign(T.vi,{tMap:'Bản đồ',tCal:'Lịch đua',tNews:'Tin sân đua',tTeam:'Diễn đàn',tOwner:'Đăng nhập'});
 Object.assign(T.km,{tMap:'ផែនទី',tCal:'កាលវិភាគប្រកួត',tNews:'ព័ត៌មានទីលាន',tTeam:'វេទិកា',tOwner:'ចូល'});
 Object.assign(T.ar,{tMap:'الخريطة',tCal:'جدول السباقات',tNews:'أخبار الحلبات',tTeam:'المنتدى',tOwner:'تسجيل الدخول'});
-const st={pf:'all',team:'',f:'all',q:'',region:'all',v:'map',ym:null,day:null,nf:'all',lang:load('mc-lang',(navigator.language||'ko').startsWith('ko')?'ko':'en'),base:load('mc-base2',{i:0})};
+Object.assign(T.ja,{pSearchPh:'タイトル・本文で検索',pHot:'人気投稿',pLike:'いいね',pComment:'コメント',pReply:'返信',pCmtPh:'コメントを入力',pCmtSend:'コメントする',pLoginWrite:'投稿はログインした会員のみ可能です。',pLoginGo:'ログイン / 会員登録',pEdit:'編集',pDel:'削除',pDelSure:'もう一度押すと削除されます',pSave:'変更を保存',pCancel:'キャンセル',pTeamShow:'チーム一覧を開く',pTeamHide:'チーム一覧を閉じる',pNoSearch:'検索結果がありません。',pPrev:'前の写真',pNext:'次の写真'});
+Object.assign(T.zh,{pSearchPh:'按标题·内容搜索',pHot:'热门帖',pLike:'点赞',pComment:'评论',pReply:'回复',pCmtPh:'输入评论',pCmtSend:'发表评论',pLoginWrite:'只有登录会员才能发帖。',pLoginGo:'登录 / 注册',pEdit:'编辑',pDel:'删除',pDelSure:'再点一次即可删除',pSave:'保存修改',pCancel:'取消',pTeamShow:'展开团队列表',pTeamHide:'收起团队列表',pNoSearch:'没有搜索结果。',pPrev:'上一张',pNext:'下一张'});
+Object.assign(T['zh-TW'],{pSearchPh:'依標題·內容搜尋',pHot:'熱門貼文',pLike:'按讚',pComment:'留言',pReply:'回覆',pCmtPh:'輸入留言',pCmtSend:'留言',pLoginWrite:'只有登入會員才能發文。',pLoginGo:'登入 / 註冊',pEdit:'編輯',pDel:'刪除',pDelSure:'再點一次即可刪除',pSave:'儲存修改',pCancel:'取消',pTeamShow:'展開團隊列表',pTeamHide:'收起團隊列表',pNoSearch:'沒有搜尋結果。',pPrev:'上一張',pNext:'下一張'});
+Object.assign(T['zh-HK'],T['zh-TW']);
+Object.assign(T.th,{pSearchPh:'ค้นหาโพสต์',pHot:'โพสต์ยอดนิยม',pLike:'ถูกใจ',pComment:'ความคิดเห็น',pReply:'ตอบกลับ',pCmtPh:'เขียนความคิดเห็น',pCmtSend:'แสดงความคิดเห็น',pLoginWrite:'เฉพาะสมาชิกที่เข้าสู่ระบบเท่านั้นที่โพสต์ได้',pLoginGo:'เข้าสู่ระบบ / สมัคร',pEdit:'แก้ไข',pDel:'ลบ',pDelSure:'แตะอีกครั้งเพื่อลบ',pSave:'บันทึก',pCancel:'ยกเลิก',pTeamShow:'แสดงทีม',pTeamHide:'ซ่อนทีม',pNoSearch:'ไม่พบโพสต์',pPrev:'รูปก่อนหน้า',pNext:'รูปถัดไป'});
+Object.assign(T.id,{pSearchPh:'Cari postingan',pHot:'Populer',pLike:'Suka',pComment:'Komentar',pReply:'Balas',pCmtPh:'Tulis komentar',pCmtSend:'Kirim',pLoginWrite:'Hanya anggota yang masuk yang bisa menulis.',pLoginGo:'Masuk / Daftar',pEdit:'Ubah',pDel:'Hapus',pDelSure:'Ketuk lagi untuk menghapus',pSave:'Simpan',pCancel:'Batal',pTeamShow:'Tampilkan tim',pTeamHide:'Sembunyikan tim',pNoSearch:'Tidak ada hasil.',pPrev:'Foto sebelumnya',pNext:'Foto berikutnya'});
+Object.assign(T.vi,{pSearchPh:'Tìm bài viết',pHot:'Bài nổi bật',pLike:'Thích',pComment:'Bình luận',pReply:'Trả lời',pCmtPh:'Viết bình luận',pCmtSend:'Gửi',pLoginWrite:'Chỉ thành viên đã đăng nhập mới viết được.',pLoginGo:'Đăng nhập / Đăng ký',pEdit:'Sửa',pDel:'Xóa',pDelSure:'Nhấn lại để xóa',pSave:'Lưu',pCancel:'Hủy',pTeamShow:'Hiện đội',pTeamHide:'Ẩn đội',pNoSearch:'Không có kết quả.',pPrev:'Ảnh trước',pNext:'Ảnh sau'});
+Object.assign(T.km,{pSearchPh:'ស្វែងរកប្រកាស',pHot:'ពេញនិយម',pLike:'ចូលចិត្ត',pComment:'មតិ',pReply:'ឆ្លើយ',pCmtPh:'សរសេរមតិ',pCmtSend:'ផ្ញើ',pLoginWrite:'មានតែសមាជិកដែលបានចូលប៉ុណ្ណោះទើបសរសេរបាន។',pLoginGo:'ចូល / ចុះឈ្មោះ',pEdit:'កែ',pDel:'លុប',pDelSure:'ចុចម្ដងទៀតដើម្បីលុប',pSave:'រក្សាទុក',pCancel:'បោះបង់',pTeamShow:'បង្ហាញក្រុម',pTeamHide:'លាក់ក្រុម',pNoSearch:'គ្មានលទ្ធផលទេ។',pPrev:'រូបមុន',pNext:'រូបបន្ទាប់'});
+Object.assign(T.ar,{pSearchPh:'ابحث في المنشورات',pHot:'شائع',pLike:'إعجاب',pComment:'تعليقات',pReply:'رد',pCmtPh:'اكتب تعليقًا',pCmtSend:'تعليق',pLoginWrite:'يمكن للأعضاء المسجلين فقط الكتابة.',pLoginGo:'تسجيل الدخول / إنشاء حساب',pEdit:'تعديل',pDel:'حذف',pDelSure:'اضغط مرة أخرى للحذف',pSave:'حفظ',pCancel:'إلغاء',pTeamShow:'إظهار الفرق',pTeamHide:'إخفاء الفرق',pNoSearch:'لا توجد نتائج.',pPrev:'الصورة السابقة',pNext:'الصورة التالية'});
+const st={pf:'all',pq:'',team:'',f:'all',q:'',region:'all',v:'map',ym:null,day:null,nf:'all',lang:load('mc-lang',(navigator.language||'ko').startsWith('ko')?'ko':'en'),base:load('mc-base2',{i:0})};
 const L=()=>T[st.lang];
 const t=k=>L()[k];
 
@@ -331,9 +341,12 @@ beSelect('reviews','select=*&status=eq.approved&order=created_at.asc&limit=1000'
 beSelect('posts','select=*&status=eq.approved&order=created_at.asc&limit=1000'),
 beSelect('place_edits','select=*&status=eq.approved&order=created_at.asc&limit=1000'),beSelect('hidden_places','select=*').catch(()=>[])]);
 const seen=new Set(reviews.map(r=>r.id));(rv||[]).forEach(r=>{if(!seen.has(r.id))reviews.push({id:r.id,pid:r.place_id,nick:r.nickname,s:r.stars,txt:r.body,at:(r.created_at||'').slice(0,10)})});
-const seenP=new Set(posts.map(p=>p.id));(ps||[]).forEach(p=>{if(!seenP.has(p.id))posts.push({id:p.id,nick:p.nickname,team:p.team,cat:p.category,title:p.title,body:p.body,ph:p.photo_data||'',at:(p.created_at||'').slice(0,10)})});
+posts.forEach(p=>{const sp=(ps||[]).find(x=>x.id===p.id);if(sp){p.uid=sp.author_id||p.uid;p.ats=sp.created_at||p.ats}});const seenP=new Set(posts.map(p=>p.id));(ps||[]).forEach(p=>{if(!seenP.has(p.id))posts.push({id:p.id,uid:p.author_id||null,nick:p.nickname,team:p.team,cat:p.category,title:p.title,body:p.body,ph:p.photo_data||'',at:(p.created_at||'').slice(0,10),ats:p.created_at||''})});
 (ed||[]).forEach(e=>{if(e.payload&&typeof e.payload==='object')edits[e.place_id]={...(edits[e.place_id]||{}),...e.payload}});
-(hd||[]).forEach(h=>{if(h.hidden&&!hidden.includes(h.place_id))hidden.push(h.place_id)});drawFilters();drawMap();drawList();drawCal();drawTeam();drawAdmin();beAdminLoad();
+(hd||[]).forEach(h=>{if(h.hidden&&!hidden.includes(h.place_id))hidden.push(h.place_id)});
+try{const cm=await beSelect('comments','select=*&status=eq.approved&order=created_at.asc&limit=2000');if(Array.isArray(cm))comments=cm.map(c=>({id:c.id,pid:c.post_id,parent:c.parent_id||null,uid:c.author_id,nick:c.nickname,body:c.body,at:(c.created_at||'').slice(0,16).replace('T',' ')}))}catch(e){}
+try{const lk=await beSelect('post_likes','select=post_id,user_id&limit=5000');if(Array.isArray(lk)){likeCnt={};lk.forEach(x=>{likeCnt[x.post_id]=(likeCnt[x.post_id]||0)+1;if(acct&&x.user_id===acct.uid)myLikes.add(x.post_id)})}}catch(e){}
+drawFilters();drawMap();drawList();drawCal();drawTeam();drawAdmin();beAdminLoad();
 }catch(e){/* 서버가 꺼져 있어도 지도는 그대로 동작 */}}
 /* ---- 회원(Supabase Auth) ---- */
 const ROLE_LBL={ko:{member:'일반 회원',operator:'운영자',admin:'최고 관리자'},en:{member:'Member',operator:'Operator',admin:'Admin'}};
@@ -575,15 +588,30 @@ const badge=n=>{const i=rank(n);const tm=(window.__teams||[]).find(t=>posts.some
 const TEAMS0=['AG','CROW','언더독'];
 async function drawTeams(){const el=$('teamList2');if(!el)return;if(!beOn){el.innerHTML='<p class="empty">서버 연결 후 팀을 볼 수 있어요.</p>';return}try{const ts=await beSelect('teams','select=*&order=created_at.asc');window.__teams=ts||[];el.innerHTML=ts&&ts.length?ts.map(t=>`<div class="claim">${t.logo_data?`<img src="${esc(t.logo_data)}" alt="" style="width:36px;height:36px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:8px">`:''}<b>${esc(t.name)}</b><span class="src">${esc(t.region||'')}</span><div>${esc(t.intro||'')}</div><button class="btn ghost" data-jointeam="${t.id}">가입하기</button></div>`).join(''):'<p class="empty">아직 등록된 팀이 없어요.</p>'}catch(e){el.innerHTML='<p class="empty">팀 목록을 불러오지 못했어요.</p>'}}
 function drawInfo(){const el=$('infoPosts');if(!el)return;const L=posts.filter(p=>p.cat==='info').slice().reverse();el.innerHTML=L.length?L.map(p=>`<article class="nw"><div class="row"><b>${esc(p.title)}</b><span class="src">${esc(p.at)}</span></div><div class="src">${esc(p.nick||'')}</div><p style="margin:0;white-space:pre-line">${esc(p.body)}</p></article>`).join(''):'<p class="empty">아직 글이 없어요. 첫 정보를 올려 보세요.</p>'}
+const phArr=p=>{if(!p.ph)return[];if(Array.isArray(p.ph))return p.ph;try{const v=JSON.parse(p.ph);if(Array.isArray(v))return v.filter(x=>typeof x==='string')}catch(e){}return[p.ph]};
+const likeOf=id=>likeCnt[id]||0;
+const cmtsOf=id=>comments.filter(c=>c.pid===id);
+function cmtHtml(c,depth){const kids=comments.filter(x=>x.parent===c.id);
+return `<div style="border-top:1px solid var(--line);padding:8px 0 8px ${depth?18:0}px"><div class="row" style="gap:6px"><b>${esc(c.nick||'')}</b>${badge(c.nick||'')}<span class="src">${esc(c.at||'')}</span></div><p style="margin:2px 0;white-space:pre-line">${esc(c.body)}</p><button class="btn ghost" type="button" data-reply="${c.pid}|${c.id}" style="min-height:36px;padding:4px 10px">${t('pReply')}</button>${kids.map(k=>cmtHtml(k,1)).join('')}</div>`}
+function postHtml(p){const pc=t('pc'),phs=phArr(p),idx=Math.min(phIdx[p.id]||0,Math.max(0,phs.length-1)),mine=acct&&p.uid&&p.uid===acct.uid,cs=cmtsOf(p.id),roots=cs.filter(c=>!c.parent||!cs.some(x=>x.id===c.parent));
+const gal=phs.length?`<div><img src="${esc(phs[idx])}" alt="" data-phzoom="${p.id}" style="width:100%;max-height:320px;object-fit:cover;border-radius:12px;cursor:zoom-in">${phs.length>1?`<div class="row sp" style="margin-top:6px"><button class="btn ghost" type="button" data-phnav="${p.id}|-1">‹ ${t('pPrev')}</button><span class="src">${idx+1} / ${phs.length}</span><button class="btn ghost" type="button" data-phnav="${p.id}|1">${t('pNext')} ›</button></div>`:''}</div>`:'';
+const cmtBox=openCmt.has(p.id)?`<div style="margin-top:10px">${roots.length?roots.map(c=>cmtHtml(c,0)).join(''):''}${acct?`<form class="form cmtForm" data-pid="${p.id}" style="margin-top:10px">${replyTo[p.id]?`<div class="src">${t('pReply')} <button class="btn ghost" type="button" data-replyx="${p.id}" style="min-height:32px;padding:2px 8px">×</button></div>`:''}<textarea required maxlength="1000" placeholder="${esc(t('pCmtPh'))}" aria-label="${esc(t('pComment'))}"></textarea><button class="btn" type="submit">${t('pCmtSend')}</button></form>`:`<p class="src">${t('pLoginWrite')} <button class="btn ghost" type="button" data-gologin="1">${t('pLoginGo')}</button></p>`}</div>`:'';
+return `<article class="nw"><div class="row"><span class="tag k-upd">${pc[p.cat]||esc(p.cat||'')}</span>${likeOf(p.id)>=3?`<span class="tag" style="background:#e8112d">🔥 ${t('pHot')}</span>`:''}<b>${esc(p.team)}</b><span class="src">${esc(p.at)}</span></div><h3>${esc(p.title)}</h3><div class="row" style="gap:6px">${p.nick?`<span>${esc(p.nick)}</span>${badge(p.nick)}`:''}</div>${gal}<p style="margin:0;white-space:pre-line">${esc(p.body)}</p><div class="row" style="margin-top:10px"><button class="btn ghost" type="button" data-like="${p.id}" aria-pressed="${myLikes.has(p.id)}">${myLikes.has(p.id)?'❤️':'🤍'} ${t('pLike')} ${likeOf(p.id)}</button><button class="btn ghost" type="button" data-cmt="${p.id}">💬 ${t('pComment')} ${cs.length}</button>${mine?`<button class="btn ghost" type="button" data-pedit="${p.id}">${t('pEdit')}</button><button class="btn ghost" type="button" data-pdel2="${p.id}">${t('pDel')}</button>`:''}</div>${cmtBox}</article>`}
 function drawTeam(){drawTeams();drawInfo();
 const pc=t('pc'),teams=[...new Set([...TEAMS0,...posts.map(p=>p.team)])];
-$('rkInfo').innerHTML=(st.lang==='en'?'Ranks (post 3, review 2 points): ':'등급 (글 3점, 후기 2점): ')+RK.map((r,i)=>`<span class="tag" style="background:${r[1]}">${t('rkNames')[i]}</span>${r[0]}+`).join(' ');
+$('rkInfo').innerHTML=(st.lang==='ko'?'등급 (글 3점, 후기 2점): ':'Ranks (post 3, review 2 points): ')+RK.map((r,i)=>`<span class="tag" style="background:${r[1]}">${t('rkNames')[i]}</span>${r[0]}+`).join(' ');
+const pq=$('postQ');if(pq){pq.placeholder=t('pSearchPh');if(pq.value!==st.pq)pq.value=st.pq}
+const fb=$('teamFoldBtn');if(fb)fb.textContent=($('teamFold')&&!$('teamFold').hidden)?'▾ '+t('pTeamHide'):'▸ '+t('pTeamShow');
+const ln=$('postLoginNote');if(ln)ln.innerHTML=acct?'':`<p class="src" style="margin:0 0 10px">${t('pLoginWrite')} <button class="btn ghost" type="button" data-gologin="1">${t('pLoginGo')}</button></p>`;
+if(acct&&$('pNick')&&!$('pNick').value)$('pNick').value=acct.name||'';
 $('teamF').innerHTML=[['all',t('all')],...Object.entries(pc)].map(([k,l])=>`<button class="chip" data-pf="${k}" aria-pressed="${st.pf===k}">${l}</button>`).join('');
 $('teamSel').innerHTML=`<option value="">${t('allTeams')}</option>`+teams.map(x=>`<option${x===st.team?' selected':''}>${esc(x)}</option>`).join('');
 $('teamList').innerHTML=teams.map(x=>`<option value="${esc(x)}">`).join('');
 const cur=$('pCat').value;$('pCat').innerHTML=Object.entries(pc).map(([k,l])=>`<option value="${k}">${l}</option>`).join('');if(cur)$('pCat').value=cur;
-const L=posts.filter(p=>(st.pf==='all'||p.cat===st.pf)&&(!st.team||p.team===st.team)).slice().reverse();
-$('posts').innerHTML=L.length?L.map(p=>`<article class="nw"><div class="row"><span class="tag k-upd">${pc[p.cat]}</span><b>${esc(p.team)}</b><span class="src">${esc(p.at)}</span></div><h3>${esc(p.title)}</h3><div class="row" style="gap:6px">${p.nick?`<span>${esc(p.nick)}</span>${badge(p.nick)}`:''}</div>${p.ph?`<img src="${esc(p.ph)}" alt="" style="width:100%;max-height:320px;object-fit:cover;border-radius:12px">`:''}<p style="margin:0;white-space:pre-line">${esc(p.body)}</p></article>`).join(''):`<p class="empty">${t('pNone')}</p>`;
+const q=st.pq.trim().toLowerCase();
+const L=posts.filter(p=>(st.pf==='all'||p.cat===st.pf)&&(!st.team||p.team===st.team)&&(!q||(p.title+' '+p.body+' '+(p.nick||'')+' '+(p.team||'')).toLowerCase().includes(q)))
+.slice().sort((a,b)=>(likeOf(b.id)-likeOf(a.id))||String(b.ats||b.at||'').localeCompare(String(a.ats||a.at||''))||String(b.id).localeCompare(String(a.id)));
+$('posts').innerHTML=L.length?L.map(postHtml).join(''):`<p class="empty">${q?t('pNoSearch'):t('pNone')}</p>`;
 }
 function texts(){
 document.documentElement.lang=st.lang;
@@ -622,7 +650,7 @@ $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')close()});
 addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Enter'&&e.target.classList?.contains('pin'))openPlace(e.target.dataset.p)});
 
 document.addEventListener('click',async e=>{
-const b=e.target.closest('button,g.pin');if(!b)return;const d=b.dataset;
+const b=e.target.closest('button,g.pin,[data-phzoom]');if(!b)return;const d=b.dataset;
 if(d.v)show(d.v);
 else if(d.f){st.f=d.f;drawFilters();drawMap();drawList()}
 else if(d.nf){st.nf=d.nf;drawNews()}
@@ -647,9 +675,22 @@ else if(b.id==='kakaoLogin'){location.href=BE.supabaseUrl.replace(/\/$/,'')+'/au
 else if(b.id==='googleLogin'){location.href=BE.supabaseUrl.replace(/\/$/,'')+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname)}
 else if(b.id==='pwReset'){const em=$('aEmail').value.trim();if(!em){$('aEmail').focus();return}try{await fetch(BE.supabaseUrl.replace(/\/$/,'')+'/auth/v1/recover',{method:'POST',headers:{apikey:BE.supabaseAnonKey,'Content-Type':'application/json'},body:JSON.stringify({email:em})});toast('재설정 메일을 보냈어요.')}catch(e){toast('메일 전송에 실패했어요.')}}
 else if(b.id==='withdraw'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='한 번 더 누르면 탈퇴해요 (개인정보 삭제, 글은 익명 유지)';return}try{await bePatch('profiles',session.user.id,{nickname:'탈퇴회원',email:null,phone:null,region:null,withdrawn_at:new Date().toISOString()})}catch(e){}const tk=session&&session.access_token;setSession(null);profile=null;syncAcct();drawOwner();applyAdminTab();toast('탈퇴 처리했어요. 개인정보를 지웠어요.')}
-else if(b.id==='logout'){const tk=session&&session.access_token;setSession(null);profile=null;syncAcct();drawOwner();applyAdminTab();toast(st.lang==='en'?'Logged out.':'로그아웃했어요.');
+else if(b.id==='logout'){const tk=session&&session.access_token;setSession(null);profile=null;syncAcct();drawOwner();drawTeam();applyAdminTab();toast(st.lang==='en'?'Logged out.':'로그아웃했어요.');
 if(beOn&&tk)fetch(BE.supabaseUrl.replace(/\/$/,'')+'/auth/v1/logout',{method:'POST',headers:{apikey:BE.supabaseAnonKey,Authorization:'Bearer '+tk}}).catch(()=>{})}
 else if(d.jointeam){if(!acct){show('owner');toast('로그인 후 가입할 수 있어요.');return}try{await beReq('team_members',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({team_id:d.jointeam,user_id:session.user.id,role:'member',status:'approved'})});toast('팀에 가입했어요.')}catch(e){toast('가입에 실패했어요. 이미 가입했을 수 있어요.')}}
+else if(b.id==='teamFoldBtn'){const f=$('teamFold');f.hidden=!f.hidden;b.setAttribute('aria-expanded',String(!f.hidden));drawTeam()}
+else if(d.gologin){show('owner')}
+else if(d.like){if(!acct){show('owner');toast(t('pLoginWrite'));return}const id=d.like,on=myLikes.has(id);
+if(on){myLikes.delete(id);likeCnt[id]=Math.max(0,likeOf(id)-1)}else{myLikes.add(id);likeCnt[id]=likeOf(id)+1}
+save('mc-mylikes',[...myLikes]);drawTeam();
+if(beOn&&/^[0-9a-f-]{36}$/i.test(id)){try{if(on)await beReq('post_likes?post_id=eq.'+id+'&user_id=eq.'+acct.uid,{method:'DELETE',headers:{Prefer:'return=minimal'}});else await beInsert('post_likes',{post_id:id,user_id:acct.uid})}catch(e){/* 테이블 없으면 로컬만 */}}}
+else if(d.cmt){openCmt.has(d.cmt)?openCmt.delete(d.cmt):openCmt.add(d.cmt);drawTeam()}
+else if(d.reply){const[pid,cid]=d.reply.split('|');replyTo[pid]=cid;openCmt.add(pid);drawTeam();const f=document.querySelector('.cmtForm[data-pid="'+pid+'"] textarea');if(f)f.focus()}
+else if(d.replyx){delete replyTo[d.replyx];drawTeam()}
+else if(d.phnav){const[id,dir]=d.phnav.split('|');const p=posts.find(x=>x.id===id);const n=phArr(p).length;phIdx[id]=(((phIdx[id]||0)+(+dir))%n+n)%n;drawTeam()}
+else if(d.phzoom){const img=b;img.style.maxHeight=img.style.maxHeight==='none'?'320px':'none';img.style.objectFit=img.style.maxHeight==='none'?'contain':'cover'}
+else if(d.pedit){const p=posts.find(x=>x.id===d.pedit);if(!p||!acct||p.uid!==acct.uid)return;editPostId=p.id;$('pNick').value=p.nick||'';$('pTeam').value=p.team||'';$('pCat').value=p.cat;$('pTitle').value=p.title;$('pBody').value=p.body;postPhs=phArr(p).slice();drawPhPrev();$('postForm').scrollIntoView({behavior:'smooth'});toast(t('pEdit'))}
+else if(d.pdel2){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=t('pDelSure');return}const p=posts.find(x=>x.id===d.pdel2);if(!p||!acct||p.uid!==acct.uid)return;posts=posts.filter(x=>x.id!==d.pdel2);comments=comments.filter(c=>c.pid!==d.pdel2);save('mc-posts',posts);drawTeam();drawAdmin();if(beOn)beDelete('posts',d.pdel2).catch(()=>toast(t('serverFail')));toast(t('pDel'))}
 else if(d.pf){st.pf=d.pf;drawTeam()}
 else if(d.pdel){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요';return}posts=posts.filter(p=>p.id!==d.pdel);save('mc-posts',posts);drawAdmin();drawTeam();if(beOn&&isAdmin())beDelete('posts',d.pdel).catch(()=>{});toast('글을 지웠어요.')}
 else if(d.rvdel){const x=reviews.find(r=>r.id===d.rvdel);if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요';return}reviews=reviews.filter(r=>r.id!==d.rvdel);save('mc-reviews',reviews);drawAdmin();drawList();if(beOn&&isAdmin())beDelete('reviews',d.rvdel).catch(()=>{});toast('후기를 지웠어요.')}
@@ -657,12 +698,28 @@ else if(d.p)openPlace(d.p);
 });
 function refresh(){drawMap();drawList();drawCal();drawNews();drawAdmin()}
 $('teamSel').onchange=e=>{st.team=e.target.value;drawTeam()};
-$('pPh').addEventListener('change',async e=>{const f=e.target.files[0];postPh='';if(f){try{postPh=await shrink(f)}catch(err){toast('사진을 읽지 못했어요.')}}});
+$('postQ').addEventListener('input',e=>{st.pq=e.target.value;drawTeam()});
+function drawPhPrev(){const el=$('pPhPrev');if(el)el.innerHTML=postPhs.map((x,i)=>`<span style="position:relative;display:inline-block"><img src="${esc(x)}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:10px"><button class="btn ghost" type="button" data-phrm="${i}" style="position:absolute;top:2px;right:2px;min-height:28px;padding:0 8px">×</button></span>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-phrm]');if(!b)return;postPhs.splice(+b.dataset.phrm,1);drawPhPrev()});
+document.addEventListener('submit',async e=>{const f=e.target.closest&&e.target.closest('.cmtForm');if(!f)return;e.preventDefault();
+if(!acct){show('owner');toast(t('pLoginWrite'));return}
+const pid=f.dataset.pid,body=f.querySelector('textarea').value.trim();if(!body)return;
+const c={id:'c'+Date.now(),pid,parent:replyTo[pid]||null,uid:acct.uid,nick:acct.name||'',body,at:ymd(new Date())+' '+new Date().toTimeString().slice(0,5)};
+comments.push(c);save('mc-comments',comments);delete replyTo[pid];drawTeam();
+if(beOn&&/^[0-9a-f-]{36}$/i.test(pid)){try{const r=await beReq('comments',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({post_id:pid,parent_id:(c.parent&&/^[0-9a-f-]{36}$/i.test(c.parent))?c.parent:null,author_id:acct.uid,nickname:c.nick.slice(0,20)||'member',body,status:'approved'})});const row=Array.isArray(r)?r[0]:r;if(row&&row.id){c.id=row.id;c.at=(row.created_at||'').slice(0,16).replace('T',' ');save('mc-comments',comments);drawTeam()}}catch(err){toast(t('serverFail'))}}});
+$('pPh').addEventListener('change',async e=>{for(const f of [...e.target.files].slice(0,4-postPhs.length)){try{postPhs.push(await shrink(f,960))}catch(err){toast('사진을 읽지 못했어요.')}}e.target.value='';drawPhPrev()});
 $('postForm').addEventListener('submit',async e=>{e.preventDefault();
-const p={id:'p'+Date.now(),nick:$('pNick').value.trim(),team:$('pTeam').value.trim(),cat:$('pCat').value,title:$('pTitle').value.trim(),body:$('pBody').value.trim(),ph:postPh,at:ymd(new Date())};
-posts.push(p);if(!save('mc-posts',posts)){p.ph='';save('mc-posts',posts);toast('사진이 커서 글만 올렸어요.')}else toast(t('pOk'));
-postPh='';e.target.reset();drawTeam();drawAdmin();
-if(beOn)await beSend('posts',{nickname:p.nick,team:p.team,category:p.cat,title:p.title,body:p.body,photo_data:(p.ph&&p.ph.length<400000)?p.ph:null,status:'approved'},t('serverSaved'))});
+if(!acct){show('owner');toast(t('pLoginWrite'));return}
+let phs=postPhs.slice(0,4);while(phs.length&&JSON.stringify(phs).length>1800000)phs.pop();
+const vals={nick:($('pNick').value.trim()||acct.name||'').slice(0,20),team:$('pTeam').value.trim(),cat:$('pCat').value,title:$('pTitle').value.trim(),body:$('pBody').value.trim(),ph:phs.length?JSON.stringify(phs):''};
+if(editPostId){const p=posts.find(x=>x.id===editPostId);if(p&&p.uid===acct.uid){Object.assign(p,vals);save('mc-posts',posts);
+if(beOn&&/^[0-9a-f-]{36}$/i.test(p.id)){try{await bePatch('posts',p.id,{nickname:vals.nick,team:vals.team,category:vals.cat,title:vals.title,body:vals.body,photo_data:vals.ph||null});toast(t('serverSaved'))}catch(err){toast(t('serverFail'))}}}
+editPostId=null;postPhs=[];drawPhPrev();e.target.reset();drawTeam();drawAdmin();return}
+const p={id:'p'+Date.now(),uid:acct.uid,...vals,at:ymd(new Date()),ats:new Date().toISOString()};
+posts.push(p);if(!save('mc-posts',posts)){const keep=p.ph;p.ph='';save('mc-posts',posts);p.ph=keep}
+postPhs=[];drawPhPrev();e.target.reset();drawTeam();drawAdmin();toast(t('pOk'));
+if(beOn){try{const r=await beReq('posts',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({author_id:acct.uid,nickname:p.nick,team:p.team,category:p.cat,title:p.title,body:p.body,photo_data:p.ph||null,status:'approved'})});
+const row=Array.isArray(r)?r[0]:r;if(row&&row.id){comments.forEach(c=>{if(c.pid===p.id)c.pid=row.id});p.id=row.id;p.ats=row.created_at||p.ats;save('mc-posts',posts);drawTeam()}toast(t('serverSaved'))}catch(err){toast(t('serverFail'))}}});
 document.addEventListener('change',async e=>{if(e.target.id!=='ePh')return;
 const fs=[...e.target.files].slice(0,6-draft.ph.length);
 for(const f of fs){try{draft.ph.push(await shrink(f))}catch(err){toast('사진을 읽지 못했어요.')}}
@@ -693,19 +750,19 @@ else toast('등록 요청을 이 기기에 저장했어요. '+t('localOnly'))});
 document.addEventListener('submit',async e=>{if(e.target.id!=='signForm')return;e.preventDefault();if(!beOn)return;
 const nick=$('sNick').value.trim(),email=$('sEmail').value.trim(),pw=$('sPw').value,en=st.lang==='en';
 try{const j=await authReq('signup',{email,password:pw,data:{nickname:nick}});
-if(j&&j.access_token){setSession(j);await updateNickname(nick);try{await bePatch('profiles',j.user.id,{login_id:$('sLoginId').value.trim().toLowerCase(),region:$('sRegion').value.trim(),phone:$('sPhone2').value.trim(),agree_terms:true,agree_privacy:true})}catch(e){}await fetchProfile();drawOwner();applyAdminTab();toast(en?'Signed up and logged in.':'가입하고 로그인했어요. 이제 내 장소를 인증하거나 새로 등록할 수 있어요.')}
+if(j&&j.access_token){setSession(j);await updateNickname(nick);try{await bePatch('profiles',j.user.id,{login_id:$('sLoginId').value.trim().toLowerCase(),region:$('sRegion').value.trim(),phone:$('sPhone2').value.trim(),agree_terms:true,agree_privacy:true})}catch(e){}await fetchProfile();drawOwner();drawTeam();applyAdminTab();toast(en?'Signed up and logged in.':'가입하고 로그인했어요. 이제 내 장소를 인증하거나 새로 등록할 수 있어요.')}
 else toast(en?'Sign-up received. Check your email to confirm, then log in.':'가입 신청을 받았어요. 이메일 확인 메일을 눌러 인증한 뒤 로그인해 주세요.')}
 catch(err){toast(authErrMsg(err))}});
 document.addEventListener('submit',async e=>{if(e.target.id!=='loginForm')return;e.preventDefault();if(!beOn)return;
 const en=st.lang==='en';
 try{let em=$('aEmail').value.trim();if(!em.includes('@')){const r=await fetch(BE.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/email_for_login_id',{method:'POST',headers:{apikey:BE.supabaseAnonKey,'Content-Type':'application/json'},body:JSON.stringify({lid:em.toLowerCase()})});const v=await r.json();if(!v)throw new Error('no id');em=v}const j=await authReq('token?grant_type=password',{email:em,password:$('aPw').value});
-setSession(j);await fetchProfile();drawOwner();applyAdminTab();toast(en?'Logged in.':'로그인했어요.')}
+setSession(j);await fetchProfile();drawOwner();drawTeam();applyAdminTab();toast(en?'Logged in.':'로그인했어요.')}
 catch(err){toast(authErrMsg(err))}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-join]');if(!b)return;window.__joinType=b.dataset.join;document.querySelectorAll('#joinTabs .chip').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));const n=document.getElementById('joinNote');if(n)n.textContent=b.dataset.join==='owner'?'사장님으로 가입해요. 가입 후 아래 3번에서 운영자 인증을 요청하세요.':'일반 회원으로 가입해요.'});
 $('pick').addEventListener('click',e=>{const sv=$('pick'),pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(sv.getScreenCTM().inverse());pickLL=[38.75-q.y/118,q.x/95+125.6];drawPick();$('pickNote').textContent='위치를 찍었어요. 다시 누르면 옮겨져요. 길찾기는 주소로 안내돼요.'});
 document.addEventListener('change',async e=>{if(e.target.id==='tmLogo'&&e.target.files[0]){try{window.__tmLogo=await shrink(e.target.files[0],256)}catch(err){}}});
 document.addEventListener('submit',async e=>{if(e.target.id!=='teamForm')return;e.preventDefault();if(!acct){show('owner');toast('로그인 후 팀을 만들 수 있어요.');return}try{const r=await beReq('teams',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({name:$('tmName').value.trim(),region:$('tmRegion').value.trim(),intro:$('tmIntro').value.trim(),leader_id:session.user.id,logo_data:window.__tmLogo||null})});const t=Array.isArray(r)?r[0]:r;if(t&&t.id)await beReq('team_members',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({team_id:t.id,user_id:session.user.id,role:'leader',status:'approved'})});e.target.reset();drawTeams();toast('팀을 만들었어요. 팀장이에요.')}catch(err){toast('팀 만들기에 실패했어요. 같은 이름이 있을 수 있어요.')}});
-document.addEventListener('submit',async e=>{if(e.target.id!=='infoForm')return;e.preventDefault();const p={id:'p'+Date.now(),nick:$('iNick').value.trim(),team:'정보공유',cat:'info',title:$('iTitle').value.trim(),body:$('iBody').value.trim(),ph:'',at:ymd(new Date())};posts.push(p);save('mc-posts',posts);e.target.reset();drawInfo();toast('정보를 올렸어요.');if(beOn)await beSend('posts',{nickname:p.nick,team:p.team,category:'info',title:p.title,body:p.body,status:'approved'},t('serverSaved'))});
+document.addEventListener('submit',async e=>{if(e.target.id!=='infoForm')return;e.preventDefault();if(!acct){show('owner');toast(t('pLoginWrite'));return}const p={id:'p'+Date.now(),nick:$('iNick').value.trim(),team:'정보공유',cat:'info',title:$('iTitle').value.trim(),body:$('iBody').value.trim(),ph:'',at:ymd(new Date())};posts.push(p);save('mc-posts',posts);e.target.reset();drawInfo();toast('정보를 올렸어요.');if(beOn)await beSend('posts',{author_id:acct.uid,nickname:p.nick,team:p.team,category:'info',title:p.title,body:p.body,status:'approved'},t('serverSaved'))});
 $('tipForm').addEventListener('submit',e=>{e.preventDefault();
 const tp={id:'t'+Date.now(),name:$('tName').value.trim(),addr:$('tAddr').value.trim(),memo:$('tMemo').value.trim(),st:'wait',at:ymd(new Date())};
 tips.push(tp);save('mc-tips',tips);e.target.reset();drawAdmin();
