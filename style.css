@@ -103,3 +103,5 @@ body.admin-on nav.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
 .searchbar select{flex:none;max-width:42%}
 
 .ev .tag{margin-top:2px}
+
+.item h3,.item small{overflow-wrap:anywhere}
