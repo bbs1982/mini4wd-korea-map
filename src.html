@@ -295,10 +295,8 @@ const st={pf:'all',team:'',f:'all',q:'',region:'all',v:'map',ym:null,day:null,nf
 const L=()=>T[st.lang];
 const t=k=>L()[k];
 
-const ADMIN=new URLSearchParams(location.search).get('admin')==='1';
-const isAdmin=()=>ADMIN||!!(profile&&profile.role==='admin');
+const isAdmin=()=>!!(profile&&profile.role==='admin');
 function applyAdminTab(){const on=isAdmin();document.body.classList.toggle('admin-on',on);const at=$('adminTab');if(at)at.hidden=!on;if(!on&&st.v==='admin')show('map')}
-if(ADMIN){document.body.classList.add('admin-on');const at=$('adminTab');if(at)at.hidden=false}
 /* ---- 서버(Supabase) 연동: backend-config.js가 비어 있으면 로컬 모드 ---- */
 const BE=(window.MC_BACKEND||{}),beOn=!!(BE.supabaseUrl&&BE.supabaseAnonKey);
 async function beReq(path,opt={}){const r=await fetch(BE.supabaseUrl.replace(/\/$/,'')+'/rest/v1/'+path,{...opt,headers:{apikey:BE.supabaseAnonKey,Authorization:'Bearer '+((session&&session.access_token)||BE.supabaseAnonKey),'Content-Type':'application/json',...(opt.headers||{})}});if(!r.ok)throw new Error('server '+r.status);const tx=await r.text();return tx?JSON.parse(tx):null}
