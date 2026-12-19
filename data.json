@@ -3125,5 +3125,31 @@
 "pt"
 ]
 }
+],
+"races": [
+{
+"d": "2026-12-13",
+"tm": "19:00",
+"ti": "TMAC 예선 · OPEN 클래스(선착순 40명)",
+"v": "인천SN미니카경기장",
+"u": "https://tamiya.co.kr/bbs/board.php?bo_table=club_race&wr_id=728",
+"p": "b4078212293"
+},
+{
+"d": "2026-12-19",
+"tm": "11:00",
+"ti": "TMAC 예선 · OPEN 클래스(선착순 45명)",
+"v": "부산경기장",
+"u": "https://tamiya.co.kr/bbs/board.php?bo_table=club_race&wr_id=698",
+"p": "b4078145978"
+},
+{
+"d": "2026-12-20",
+"tm": "11:30",
+"ti": "TMAC 예선 · OPEN 클래스(선착순 80명)",
+"v": "수원VXR경기장",
+"u": "https://tamiya.co.kr/bbs/board.php?bo_table=club_race&wr_id=675",
+"p": "b4078149790"
+}
 ]
 }

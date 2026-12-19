@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bbs1982.github.io/mini4wd-korea-map/sitemap.xml

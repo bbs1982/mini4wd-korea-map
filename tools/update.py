@@ -83,6 +83,107 @@ def fetch_tamiya():
     return out, coords
 
 
+# ---------- 한국타미야 공식 대회 일정 ----------
+TAMIYA_CALS = [  # https://tamiya.co.kr/sub/tamiya_calendar.php 에 걸린 공개 구글 캘린더
+    'c_ea74f182212380a6c678edc134dd04025208a03942a9f11d2c09f2176d0c2f99@group.calendar.google.com',
+    'c_09efcca6121ea478687c7f92393b78590ee455c8758479482972185ceb52b393@group.calendar.google.com',
+    'c_dc56423e226c6abf283731135fcdf19b249fecef40f50fb3c056a9f6cf0d6483@group.calendar.google.com',
+]
+
+
+def fetch_club_races():
+    """'매장 및 경기장 대회 일정' 게시판 표 (분류, 지점, 일시, 종목)."""
+    out, seen = [], set()
+    for page in range(1, 6):
+        s = get(f'https://tamiya.co.kr/bbs/board.php?bo_table=club_race&ser=0&page={page}')
+        rows = re.findall(r'<tr>\s*(<td.*?)</tr>', s, re.S)
+        new = 0
+        for r in rows:
+            m = re.findall(r'<td class="(\w+)"><a href="([^"]+)">(.*?)</a></td>', r, re.S)
+            if len(m) < 4:
+                continue
+            cat, venue, date, ev = [html.unescape(re.sub(r'<[^>]+>', '', x[2])).strip() for x in m[:4]]
+            dm = re.match(r'(\d{4})\.(\d{1,2})\.(\d{1,2})', date)
+            if not dm:
+                continue
+            u = html.unescape(m[0][1])
+            u = u if u.startswith('http') else 'https://tamiya.co.kr' + u
+            if u in seen:
+                continue
+            seen.add(u)
+            new += 1
+            tm = re.match(r'(\d{1,2}:\d{2})\s*(.*)', ev)
+            out.append({'d': '%s-%02d-%02d' % (dm.group(1), int(dm.group(2)), int(dm.group(3))),
+                        'tm': tm.group(1) if tm else '', 'ti': cat + (' · ' + (tm.group(2) if tm else ev) if ev else ''),
+                        'v': venue, 'u': u})
+        if not new:
+            break
+    return out
+
+
+def parse_ics(s):
+    s = re.sub(r'\r?\n[ \t]', '', s)  # 접힌 줄 펴기
+    out = []
+    for blk in re.findall(r'BEGIN:VEVENT(.*?)END:VEVENT', s, re.S):
+        f = {}
+        for line in blk.strip().splitlines():
+            k, _, v = line.partition(':')
+            f.setdefault(k.split(';')[0], (k, v))
+        if 'DTSTART' not in f:
+            continue
+        k, v = f['DTSTART']
+        un = lambda x: x.replace('\\n', ' ').replace('\\,', ',').replace('\\;', ';').replace('\\\\', '\\').strip()
+        if len(v) == 8:
+            d, tm = '%s-%s-%s' % (v[:4], v[4:6], v[6:8]), ''
+        else:
+            t = datetime.datetime.strptime(v[:15], '%Y%m%dT%H%M%S')
+            if v.endswith('Z'):
+                t = t + datetime.timedelta(hours=9)
+            d, tm = t.strftime('%Y-%m-%d'), t.strftime('%H:%M')
+        out.append({'d': d, 'tm': tm, 'ti': un(f.get('SUMMARY', ('', ''))[1]), 'v': un(f.get('LOCATION', ('', ''))[1]),
+                    'u': 'https://tamiya.co.kr/sub/tamiya_calendar.php'})
+    return out
+
+
+def fetch_cal_races():
+    out = []
+    for c in TAMIYA_CALS:
+        out += parse_ics(get('https://calendar.google.com/calendar/ical/%s/public/basic.ics' % urllib.parse.quote(c)))
+    return out
+
+
+def vnorm(s):
+    return re.sub(r'\s|타미야|플라모델|팩토리|경기장|미니카|서킷|본점|점$|\(.*?\)', '', s or '').lower()
+
+
+def attach_races(races, places):
+    """대회 장소 이름을 지도 장소와 맞춤. 못 맞추면 p는 빈 값(장소 이름만 표시)."""
+    alias = MANUAL.get('venues', {})
+    keys = []
+    for p in places:
+        for n in [p['n']] + [o['n'] for o in p.get('off', [])]:
+            k = vnorm(n)
+            if len(k) >= 2:
+                keys.append((k, p['id']))
+    now = datetime.date.today()
+    out = []
+    for r in races:
+        try:
+            dd = datetime.date.fromisoformat(r['d'])
+        except ValueError:
+            continue
+        if not (now - datetime.timedelta(days=60) <= dd <= now + datetime.timedelta(days=400)):
+            continue
+        v = r.get('v', '')
+        pid = alias.get(v, '')
+        if not pid and v:
+            k = vnorm(v)
+            pid = next((i for kk, i in keys if kk == k), '') or next((i for kk, i in keys if k and (kk in k or k in kk)), '')
+        out.append(dict(r, p=pid))
+    out.sort(key=lambda r: (r['d'], r['tm']))
+    return out
+
+
 def akey(a):
     """주소 비교용 열쇠: 도로명(또는 동) + 번지."""
     a = re.sub(r'\(.*?\)', ' ', a).replace(',', ' ')
@@ -220,6 +321,11 @@ def main():
         except Exception as e:
             print('타미야 사이트 접속 실패, 마지막 목록 사용:', e)
             official, coords = cache['tamiya']['official'], {k: tuple(v) for k, v in cache['tamiya']['coords'].items()}
+        for key, fn in (('club_races', fetch_club_races), ('cal_races', fetch_cal_races)):
+            try:
+                cache[key] = fn()
+            except Exception as e:
+                print(f'대회 일정({key}) 접속 실패, 마지막 목록 사용:', e)
         json.dump(cache, open(cpath, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         places = build_places(folder, bm, official, coords)
         now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m-%d')
@@ -234,8 +340,10 @@ def main():
                 p['up'] = was.get('up', p['c'])
         gone = [o['n'] for i, o in old.items() if i not in {p['id'] for p in places}]
         data = {'checked': now, 'folder': {'name': folder['name'].strip(), 'by': (folder.get('placeUserProfile') or {}).get('nick', '')},
-                'gone': gone, 'places': places}
+                'gone': gone, 'places': places,
+                'races': attach_races(cache.get('club_races', []) + cache.get('cal_races', []), places)}
         json.dump(data, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+        print(f"공식 대회 {len(data['races'])}개")
         print(f"장소 {len(places)}곳 (네이버 {len(bm)}, 타미야 공식 {len(official)}건 합침), 목록에서 빠진 곳 {len(gone)}")
     data = json.load(open(path, encoding='utf-8'))
     build_html(data)
