@@ -128,7 +128,7 @@
    "ne": "Green House Pension Camping"
   },
   "타미야 토미카 미니카 49몰": {
-   "ne": "Tamiya Tomica Mini 4WD 49 Mall",
+   "ne": "Tamiya Mini 4WD 49 Mall",
    "wk": [
     {
      "w": 6,
@@ -150,7 +150,9 @@
      "tm": "18:30",
      "ti": "비기너 · 어드밴스드"
     }
-   ]
+   ],
+   "n": "타미야 미니카 49몰",
+   "d": "기본킷 대회 맛집! 초보자·입문자가 즐기기 좋은 곳"
   },
   "SMC몰": {
    "ne": "SMC Mall"

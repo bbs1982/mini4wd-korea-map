@@ -254,6 +254,10 @@ def build_places(folder, bookmarks, official, coords):
              'nv': ((b.get('bookmarkMismatchInfo') or {}).get('details') or ['?'])[0], 'src': ['naver']}
         if man.get('ne'):
             p['ne'] = man['ne']
+        if man.get('n'):  # 이름·한줄 소개 직접 고친 것
+            p['n'] = man['n']
+        if 'd' in man:
+            p['d'] = man['d']
         if man.get('h'):
             p['h'] = man['h']
         if man.get('wk'):
