@@ -1,3 +1,10 @@
+create table if not exists public.teams (id uuid primary key default gen_random_uuid(), name text, leader_id uuid, region text, intro text, logo_data text, created_at timestamptz default now());
+alter table public.teams add column if not exists leader_id uuid;
+alter table public.teams add column if not exists region text;
+alter table public.teams add column if not exists intro text;
+create table if not exists public.team_members (team_id uuid references public.teams(id) on delete cascade, user_id uuid, role text default 'member', status text default 'pending', nickname text, created_at timestamptz default now(), primary key(team_id,user_id));
+alter table public.team_members add column if not exists status text default 'pending';
+alter table public.team_members add column if not exists role text default 'member';
 -- 8단계: 팀 가입 승인 + 팀원 닉네임 + 팀 공지 고정
 -- 사용법: Supabase 대시보드 > SQL Editor에 이 파일 전체를 붙여넣고 Run.
 -- 기존 데이터는 삭제하지 않습니다. 여러 번 실행해도 안전합니다.
