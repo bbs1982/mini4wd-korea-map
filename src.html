@@ -84,7 +84,7 @@
 <div class="searchbar"><input id="q" type="search" autocomplete="off"><select id="region" aria-label="지역"></select></div>
 <div class="chips" id="filters"></div>
 <div class="grid two">
-<div class="panel"><svg id="map" viewBox="0 0 400 650" role="img"></svg></div>
+<div class="panel"><svg id="map" viewBox="0 0 400 620" role="img"></svg></div>
 <div>
 <div class="row sp" style="margin-bottom:10px">
 <h2 class="sec" style="margin:0" data-t="near"></h2>
@@ -416,9 +416,9 @@ const ps=visible(),[bl,bg]=baseLL();
 $('map').setAttribute('aria-label',st.lang==='en'?'Map of Mini 4WD places in Korea':'전국 미니카 장소 지도');
 $('map').innerHTML=`<rect width="400" height="720" fill="var(--sea)" rx="12"/>
 <path d="M${KR.map(([g,l])=>X(g).toFixed(1)+' '+Y(l).toFixed(1)).join('L')}Z" fill="var(--land)" stroke="var(--line)" stroke-width="2"/>
-<ellipse cx="${X(126.55)}" cy="${Y(33.38)}" rx="34" ry="16" fill="var(--land)" stroke="var(--line)" stroke-width="2"/>
+<ellipse cx="${X(126.55)}" cy="${Y(33.95)}" rx="34" ry="16" fill="var(--land)" stroke="var(--line)" stroke-width="2"/>
 <circle cx="${X(bg)}" cy="${Y(bl)}" r="8" fill="var(--yel)" stroke="#000" stroke-width="2"/>
-${ps.map(p=>{const x=X(p.lng),y=Y(p.lat);return `<g class="pin" tabindex="0" role="button" data-p="${p.id}" aria-label="${esc(nm(p))}"><path d="M${x} ${y}l-9 -14a11 11 0 1 1 18 0z" fill="${COL[p.t]}" stroke="#fff" stroke-width="2"/><circle cx="${x}" cy="${y-20}" r="4" fill="#fff"/></g>`}).join('')}`;
+${ps.map(p=>{const x=X(p.lng),y=Y(p.lat<34?p.lat+0.57:p.lat);return `<g class="pin" tabindex="0" role="button" data-p="${p.id}" aria-label="${esc(nm(p))}"><path d="M${x} ${y}l-9 -14a11 11 0 1 1 18 0z" fill="${COL[p.t]}" stroke="#fff" stroke-width="2"/><circle cx="${x}" cy="${y-20}" r="4" fill="#fff"/></g>`}).join('')}`;
 }
 function drawList(){
 const [bl,bg]=baseLL(),rt=racingToday();
@@ -524,7 +524,7 @@ $('news').innerHTML=items.map(n=>{const p=place(n.p);return `<button class="nw" 
 
 /* owner + admin */
 const SN={wait:['승인 대기','#b07a00'],ok:['승인됨','#0a8a3a'],no:['거절됨','#e8112d']};
-function drawPick(){const L=pickLL;$('pick').innerHTML=`<rect width="400" height="720" fill="var(--sea)" rx="12"/><path d="M${KR.map(([g,l])=>X(g).toFixed(1)+' '+Y(l).toFixed(1)).join('L')}Z" fill="var(--land)" stroke="var(--line)" stroke-width="2"/><ellipse cx="${X(126.55)}" cy="${Y(33.38)}" rx="34" ry="16" fill="var(--land)" stroke="var(--line)" stroke-width="2"/>${L?`<path d="M${X(L[1])} ${Y(L[0])}l-12 -19a15 15 0 1 1 24 0z" fill="var(--red)" stroke="#fff" stroke-width="2"/>`:''}`}
+function drawPick(){const L=pickLL;$('pick').innerHTML=`<rect width="400" height="720" fill="var(--sea)" rx="12"/><path d="M${KR.map(([g,l])=>X(g).toFixed(1)+' '+Y(l).toFixed(1)).join('L')}Z" fill="var(--land)" stroke="var(--line)" stroke-width="2"/><ellipse cx="${X(126.55)}" cy="${Y(33.95)}" rx="34" ry="16" fill="var(--land)" stroke="var(--line)" stroke-width="2"/>${L?`<path d="M${X(L[1])} ${Y(L[0])}l-12 -19a15 15 0 1 1 24 0z" fill="var(--red)" stroke="#fff" stroke-width="2"/>`:''}`}
 function drawOwner(){
 const en=st.lang==='en';
 if(acct){const rl=(ROLE_LBL[en?'en':'ko'][acct.role]||acct.role);
