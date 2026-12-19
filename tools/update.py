@@ -320,6 +320,11 @@ def build_places(folder, bookmarks, official, coords):
         if p['t'] == 'f' or re.search('어린이|키즈', tx): g.append('kd')
         if p.get('wk'): g.append('wk')
         p['g'] = g
+    seen = {}
+    for p in places:  # 주소 앞부분이 같은 공식 매장은 id가 겹쳐서 뒤엣것에 번호를 붙임
+        seen[p['id']] = seen.get(p['id'], 0) + 1
+        if seen[p['id']] > 1:
+            p['id'] = '%s-%d' % (p['id'], seen[p['id']])
     return places
 
 
