@@ -68,7 +68,7 @@
 <button data-v="admin" id="adminTab" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span id="adminLbl" data-t="tAdmin"></span></button>
 </nav>
 <header id="siteHeader"><div class="in">
-<button class="lang" id="lang" aria-label="Language">English</button>
+<select class="lang" id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select>
 <h1 id="hTitle"><b>전국</b> 타미야 미니카 경기장/매장</h1>
 <p id="hSub"></p>
 <p id="hSlo" style="font-family:'Black Han Sans',sans-serif;font-size:21px;color:var(--yel);margin:-4px 0 8px"></p>
@@ -579,7 +579,7 @@ document.documentElement.lang=st.lang;
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
 $('hTitle').innerHTML=st.lang==='ko'?'<b>전국</b> 타미야 미니카 경기장/매장':st.lang==='ja'?'タミヤ ミニ四駆 <b>韓国</b> サーキット＆ショップ':st.lang==='zh'?'田宫迷你四驱 <b>韩国</b> 赛场与商店':'Tamiya Mini 4WD <b>Korea</b> Tracks &amp; Shops';
 $('hSub').textContent=t('sub');$('hWhy').textContent=t('why');$('hSlo').textContent=t('slo');
-$('lang').textContent={ko:'English',en:'日本語',ja:'中文',zh:'한국어'}[st.lang]||'English';$('shareSite').textContent='🔗 '+t('siteShare');
+$('lang').value=st.lang;$('shareSite').textContent='🔗 '+t('siteShare');
 $('base').innerHTML=(st.base.gps?`<option value="gps">${t('myLoc')}</option>`:'')+BASES.map((b,i)=>`<option value="${i}">${b[st.lang==='en'?1:0]}</option>`).join('');
 $('base').value=st.base.gps?'gps':String(st.base.i||0);
 $('q').placeholder=t('searchPh');$('q').value=st.q;
@@ -601,7 +601,7 @@ $('gps').onclick=()=>{
 if(!navigator.geolocation){toast(t('gpsNo'));return}
 let done=0;const fail=()=>{if(!done){done=1;toast(t('gpsNo'))}};const to=setTimeout(fail,8000);
 try{navigator.geolocation.getCurrentPosition(p=>{if(done)return;done=1;clearTimeout(to);st.base={gps:1,lat:p.coords.latitude,lng:p.coords.longitude};save('mc-base2',st.base);texts();drawMap();drawList();toast(t('gpsOk'))},()=>{clearTimeout(to);fail()},{timeout:7000,maximumAge:300000})}catch(e){clearTimeout(to);fail()}};
-$('lang').onclick=()=>{const o=['ko','en','ja','zh'];st.lang=o[(o.indexOf(st.lang)+1)%4];save('mc-lang',st.lang);all()};
+$('lang').onchange=e=>{st.lang=e.target.value;save('mc-lang',st.lang);all()};
 const n0=new Date();st.ym=[n0.getFullYear(),n0.getMonth()];
 $('prev').onclick=()=>{st.day=null;st.ym=st.ym[1]?[st.ym[0],st.ym[1]-1]:[st.ym[0]-1,11];drawCal()};
 $('next').onclick=()=>{st.day=null;st.ym=st.ym[1]<11?[st.ym[0],st.ym[1]+1]:[st.ym[0]+1,0];drawCal()};
