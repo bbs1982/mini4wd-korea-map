@@ -1,4 +1,4 @@
-# 미니카 전국 지도 (Mini 4WD Korea Map)
+# 전국 타미야 미니카 경기장 (Tamiya Mini 4WD Korea Tracks)
 
 전국 미니카 트랙과 대회, 여기서 한 번에.
 

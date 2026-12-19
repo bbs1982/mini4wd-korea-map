@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>미니카 전국 지도 · 미니카 경기장·트랙·대회 일정 한눈에 (타미야 미니4WD)</title>
+<title>전국 타미야 미니카 경기장 · 미니카 경기장·트랙·매장·대회 일정 한눈에</title>
 <meta name="description" content="전국 미니카 경기장, 미니카 트랙, 타미야 매장 100여 곳을 지도로 보고 내 주변 가까운 순으로 찾아요. 한국타미야 공식 대회와 경기장 정기 경기를 한 달력에. 어릴 적 그 설레던 마음으로, 다시 한번 전국에 미니카 붐을!">
 <meta name="keywords" content="미니카, 미니카 경기장, 미니카 트랙, 미니카 대회, 타미야 미니카, 미니4WD, 미니사구, 미니카 매장, 미니카붐, Mini 4WD Korea">
 <link rel="canonical" href="https://bbs1982.github.io/mini4wd-korea-map/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="미니카 전국 지도 · 전국 미니카 트랙과 대회, 여기서 한 번에">
+<meta property="og:title" content="전국 타미야 미니카 경기장 · 전국 미니카 트랙과 대회, 여기서 한 번에">
 <meta property="og:description" content="어릴 적 그 설레던 마음으로, 다시 한번 전국에 미니카 붐을! 전국 미니카 경기장·매장 지도와 대회 달력.">
 <meta property="og:url" content="https://bbs1982.github.io/mini4wd-korea-map/">
 <meta property="og:locale" content="ko_KR">
@@ -43,7 +43,7 @@
 <body>
 <header><div class="in">
 <button class="lang" id="lang" aria-label="Language">English</button>
-<h1 id="hTitle">미니카 <b>전국</b> 지도</h1>
+<h1 id="hTitle"><b>전국</b> 타미야 미니카 경기장</h1>
 <p id="hSub"></p>
 <p id="hSlo" style="font-family:'Black Han Sans',sans-serif;font-size:21px;color:var(--yel);margin:-4px 0 8px"></p>
 <p id="hWhy" style="max-width:640px;font-size:15px;opacity:.92;margin:-6px 0 14px"></p>
@@ -473,7 +473,7 @@ $('posts').innerHTML=L.length?L.map(p=>`<article class="nw"><div class="row"><sp
 function texts(){
 document.documentElement.lang=st.lang;
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
-$('hTitle').innerHTML=st.lang==='en'?'Mini 4WD <b>Korea</b> Map':'미니카 <b>전국</b> 지도';
+$('hTitle').innerHTML=st.lang==='en'?'Tamiya Mini 4WD <b>Korea</b> Tracks':'<b>전국</b> 타미야 미니카 경기장';
 $('hSub').textContent=t('sub');$('hWhy').textContent=t('why');$('hSlo').textContent=t('slo');
 $('lang').textContent=st.lang==='en'?'한국어':'English';
 $('base').innerHTML=(st.base.gps?`<option value="gps">${t('myLoc')}</option>`:'')+BASES.map((b,i)=>`<option value="${i}">${b[st.lang==='en'?1:0]}</option>`).join('');
