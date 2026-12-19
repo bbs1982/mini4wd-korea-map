@@ -39,7 +39,7 @@ main{max-width:1240px;margin:auto;padding:16px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .sp{justify-content:space-between}
 select{min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:6px 10px}
-nav.tabs{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));z-index:20}
+nav.tabs{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:20}
 nav.tabs button{border:0;background:none;padding:10px 1px 12px;min-height:60px;font-size:12px;font-weight:700;color:var(--mut);display:grid;justify-items:center;gap:2px}
 nav.tabs button svg{width:24px;height:24px}
 nav.tabs button[aria-current=page]{color:var(--red)}
@@ -97,7 +97,7 @@ a.ev{color:inherit;text-decoration:none}
 .ev.offc .d{box-shadow:0 0 0 3px #ffd200}
 .offl{display:block;font-size:13px;font-weight:700;color:var(--blue2);padding:2px 0 10px 76px;border-bottom:1px solid var(--line);margin-top:-1px}
 
-body.admin-on nav.tabs{grid-template-columns:repeat(7,minmax(0,1fr))}
+body.admin-on nav.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
 .searchbar{display:flex;gap:8px;margin-bottom:10px}
 .searchbar input{flex:1;min-width:0;border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card);min-height:48px}
 .searchbar select{flex:none;max-width:42%}
