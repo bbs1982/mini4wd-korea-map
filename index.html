@@ -73,8 +73,8 @@ main{max-width:1240px;margin:auto;padding:16px}
 .sp{justify-content:space-between}
 select{min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:6px 10px}
 nav.tabs{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:20}
-nav.tabs button{border:0;background:none;padding:10px 1px 12px;min-height:60px;font-size:12px;font-weight:700;color:var(--mut);display:grid;justify-items:center;gap:2px}
-nav.tabs button svg{width:24px;height:24px}
+nav.tabs button{border:0;background:none;padding:8px 1px 10px;min-height:56px;font-size:13px;font-weight:700;color:var(--mut);display:grid;justify-items:center;gap:2px}
+nav.tabs button svg{width:27px;height:27px;stroke-width:2.4}
 nav.tabs button[aria-current=page]{color:var(--red)}
 .view{display:none}.view.on{display:block}
 h2.sec{font-size:28px;margin:4px 0 12px}
@@ -162,6 +162,14 @@ body.admin-on nav.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
 </style>
 </head>
 <body>
+<nav class="tabs" aria-label="menu">
+<button data-v="map" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-t="tMap"></span></button>
+<button data-v="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-t="tCal"></span></button>
+<button data-v="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg><span data-t="tNews"></span></button>
+<button data-v="team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20a6 6 0 0 1 12 0M10 20a6 6 0 0 1 12 0"/></svg><span data-t="tTeam"></span></button>
+<button data-v="owner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-t="tOwner"></span></button>
+<button data-v="admin" id="adminTab" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span id="adminLbl" data-t="tAdmin"></span></button>
+</nav>
 <header><div class="in">
 <button class="lang" id="lang" aria-label="Language">English</button>
 <h1 id="hTitle"><b>전국</b> 타미야 미니카 경기장/매장</h1>
@@ -171,14 +179,6 @@ body.admin-on nav.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
 <button class="share-site" id="installApp" type="button" style="background:#111;color:#fff">📱 앱처럼 바로가기 만들기</button><button class="share-site" id="shareSite" type="button"></button>
 <a class="share-site cafe-link" href="https://cafe.naver.com/mn4wd" target="_blank" rel="noopener">네이버 카붐카페 가기</a>
 </div></header>
-<nav class="tabs" aria-label="menu">
-<button data-v="map" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-t="tMap"></span></button>
-<button data-v="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-t="tCal"></span></button>
-<button data-v="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg><span data-t="tNews"></span></button>
-<button data-v="team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20a6 6 0 0 1 12 0M10 20a6 6 0 0 1 12 0"/></svg><span data-t="tTeam"></span></button>
-<button data-v="owner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-t="tOwner"></span></button>
-<button data-v="admin" id="adminTab" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span id="adminLbl" data-t="tAdmin"></span></button>
-</nav>
 
 <main>
 <section class="view on" id="v-map">

@@ -40,8 +40,8 @@ main{max-width:1240px;margin:auto;padding:16px}
 .sp{justify-content:space-between}
 select{min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:6px 10px}
 nav.tabs{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:20}
-nav.tabs button{border:0;background:none;padding:10px 1px 12px;min-height:60px;font-size:12px;font-weight:700;color:var(--mut);display:grid;justify-items:center;gap:2px}
-nav.tabs button svg{width:24px;height:24px}
+nav.tabs button{border:0;background:none;padding:8px 1px 10px;min-height:56px;font-size:13px;font-weight:700;color:var(--mut);display:grid;justify-items:center;gap:2px}
+nav.tabs button svg{width:27px;height:27px;stroke-width:2.4}
 nav.tabs button[aria-current=page]{color:var(--red)}
 .view{display:none}.view.on{display:block}
 h2.sec{font-size:28px;margin:4px 0 12px}
