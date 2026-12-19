@@ -292,6 +292,8 @@ let pickLL=null;
 let postPh='';
 let hidden=load('mc-hidden',[]);
 const RS={closed:'문을 닫았어요',moved:'다른 곳으로 이사했어요',wrong:'정보가 틀려요'};
+T.ja=Object.assign({},T.en,{tMap:'地図',tCal:'大会日程',tNews:'サーキット新着',tTeam:'掲示板',tOwner:'ログイン',c:'サーキット',s:'ショップ',all:'すべて',today:'今日のレース',weekend:'今週末のレース',fav:'お気に入り',searchPh:'名前・住所・地域で検索',allRegion:'すべての地域',sub:'韓国のミニ四駆サーキットと大会を一度に',siteShare:'このサイトを共有'});
+T.zh=Object.assign({},T.en,{tMap:'地图',tCal:'比赛日程',tNews:'赛场动态',tTeam:'论坛',tOwner:'登录',c:'赛场',s:'商店',all:'全部',today:'今日比赛',weekend:'本周末比赛',fav:'收藏',searchPh:'按名称·地址·地区搜索',allRegion:'所有地区',sub:'韩国迷你四驱赛场与比赛一站查看',siteShare:'分享本站'});
 const st={pf:'all',team:'',f:'all',q:'',region:'all',v:'map',ym:null,day:null,nf:'all',lang:load('mc-lang',(navigator.language||'ko').startsWith('ko')?'ko':'en'),base:load('mc-base2',{i:0})};
 const L=()=>T[st.lang];
 const t=k=>L()[k];
@@ -577,7 +579,7 @@ document.documentElement.lang=st.lang;
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
 $('hTitle').innerHTML=st.lang==='en'?'Tamiya Mini 4WD <b>Korea</b> Tracks &amp; Shops':'<b>전국</b> 타미야 미니카 경기장/매장';
 $('hSub').textContent=t('sub');$('hWhy').textContent=t('why');$('hSlo').textContent=t('slo');
-$('lang').textContent=st.lang==='en'?'한국어':'English';$('shareSite').textContent='🔗 '+t('siteShare');
+$('lang').textContent={ko:'English',en:'日本語',ja:'中文',zh:'한국어'}[st.lang]||'English';$('shareSite').textContent='🔗 '+t('siteShare');
 $('base').innerHTML=(st.base.gps?`<option value="gps">${t('myLoc')}</option>`:'')+BASES.map((b,i)=>`<option value="${i}">${b[st.lang==='en'?1:0]}</option>`).join('');
 $('base').value=st.base.gps?'gps':String(st.base.i||0);
 $('q').placeholder=t('searchPh');$('q').value=st.q;
@@ -599,7 +601,7 @@ $('gps').onclick=()=>{
 if(!navigator.geolocation){toast(t('gpsNo'));return}
 let done=0;const fail=()=>{if(!done){done=1;toast(t('gpsNo'))}};const to=setTimeout(fail,8000);
 try{navigator.geolocation.getCurrentPosition(p=>{if(done)return;done=1;clearTimeout(to);st.base={gps:1,lat:p.coords.latitude,lng:p.coords.longitude};save('mc-base2',st.base);texts();drawMap();drawList();toast(t('gpsOk'))},()=>{clearTimeout(to);fail()},{timeout:7000,maximumAge:300000})}catch(e){clearTimeout(to);fail()}};
-$('lang').onclick=()=>{st.lang=st.lang==='en'?'ko':'en';save('mc-lang',st.lang);all()};
+$('lang').onclick=()=>{const o=['ko','en','ja','zh'];st.lang=o[(o.indexOf(st.lang)+1)%4];save('mc-lang',st.lang);all()};
 const n0=new Date();st.ym=[n0.getFullYear(),n0.getMonth()];
 $('prev').onclick=()=>{st.day=null;st.ym=st.ym[1]?[st.ym[0],st.ym[1]-1]:[st.ym[0]-1,11];drawCal()};
 $('next').onclick=()=>{st.day=null;st.ym=st.ym[1]<11?[st.ym[0],st.ym[1]+1]:[st.ym[0]+1,0];drawCal()};
