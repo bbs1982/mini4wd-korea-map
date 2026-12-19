@@ -564,12 +564,16 @@ function dist(a,b,c,d){const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r
 const baseLL=()=>st.base.gps?[st.base.lat,st.base.lng]:[BASES[st.base.i||0][2],BASES[st.base.i||0][3]];
 const gDir=p=>`https://www.google.com/maps/dir/?api=1&destination=${p.approx?encodeURIComponent(p.a):p.lat+','+p.lng}`;
 
+let _artN=0;
+/* 썸네일: 미니카 트랙 모양 (길쭉한 타원, 한쪽 끝 빨강·반대쪽 끝 파랑, 가운데 직선 흰색, 여러 레인) */
 function art(p,k=0,w=320,h=200){
-const c=COL[p.t],bg=['#0b1a52','#13235f','#1d1d1d'][k%3];
-const m=Math.round(Math.min(w,h)*.2),sp=Math.max(3,Math.round(m*.22)),sw=Math.max(3,Math.round(h/28));
-const lanes=[0,1,2,3].map(i=>{const o=m+i*sp;return `<rect x="${o}" y="${o}" width="${w-2*o}" height="${h-2*o}" rx="${Math.max(4,m+10-i*sp)}" fill="none" stroke="${i%2?'#fff':c}" stroke-width="${sw}" opacity=".9"/>`}).join('');
-const car=`<g transform="translate(${90+k*50},${h-52})"><rect width="44" height="18" rx="5" fill="${c}"/><rect x="10" y="-8" width="20" height="10" rx="3" fill="#fff"/><circle cx="9" cy="19" r="6" fill="#111"/><circle cx="35" cy="19" r="6" fill="#111"/></g>`;
-return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label=""><rect width="${w}" height="${h}" fill="${bg}"/>${lanes}${car}</svg>`}
+const c=COL[p.t],bg=['#e8e3d6','#dfe6f0','#ece2e6'][k%3],id='ac'+(++_artN);
+const m=Math.round(Math.min(w,h)*.14),bw=Math.round(Math.min(w,h)*.26),o=m+bw/2,rh=h-2*o,rx=rh/2,sc=h/200;
+const band=(col,extra='')=>`<rect x="${o}" y="${o}" width="${w-2*o}" height="${rh}" rx="${rx}" fill="none" stroke="${col}" stroke-width="${bw}" ${extra}/>`;
+const lines=[1,2,3].map(j=>{const q=m+j*bw/4;return `<rect x="${q}" y="${q}" width="${w-2*q}" height="${h-2*q}" rx="${(h-2*q)/2}" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1.4"/>`}).join('');
+const cy=m+bw*.38,cx=w*(.4+.07*(k%3)),cw=Math.max(18,44*sc),ch=cw*.42;
+const car=`<g transform="translate(${cx},${cy-ch/2})"><rect width="${cw}" height="${ch}" rx="${ch*.3}" fill="${c}" stroke="#fff" stroke-width="1.2"/><rect x="${cw*.25}" y="${ch*.18}" width="${cw*.4}" height="${ch*.64}" rx="${ch*.2}" fill="#fff"/></g>`;
+return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label=""><defs><clipPath id="${id}l"><rect x="0" y="0" width="${w*.3}" height="${h}"/></clipPath><clipPath id="${id}r"><rect x="${w*.7}" y="0" width="${w*.3}" height="${h}"/></clipPath></defs><rect width="${w}" height="${h}" fill="${bg}"/><g transform="translate(0,${Math.max(2,4*sc)})" opacity=".25">${band('#000')}</g>${band('#f6f6f6')}<g clip-path="url(#${id}l)">${band('#d6192b')}</g><g clip-path="url(#${id}r)">${band('#1f4fbf')}</g>${lines}${car}</svg>`}
 const thumb=p=>(p.ph&&p.ph[0])?`<img src="${esc(p.ph[0])}" alt="" style="width:72px;height:56px;object-fit:cover;border-radius:10px;display:block">`:art(p,0,144,112);
 
 /* filters + map + list */
