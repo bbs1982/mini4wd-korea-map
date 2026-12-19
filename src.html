@@ -67,7 +67,7 @@
 <button data-v="owner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-t="tOwner"></span></button>
 <button data-v="admin" id="adminTab" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span id="adminLbl" data-t="tAdmin"></span></button>
 </nav>
-<div style="display:flex;justify-content:flex-end;padding:14px 12px 0"><select id="langSel" aria-label="Language" style="min-height:40px;border-radius:99px;padding:6px 12px;font-weight:700"><option value="ko">🇰🇷 한국어</option><option value="en">🇺🇸 English</option><option value="ja">🇯🇵 日本語</option><option value="zh-TW">🇹🇼 繁體中文</option><option value="zh-HK">🇭🇰 繁體中文</option><option value="zh">🇨🇳 简体中文</option><option value="th">🇹🇭 ไทย</option><option value="id">🇮🇩 Indonesia</option><option value="tl">🇵🇭 Filipino</option><option value="ms">🇲🇾 Bahasa Melayu</option><option value="vi">🇻🇳 Tiếng Việt</option><option value="km">🇰🇭 ខ្មែរ</option><option value="ar">🇦🇪 العربية</option></select></div>
+<div style="display:flex;justify-content:flex-end;padding:14px 12px 0"><select id="langSel" aria-label="Language" style="min-height:40px;border-radius:99px;padding:6px 12px;font-weight:700"><option value="ko">🇰🇷 한국어</option><option value="en">🇺🇸 English</option><option value="ja">🇯🇵 日本語</option><option value="zh-TW">🇹🇼 繁體中文</option><option value="zh-HK">🇭🇰 繁體中文</option><option value="zh">🇨🇳 简体中文</option><option value="th">🇹🇭 ไทย</option><option value="id">🇮🇩 Indonesia</option><option value="tl">🇵🇭 Filipino</option><option value="ms">🇲🇾 Bahasa Melayu</option><option value="vi">🇻🇳 Tiếng Việt</option><option value="en">🇸🇬 English</option><option value="km">🇰🇭 ខ្មែរ</option><option value="ar">🇦🇪 العربية</option></select></div>
 <header id="siteHeader"><div class="in">
 
 <h1 id="hTitle"><b>전국</b> 타미야 미니카 경기장/매장</h1>
@@ -75,7 +75,7 @@
 <p id="hSlo" style="font-family:'Black Han Sans',sans-serif;font-size:21px;color:var(--yel);margin:-4px 0 8px"></p>
 <p id="hWhy" style="max-width:640px;font-size:15px;opacity:.92;margin:-6px 0 14px"></p>
 <button class="share-site" id="installApp" type="button" style="background:#111;color:#fff">📱 앱처럼 바로가기 만들기</button><button class="share-site" id="shareSite" type="button"></button>
-<a class="share-site cafe-link" href="https://cafe.naver.com/mn4wd" target="_blank" rel="noopener">네이버 카붐카페 가기</a>
+<a class="share-site cafe-link" id="cafeLink" href="https://cafe.naver.com/mn4wd" target="_blank" rel="noopener">네이버 카붐카페 가기</a>
 </div></header>
 
 <main>
@@ -360,6 +360,30 @@ tl:{inqT:'Magtanong',inqSub:'Mag-iwan ng tanong tungkol sa oras, karera, renta; 
 ms:{inqT:'Bertanya',inqSub:'Tinggalkan soalan tentang waktu, perlumbaan, sewaan; operator/admin akan menyemak.',inqPhone:'Hubungan (pilihan, peribadi)',inqTxt:'Soalan anda',inqSend:'Hantar soalan',inqOk:'Soalan diterima.',inqFail:'Gagal menghantar. Teks kekal, cuba lagi.',inqNo:'Perlu sambungan pelayan. Teks kekal.',pwResetSent:'E-mel tetapan semula dihantar.',pwResetFail:'Gagal menghantar e-mel tetapan semula.',pwNeed:'Masukkan ID log masuk atau e-mel.',pwNewT:'Tetapkan kata laluan baharu',pwNew:'Kata laluan baharu (6+ aksara)',pwNew2:'Sahkan kata laluan baharu',pwChange:'Tukar kata laluan',pwChanged:'Kata laluan ditukar.',pwMismatch:'Kata laluan tidak sepadan.',pwChangeFail:'Gagal menukar. Minta pautan baharu.',oauthGoogle:'Log masuk dengan Google.',oauthKakao:'Log masuk dengan Kakao.',oauthOk:'Sudah log masuk.',oauthFail:'Log masuk sosial gagal: ',sessExpired:'Sesi tamat. Sila log masuk semula.',signupSaveFail:'Berdaftar, tetapi sebahagian butiran gagal disimpan. ID mungkin telah digunakan.',joinMember:'Ahli baharu',joinOwner:'Pemilik trek',joinNoteM:'Daftar sebagai ahli biasa.',joinNoteO:'Daftar sebagai pemilik. Selepas daftar, minta pengesahan di bahagian 3.',joinOwnerGo:'Berdaftar. Minta pengesahan di bahagian 3.',loginT:'Log masuk ahli',loginSub:'Log masuk untuk minta pengesahan pemilik atau daftar tempat baharu.',googleB:'Teruskan dengan Google',kakaoB:'Teruskan dengan Kakao',loginIdEmail:'ID log masuk atau e-mel',password:'Kata laluan',loginBtn:'Log masuk',pwForgot:'E-mel pautan tetapan semula kata laluan',signupT:'Daftar',nickLbl:'Nama samaran (boleh ditukar)',loginIdLbl:'ID log masuk',pwLbl:'Kata laluan (6+ aksara)',emailLbl:'E-mel (tiada iklan; pemulihan kata laluan)',regionLbl:'Wilayah (pilihan)',phoneLbl:'Telefon (peribadi, pilihan)',agree:'Saya bersetuju dengan syarat dan dasar privasi',signupBtn:'Daftar',phoneVerif:'Pengesahan telefon belum tersedia.',ownerBelow:'Anda boleh minta pengesahan pemilik di bawah.',myPage:'Halaman saya',myPosts:'Siaran saya',myReviews:'Ulasan saya',logoutB:'Log keluar',withdrawB:'Padam akaun',noServerLogin:'Pelayan tidak bersambung, log masuk tidak tersedia.',ownerTitle:'Log masuk · Daftar',howT:'Cara memasukkan perlumbaan ke kalendar',reqTitle:'3. Daftar pemilik (pengesahan)',reqOld:'Sudah ada di peta',reqNew:'Baru dibuka',myReqT:'Permintaan saya',roleMember:'Ahli',roleOperator:'Operator',roleAdmin:'Admin',sortNew:'Terbaharu dahulu',sortHot:'Paling disukai',signedUp:'Berdaftar dan log masuk.',signupMail:'Pendaftaran diterima. Sahkan melalui e-mel, kemudian log masuk.',loggedIn:'Sudah log masuk.',loggedOut:'Sudah log keluar.'}};
 AUTH['zh-HK']=Object.assign({},AUTH['zh-TW']);
 Object.keys(AUTH).forEach(k=>{if(T[k])Object.assign(T[k],AUTH[k])});
+
+const HDR={ko:{appBtn:'📱 앱처럼 바로가기 만들기',cafeBtn:'네이버 카붐카페 가기',statNation:'전국 등록',statPlaces:'곳',statWeek:'이번 주 대회',statNew:'신규 등록',installIos:'아이폰은 아래 공유 버튼(⬆)을 누르고 "홈 화면에 추가"를 선택하면 앱처럼 바로가기가 생겨요.',installOther:'브라우저 메뉴(⋮)에서 "앱 설치" 또는 "홈 화면에 추가"를 선택하면 앱처럼 바로가기가 생겨요.'},
+en:{appBtn:'📱 Add app shortcut',cafeBtn:'Naver Mini4WD Boom cafe',statNation:'Nationwide',statPlaces:' places',statWeek:'Races this week',statNew:'Newest',installIos:'On iPhone, tap the Share button (⬆) below and choose "Add to Home Screen".',installOther:'In the browser menu (⋮), choose "Install app" or "Add to Home Screen".'},
+ja:{appBtn:'📱 アプリ風ショートカット',cafeBtn:'NAVERミニ四駆ブームカフェ',statNation:'全国登録',statPlaces:'か所',statWeek:'今週の大会',statNew:'新規登録',installIos:'iPhoneは下の共有ボタン(⬆)から「ホーム画面に追加」を選んでください。',installOther:'ブラウザメニュー(⋮)から「アプリをインストール」または「ホーム画面に追加」を選んでください。'},
+zh:{appBtn:'📱 添加应用快捷方式',cafeBtn:'Naver 迷你四驱 Boom 社区',statNation:'全国登记',statPlaces:'处',statWeek:'本周比赛',statNew:'最新登记',installIos:'iPhone 请点下方分享按钮(⬆)，选择“添加到主屏幕”。',installOther:'请在浏览器菜单(⋮)中选择“安装应用”或“添加到主屏幕”。'},
+'zh-TW':{appBtn:'📱 加入應用程式捷徑',cafeBtn:'Naver 迷你四驅 Boom 社群',statNation:'全國登記',statPlaces:'處',statWeek:'本週比賽',statNew:'最新登記',installIos:'iPhone 請點下方分享按鈕(⬆)，選擇「加入主畫面」。',installOther:'請在瀏覽器選單(⋮)中選擇「安裝應用程式」或「加入主畫面」。'},
+'zh-HK':{appBtn:'📱 加入應用程式捷徑',cafeBtn:'Naver 迷你四驅 Boom 社群',statNation:'全國登記',statPlaces:'處',statWeek:'本週比賽',statNew:'最新登記',installIos:'iPhone 請點下方分享按鈕(⬆)，選擇「加入主畫面」。',installOther:'請在瀏覽器選單(⋮)中選擇「安裝應用程式」或「加入主畫面」。'},
+th:{appBtn:'📱 เพิ่มทางลัดแอป',cafeBtn:'คาเฟ่ Naver Mini4WD Boom',statNation:'ทั่วประเทศ',statPlaces:' แห่ง',statWeek:'แข่งสัปดาห์นี้',statNew:'ล่าสุด',installIos:'บน iPhone แตะปุ่มแชร์ (⬆) ด้านล่าง แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"',installOther:'ในเมนูเบราว์เซอร์ (⋮) เลือก "ติดตั้งแอป" หรือ "เพิ่มไปยังหน้าจอโฮม"'},
+id:{appBtn:'📱 Tambah pintasan aplikasi',cafeBtn:'Kafe Naver Mini4WD Boom',statNation:'Seluruh negeri',statPlaces:' tempat',statWeek:'Lomba minggu ini',statNew:'Terbaru',installIos:'Di iPhone, ketuk tombol Bagikan (⬆) di bawah lalu pilih "Tambahkan ke Layar Utama".',installOther:'Di menu browser (⋮), pilih "Instal aplikasi" atau "Tambahkan ke Layar Utama".'},
+tl:{appBtn:'📱 Magdagdag ng app shortcut',cafeBtn:'Naver Mini4WD Boom cafe',statNation:'Buong bansa',statPlaces:' lugar',statWeek:'Karera ngayong linggo',statNew:'Pinakabago',installIos:'Sa iPhone, i-tap ang Share button (⬆) sa ibaba at piliin ang "Add to Home Screen".',installOther:'Sa browser menu (⋮), piliin ang "Install app" o "Add to Home Screen".'},
+ms:{appBtn:'📱 Tambah pintasan aplikasi',cafeBtn:'Kafe Naver Mini4WD Boom',statNation:'Seluruh negara',statPlaces:' tempat',statWeek:'Perlumbaan minggu ini',statNew:'Terbaharu',installIos:'Pada iPhone, ketik butang Kongsi (⬆) di bawah dan pilih "Tambah ke Skrin Utama".',installOther:'Dalam menu pelayar (⋮), pilih "Pasang aplikasi" atau "Tambah ke Skrin Utama".'},
+vi:{appBtn:'📱 Thêm lối tắt ứng dụng',cafeBtn:'Cafe Naver Mini4WD Boom',statNation:'Toàn quốc',statPlaces:' nơi',statWeek:'Đua tuần này',statNew:'Mới nhất',installIos:'Trên iPhone, chạm nút Chia sẻ (⬆) bên dưới rồi chọn "Thêm vào Màn hình chính".',installOther:'Trong menu trình duyệt (⋮), chọn "Cài đặt ứng dụng" hoặc "Thêm vào Màn hình chính".'},
+km:{appBtn:'📱 បន្ថែមផ្លូវកាត់កម្មវិធី',cafeBtn:'កាហ្វេ Naver Mini4WD Boom',statNation:'ទូទាំងប្រទេស',statPlaces:' កន្លែង',statWeek:'ប្រកួតសប្តាហ៍នេះ',statNew:'ថ្មីបំផុត',installIos:'នៅលើ iPhone ចុចប៊ូតុងចែករំលែក (⬆) ខាងក្រោម រួចជ្រើស "បន្ថែមទៅអេក្រង់ដើម"។',installOther:'ក្នុងម៉ឺនុយកម្មវិធីរុករក (⋮) ជ្រើស "ដំឡើងកម្មវិធី" ឬ "បន្ថែមទៅអេក្រង់ដើម"។'},
+ar:{appBtn:'📱 إضافة اختصار التطبيق',cafeBtn:'مقهى Naver Mini4WD Boom',statNation:'على مستوى البلاد',statPlaces:' مكان',statWeek:'سباقات هذا الأسبوع',statNew:'الأحدث',installIos:'على iPhone، اضغط زر المشاركة (⬆) بالأسفل واختر "إضافة إلى الشاشة الرئيسية".',installOther:'من قائمة المتصفح (⋮) اختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".'}};
+Object.keys(HDR).forEach(k=>{if(T[k])Object.assign(T[k],HDR[k])});
+const REG_I18N={ko:{},en:{'서울':'Seoul','경기':'Gyeonggi','인천':'Incheon','부산':'Busan','대구':'Daegu','대전':'Daejeon','광주':'Gwangju','울산':'Ulsan','세종':'Sejong','강원':'Gangwon','충북':'Chungbuk','충남':'Chungnam','전북':'Jeonbuk','전남':'Jeonnam','경북':'Gyeongbuk','경남':'Gyeongnam','제주':'Jeju'},
+ja:{'서울':'ソウル','경기':'京畿','인천':'仁川','부산':'釜山','대구':'大邱','대전':'大田','광주':'光州','울산':'蔚山','세종':'世宗','강원':'江原','충북':'忠北','충남':'忠南','전북':'全北','전남':'全南','경북':'慶北','경남':'慶南','제주':'済州'},
+zh:{'서울':'首尔','경기':'京畿','인천':'仁川','부산':'釜山','대구':'大邱','대전':'大田','광주':'光州','울산':'蔚山','세종':'世宗','강원':'江原','충북':'忠北','충남':'忠南','전북':'全北','전남':'全南','경북':'庆北','경남':'庆南','제주':'济州'}};
+REG_I18N['zh-TW']={'서울':'首爾','경기':'京畿','인천':'仁川','부산':'釜山','대구':'大邱','대전':'大田','광주':'光州','울산':'蔚山','세종':'世宗','강원':'江原','충북':'忠北','충남':'忠南','전북':'全北','전남':'全南','경북':'慶北','경남':'慶南','제주':'濟州'};
+REG_I18N['zh-HK']=REG_I18N['zh-TW'];
+['th','id','tl','ms','vi','km','ar'].forEach(k=>REG_I18N[k]=REG_I18N.en);
+function regName(r){const m=REG_I18N[st.lang]||REG_I18N.en;return m[r]||r}
+
+const CHIP={"ko": "직영/대리점", "en": "Tamiya direct/dealer", "ja": "直営/代理店", "zh": "直营/代理店", "zh-TW": "直營/代理店", "zh-HK": "直營/代理店", "th": "ร้านตรง/ตัวแทน Tamiya", "id": "Toko resmi/dealer Tamiya", "tl": "Tamiya direct/dealer", "ms": "Kedai rasmi/dealer Tamiya", "vi": "Cửa hàng chính hãng/đại lý Tamiya", "km": "ហាងផ្ទាល់/ភ្នាក់ងារ Tamiya", "ar": "متجر Tamiya الرسمي/الوكيل"};Object.keys(CHIP).forEach(k=>{if(T[k])T[k].tamiyaChip=CHIP[k]});
 const st={pf:'all',sort:'new',pq:'',team:'',f:'all',q:'',region:'all',v:'map',ym:null,day:null,nf:'all',lang:(()=>{const saved=load('mc-lang',null);if(saved&&T[saved])return saved;const ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']);for(const raw of ls){const l=String(raw||'').toLowerCase();if(l.startsWith('zh-tw')||l.startsWith('zh-hant'))return'zh-TW';if(l.startsWith('zh-hk')||l.startsWith('zh-mo'))return'zh-HK';const base=l.split('-')[0];if(base==='fil')return'tl';if(T[base])return base}return'en'})(),base:load('mc-base2',{i:0})};
 const L=()=>T[st.lang];
 const t=k=>L()[k];
@@ -459,16 +483,11 @@ function dist(a,b,c,d){const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r
 const baseLL=()=>st.base.gps?[st.base.lat,st.base.lng]:[BASES[st.base.i||0][2],BASES[st.base.i||0][3]];
 const gDir=p=>`https://www.google.com/maps/dir/?api=1&destination=${p.approx?encodeURIComponent(p.a):p.lat+','+p.lng}`;
 
-let _artN=0;
-/* 썸네일: 미니카 트랙 모양 (길쭉한 타원, 한쪽 끝 빨강·반대쪽 끝 파랑, 가운데 직선 흰색, 여러 레인) */
 function art(p,k=0,w=320,h=200){
-const c=COL[p.t],bg=['#e8e3d6','#dfe6f0','#ece2e6'][k%3],id='ac'+(++_artN);
-const m=Math.round(Math.min(w,h)*.14),bw=Math.round(Math.min(w,h)*.26),o=m+bw/2,rh=h-2*o,rx=rh/2,sc=h/200;
-const band=(col,extra='')=>`<rect x="${o}" y="${o}" width="${w-2*o}" height="${rh}" rx="${rx}" fill="none" stroke="${col}" stroke-width="${bw}" ${extra}/>`;
-const lines=[1,2,3].map(j=>{const q=m+j*bw/4;return `<rect x="${q}" y="${q}" width="${w-2*q}" height="${h-2*q}" rx="${(h-2*q)/2}" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1.4"/>`}).join('');
-const cy=m+bw*.38,cx=w*(.4+.07*(k%3)),cw=Math.max(18,44*sc),ch=cw*.42;
-const car=`<g transform="translate(${cx},${cy-ch/2})"><rect width="${cw}" height="${ch}" rx="${ch*.3}" fill="${c}" stroke="#fff" stroke-width="1.2"/><rect x="${cw*.25}" y="${ch*.18}" width="${cw*.4}" height="${ch*.64}" rx="${ch*.2}" fill="#fff"/></g>`;
-return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label=""><defs><clipPath id="${id}l"><rect x="0" y="0" width="${w*.3}" height="${h}"/></clipPath><clipPath id="${id}r"><rect x="${w*.7}" y="0" width="${w*.3}" height="${h}"/></clipPath></defs><rect width="${w}" height="${h}" fill="${bg}"/><g transform="translate(0,${Math.max(2,4*sc)})" opacity=".25">${band('#000')}</g>${band('#f6f6f6')}<g clip-path="url(#${id}l)">${band('#d6192b')}</g><g clip-path="url(#${id}r)">${band('#1f4fbf')}</g>${lines}${car}</svg>`}
+const c=COL[p.t],bg=['#0b1a52','#13235f','#1d1d1d'][k%3];
+const lanes=[0,1,2,3].map(i=>`<rect x="${40+i*9}" y="${40+i*9}" width="${w-80-i*18}" height="${h-80-i*18}" rx="${50-i*9}" fill="none" stroke="${i%2?'#fff':c}" stroke-width="7" opacity=".9"/>`).join('');
+const car=`<g transform="translate(${90+k*50},${h-52})"><rect width="44" height="18" rx="5" fill="${c}"/><rect x="10" y="-8" width="20" height="10" rx="3" fill="#fff"/><circle cx="9" cy="19" r="6" fill="#111"/><circle cx="35" cy="19" r="6" fill="#111"/></g>`;
+return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label=""><rect width="${w}" height="${h}" fill="${bg}"/>${lanes}${car}</svg>`}
 const thumb=p=>(p.ph&&p.ph[0])?`<img src="${esc(p.ph[0])}" alt="" style="width:72px;height:56px;object-fit:cover;border-radius:10px;display:block">`:art(p,0,144,112);
 
 /* filters + map + list */
@@ -479,7 +498,7 @@ return P.filter(p=>!hidden.includes(p.id)).map(p=>place(p.id)).filter(p=>
 (!st.tamiyaOnly||(p.off||[]).some(o=>o.k==='factory'||o.k==='dealer'))&&
 (st.f==='all'||(st.f==='today'?rt.has(p.id):st.f==='weekend'?rw.has(p.id):st.f==='fav'?favs.includes(p.id):st.f==='tamiya'?(p.off||[]).some(o=>o.k==='factory'||o.k==='dealer'):st.f==='s'?((p.ts||[p.t]).includes('s')&&!(p.off||[]).some(o=>o.k==='factory'||o.k==='dealer')):(p.ts||[p.t]).includes(st.f))))}
 function drawFilters(){
-const o=[['all',t('all')],['c',t('c'),COL.c],['s',t('s'),COL.s],['k',t('k'),COL.k],['f',t('f'),COL.f],['today',t('today'),'#ffd200'],['weekend',t('weekend'),'#1f8a4c'],['fav','★ '+t('fav')],['tamiya','직영/대리점','#e8a200']];
+const o=[['all',t('all')],['c',t('c'),COL.c],['s',t('s'),COL.s],['k',t('k'),COL.k],['f',t('f'),COL.f],['today',t('today'),'#ffd200'],['weekend',t('weekend'),'#1f8a4c'],['fav','★ '+t('fav')],['tamiya',t('tamiyaChip'),'#e8a200']];
 $('filters').innerHTML=o.map(([k,l,c])=>`<button class="chip" data-f="${k}" aria-pressed="${st.f===k}">${c?`<span class="dot" style="background:${c}"></span>`:''}${esc(l)}</button>`).join('');
 }
 const X=g=>(g-125.6)*95,Y=l=>(38.75-l)*118;
@@ -680,17 +699,17 @@ document.documentElement.lang=st.lang;
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
 $('hTitle').innerHTML=st.lang==='ko'?'<b>전국</b> 타미야 미니카 경기장/매장':st.lang==='ja'?'タミヤ ミニ四駆 <b>韓国</b> サーキット＆ショップ':st.lang==='zh'?'田宫迷你四驱 <b>韩国</b> 赛场与商店':'Tamiya Mini 4WD <b>Korea</b> Tracks &amp; Shops';
 $('hSub').textContent=t('sub');$('hWhy').textContent=t('why');$('hSlo').textContent=t('slo');
-const ls=document.getElementById('langSel');if(ls)ls.value=st.lang;$('shareSite').textContent='🔗 '+t('siteShare');
-$('base').innerHTML=(st.base.gps?`<option value="gps">${t('myLoc')}</option>`:'')+BASES.map((b,i)=>`<option value="${i}">${b[st.lang==='en'?1:0]}</option>`).join('');
+const ls=document.getElementById('langSel');if(ls)ls.value=st.lang;$('shareSite').textContent='🔗 '+t('siteShare');$('installApp').textContent=t('appBtn');const cl=document.getElementById('cafeLink');if(cl)cl.textContent=t('cafeBtn');
+$('base').innerHTML=(st.base.gps?`<option value="gps">${t('myLoc')}</option>`:'')+BASES.map((b,i)=>`<option value="${i}">${b[st.lang==='ko'?0:1]}</option>`).join('');
 $('base').value=st.base.gps?'gps':String(st.base.i||0);
 $('q').placeholder=t('searchPh');$('q').value=st.q;
 const REG_EN={'서울':'Seoul','경기':'Gyeonggi','인천':'Incheon','부산':'Busan','대구':'Daegu','대전':'Daejeon','광주':'Gwangju','울산':'Ulsan','세종':'Sejong','강원':'Gangwon','충북':'Chungbuk','충남':'Chungnam','전북':'Jeonbuk','전남':'Jeonnam','경북':'Gyeongbuk','경남':'Gyeongnam','제주':'Jeju'};
 const regs=[...new Set(P.map(p=>p.r).filter(Boolean))].sort((a,b)=>P.filter(p=>p.r===b).length-P.filter(p=>p.r===a).length);
-$('region').innerHTML=`<option value="all">${t('allRegion')}</option>`+regs.map(r=>`<option value="${esc(r)}">${esc(st.lang==='en'?(REG_EN[r]||r):r)} (${P.filter(p=>p.r===r).length})</option>`).join('');
+$('region').innerHTML=`<option value="all">${t('allRegion')}</option>`+regs.map(r=>`<option value="${esc(r)}">${esc(regName(r))} (${P.filter(p=>p.r===r).length})</option>`).join('');
 $('region').value=regs.includes(st.region)?st.region:'all';st.region=$('region').value;
 }
 function drawStats(){const el=$('stats');if(!el)return;const vis=P.filter(p=>!hidden.includes(p.id));const regs={};vis.forEach(p=>{if(p.r)regs[p.r]=(regs[p.r]||0)+1});const top=Object.entries(regs).sort((a,b)=>b[1]-a[1]).slice(0,5);const wk=events().filter(e=>{const d=new Date(e.d);const n=new Date();return d>=new Date(n.getFullYear(),n.getMonth(),n.getDate())&&d<new Date(n.getFullYear(),n.getMonth(),n.getDate()+7)});const nw=vis.slice().sort((a,b)=>b.c-a.c).slice(0,3);const en=st.lang==='en';
-el.innerHTML=`<div class="row sp"><b>${en?'Nationwide':'전국 등록'} ${vis.length}${en?' places':'곳'}</b><span class="src">${top.map(([r,n])=>esc(r)+' '+n).join(' · ')}</span></div><div class="src" style="margin-top:6px">${en?'Races this week':'이번 주 대회'} ${wk.length}${en?'':'건'}${wk.length?' · '+wk.slice(0,3).map(e=>esc(e.d.slice(5))+' '+esc(e.ti||'')).join(' / '):''}</div><div class="src">${en?'Newest':'신규 등록'}: ${nw.map(p=>esc(nm(p))).join(' · ')}</div>`}
+el.innerHTML=`<div class="row sp"><b>${t('statNation')} ${vis.length}${t('statPlaces')}</b><span class="src">${top.map(([r,n])=>esc(regName(r))+' '+n).join(' · ')}</span></div><div class="src" style="margin-top:6px">${t('statWeek')} ${wk.length}${wk.length?' · '+wk.slice(0,3).map(e=>esc(e.d.slice(5))+' '+esc(e.ti||'')).join(' / '):''}</div><div class="src">${t('statNew')}: ${nw.map(p=>esc(nm(p))).join(' · ')}</div>`}
 function all(){texts();drawStats();drawTeam();drawFilters();drawMap();drawList();drawCal();drawNews();drawOwner();drawAdmin()}
 const VIEWS=['map','cal','news','team','owner','admin'];
 function show(v){document.getElementById('siteHeader').style.display=v==='map'?'':'none';if(v==='admin'&&!isAdmin())v='map';st.v=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav.tabs button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);scrollTo(0,0)}
@@ -848,7 +867,7 @@ function routeHash(){const h=location.hash.slice(1);
 if(h.startsWith('place=')){const id=decodeURIComponent(h.slice(6));if(P.some(x=>x.id===id)){show('map');openPlace(id);return}}
 if(VIEWS.includes(h))show(h)}
 let deferredInstall=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
-$('installApp').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;return}const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);alert(ios?'아이폰은 아래 공유 버튼(⬆)을 누르고 "홈 화면에 추가"를 선택하면 앱처럼 바로가기가 생겨요.':'브라우저 메뉴(⋮)에서 "앱 설치" 또는 "홈 화면에 추가"를 선택하면 앱처럼 바로가기가 생겨요.')};
+$('installApp').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;return}const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);alert(t(ios?'installIos':'installOther'))};
 $('shareSite').onclick=async()=>{const url='https://bbs1982.github.io/mini4wd-korea-map/';
 if(navigator.share){try{await navigator.share({title:t('siteShareTitle'),text:t('siteShareText'),url});toast(t('shared'))}catch(err){if(err&&err.name!=='AbortError'){try{await navigator.clipboard.writeText(url);toast(t('copied'))}catch(e2){toast(url)}}}}
 else{try{await navigator.clipboard.writeText(url);toast(t('copied'))}catch(err){toast(url)}}};
