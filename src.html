@@ -396,6 +396,7 @@ function visible(){const rt=racingToday(),rw=st.f==='weekend'?racingWeekend():nu
 return P.filter(p=>!hidden.includes(p.id)).map(p=>place(p.id)).filter(p=>
 (st.region==='all'||p.r===st.region)&&
 (!q||[p.n,p.ne,p.a,p.ae,p.r,p.d,p.m].join(' ').replace(/\s+/g,'').toLowerCase().includes(q))&&
+(!st.tamiyaOnly||(p.off||[]).some(o=>o.k==='factory'||o.k==='dealer'))&&
 (st.f==='all'||(st.f==='today'?rt.has(p.id):st.f==='weekend'?rw.has(p.id):st.f==='fav'?favs.includes(p.id):(p.ts||[p.t]).includes(st.f))))}
 function drawFilters(){
 const o=[['all',t('all')],['c',t('c'),COL.c],['s',t('s'),COL.s],['k',t('k'),COL.k],['f',t('f'),COL.f],['today',t('today'),'#ffd200'],['weekend',t('weekend'),'#1f8a4c'],['fav','★ '+t('fav')]];
@@ -410,7 +411,7 @@ $('map').innerHTML=`<rect width="400" height="720" fill="var(--sea)" rx="12"/>
 <path d="M${KR.map(([g,l])=>X(g).toFixed(1)+' '+Y(l).toFixed(1)).join('L')}Z" fill="var(--land)" stroke="var(--line)" stroke-width="2"/>
 <ellipse cx="${X(126.55)}" cy="${Y(33.95)}" rx="34" ry="16" fill="var(--land)" stroke="var(--line)" stroke-width="2"/>
 <circle cx="${X(bg)}" cy="${Y(bl)}" r="8" fill="var(--yel)" stroke="#000" stroke-width="2"/>
-${ps.map(p=>{const x=X(p.lng),y=Y(p.lat<34?p.lat+0.57:p.lat);return `<g class="pin" tabindex="0" role="button" data-p="${p.id}" aria-label="${esc(nm(p))}"><path d="M${x} ${y}l-9 -14a11 11 0 1 1 18 0z" fill="${COL[p.t]}" stroke="#fff" stroke-width="2"/><circle cx="${x}" cy="${y-20}" r="4" fill="#fff"/></g>`}).join('')}`;
+${ps.map(p=>{const x=X(p.lng),y=Y(p.lat<34?p.lat+0.57:p.lat);return `<g class="pin" tabindex="0" role="button" data-p="${p.id}" aria-label="${esc(nm(p))}"><path d="M${x} ${y}l-9 -14a11 11 0 1 1 18 0z" fill="${COL[p.t]}" stroke="#fff" stroke-width="2"/><circle cx="${x}" cy="${y-20}" r="4" fill="#fff"/>${(p.off||[]).some(o=>o.k==='factory'||o.k==='dealer')?`<text x="${x+10}" y="${y-24}" font-size="13" fill="#e8a200">★</text>`:''}</g>`}).join('')}`;
 }
 function drawList(){
 const [bl,bg]=baseLL(),rt=racingToday();
