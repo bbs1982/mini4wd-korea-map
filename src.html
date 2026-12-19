@@ -71,6 +71,7 @@
 
 <main>
 <section class="view on" id="v-map">
+<div class="panel" id="stats" style="margin-bottom:12px"></div>
 <div class="searchbar"><input id="q" type="search" autocomplete="off"><select id="region" aria-label="지역"></select></div>
 <div class="chips" id="filters"></div>
 <div class="grid two">
@@ -303,15 +304,25 @@ async function beReq(path,opt={}){const r=await fetch(BE.supabaseUrl.replace(/\/
 const beInsert=(table,row)=>beReq(table,{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(row)});
 const beSelect=(table,q)=>beReq(table+'?'+q);
 async function beSend(table,row,okMsg){if(!beOn)return false;try{await beInsert(table,row);if(okMsg)toast(okMsg);return true}catch(e){toast(t('serverFail'));return false}}
+const bePatch=(table,id,row)=>beReq(table+'?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(row)});
+const beDelete=(table,id)=>beReq(table+'?id=eq.'+id,{method:'DELETE',headers:{Prefer:'return=minimal'}});
+async function beAdminLoad(){if(!beOn||!isAdmin())return;try{
+const [cl,tp,rp,pe]=await Promise.all([beSelect('claims','select=*&order=created_at.asc'),beSelect('tips','select=*&order=created_at.asc'),beSelect('reports','select=*&order=created_at.asc'),beSelect('place_edits','select=*&status=eq.pending&order=created_at.asc')]);
+claims=(cl||[]).map(c=>({id:c.id,kind:c.kind,pid:c.place_id,name:c.name,phone:c.phone,email:c.email,biz:c.biz_no,note:c.note,np:c.payload||{},st:c.status==='approved'?'ok':c.status==='rejected'?'no':'wait',at:(c.created_at||'').slice(0,10),uid:c.user_id}));
+tips=(tp||[]).map(x=>({id:x.id,name:x.name,addr:x.address,memo:x.memo,st:x.status==='approved'?'ok':x.status==='rejected'?'no':'wait',at:(x.created_at||'').slice(0,10)}));
+reports=(rp||[]).map(r=>({id:r.id,pid:r.place_id,why:r.reason,memo:r.memo,st:r.status==='hidden'?'hid':r.status==='approved'?'ok':'wait',at:(r.created_at||'').slice(0,10)}));
+window.__pendingEdits=pe||[];
+drawAdmin();drawOwner();
+}catch(e){}}
 async function beLoad(){if(!beOn)return;try{
-const [rv,ps,ed]=await Promise.all([
+const [rv,ps,ed,hd]=await Promise.all([
 beSelect('reviews','select=*&status=eq.approved&order=created_at.asc&limit=1000'),
 beSelect('posts','select=*&status=eq.approved&order=created_at.asc&limit=1000'),
-beSelect('place_edits','select=*&status=eq.approved&order=created_at.asc&limit=1000')]);
+beSelect('place_edits','select=*&status=eq.approved&order=created_at.asc&limit=1000'),beSelect('hidden_places','select=*').catch(()=>[])]);
 const seen=new Set(reviews.map(r=>r.id));(rv||[]).forEach(r=>{if(!seen.has(r.id))reviews.push({id:r.id,pid:r.place_id,nick:r.nickname,s:r.stars,txt:r.body,at:(r.created_at||'').slice(0,10)})});
 const seenP=new Set(posts.map(p=>p.id));(ps||[]).forEach(p=>{if(!seenP.has(p.id))posts.push({id:p.id,nick:p.nickname,team:p.team,cat:p.category,title:p.title,body:p.body,ph:p.photo_data||'',at:(p.created_at||'').slice(0,10)})});
 (ed||[]).forEach(e=>{if(e.payload&&typeof e.payload==='object')edits[e.place_id]={...(edits[e.place_id]||{}),...e.payload}});
-drawFilters();drawMap();drawList();drawCal();drawTeam();drawAdmin();
+(hd||[]).forEach(h=>{if(h.hidden&&!hidden.includes(h.place_id))hidden.push(h.place_id)});drawFilters();drawMap();drawList();drawCal();drawTeam();drawAdmin();beAdminLoad();
 }catch(e){/* 서버가 꺼져 있어도 지도는 그대로 동작 */}}
 /* ---- 회원(Supabase Auth) ---- */
 const ROLE_LBL={ko:{member:'일반 회원',operator:'운영자',admin:'최고 관리자'},en:{member:'Member',operator:'Operator',admin:'Admin'}};
@@ -572,7 +583,9 @@ const regs=[...new Set(P.map(p=>p.r).filter(Boolean))].sort((a,b)=>P.filter(p=>p
 $('region').innerHTML=`<option value="all">${t('allRegion')}</option>`+regs.map(r=>`<option value="${esc(r)}">${esc(st.lang==='en'?(REG_EN[r]||r):r)} (${P.filter(p=>p.r===r).length})</option>`).join('');
 $('region').value=regs.includes(st.region)?st.region:'all';st.region=$('region').value;
 }
-function all(){texts();drawTeam();drawFilters();drawMap();drawList();drawCal();drawNews();drawOwner();drawAdmin()}
+function drawStats(){const el=$('stats');if(!el)return;const vis=P.filter(p=>!hidden.includes(p.id));const regs={};vis.forEach(p=>{if(p.r)regs[p.r]=(regs[p.r]||0)+1});const top=Object.entries(regs).sort((a,b)=>b[1]-a[1]).slice(0,5);const wk=events().filter(e=>{const d=new Date(e.d);const n=new Date();return d>=new Date(n.getFullYear(),n.getMonth(),n.getDate())&&d<new Date(n.getFullYear(),n.getMonth(),n.getDate()+7)});const nw=vis.slice().sort((a,b)=>b.c-a.c).slice(0,3);const en=st.lang==='en';
+el.innerHTML=`<div class="row sp"><b>${en?'Nationwide':'전국 등록'} ${vis.length}${en?' places':'곳'}</b><span class="src">${top.map(([r,n])=>esc(r)+' '+n).join(' · ')}</span></div><div class="src" style="margin-top:6px">${en?'Races this week':'이번 주 대회'} ${wk.length}${en?'':'건'}${wk.length?' · '+wk.slice(0,3).map(e=>esc(e.d.slice(5))+' '+esc(e.ti||'')).join(' / '):''}</div><div class="src">${en?'Newest':'신규 등록'}: ${nw.map(p=>esc(nm(p))).join(' · ')}</div>`}
+function all(){texts();drawStats();drawTeam();drawFilters();drawMap();drawList();drawCal();drawNews();drawOwner();drawAdmin()}
 const VIEWS=['map','cal','news','team','owner','admin'];
 function show(v){if(v==='admin'&&!isAdmin())v='map';st.v=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav.tabs button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);scrollTo(0,0)}
 
@@ -608,17 +621,17 @@ else if(d.claim){close();show('owner');$('cPlace').value=d.claim;(acct?$('cBiz')
 else if(d.rmph){draft.ph.splice(+d.rmph,1);drawDraft()}
 else if(d.rmwk){draft.wk.splice(+d.rmwk,1);drawDraft()}
 else if(b.id==='wAdd'){const n=$('wN').value.trim();if(!n){$('wN').focus();return}draft.wk.push({w:+$('wD').value,tm:$('wT').value,ti:n});$('wN').value='';$('wT').value='';drawDraft()}
-else if(d.ok||d.no||d.undo){const c=claims.find(x=>x.id===(d.ok||d.no||d.undo));c.st=d.ok?'ok':d.no?'no':'wait';if(c.kind==='new'){if(c.st==='ok'&&!added.some(p=>p.id===c.pid)){const np={...c.np,id:c.pid,src:['owner'],c:Date.now(),up:Date.now(),g:[],d:'',m:'',ne:c.np.n,ae:c.np.a};added.push(np);P.push(np)}if(c.st!=='ok'){added=added.filter(p=>p.id!==c.pid);const i=P.findIndex(p=>p.id===c.pid);if(i>=0)P.splice(i,1)}save('mc-added',added);drawMap();drawNews();drawCal()}save('mc-claims2',claims);drawAdmin();drawOwner();drawList();toast(d.ok?'승인했어요. 이제 운영자가 정보를 고칠 수 있어요.':d.no?'거절했어요.':'대기로 되돌렸어요.')}
-else if(d.tipok||d.tipno){const x=tips.find(y=>y.id===(d.tipok||d.tipno));x.st=d.tipok?'ok':'no';save('mc-tips',tips);drawAdmin()}
-else if(d.rhide||d.rok){const r=reports.find(x=>x.id===(d.rhide||d.rok));if(d.rhide){reports.forEach(x=>{if(x.pid===r.pid&&x.st==='wait')x.st='hid'});if(!hidden.includes(r.pid))hidden.push(r.pid)}else r.st='ok';save('mc-reports',reports);save('mc-hidden',hidden);refresh();toast(d.rhide?'지도에서 숨겼어요. 아래 "숨긴 장소"에서 되돌릴 수 있어요.':'문제없음으로 표시했어요.')}
-else if(d.hide){if(!hidden.includes(d.hide))hidden.push(d.hide);save('mc-hidden',hidden);refresh();toast('지도에서 숨겼어요.')}
-else if(d.unhide){hidden=hidden.filter(x=>x!==d.unhide);save('mc-hidden',hidden);refresh();toast('다시 지도에 보여요.')}
+else if(d.ok||d.no||d.undo){const c=claims.find(x=>x.id===(d.ok||d.no||d.undo));c.st=d.ok?'ok':d.no?'no':'wait';if(c.kind==='new'){if(c.st==='ok'&&!added.some(p=>p.id===c.pid)){const np={...c.np,id:c.pid,src:['owner'],c:Date.now(),up:Date.now(),g:[],d:'',m:'',ne:c.np.n,ae:c.np.a};added.push(np);P.push(np)}if(c.st!=='ok'){added=added.filter(p=>p.id!==c.pid);const i=P.findIndex(p=>p.id===c.pid);if(i>=0)P.splice(i,1)}save('mc-added',added);drawMap();drawNews();drawCal()}save('mc-claims2',claims);drawAdmin();drawOwner();drawList();if(beOn&&isAdmin()){bePatch('claims',c.id,{status:c.st==='ok'?'approved':c.st==='no'?'rejected':'pending'}).catch(()=>toast(t('serverFail')));if(c.st==='ok'&&c.uid&&c.pid){beReq('operator_places',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:c.uid,place_id:c.pid})}).catch(()=>{});bePatch('profiles',c.uid,{role:'operator'}).catch(()=>{})}}toast(d.ok?'승인했어요. 이제 운영자가 정보를 고칠 수 있어요.':d.no?'거절했어요.':'대기로 되돌렸어요.')}
+else if(d.tipok||d.tipno){const x=tips.find(y=>y.id===(d.tipok||d.tipno));x.st=d.tipok?'ok':'no';save('mc-tips',tips);drawAdmin();if(beOn&&isAdmin())bePatch('tips',x.id,{status:x.st==='ok'?'approved':'rejected'}).catch(()=>toast(t('serverFail')))}
+else if(d.rhide||d.rok){const r=reports.find(x=>x.id===(d.rhide||d.rok));if(d.rhide){reports.forEach(x=>{if(x.pid===r.pid&&x.st==='wait')x.st='hid'});if(!hidden.includes(r.pid))hidden.push(r.pid)}else r.st='ok';save('mc-reports',reports);save('mc-hidden',hidden);refresh();if(beOn&&isAdmin()){bePatch('reports',r.id,{status:d.rhide?'hidden':'approved'}).catch(()=>{});if(d.rhide)beReq('hidden_places',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({place_id:r.pid,hidden:true})}).catch(()=>{})}toast(d.rhide?'지도에서 숨겼어요. 아래 "숨긴 장소"에서 되돌릴 수 있어요.':'문제없음으로 표시했어요.')}
+else if(d.hide){if(!hidden.includes(d.hide))hidden.push(d.hide);save('mc-hidden',hidden);refresh();if(beOn&&isAdmin())beReq('hidden_places',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({place_id:d.hide,hidden:true})}).catch(()=>{});toast('지도에서 숨겼어요.')}
+else if(d.unhide){hidden=hidden.filter(x=>x!==d.unhide);save('mc-hidden',hidden);refresh();if(beOn&&isAdmin())beReq('hidden_places?place_id=eq.'+d.unhide,{method:'DELETE',headers:{Prefer:'return=minimal'}}).catch(()=>{});toast('다시 지도에 보여요.')}
 else if(d.rq){document.querySelectorAll('[data-rq]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('claimForm').hidden=d.rq!=='old';$('newForm').hidden=d.rq!=='new'}
 else if(b.id==='logout'){const tk=session&&session.access_token;setSession(null);profile=null;syncAcct();drawOwner();applyAdminTab();toast(st.lang==='en'?'Logged out.':'로그아웃했어요.');
 if(beOn&&tk)fetch(BE.supabaseUrl.replace(/\/$/,'')+'/auth/v1/logout',{method:'POST',headers:{apikey:BE.supabaseAnonKey,Authorization:'Bearer '+tk}}).catch(()=>{})}
 else if(d.pf){st.pf=d.pf;drawTeam()}
-else if(d.pdel){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요';return}posts=posts.filter(p=>p.id!==d.pdel);save('mc-posts',posts);drawAdmin();drawTeam();toast('글을 지웠어요.')}
-else if(d.rvdel){const x=reviews.find(r=>r.id===d.rvdel);if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요';return}reviews=reviews.filter(r=>r.id!==d.rvdel);save('mc-reviews',reviews);drawAdmin();drawList();toast('후기를 지웠어요.')}
+else if(d.pdel){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요';return}posts=posts.filter(p=>p.id!==d.pdel);save('mc-posts',posts);drawAdmin();drawTeam();if(beOn&&isAdmin())beDelete('posts',d.pdel).catch(()=>{});toast('글을 지웠어요.')}
+else if(d.rvdel){const x=reviews.find(r=>r.id===d.rvdel);if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요';return}reviews=reviews.filter(r=>r.id!==d.rvdel);save('mc-reviews',reviews);drawAdmin();drawList();if(beOn&&isAdmin())beDelete('reviews',d.rvdel).catch(()=>{});toast('후기를 지웠어요.')}
 else if(d.p)openPlace(d.p);
 });
 function refresh(){drawMap();drawList();drawCal();drawNews();drawAdmin()}
@@ -637,7 +650,7 @@ e.target.value='';drawDraft()});
 $('claimForm').addEventListener('submit',async e=>{e.preventDefault();if(!acct)return;
 const c={id:'c'+Date.now(),pid:$('cPlace').value,name:acct.name,phone:$('cPhone').value.trim(),email:acct.email,biz:$('cBiz').value.trim(),note:$('cNote').value.trim(),st:'wait',at:ymd(new Date()),mine:1};
 claims.push(c);save('mc-claims2',claims);e.target.reset();drawOwner();drawAdmin();
-if(beOn){if(await beSend('claims',{kind:'existing',place_id:c.pid,name:c.name,phone:c.phone,email:c.email,biz_no:c.biz,note:c.note,payload:{},status:'pending'}))toast('요청을 보냈어요. 관리자 승인을 기다려 주세요.')}
+if(beOn){if(await beSend('claims',{kind:'existing',user_id:(session&&session.user&&session.user.id)||null,place_id:c.pid,name:c.name,phone:c.phone,email:c.email,biz_no:c.biz,note:c.note,payload:{},status:'pending'}))toast('요청을 보냈어요. 관리자 승인을 기다려 주세요.')}
 else toast('요청을 이 기기에 저장했어요. '+t('localOnly'))});
 document.addEventListener('submit',e=>{if(e.target.id!=='repForm')return;e.preventDefault();
 const r={id:'r'+Date.now(),pid:e.target.dataset.id,why:$('rWhy').value,memo:$('rMemo').value.trim(),st:'wait',at:ymd(new Date())};
@@ -653,7 +666,7 @@ const a=[$('nAddr').value.trim(),$('nAddr2').value.trim()].filter(Boolean).join(
 const c={id:'c'+Date.now(),kind:'new',pid:id,name:acct.name,phone:$('nPhone').value.trim(),email:acct.email,biz:$('nBiz').value.trim(),note:'',st:'wait',at:ymd(new Date()),mine:1,
 np:{n:$('nName').value.trim(),t:$('nType').value,a,r:a.split(' ')[0]||'',lat:ll[0],lng:ll[1],approx:1,pin:!!pickLL,tel:$('nTel').value.trim(),ht:$('nHt').value.trim(),i:$('nInfo').value.trim()}};
 claims.push(c);save('mc-claims2',claims);e.target.reset();pickLL=null;drawOwner();drawAdmin();
-if(beOn){beSend('claims',{kind:'new',place_id:id,name:c.name,phone:c.phone,email:c.email,biz_no:c.biz,note:'',payload:c.np,status:'pending'}).then(ok=>{if(ok)toast('등록 요청을 보냈어요. 관리자가 확인한 뒤 지도에 올라가요.')})}
+if(beOn){beSend('claims',{kind:'new',user_id:(session&&session.user&&session.user.id)||null,place_id:id,name:c.name,phone:c.phone,email:c.email,biz_no:c.biz,note:'',payload:c.np,status:'pending'}).then(ok=>{if(ok)toast('등록 요청을 보냈어요. 관리자가 확인한 뒤 지도에 올라가요.')})}
 else toast('등록 요청을 이 기기에 저장했어요. '+t('localOnly'))});
 document.addEventListener('submit',async e=>{if(e.target.id!=='signForm')return;e.preventDefault();if(!beOn)return;
 const nick=$('sNick').value.trim(),email=$('sEmail').value.trim(),pw=$('sPw').value,en=st.lang==='en';
