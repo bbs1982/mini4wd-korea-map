@@ -104,4 +104,9 @@ body.admin-on nav.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
 
 .ev .tag{margin-top:2px}
 
-.item h3,.item small{overflow-wrap:anywhere}
+/* 팀 영역: 게시판 하단 3버튼 */
+.teamZone{margin-top:16px}
+.teamModes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.teamModes .chip{width:100%;padding:10px 6px}
+.teamCards{display:grid;gap:10px}
+@media(min-width:900px){.teamCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
