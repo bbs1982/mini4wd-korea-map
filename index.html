@@ -56,7 +56,7 @@ main{max-width:1240px;margin:auto;padding:16px}
 .grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:900px){.grid.two{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
-#map{width:100%;height:auto;display:block;max-height:72vh}
+#map{width:88%;height:auto;display:block;max-height:58vh;margin:0 auto}
 #map .pin{cursor:pointer}
 #map text{font:700 11px "Noto Sans KR",sans-serif;fill:var(--ink)}
 .list{display:grid;gap:10px}
@@ -187,7 +187,7 @@ body.admin-on nav.tabs{grid-template-columns:repeat(7,minmax(0,1fr))}
 <div class="searchbar"><input id="q" type="search" autocomplete="off"><select id="region" aria-label="지역"></select></div>
 <div class="chips" id="filters"></div>
 <div class="grid two">
-<div class="panel"><svg id="map" viewBox="0 0 400 720" role="img"></svg></div>
+<div class="panel"><svg id="map" viewBox="0 0 400 650" role="img"></svg></div>
 <div>
 <div class="row sp" style="margin-bottom:10px">
 <h2 class="sec" style="margin:0" data-t="near"></h2>
