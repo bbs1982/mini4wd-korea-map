@@ -349,7 +349,7 @@ drawOwner();applyAdminTab()}
 async function updateNickname(nick){if(!nick||!session||!session.user)return;
 for(let i=0;i<3;i++){try{await beReq('profiles?id=eq.'+encodeURIComponent(session.user.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({nickname:nick})});return}catch(e){await new Promise(r=>setTimeout(r,600))}}}
 const place=id=>{const p=P.find(x=>x.id===id);return {...p,...(edits[id]||{})}};
-const nm=p=>st.lang==='en'?p.ne:p.n;
+const nm=p=>st.lang==='ko'?p.n:(p.ne||p.n);
 const verified=id=>claims.some(c=>c.pid===id&&c.st==='ok');
 const tags=p=>(p.ts||[p.t]).map(x=>`<span class="tag t-${x}">${t(x)}</span>`).join('');
 const isNew=p=>p.c>0&&Date.now()-p.c<45*864e5;
@@ -419,7 +419,7 @@ function drawList(){
 const [bl,bg]=baseLL(),rt=racingToday();
 const ps=visible().map(p=>({...p,km:dist(bl,bg,p.lat,p.lng)})).sort((a,c)=>a.km-c.km);
 $('baseNote').textContent=`${t('from')}: ${st.base.gps?t('myLoc'):BASES[st.base.i||0][st.lang==='en'?1:0]} · ${ps.length}`;
-$('list').innerHTML=ps.length?ps.map(p=>{const o=openNow(p),fv=favs.includes(p.id);return `<div class="item"><button class="main" data-p="${p.id}">${thumb(p)}<div><h3>${esc(nm(p))}</h3>${tags(p)}${rt.has(p.id)?`<span class="tag" style="background:#ffd200;color:#1a1400">${t('today')}</span>`:''}${isNew(p)?`<span class="tag k-open">${t('newT')}</span>`:''}${verified(p.id)?`<span class="tag ok">${t('ver')}</span>`:''}${avg(p.id)?`<small style="color:#f5a000;font-weight:700">★ ${avg(p.id)} · ${t('revCnt')(revOf(p.id).length)}</small>`:''}${(()=>{const th=todayHours(p);return th?`<small>${th.open===null?'':`<span class="${th.open?'open':'closed'}">${th.open?t('open'):t('closed')}</span> · `}${esc(th.text)}</small>`:''})()}${st.lang==='ko'&&p.d?`<small>${esc(p.d)}</small>`:''}<small>${esc(st.lang==='en'?p.ae:p.a)}</small></div></button>
+$('list').innerHTML=ps.length?ps.map(p=>{const o=openNow(p),fv=favs.includes(p.id);return `<div class="item"><button class="main" data-p="${p.id}">${thumb(p)}<div><h3>${esc(nm(p))}</h3>${tags(p)}${rt.has(p.id)?`<span class="tag" style="background:#ffd200;color:#1a1400">${t('today')}</span>`:''}${isNew(p)?`<span class="tag k-open">${t('newT')}</span>`:''}${verified(p.id)?`<span class="tag ok">${t('ver')}</span>`:''}${avg(p.id)?`<small style="color:#f5a000;font-weight:700">★ ${avg(p.id)} · ${t('revCnt')(revOf(p.id).length)}</small>`:''}${(()=>{const th=todayHours(p);return th?`<small>${th.open===null?'':`<span class="${th.open?'open':'closed'}">${th.open?t('open'):t('closed')}</span> · `}${esc(th.text)}</small>`:''})()}${st.lang==='ko'&&p.d?`<small>${esc(p.d)}</small>`:''}<small>${esc(st.lang==='ko'?p.a:(p.ae||p.a))}</small></div></button>
 <div class="side"><button class="star" data-fav="${p.id}" aria-pressed="${fv}" aria-label="${t('fav')}">${fv?'★':'☆'}</button><a class="km" href="${gDir(p)}" target="_blank" rel="noopener">${p.km<10?p.km.toFixed(1):Math.round(p.km)}km<small>${t('route')}</small></a></div></div>`}).join(''):`<p class="empty">${t('noResult')}</p>`;
 }
 
@@ -577,7 +577,7 @@ $('posts').innerHTML=L.length?L.map(p=>`<article class="nw"><div class="row"><sp
 function texts(){
 document.documentElement.lang=st.lang;
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
-$('hTitle').innerHTML=st.lang==='en'?'Tamiya Mini 4WD <b>Korea</b> Tracks &amp; Shops':'<b>전국</b> 타미야 미니카 경기장/매장';
+$('hTitle').innerHTML=st.lang==='ko'?'<b>전국</b> 타미야 미니카 경기장/매장':st.lang==='ja'?'タミヤ ミニ四駆 <b>韓国</b> サーキット＆ショップ':st.lang==='zh'?'田宫迷你四驱 <b>韩国</b> 赛场与商店':'Tamiya Mini 4WD <b>Korea</b> Tracks &amp; Shops';
 $('hSub').textContent=t('sub');$('hWhy').textContent=t('why');$('hSlo').textContent=t('slo');
 $('lang').textContent={ko:'English',en:'日本語',ja:'中文',zh:'한국어'}[st.lang]||'English';$('shareSite').textContent='🔗 '+t('siteShare');
 $('base').innerHTML=(st.base.gps?`<option value="gps">${t('myLoc')}</option>`:'')+BASES.map((b,i)=>`<option value="${i}">${b[st.lang==='en'?1:0]}</option>`).join('');
