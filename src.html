@@ -397,9 +397,9 @@ return P.filter(p=>!hidden.includes(p.id)).map(p=>place(p.id)).filter(p=>
 (st.region==='all'||p.r===st.region)&&
 (!q||[p.n,p.ne,p.a,p.ae,p.r,p.d,p.m].join(' ').replace(/\s+/g,'').toLowerCase().includes(q))&&
 (!st.tamiyaOnly||(p.off||[]).some(o=>o.k==='factory'||o.k==='dealer'))&&
-(st.f==='all'||(st.f==='today'?rt.has(p.id):st.f==='weekend'?rw.has(p.id):st.f==='fav'?favs.includes(p.id):st.f==='tamiya'?(p.off||[]).some(o=>o.k==='factory'||o.k==='dealer'):(p.ts||[p.t]).includes(st.f))))}
+(st.f==='all'||(st.f==='today'?rt.has(p.id):st.f==='weekend'?rw.has(p.id):st.f==='fav'?favs.includes(p.id):st.f==='tamiya'?(p.off||[]).some(o=>o.k==='factory'||o.k==='dealer'):st.f==='s'?((p.ts||[p.t]).includes('s')&&!(p.off||[]).some(o=>o.k==='factory'||o.k==='dealer')):(p.ts||[p.t]).includes(st.f))))}
 function drawFilters(){
-const o=[['all',t('all')],['c',t('c'),COL.c],['s',t('s'),COL.s],['k',t('k'),COL.k],['f',t('f'),COL.f],['today',t('today'),'#ffd200'],['weekend',t('weekend'),'#1f8a4c'],['fav','★ '+t('fav')],['tamiya','★ 타미야 직영·대리점','#e8a200']];
+const o=[['all',t('all')],['c',t('c'),COL.c],['s',t('s'),COL.s],['k',t('k'),COL.k],['f',t('f'),COL.f],['today',t('today'),'#ffd200'],['weekend',t('weekend'),'#1f8a4c'],['fav','★ '+t('fav')],['tamiya','직영/대리점','#e8a200']];
 $('filters').innerHTML=o.map(([k,l,c])=>`<button class="chip" data-f="${k}" aria-pressed="${st.f===k}">${c?`<span class="dot" style="background:${c}"></span>`:''}${esc(l)}</button>`).join('');
 }
 const X=g=>(g-125.6)*95,Y=l=>(38.75-l)*118;
