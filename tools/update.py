@@ -205,15 +205,22 @@ def build_html(data):
 def main():
     path = os.path.join(ROOT, 'data.json')
     if '--build' not in sys.argv:
-        folder, bm = fetch_naver()
-        cache = os.path.join(HERE, 'tamiya_cache.json')
-        try:  # 타미야 사이트는 해외(GitHub 서버)에서 막힐 때가 있어, 실패하면 마지막으로 받은 목록을 씀
+        # 네이버·타미야 사이트가 해외(GitHub 서버)에서 가끔 막혀, 실패하면 마지막으로 받은 목록을 그대로 씀
+        cpath = os.path.join(HERE, 'source_cache.json')
+        cache = json.load(open(cpath, encoding='utf-8')) if os.path.exists(cpath) else {}
+        try:
+            folder, bm = fetch_naver()
+            cache['naver'] = {'folder': folder, 'bookmarks': bm}
+        except Exception as e:
+            print('네이버 지도 접속 실패, 마지막 목록 사용:', e)
+            folder, bm = cache['naver']['folder'], cache['naver']['bookmarks']
+        try:
             official, coords = fetch_tamiya()
-            json.dump({'official': official, 'coords': coords}, open(cache, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+            cache['tamiya'] = {'official': official, 'coords': coords}
         except Exception as e:
             print('타미야 사이트 접속 실패, 마지막 목록 사용:', e)
-            c = json.load(open(cache, encoding='utf-8'))
-            official, coords = c['official'], {k: tuple(v) for k, v in c['coords'].items()}
+            official, coords = cache['tamiya']['official'], {k: tuple(v) for k, v in cache['tamiya']['coords'].items()}
+        json.dump(cache, open(cpath, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         places = build_places(folder, bm, official, coords)
         now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m-%d')
         old = {}
