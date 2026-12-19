@@ -161,12 +161,12 @@
 </section>
 
 <section class="view" id="v-owner">
-<h2 class="sec">사장님 메뉴</h2>
+<h2 class="sec">회원 로그인 · 가입</h2>
 <div class="panel" style="margin-bottom:16px;border:2px solid var(--yel)"><h3 style="font-size:20px;margin-bottom:6px">대회 일정 올리는 방법</h3><p style="margin:0">네이버 카페 "미니카붐" 최근 글의 경기 일정은 <b>하루 한 번 확인해 달력에 반영</b>합니다. 카페에 대회 글을 올리시면 달력에도 올라가요. 한국타미야 공식 일정과 네이버 지도 메모의 정기 경기도 함께 표시됩니다.</p></div>
 <div class="grid two">
 <div>
 <div class="panel" id="acctBox"></div>
-<div id="reqBox" style="margin-top:16px">
+<div id="reqBox" style="margin-top:16px"><h3 style="font-size:22px;margin-bottom:10px">3. 사장님 가입 <span class="src">(운영자 인증)</span></h3>
 <div class="chips" id="reqTabs"><button class="chip" type="button" data-rq="old" aria-pressed="true">이미 지도에 있는 곳</button><button class="chip" type="button" data-rq="new" aria-pressed="false">새로 개업한 곳</button></div>
 <form class="panel form" id="claimForm">
 <h3 style="font-size:22px">운영자 인증 요청</h3>
@@ -252,7 +252,7 @@ calT:'전국 경기 달력',calWarn:'경기 일정은 참고용입니다. 변동
 newsT:'새 소식',newsSub:'네이버 지도 "타미야 미동여지도"에 새로 추가되거나 고쳐진 장소입니다. 카페·블로그 소식 연동은 준비 중입니다.',nOpen:'새로 추가',nUpd:'정보 수정',
 tipT:'새 경기장 · 트랙 제보',tipSub:'지도에 없는 곳을 알려 주세요. 관리자가 확인하고 넣습니다.',tipName:'장소 이름',tipAddr:'주소 또는 위치',tipMemo:'알려 줄 내용 (영업시간, 트랙 종류, 대회 등)',tipSend:'제보 보내기',tipOk:'제보를 보냈어요. 고마워요!',
 tTeam:'게시판',teamT:'게시판',teamSub:'전국 미니카 팀들이 팀 소식, 팀 대회, 여행·모임, 팀원 모집을 올리는 곳이에요.',pWrite:'글쓰기',pNick:'닉네임',rkT:'등급',rkNames:['루키','브론즈','실버','골드','플래티넘','다이아몬드'],pTeam:'팀 이름',pCat:'분류',pTitle:'제목',pBody:'내용',pPh:'사진 (선택)',pSend:'올리기',pOk:'글을 올렸어요.',pNone:'아직 글이 없어요. 첫 소식을 올려 보세요.',allTeams:'모든 팀',pc:{news:'팀 소식',race:'팀 대회',trip:'여행 · 모임',join:'팀원 모집'},
-tMap:'지도',tCal:'대회일정',tNews:'경기장 새소식',tOwner:'사장님',tInfo:'미니카 정보 공유',tAdmin:'관리자',
+tMap:'지도',tCal:'대회일정',tNews:'경기장 새소식',tOwner:'로그인',tInfo:'미니카 정보 공유',tAdmin:'관리자',
 g:{off:'타미야 공인',l5:'5레인',in:'실내 트랙',pk:'주차 안내',pt:'부품 구매',kd:'아이와 함께',wk:'정기 경기',ts:'타미야 공식 판매점'},
 days:['일','월','화','수','목','금','토']},
 en:{
@@ -530,12 +530,12 @@ const en=st.lang==='en';
 if(acct){const rl=(ROLE_LBL[en?'en':'ko'][acct.role]||acct.role);
 $('acctBox').innerHTML=`<h3 style="font-size:22px">${esc(acct.name)}</h3><p style="margin:4px 0 10px"><span class="tag" style="background:${acct.role==='admin'?'#e8112d':acct.role==='operator'?'#0a8a3a':'#5f6470'}">${esc(rl)}</span> ${esc(acct.email)}</p><p class="src" style="margin:0 0 10px">${en?'You can request owner verification below.':'아래에서 운영자 인증을 요청할 수 있어요.'}</p><div class="src" style="margin:0 0 10px">${en?'My page':'마이페이지'} · ${esc((profile&&profile.region)||'')} · ${en?'My posts':'내 글'} ${posts.filter(p=>p.nick===acct.name).length} · ${en?'My reviews':'내 후기'} ${reviews.filter(r=>r.nick===acct.name).length}</div><div class="row"><button class="btn ghost" type="button" id="logout">${en?'Log out':'로그아웃'}</button><button class="btn ghost" type="button" id="withdraw">${en?'Delete account':'회원 탈퇴'}</button></div>`}
 else if(!beOn){$('acctBox').innerHTML=`<h3 style="font-size:22px">${en?'Member login':'회원 로그인'}</h3><p class="src" style="margin:4px 0 0">${en?'The server is not connected, so login is unavailable.':'서버가 연결되지 않아 로그인을 쓸 수 없어요.'}</p>`}
-else{$('acctBox').innerHTML=`<h3 style="font-size:22px">${en?'Member login':'회원 로그인'}</h3><p class="src" style="margin:4px 0 12px">${en?'Log in to request owner verification or register a new place.':'로그인하면 운영자 인증을 요청하거나 새 장소를 등록할 수 있어요.'}</p>
+else{$('acctBox').innerHTML=`<h3 style="font-size:22px">1. ${en?'Member login':'회원 로그인'}</h3><p class="src" style="margin:4px 0 12px">${en?'Log in to request owner verification or register a new place.':'로그인하면 운영자 인증을 요청하거나 새 장소를 등록할 수 있어요.'}</p>
 <button class="btn ghost" type="button" id="googleLogin" style="width:100%;margin-bottom:8px">${en?'Continue with Google':'구글로 로그인'}</button><button class="btn" type="button" id="kakaoLogin" style="width:100%;margin-bottom:10px;background:#FEE500;color:#191600">${en?'Continue with Kakao':'카카오로 로그인'}</button><form class="form" id="loginForm"><label>${en?'Email':'이메일'}<input id="aEmail" type="email" required autocomplete="email"></label><label>${en?'Password':'비밀번호'}<input id="aPw" type="password" required autocomplete="current-password"></label><button class="btn red" type="submit">${en?'Log in':'로그인'}</button><button class="btn ghost" type="button" id="pwReset">${en?'Forgot password':'비밀번호 재설정 메일 받기'}</button></form>
-<p class="src" style="text-align:center;margin:14px 0 10px">${en?'New here? Sign up with email':'처음이신가요? 이메일로 가입하세요'}</p>
+<hr style="border:0;border-top:2px solid var(--line);margin:20px 0 14px"><h3 style="font-size:22px;margin-bottom:10px">2. ${en?'Sign up':'신규 가입'}</h3>
 <form class="form" id="signForm"><label>${en?'Nickname':'닉네임'}<input id="sNick" required maxlength="20" autocomplete="nickname"></label><label>${en?'Email':'이메일'}<input id="sEmail" type="email" required autocomplete="email"></label><label>${en?'Password (6+ characters)':'비밀번호 (6자 이상)'}<input id="sPw" type="password" required minlength="6" autocomplete="new-password"></label><label>${en?'Region':'거주 지역'}<input id="sRegion" required placeholder="예: 경기 고양시"></label><label>${en?'Phone':'연락처'}<input id="sPhone2" required inputmode="tel" autocomplete="tel"></label>
 <label class="row" style="font-weight:500;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="sAgree" required style="width:22px;min-height:22px;flex:none;margin-top:2px"> ${en?'I agree to the terms and privacy policy':'서비스 이용약관과 개인정보 처리방침에 동의해요'}</label><button class="btn ghost" type="submit">${en?'Sign up':'가입하기'}</button></form>
-<p class="src" style="text-align:center;margin:12px 0 0">${en?'Kakao/Naver/Google login and phone verification are not connected yet.':'카카오·네이버·구글 로그인과 휴대폰 본인인증은 아직 준비 중이에요.'}</p>`}
+<p class="src" style="text-align:center;margin:12px 0 0">${en?'Phone verification is not connected yet.':'휴대폰 본인인증은 아직 준비 중이에요.'}</p>`}
 $('reqBox').hidden=!acct;
 const cur=$('cPlace').value;
 $('cPlace').innerHTML=P.slice().sort((a,b)=>a.n.localeCompare(b.n,'ko')).map(p=>`<option value="${p.id}">${esc(p.n)} (${esc(p.r)})</option>`).join('');
