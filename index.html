@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>미니카 전국 지도</title>
+<meta name="claude:search" content="미니카(4WD 레이싱카) 경기장, 매장, 캠핑장 트랙 100곳을 전국 지도와 가까운 순 목록으로 보여 주는 한국어·영어 모바일 웹 앱 시제품입니다. 구글 지도 길찾기, 영문 주소, 시설 태그, 즐겨찾기, 전국 경기 달력, 새 소식, 장소 제보, 폐업 제보, 후기, 활동 등급이 보이는 미니카 팀 게시판을 담고, 운영자가 인증을 요청하면 관리자가 승인해 사진과 정보를 직접 고치게 합니다. 파란 바탕에 빨간 포인트의 레이싱 느낌 화면입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#070d24);--card:light-dark(#fff,#111a3d);--ink:light-dark(#0d1430,#eef1fb);--mut:light-dark(#5a6386,#9aa3c7);--line:light-dark(#dde2f0,#24305e);--blue:#0d2fa8;--blue2:light-dark(#0d2fa8,#3d63ff);--red:#e8112d;--yel:#ffd200;--land:light-dark(#e3e9fb,#16235a);--sea:light-dark(#c9d5f6,#0b153d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+h1,h2,h3{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
+a{color:var(--blue2)}
+header{background:var(--blue);color:#fff;padding:18px 16px 40px;position:relative;overflow:hidden}
+header .in{max-width:1240px;margin:auto;position:relative;z-index:1}
+header h1{font-size:clamp(32px,7vw,48px)}
+header h1 b{color:var(--yel);font-weight:400}
+header p{margin:6px 0 14px;opacity:.85;font-size:15px}
+header::after{content:"";position:absolute;inset:auto -10% -14px -10%;height:36px;background:repeating-linear-gradient(90deg,#fff 0 28px,var(--red) 28px 56px);transform:skewY(-2deg);opacity:.95}
+.demo{background:var(--yel);color:#1a1400;font-size:13px;padding:6px 16px;text-align:center;position:relative;z-index:2}
+main{max-width:1240px;margin:auto;padding:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:700;font-size:15px}
+.chip[aria-pressed=true]{background:var(--blue2);border-color:var(--blue2);color:#fff}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.grid.two{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+#map{width:100%;height:auto;display:block;max-height:72vh}
+#map .pin{cursor:pointer}
+#map text{font:700 11px "Noto Sans KR",sans-serif;fill:var(--ink)}
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;width:100%}
+.item svg{width:72px;height:56px;border-radius:10px;display:block}
+.item h3{font-size:18px;margin-bottom:2px}
+.item small{color:var(--mut);display:block;font-size:13px}
+.km{font-weight:700;color:var(--blue2);font-size:15px;text-align:end}
+.open{color:#0a8a3a;font-weight:700}.closed{color:var(--red);font-weight:700}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-inline-end:4px;color:#fff}
+.t-c{background:var(--red)}.t-s{background:var(--blue2)}.t-k{background:#1f8a4c}.t-f{background:#d97a00}
+.ok{background:#0a8a3a}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp{justify-content:space-between}
+select{min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:6px 10px}
+nav.tabs{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{border:0;background:none;padding:10px 1px 12px;min-height:60px;font-size:12px;font-weight:700;color:var(--mut);display:grid;justify-items:center;gap:2px}
+nav.tabs button svg{width:24px;height:24px}
+nav.tabs button[aria-current=page]{color:var(--red)}
+.view{display:none}.view.on{display:block}
+h2.sec{font-size:28px;margin:4px 0 12px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .h{font-size:13px;text-align:center;color:var(--mut);font-weight:700}
+.cal button{aspect-ratio:1/1;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:4px;display:grid;align-content:start;justify-items:center;gap:3px;font-weight:700;font-size:15px}
+.cal button.out{opacity:.35}
+.cal button.today{border:2px solid var(--blue2)}
+.cal button[aria-pressed=true]{background:var(--blue2);color:#fff;border-color:var(--blue2)}
+.cal .ds{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}
+.cal .ds i{width:7px;height:7px;border-radius:50%;background:var(--red)}
+.ev{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);text-align:start;background:none;border-inline:0;border-top:0;width:100%}
+.ev .d{background:var(--red);color:#fff;border-radius:10px;text-align:center;padding:6px 0;font-family:"Black Han Sans",sans-serif;line-height:1.1}
+.ev .d b{display:block;font-size:24px;font-weight:400}
+.ev .d span{font-size:12px}
+.ev h3{font-size:18px}
+.ev small{color:var(--mut);display:block}
+.btn{border:0;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:700;background:var(--blue2);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.red{background:var(--red)}.btn.ghost{background:none;border:2px solid var(--line);color:var(--ink)}
+.btn.yel{background:var(--yel);color:#1a1400}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(5,10,30,.55);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .box{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:0 0 24px}
+.sheet .top{position:sticky;top:0;background:var(--blue);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:2}
+.sheet .top h2{font-size:26px}
+.x{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:50%;width:44px;height:44px;font-size:22px;flex:none}
+.sheet .body{padding:16px;display:grid;gap:16px}
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}
+.gal svg{flex:none;width:82%;max-width:420px;height:auto;aspect-ratio:16/10;border-radius:14px;scroll-snap-align:start}
+.box h3{font-size:20px;margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td{padding:5px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:end}
+tr.now td{color:var(--blue2);font-weight:700}
+.src{font-size:13px;color:var(--mut)}
+label{display:grid;gap:4px;font-weight:700;font-size:14px}
+input,textarea{border:2px solid var(--line);border-radius:10px;padding:10px;background:var(--card);min-height:44px;width:100%}
+textarea{min-height:90px}
+.form{display:grid;gap:12px}
+.hrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.news{display:grid;gap:10px}
+.nw{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:start;width:100%;display:grid;gap:4px}
+.nw h3{font-size:18px}
+.k-open{background:var(--red)}.k-upd{background:var(--blue2)}.k-event{background:var(--blue2)}.k-camp{background:#1f8a4c}.k-hours{background:#7a5a00}
+.claim{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}
+.st{font-weight:700;font-size:14px}
+.empty{color:var(--mut);padding:16px 0}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:16px;font-weight:700;z-index:60;width:max-content;max-width:90vw;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
+
+.item{grid-template-columns:72px minmax(0,1fr) auto}
+.item .main{all:unset;display:contents;cursor:pointer}
+.item .side{display:grid;gap:6px;justify-items:end}
+.km{font-weight:700;color:var(--blue2);font-size:15px;text-decoration:none;border:2px solid var(--line);border-radius:10px;padding:6px 8px;min-height:44px;display:grid;place-items:center;line-height:1.1;text-align:center}
+.km small{font-size:11px;color:var(--mut);font-weight:500}
+.star{border:0;background:none;width:44px;height:44px;font-size:24px;line-height:1;color:var(--mut)}
+.star[aria-pressed=true]{color:#f5a000}
+.lang{position:absolute;top:0;inset-inline-end:0;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.4);color:#fff;border-radius:99px;padding:6px 14px;min-height:44px;font-weight:700}
+.feat{display:flex;flex-wrap:wrap;gap:6px}
+.feat span{border:1.5px solid var(--line);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700}
+.ph{position:relative;flex:none;width:82%;max-width:420px;scroll-snap-align:start}
+.ph img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block}
+.ph button{position:absolute;top:8px;inset-inline-end:8px;border:0;border-radius:99px;background:rgba(0,0,0,.65);color:#fff;min-height:36px;padding:0 12px;font-weight:700}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumbs .ph{width:120px}
+.locbtn{min-height:44px}
+.split{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.cal .sun{color:light-dark(#d10f28,#ff6b7d)}.cal .sat{color:light-dark(#1d4ed8,#7aa2ff)}.cal button[aria-pressed=true].sun,.cal button[aria-pressed=true].sat{color:#fff}
+.ev .d.wd{background:#1a8a46}.ev .d.sat{background:#1d4ed8}.ev .d.sun{background:#e8112d}
+.notice{background:light-dark(#fff8d6,#2a2410);border-inline-start:4px solid var(--yel);padding:8px 12px;border-radius:8px;font-size:14px;margin:0 0 12px}
+.wk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);gap:8px}
+</style>
+</head>
+<body>
+<header><div class="in">
+<button class="lang" id="lang" aria-label="Language">English</button>
+<h1 id="hTitle">미니카 <b>전국</b> 지도</h1>
+<p id="hSub"></p>
+<p id="hWhy" style="max-width:640px;font-size:15px;opacity:.92;margin:-6px 0 14px"></p>
+</div></header>
+
+<main>
+<section class="view on" id="v-map">
+<div class="chips" id="filters"></div>
+<div class="grid two">
+<div class="panel"><svg id="map" viewBox="0 0 400 720" role="img"></svg></div>
+<div>
+<div class="row sp" style="margin-bottom:10px">
+<h2 class="sec" style="margin:0" data-t="near"></h2>
+<div class="row"><button class="btn ghost locbtn" id="gps" data-t="useLoc"></button><select id="base" aria-label="기준 위치"></select></div>
+</div>
+<p class="src" id="baseNote" style="margin:-4px 0 10px"></p>
+<div class="list" id="list"></div>
+</div>
+</div>
+</section>
+
+<section class="view" id="v-cal">
+<h2 class="sec" data-t="calT"></h2><p class="src" style="margin-top:-6px" data-t="calSub"></p>
+<p class="notice" data-t="calWarn"></p>
+<div class="panel" style="margin-bottom:16px;border:2px solid var(--yel)">
+<h3 style="font-size:20px;margin-bottom:6px" data-t="calOwnT"></h3>
+<ol style="margin:0;padding-inline-start:20px;display:grid;gap:6px">
+<li data-t="calOwn1"></li><li data-t="calOwn2"></li><li data-t="calOwn3"></li></ol>
+</div>
+<div class="grid two">
+<div class="panel">
+<div class="row sp" style="margin-bottom:10px">
+<button class="btn ghost" id="prev" aria-label="‹">‹</button>
+<h3 id="mon" style="font-size:24px"></h3>
+<button class="btn ghost" id="next" aria-label="›">›</button>
+</div>
+<div class="cal" id="cal"></div>
+</div>
+<div class="panel"><h3 id="evTitle" style="font-size:20px"></h3><div id="evList"></div><p class="src" style="margin:10px 0 0" data-t="calWarn"></p></div>
+</div>
+</section>
+
+<section class="view" id="v-news">
+<h2 class="sec" data-t="newsT"></h2>
+<p class="src" style="margin-top:-6px" data-t="newsSub"></p>
+<div class="chips" id="newsF"></div>
+<div class="news" id="news"></div>
+<form class="panel form" id="tipForm" style="margin-top:20px">
+<h3 style="font-size:22px" data-t="tipT"></h3>
+<p class="src" style="margin:0" data-t="tipSub"></p>
+<label><span data-t="tipName"></span><input id="tName" required></label>
+<label><span data-t="tipAddr"></span><input id="tAddr" required></label>
+<label><span data-t="tipMemo"></span><textarea id="tMemo"></textarea></label>
+<button class="btn red" type="submit" data-t="tipSend"></button>
+</form>
+</section>
+
+<section class="view" id="v-team">
+<h2 class="sec" data-t="teamT"></h2>
+<p class="src" style="margin-top:-6px" data-t="teamSub"></p>
+<p class="src" id="rkInfo" style="margin-top:-4px"></p>
+<div class="chips" id="teamF"></div>
+<div class="row" style="margin-bottom:12px"><select id="teamSel" aria-label="팀"></select></div>
+<div class="grid two">
+<div class="news" id="posts"></div>
+<form class="panel form" id="postForm">
+<h3 style="font-size:22px" data-t="pWrite"></h3>
+<label><span data-t="pNick"></span><input id="pNick" required maxlength="20"></label>
+<label><span data-t="pTeam"></span><input id="pTeam" required maxlength="30" list="teamList"><datalist id="teamList"></datalist></label>
+<label><span data-t="pCat"></span><select id="pCat"></select></label>
+<label><span data-t="pTitle"></span><input id="pTitle" required maxlength="60"></label>
+<label><span data-t="pBody"></span><textarea id="pBody" required maxlength="2000"></textarea></label>
+<label><span data-t="pPh"></span><input type="file" id="pPh" accept="image/*"></label>
+<button class="btn red" type="submit" data-t="pSend"></button>
+</form>
+</div>
+</section>
+
+<section class="view" id="v-owner">
+<h2 class="sec">사장님 메뉴</h2>
+<div class="panel" style="margin-bottom:16px;border:2px solid var(--yel)"><h3 style="font-size:20px;margin-bottom:6px">대회 일정 올리는 방법</h3><p style="margin:0">네이버 대표 미니카 카페 "미니카붐"에 게시글을 올리실 때 <b>"전체 공개"</b>로 올리시면 전국 경기 달력에 자동으로 반영됩니다. ("멤버 공개" 글은 반영되지 않아요.) 매주 같은 정기 경기는 인증 뒤 아래 메뉴에서 한 번만 등록하셔도 됩니다.</p></div>
+<div class="grid two">
+<div>
+<div class="panel" id="acctBox"></div>
+<div id="reqBox" style="margin-top:16px">
+<div class="chips" id="reqTabs"><button class="chip" type="button" data-rq="old" aria-pressed="true">이미 지도에 있는 곳</button><button class="chip" type="button" data-rq="new" aria-pressed="false">새로 개업한 곳</button></div>
+<form class="panel form" id="claimForm">
+<h3 style="font-size:22px">운영자 인증 요청</h3>
+<p class="src" style="margin:0">지도에 이미 있는 내 경기장·매장을 고르세요. 관리자가 승인하면 사진, 영업시간, 소개, 정기 경기, 대회를 직접 고칠 수 있어요.</p>
+<label>내 경기장·매장<select id="cPlace" required></select></label>
+<label>사업자등록번호<input id="cBiz" inputmode="numeric" placeholder="000-00-00000"></label>
+<label>관리자에게 남길 말<textarea id="cNote" placeholder="예: 매장 간판 사진을 카톡으로 보내드릴게요"></textarea></label>
+<button class="btn red" type="submit">인증 요청 보내기</button>
+</form>
+<form class="panel form" id="newForm" hidden>
+<h3 style="font-size:22px">신규 장소 등록 요청</h3>
+<p class="src" style="margin:0">지도에 없는 곳을 새로 여셨나요? 정보를 적어 보내 주시면 관리자가 확인 뒤 지도에 올리고, 사장님을 운영자로 인증해 드려요.</p>
+<label>장소 이름<input id="nName" required maxlength="40" placeholder="예: OO 미니카 서킷"></label>
+<label>종류<select id="nType"><option value="c">경기장</option><option value="s">매장</option><option value="k">캠핑장 트랙</option><option value="f">키즈카페 · 체험</option></select></label>
+<label>주소 (도로명)<input id="nAddr" required placeholder="예: 서울 마포구 양화로 176"></label>
+<label>상세 주소<input id="nAddr2" placeholder="예: 지하 2층"></label>
+<div><b style="font-size:14px">지도에서 대략 위치 누르기 (선택)</b><svg id="pick" viewBox="0 0 400 720" role="img" aria-label="위치 고르기" style="width:100%;max-width:280px;display:block;margin-top:6px;cursor:crosshair"></svg><p class="src" id="pickNote" style="margin:4px 0 0">길찾기는 적어 주신 주소로 안내돼요. 위치는 거리 계산에만 쓰여요.</p></div>
+<label>매장 전화<input id="nTel" inputmode="tel" placeholder="예: 02-000-0000"></label>
+<label>영업시간<textarea id="nHt" placeholder="예: 평일 14:00 - 22:00&#10;주말 10:00 - 22:00"></textarea></label>
+<label>소개 (트랙 종류, 레인 수, 정기 경기 등)<textarea id="nInfo"></textarea></label>
+<label>사업자등록번호<input id="nBiz" inputmode="numeric" placeholder="000-00-00000"></label>
+<button class="btn red" type="submit">등록 요청 보내기</button>
+</form>
+</div>
+</div>
+<div class="panel"><h3 style="font-size:22px">내 요청</h3><div id="myClaims" class="news"></div></div>
+</div>
+</section>
+
+<section class="view" id="v-admin">
+<h2 class="sec">관리자</h2>
+<div class="split">
+<div><h3 style="font-size:22px;margin-bottom:8px">운영자 인증 요청</h3>
+<p style="margin-top:0">"제가 이 경기장 운영자입니다" 요청을 확인하고 승인하거나 거절합니다. 승인된 운영자만 그 장소의 정보를 고칠 수 있습니다.</p>
+<div class="news" id="claims"></div></div>
+<div><h3 style="font-size:22px;margin-bottom:8px">장소 제보</h3>
+<p style="margin-top:0">이용자가 알려 준 새 경기장·트랙입니다. 확인 뒤 지도에 넣습니다.</p>
+<div class="news" id="tips"></div></div>
+<div><h3 style="font-size:22px;margin-bottom:8px">폐업 · 정보 오류 제보</h3>
+<p style="margin-top:0">이용자가 "문을 닫았어요", "이사했어요", "정보가 틀려요"라고 알려 준 곳입니다. 확인 뒤 지도에서 숨기거나 그대로 둡니다.</p>
+<div class="news" id="reports"></div></div>
+<div><h3 style="font-size:22px;margin-bottom:8px">후기 관리</h3>
+<p style="margin-top:0">모든 장소의 후기입니다. 지우기는 메인 관리자만 할 수 있어요(사장님 메뉴에는 없음).</p>
+<div class="news" id="revAdmin"></div></div>
+<div><h3 style="font-size:22px;margin-bottom:8px">팀 게시판 관리</h3>
+<p style="margin-top:0">팀 게시판 글입니다. 지우기는 메인 관리자만 할 수 있어요.</p>
+<div class="news" id="postAdmin"></div></div>
+<div><h3 style="font-size:22px;margin-bottom:8px">자동 확인 · 숨긴 장소</h3>
+<div class="news" id="auto"></div></div>
+</div>
+</section>
+</main>
+
+<nav class="tabs" aria-label="menu">
+<button data-v="map" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-t="tMap"></span></button>
+<button data-v="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-t="tCal"></span></button>
+<button data-v="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg><span data-t="tNews"></span></button>
+<button data-v="team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20a6 6 0 0 1 12 0M10 20a6 6 0 0 1 12 0"/></svg><span data-t="tTeam"></span></button>
+<button data-v="owner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-t="tOwner"></span></button>
+<button data-v="admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span id="adminLbl" data-t="tAdmin"></span></button>
+</nav>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle"><div class="box">
+<div class="top"><h2 id="sTitle"></h2><button class="x" id="sClose" aria-label="close">×</button></div>
+<div class="body" id="sBody"></div>
+</div></div>
+<div class="sheet on" id="kakaoDlg" hidden role="dialog" aria-modal="true" aria-labelledby="kTitle" style="align-items:center"><div class="box" style="border-radius:20px;max-width:420px;padding:20px;margin:16px">
+<h3 id="kTitle" style="font-size:22px;margin-bottom:8px">카카오로 간편 가입</h3>
+<p style="margin:0 0 8px">실제 서비스에서는 이 버튼을 누르면 카카오 로그인 화면이 열리고, 동의 한 번으로 가입이 끝나요. 이름과 연락처는 카카오에서 받아 와요.</p>
+<p class="src" style="margin:0 0 14px">지금은 시제품이라 카카오와 아직 연결되지 않았어요. 서버를 붙일 때 함께 연결합니다.</p>
+<div class="row"><button class="btn" type="button" id="kakaoDemo" style="background:#FEE500;color:#191600">시연으로 가입해 보기</button><button class="btn ghost" type="button" id="kakaoClose">닫기</button></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const DATA={"checked":"2026-12-19","folder":{"name":"타미야 미동여지도","by":"레이어스79"},"gone":[],"places":[{"id":"b4078212293","n":"인천sn미니카경기장","d":"주말12-19시 오픈","t":"c","r":"인천","a":"인천 미추홀구 소성로 238","lat":37.43889,"lng":126.67394,"m":"주말 어린이레이스참가비무료 및 투닝레이스/ 스테이션챌린지 ,TMAC예선, TMWC예선","sid":"1924856298","u":"https://tamiya.co.kr/bbs/board.php?bo_table=club_race","c":1767520664000,"up":1797467630000,"nv":"AVAILABLE","src":["naver","tamiya"],"ne":"Incheon SN Mini 4WD Circuit","h":["12-19","x","x","x","x","x","12-19"],"wk":[{"w":6,"tm":"","ti":"어린이 레이스 (무료)"},{"w":0,"tm":"","ti":"어린이 레이스 (무료)"}],"off":[{"k":"circuit","n":"인천SN미니카경기장","tel":"010-3020-8464"}],"ae":"238 Soseong-ro, Michuhol-gu, Incheon, Korea","g":["off","kd","wk"]},{"id":"b4078113208","n":"메모리아","d":"","t":"c","r":"경기","a":"경기 오산시 경기대로 729","lat":37.183282,"lng":127.048749,"m":"정기대회수 21시 open/ 토15시 m2b 17시 m2/ 일15시 m2, 17시 open","sid":"2050713822","u":"","c":1767518383000,"up":1796349698000,"nv":"AVAILABLE","src":["naver"],"ne":"Memoria","wk":[{"w":3,"tm":"21:00","ti":"오픈 클래스 정기전"},{"w":6,"tm":"15:00","ti":"M2B 클래스"},{"w":6,"tm":"17:00","ti":"M2 클래스"},{"w":0,"tm":"15:00","ti":"M2 클래스"},{"w":0,"tm":"17:00","ti":"오픈 클래스"}],"ae":"729 Gyeonggi-daero, Osan-si, Gyeonggi-do, Korea","g":["wk"]},{"id":"b4962703728","n":"ag팀 아지트","d":"","t":"c","r":"경기","a":"경기도 고양시 덕양구 삼송로 257-4","lat":37.653825,"lng":126.902797,"m":"서원빌딩 지하1층\n\n3호선 삼송역8번출구 도보5분\n\n버스","sid":null,"u":"","c":1794279762000,"up":1794280020000,"nv":"AVAILABLE","src":["naver"],"ne":"AG Team Hideout","ae":"257-4 Samsong-ro, Deogyang-gu, Goyang-si, Gyeonggi-do, Korea","g":[]},{"id":"b4078145333","n":"타미야 마리오점","d":"마리오3관 대형키즈카페도 바로옆에 있음","t":"c","r":"서울","a":"서울 금천구 벚꽃로 266","lat":37.478486,"lng":126.885027,"m":"스테이션챌린지 m1,2,3","sid":"1849453324","u":"https://tamiya.co.kr/bbs/board.php?bo_table=club_race","c":1767519109000,"up":1792656726000,"nv":"AVAILABLE","src":["naver","tamiya"],"ne":"Tamiya Mario Store","off":[{"k":"dealer","n":"마리오점","tel":"02-2067-2256","ht":"월-목 10:30 - 21:00\n금-일 / 공휴일 10:30 - 21:30"},{"k":"store","n":"타미야 마리오점","tel":"02-2067-2256"}],"ae":"266 Beotkkot-ro, Geumcheon-gu, Seoul, Korea","g":["off","ts","pt","kd"]},{"id":"b4078105695","n":"타미야 홍대점","d":"미니카의성지 홍타 네임드미니카선수 점장","t":"s","r":"서울","a":"서울 마포구 양화로 176","lat":37.557251,"lng":126.924999,"m":"","sid":"1030959241","u":"https://tamiya.co.kr/bbs/board.php?bo_table=club_race","c":1767518211000,"up":1792656659000,"nv":"AVAILABLE","src":["naver","tamiya"],"ne":"Tamiya Hongdae Store","off":[{"k":"dealer","n":"홍대점","tel":"02-362-2214","ht":"월-일 11:00 - 21:00\n(명절 당일 휴무)"},{"k":"store","n":"타미야 홍대점","tel":"02-362-2214"}],"ae":"176 Yanghwa-ro, Mapo-gu, Seoul, Korea","g":["ts","pt"]},{"id":"b4078101533","n":"타미야 분당샤프트","d":"타미야 공인경기장","t":"c","r":"경기","a":"경기 성남시 분당구 장안로 35","lat":37.37012,"lng":127.143149,"m":"스테이션챌린지경기 진행","sid":"1177815605","u":"https://tamiya.co.kr/bbs/board.php?bo_table=club_race","c":1767518116000,"up":1792086337000,"nv":"AVAILABLE","src":["naver","tamiya"],"ne":"Tamiya Bundang Shaft","off":[{"k":"store","n":"SHAFT","tel":"010-3613-9432"},{"k":"circuit","n":"분당샤프트경기장","tel":"070-8894-9610"}],"ae":"35 Jangan-ro, Bundang-gu, Seongnam-si, Gyeonggi-do, Korea","g":["off","ts","pt"]},{"id":"b4078100748","n":"타미야 빅박스","d":"","t":"c","r":"서울","a":"서울 양천구 중앙로 304","lat":37.523382,"lng":126.851688,"m":"주차장 옥련밀앞 불가 주차협소기계식공영주차장 또는 신정제일시장앞 공영주차장이용이용","sid":"578473235","u":"","c":1767518098000,"up":1792086284000,"nv":"AVAILABLE","src":["naver","tamiya"],"ne":"Tamiya Big Box","off":[{"k":"store","n":"빅박스(BIG BOX)","tel":"02-6406-8278"},{"k":"circuit","n":"서울빅박스경기장","tel":"02-6406-8278"}],"ae":"304 Jungang-ro, Yangcheon-gu, Seoul, Korea","g":["off","ts","pk","pt"]},{"id":"b4078168164","n":"다람쥐과학","d":"건너편 멕시카나치킨 맛있음 경기후 치킨먹는곳","t":"c","r":"경기","a":"경기 고양시 덕양구 중앙로557번길 10","lat":37.623245,"lng":126.834669,"m":"주차는 건너편 도보400m거리 공영주차장 이용가능","sid":"1410054405","u":"","c":1767519636000,"up":1791645243000,"nv":"AVAILABLE","src":["naver"],"ne":"Daramjwi Science","ae":"10 Jungang-ro 557beon-gil, Deogyang-gu, Goyang-si, Gyeonggi-do, Korea","g":["pk"]},{"id":"b4078149790","n":"브이엑스알","d":"타미야5레인공인경기장","t":"c","r":"경기","a":"경기 수원시 팔달구 월드컵로 307","lat":37.285635,"lng":127.034663,"m":"수원 대표경기장","sid":"1677752447","u":"https://cafe.naver.com/mini4wdvxr?tc=shared_link","c":1767519212000,"up":1791611933000,"nv":"AVAILABLE","src":["naver","tamiya"],"ne":"VXR","off":[{"k":"circuit","n":"수원VXR경기장","tel":"031-295-8491"}],"ae":"307 Woldeukeop-ro, Paldal-gu, Suwon-si, Gyeonggi-do, Korea","g":["off","5l"]},{"id":"b4248706103","n":"꼬마자동차","d":"","t":"c","r":"서울","a":"서울 강북구 삼각산로 132 3층","lat":37.640859,"lng":127.019028,"m":"긱스아테네 경기장","sid":"1397831952","u":"","c":1772865778000,"up":1791611868000,"nv":"AVAILABLE","src":["naver"],"ne":"Kkoma Jadongcha","ae":"3F, 132 Samgaksan-ro, Gangbuk-gu, Seoul, Korea","g":[]},{"id":"b4874821665","n":"마산미니카경기장","d":"마산미니카경기장 용산빌딩5층","t":"c","r":"경남","a":"경상남도 창원시 마산합포구 수산2길 210","lat":35.20228,"lng":128.57863,"m":"마산미니카경기장","sid":null,"u":"","c":1791386379000,"up":1791386522000,"nv":"AVAILABLE","src":["naver"],"ne":"Masan Mini 4WD Circuit","ae":"210 Susan2-gil, Masanhappo-gu, Changwon-si, Gyeongsangnam-do, Korea","g":[]},{"id":"b4527642109","n":"퍼즈팩토리","d":"","t":"c","r":"경기","a":"경기 광주시 포은대로 718-44 대지빌딩 2층 퍼즈팩토리","lat":37.392936,"lng":127.249032,"m":"금 21:30오픈/ 토16시 m2b,18:30 m2/일 16시 m3, 18:30m1경기","sid":"2000666605","u":"","c":1781144107000,"up":1788355147000,"nv":"AVAILABLE","src":["naver"],"ne":"Puzz Factory","wk":[{"w":5,"tm":"21:30","ti":"오픈 클래스"},{"w":6,"tm":"16:00","ti":"M2B 클래스"},{"w":6,"tm":"18:30","ti":"M2 클래스"},{"w":0,"tm":"16:00","ti":"M3 클래스"},{"w":0,"tm":"18:30","ti":"M1 클래스"}],"ae":"2F, 718-44 Poeun-daero, Gwangju-si, Gyeonggi-do, Korea","g":["wk"]},{"id":"b4771877236","n":"브레인스토밍","d":"","t":"s","r":"전남","a":"전남광주 나주시 문화로 216","lat":35.01779,"lng":126.78518,"m":"나주에서 미니카살수있는곳","sid":"38667600","u":"","c":1788111289000,"up":1788111321000,"nv":"AVAILABLE","src":["naver","tamiya"],"ne":"Brainstorming","off":[{"k":"store","n":"브레인 스토밍","tel":"061-332-1416"}],"ae":"216 Munhwa-ro, Naju-si, Jeollanam-do, Korea","g":["ts","pt"]},{"id":"b4078148069","n":"김해미니카경기장","d":"타미야공인경기장","t":"c","r":"경남","a":"경남 김해시 금관대로 1343","lat":35.240291,"lng":128.860901,"m":"스테이션챌린지 m1,2,3,스피드,오픈클래스","sid":"37932460","u":"https://tamiya.co.kr/bbs/board.php?bo_table=club_race","c":1767519173000,"up":1788108889000,"nv":"AVAILABLE","src":["naver","tamiya"],"ne":"Gimhae Mini 4WD Circuit","off":[{"k":"store","n":"김해놀방","tel":"010-3852-5465"},{"k":"circuit","n":"김해놀방","tel":"010-3852-5465"}],"ae":"1343 Geumgwan-daero, Gimhae-si, Gyeongsangnam-do, Korea","g":["off","ts","pt"]},{"id":"b4707988000","n":"그린하우스펜션캠핑장","d":"","t":"k","r":"경북","a":"경북 경주시 산내면 대현길 91-6","lat":35.72375,"lng":129.06645,"m":"","sid":"35445091","u":"","c":1786292759000,"up":1786292760000,"nv":"AVAILABLE","src":["naver"],"ne":"Green House Pension Camping","ae":"91-6 Daehyeon-gil, Sannae-myeon, Gyeongju-si, Gyeongsangbuk-do, Korea","g":[]},{"id":"b4078100145","n":"타미야 토미카 미니카 49몰","d":"주말기본킷 30~40명오는곳 주말공영주차장무료","t":"c","r":"경기","a":"경기 고양시 일산동구 숲속마을로 50-76","lat":37.667765,"lng":126.798716,"m":"매주 토,일 16시 기본킷 18시30분 비기너or어드 49몰단톡방링크 그외경기 공유","sid":"1277596143","u":"https://open.kakao.com/o/gHnmHr3d","c":1767518085000,"up":1785695899000,"nv":"AVAILABLE","src":["naver"],"ne":"Tamiya Tomica Mini 4WD 49 Mall","wk":[{"w":6,"tm":"16:00","ti":"기본킷 레이스"},{"w":6,"tm":"18:30","ti":"비기너 · 어드밴스드"},{"w":0,"tm":"16:00","ti":"기본킷 레이스"},{"w":0,"tm":"18:30","ti":"비기너 · 어드밴스드"}],"ae":"50-76 Supsongmaeul-ro, Ilsandong-gu, Goyang-si, Gyeonggi-do, Korea","g":["pk","wk"]},{"id":"b4078146562","n":"SMC몰","d":"타미야공인경기장 챔피언서킷","t":"c","r":"부산","a":"부산 남구 수영로 38","lat":35.136395,"lng":129.071898,"m":"스테이션챌린지 m1,2,3,스피드,오픈클래스","sid":"413953255","u":"https://tamiya.co.kr/bbs/board.php?bo_table=club_race","c":1767519138000,"up":1785695759000,"nv":"AVAILABLE","src":["naver","tamiya"],"ne":"SMC Mall","off":[{"k":"circuit","n":"부산챔피언서킷","tel":"010-4526-6457"}],"ae":"38 Suyeong-ro, Nam-gu, Busan, Korea","g":["off"]},{"id":"b4664332737","n":"레인보우 관광농원 캠핑장","d":"","t":"k","r":"충북","a":"충북 영동군 상촌면 물한계곡로 1034 레인보우 관광농원 캠핑장","lat":36.077973,"lng":127.883643,"m":"","sid":"2012251641","u":"","c":1785126564000,"up":1785126565000,"nv":"AVAILABLE","src":["naver"],"ne":"Rainbow Farm Camping","ae":"1034 Mulhangyegok-ro, Sangchon-myeon, Yeongdong-gun, Chungcheongbuk-do, Korea","g":[]},{"id":"b4590758405","n":"해미 모꼬지 캠핑장","d":"","t":"k","r":"충남","a":"충남 서산시 해미면 관터로 458 해미모꼬지캠핑장","lat":36.750558,"lng":126.550498,"m":"","sid":"1482996762","u":"","c":1783069017000,"up":1783069017000,"nv":"AVAILABLE","src":["naver"],"ne":"Haemi Mokkoji Camping","ae":"458 Gwanteo-ro, Haemi-myeon, Seosan-si, Chungcheongnam-do, Korea","g":[]},{"id":"b4590750143","n":"캠프그라운드 화온","d":"","t":"k","r":"충남","a":"충남 아산시 영인면 고룡산로 512-37","lat":36.884422,"lng":126.982009,"m":"","sid":"1255918749","u":"","c":1783068843000,"up":1783068844000,"nv":"AVAILABLE","src":["naver"],"ne":"Campground Hwaon","ae":"512-37 Goryongsan-ro, Yeongin-myeon, Asan-si, Chungcheongnam-do, Korea","g":[]},{"id":"b4578093940","n":"점프","d":"","t":"f","r":"서울","a":"서울 노원구 한글비석로 102","lat":37.63747,"lng":127.07342,"m":"키즈카페 발권안해도 미니카트랙사용가능","sid":"4204888469","u":"","c":1782698490000,"up":1782698597000,"nv":"AVAILABLE","src":["naver"],"ne":"Jump Kids Cafe","ae":"102 Hangeulbiseok-ro, Nowon-gu, Seoul, Korea","g":["kd"]},{"id":"b4078163243","n":"HP레이싱","d":"","t":"c","r":"부산","a":"부산 기장군 기장읍 차성서로 105","lat":35.242719,"lng":129.210229,"m":"","sid":"1278145489","u":"","c":1767519523000,"up":1782155074000,"nv":"AVAILABLE","src":["naver","tamiya"],"ne":"HP Racing","off":[{"k":"store","n":"HP레이싱","tel":"0507-1347-3718"}],"ae":"105 Chaseongseo-ro, Gijang-eup, Gijang-gun, Busan, Korea","g":["ts","pt"]},{"id":"b4078160323","n":"부산영도LPG경기장","d":"","t":"c","r":"부산","a":"부산광역시 영도구 하나길 811","lat":35.094062,"lng":129.056334,"m":"","sid":null,"u":"","c":1767519455000,"up":1782155015000,"nv":"AVAILABLE","src":["naver"],"ne":"Busan Yeongdo LPG Circuit","ae":"811 Hana-gil, Yeongdo-gu, Busan, Korea","g":[]},{"id":"b4078133359","n":"MAIN 미니카","d":"MAIN 미니카 경기장(2층)","t":"c","r":"대구","a":"대구광역시 달서구 성서공단로 334","lat":35.836036,"lng":128.51938,"m":"이용문의는 링크","sid":null,"u":"https://open.kakao.com/o/gzPtSSHg","c":1767518833000,"up":1782155011000,"nv":"AVAILABLE","src":["naver"],"ne":"MAIN Mini 4WD","ae":"334 Seongseogongdan-ro, Dalseo-gu, Daegu, Korea","g":[]},{"id":"b4078321711","n":"진주놀방","d":"진주놀방 센트럴타워 403호","t":"c","r":"경남","a":"경상남도 진주시 에나로128번길 17","lat":35.176519,"lng":128.143935,"m":"월2회 일요일 11시오픈 기본킷13~15시 비기너어드15~17시","sid":null,"u":"","c":1767523180000,"up":1782155005000,"nv":"AVAILABLE","src":["naver"],"ne":"Jinju Nolbang","ae":"17 Ena-ro 128beon-gil, Jinju-si, Gyeongsangnam-do, Korea","g":[]},{"id":"b4078157717","n":"광주GS경기장","d":"","t":"c","r":"광주","a":"광주광역시 서구 천변좌로 260","lat":35.152966,"lng":126.904132,"m":"","sid":null,"u":"","c":1767519393000,"up":1782154999000,"nv":"AVAILABLE","src":["naver"],"ne":"Gwangju GS Circuit","ae":"260 Cheonbyeonjwa-ro, Seo-gu, Gwangju, Korea","g":[]},{"id":"b4078145978","n":"타미야 광복점","d":"타미야5레인공인경기장","t":"c","r":"부산","a":"부산 중구 광복로39번길 6","lat":35.09973,"lng":129.029595,"m":"스테이션챌린지 m1,2,3,스피드,오픈클래스, TMAC예선,TMWC예선 진행","sid":"1924690695","u":"","c":1767519125000,"up":1782154863000,"nv":"AVAILABLE","src":["naver","tamiya"],"ne":"Tamiya Gwangbok Store","off":[{"k":"dealer","n":"부산 광복점","tel":"010-9751-0142 / 051-245-0142","ht":"월-목 12:30 - 20:00\n금 12:30 - 22:00\n토/일/공휴일 11:00 - 20:00 (명절 전, 당일 휴무)"},{"k":"store","n":"타미야 부산 광복점","tel":"051-245-0142"},{"k":"circuit","n":"부산경기장","tel":"010-9751-0142"}],"ae":"6 Gwangbok-ro 39beon-gil, Jung-gu, Busan, Korea","g":["off","ts","5l","pt"]},{"id":"b4078187735","n":"CROW 팀 아지트","d":"","t":"c","r":"서울","a":"서울특별시 양천구 신월로15길 1","lat":37.51879,"lng":126.841941,"m":"매달 크로우컵 오픈클래스 선착순접수 주차는 모두의주차장참고","sid":null,"u":"","c":1767520082000,"up":1779280362000,"nv":"AVAILABLE","src":["naver"],"ne":"CROW Team Hideout","ae":"1 Sinwol-ro 15-gil, Yangcheon-gu, Seoul, Korea","g":["pk"]},{"id":"b4078120404","n":"언더독 팀 아지트","d":"","t":"c","r":"경기","a":"경기도 하남시 서하남로 54","lat":37.515625,"lng":127.149759,"m":"2층. 실내화준비해올것","sid":null,"u":"https://open.kakao.com/o/g9wW5vgd","c":1767518545000,"up":1774943487000,"nv":"AVAILABLE","src":["naver"],"ne":"Underdog Team Hideout","ae":"54 Seohanam-ro, Hanam-si, Gyeonggi-do, Korea","g":["in"]},{"id":"b4292776440","n":"행복한소풍캠핑장","d":"","t":"k","r":"인천","a":"인천 강화군 화도면 마니산로 902-15","lat":37.638846,"lng":126.400554,"m":"","sid":"164312250","u":"","c":1774232603000,"up":1774232604000,"nv":"AVAILABLE","src":["naver"],"ne":"Happy Picnic Camping","ae":"902-15 Manisan-ro, Hwado-myeon, Ganghwa-gun, Incheon, Korea","g":[]},{"id":"b4292771361","n":"엄둔밸리 계곡펜션캠핑장","d":"","t":"k","r":"강원","a":"강원 영월군 무릉도원면 엄둔길 145 영월펜션 캠핑장 엄둔밸리","lat":37.309903,"lng":128.234779,"m":"","sid":"32799893","u":"","c":1774232471000,"up":1774232471000,"nv":"AVAILABLE","src":["naver"],"ne":"Eomdun Valley Camping","ae":"145 Eomdun-gil, Mureungdowon-myeon, Yeongwol-gun, Gangwon-do, Korea","g":[]},{"id":"b4272136039","n":"챔피언더블랙벨트 계양점","d":"","t":"f","r":"인천","a":"인천 계양구 서운산단로 29 센트럴플라츠 3층","lat":37.533936,"lng":126.755716,"m":"키즈카페인데 비교적 큰 스피드 트랙(언닥)이 설치되어있습니다","sid":"2062265318","u":"","c":1773578593000,"up":1773633735000,"nv":"AVAILABLE","src":["naver"],"ne":"Champion The Black Belt Gyeyang","ae":"3F, 29 Seounsandan-ro, Gyeyang-gu, Incheon, Korea","g":["kd"]},{"id":"b4272192663","n":"미니카레이싱카페 미레카","d":"","t":"c","r":"인천","a":"인천 남동구 논고개로 73 7층 703호","lat":37.398259,"lng":126.726562,"m":"","sid":"2063969845","u":"","c":1773579782000,"up":1773579783000,"nv":"AVAILABLE","src":["naver"],"ne":"Mini 4WD Racing Cafe Mireka","ae":"7F #703, 73 Nongogae-ro, Namdong-gu, Incheon, Korea","g":[]},{"id":"b4272158785","n":"스마일주니어 병점 본점","d":"","t":"f","r":"경기","a":"경기 화성시 병점구 병점1로 236-12 뉴그린마트 2층","lat":37.215027,"lng":127.04232,"m":"","sid":"1127829615","u":"","c":1773579078000,"up":1773579078000,"nv":"AVAILABLE","src":["naver"],"ne":"Smile Junior Byeongjeom","ae":"2F, 236-12 Byeongjeom1-ro, Byeongjeom-gu, Hwaseong-si, Gyeonggi-do, Korea","g":["kd"]},{"id":"b4078147429","n":"타미야 센텀시티점","d":"","t":"s","r":"부산","a":"부산 해운대구 센텀남대로 59","lat":35.16954,"lng":129.131071,"m":"","sid":"1912832035","u":"","c":1767519159000,"up":1772866234000,"nv":"AVAILABLE","src":["naver","tamiya"],"ne":"Tamiya Centum City Store","off":[{"k":"dealer","n":"부산 센텀시티점","tel":"051-730-3653","ht":"월-목 10:30 - 20:00\n금-일 / 공휴일 10:30 - 20:30"},{"k":"store","n":"부산 센텀시티점","tel":"051-730-3653"}],"ae":"59 Senteomnam-daero, Haeundae-gu, Busan, Korea","g":["ts","pt"]},{"id":"b4078114349","n":"메이크","d":"우리나라최북단 트랙","t":"c","r":"강원","a":"강원 강릉시 산양큰길24번길 1","lat":37.779425,"lng":128.916207,"m":"매주 일요일16시 대회 초당원예농협 및 근처주차","sid":"1897211069","u":"","c":1767518409000,"up":1772866215000,"nv":"AVAILABLE","src":["naver"],"ne":"Make","wk":[{"w":0,"tm":"16:00","ti":"일요 대회"}],"ae":"1 Sanyangkeun-gil 24beon-gil, Gangneung-si, Gangwon-do, Korea","g":["pk","wk"]},{"id":"b4079517259","n":"TPR연산경기장","d":"","t":"c","r":"부산","a":"부산광역시 동래구 온천천로285번길 19","lat":35.19615,"lng":129.085741,"m":"","sid":null,"u":"","c":1767554239000,"up":1772866211000,"nv":"AVAILABLE","src":["naver"],"ne":"TPR Yeonsan Circuit","ae":"19 Oncheoncheon-ro 285beon-gil, Dongnae-gu, Busan, Korea","g":[]},{"id":"b4078143430","n":"타미야 플라모델 팩토리 양재본점","d":"tk본부건물","t":"c","r":"서울","a":"서울 서초구 바우뫼로 215","lat":37.481078,"lng":127.041898,"m":"스테이션챌린지 m1,2,3 선착순 20명접수진행","sid":"1175275704","u":"https://tamiya.co.kr/bbs/board.php?bo_table=club_race","c":1767519063000,"up":1772866194000,"nv":"AVAILABLE","src":["naver","tamiya"],"ne":"Tamiya Plamodel Factory Yangjae","off":[{"k":"factory","n":"타미야 플라모델 팩토리 양재 본점","tel":"02-2135-3113","ht":"월-일 10:30 - 20:30"},{"k":"store","n":"타미야 플라모델 팩토리 양재 본점","tel":"02-2135-3113"}],"ae":"215 Baumoe-ro, Seocho-gu, Seoul, Korea","g":["off","ts","pt"]},{"id":"b4078110776","n":"삼성화재 모빌리티뮤지엄","d":"","t":"f","r":"경기","a":"경기 용인시 처인구 포곡읍 에버랜드로376번길 171","lat":37.300369,"lng":127.216954,"m":"","sid":"11620636","u":"","c":1767518328000,"up":1772866165000,"nv":"AVAILABLE","src":["naver"],"ne":"Samsung Fire Mobility Museum","ae":"171 Ebeoraendeu-ro 376beon-gil, Pogok-eup, Cheoin-gu, Yongin-si, Gyeonggi-do, Korea","g":["kd"]},{"id":"b4078147010","n":"타미야 서면삼정타워점","d":"","t":"s","r":"부산","a":"부산 부산진구 중앙대로 672","lat":35.152988,"lng":129.059639,"m":"","sid":"1575147824","u":"","c":1767519149000,"up":1772865935000,"nv":"AVAILABLE","src":["naver","tamiya"],"ne":"Tamiya Seomyeon Samjeong Tower Store","off":[{"k":"dealer","n":"부산 서면삼정타워점","tel":"070-7776-1172","ht":"월-목 / 일 11:00-22:00\n금-토 11:00-22:30"},{"k":"store","n":"부산 서면삼정타워점","tel":"070-7776-1172"}],"ae":"672 Jungang-daero, Busanjin-gu, Busan, Korea","g":["ts","pt"]},{"id":"b4078144480","n":"타미야 플라모델 팩토리 용산점","d":"미니카단거리트랙 당신은 10초의벽을 깰것인가","t":"c","r":"서울","a":"서울 용산구 한강대로23길 55","lat":37.52951,"lng":126.964068,"m":"서머컵 윈터컵 선착순 20명접수진행 6층매장 4층 롯데리아밖 트랙","sid":"1947206946","u":"https://tamiya.co.kr/bbs/board.php?bo_table=club_race","c":1767519089000,"up":1772865917000,"nv":"AVAILABLE","src":["naver","tamiya"],"ne":"Tamiya Plamodel Factory Yongsan","off":[{"k":"factory","n":"타미야 플라모델 팩토리 용산점","tel":"02-2012-2772","ht":"월-목 / 일 10:30 - 20:30\n금/토/공휴일 10:30 - 21:00"},{"k":"store","n":"타미야 플라모델 팩토리 용산점","tel":"02-2012-2772"}],"ae":"55 Hangang-daero 23-gil, Yongsan-gu, Seoul, Korea","g":["ts","pt"]},{"id":"b4078108275","n":"타미야플라모델팩토리 AK플라자수원점","d":"","t":"c","r":"경기","a":"경기 수원시 팔달구 덕영대로 924","lat":37.266501,"lng":127.000318,"m":"스테이션챌린지 m1,2,3,스피드진행 5층매장에서 트랙이용확인받고 7층 트랙사용가능","sid":"1331962079","u":"https://tamiya.co.kr/bbs/board.php?bo_table=club_race","c":1767518273000,"up":1772865883000,"nv":"AVAILABLE","src":["naver","tamiya"],"ne":"Tamiya Plamodel Factory AK Plaza Suwon","off":[{"k":"factory","n":"타미야 플라모델 팩토리 수원점","tel":"031-240-2277","ht":"월-일 10:30 - 22:00"},{"k":"store","n":"타미야 플라모델 팩토리 수원점","tel":"031-240-2277"}],"ae":"924 Deogyeong-daero, Paldal-gu, Suwon-si, Gyeonggi-do, Korea","g":["off","ts","pt"]},{"id":"b4078150276","n":"타미야 플라모델 팩토리 하남점","d":"하남스타필드","t":"c","r":"경기","a":"경기 하남시 미사대로 750","lat":37.544716,"lng":127.224138,"m":"스테이션챌린지 m1,2,3 선착순 20명접수진행 매장은 2층 트랙은 지하","sid":"1634438561","u":"https://tamiya.co.kr/bbs/board.php?bo_table=club_race","c":1767519224000,"up":1769257033000,"nv":"AVAILABLE","src":["naver","tamiya"],"ne":"Tamiya Plamodel Factory Hanam","off":[{"k":"factory","n":"타미야 플라모델 팩토리 하남점","tel":"031-8072-8886","ht":"월-일 10:00 - 22:00"},{"k":"store","n":"타미야 플라모델 팩토리 하남점","tel":"031-8072-8886"}],"ae":"750 Misa-daero, Hanam-si, Gyeonggi-do, Korea","g":["off","ts","pt"]},{"id":"b4082306190","n":"토이포커스","d":"","t":"s","r":"경기","a":"경기 고양시 일산동구 장항로 76-3","lat":37.632067,"lng":126.786583,"m":"미니카부품일부구매가능","sid":"13362529","u":"","c":1767637719000,"up":1767637719000,"nv":"AVAILABLE","src":["naver","tamiya"],"ne":"Toy Focus","off":[{"k":"store","n":"토이포커스","tel":"031-932-2887"}],"ae":"76-3 Janghang-ro, Ilsandong-gu, Goyang-si, Gyeonggi-do, Korea","g":["ts","pt"]},{"id":"b4082305271","n":"조이하비","d":"미니카부품구입가능","t":"s","r":"서울","a":"서울 구로구 새말로 97","lat":37.507014,"lng":126.890263,"m":"","sid":"10969865","u":"","c":1767637637000,"up":1767637637000,"nv":"AVAILABLE","src":["naver","tamiya"],"ne":"Joy Hobby","off":[{"k":"store","n":"조이하비","tel":"1800-5015"}],"ae":"97 Saemal-ro, Guro-gu, Seoul, Korea","g":["ts","pt"]},{"id":"b4078154051","n":"원주산노리캠핑장","d":"캠핑장트랙 숨은고수들이 있다는곳","t":"k","r":"강원","a":"강원 원주시 신림면 재사동길 50","lat":37.244535,"lng":128.165037,"m":"시즌별 미니카대회있음","sid":"253479482","u":"","c":1767519311000,"up":1767597815000,"nv":"AVAILABLE","src":["naver"],"ne":"Wonju Sannori Camping","ae":"50 Jaesadong-gil, Sillim-myeon, Wonju-si, Gangwon-do, Korea","g":[]},{"id":"b4079492123","n":"누리별캠핑장","d":"","t":"k","r":"경북","a":"경북 김천시 부항면 부항로 1087-12","lat":35.992089,"lng":127.933155,"m":"방갈로안 트랙 점프대보임","sid":"1883576596","u":"","c":1767551759000,"up":1767552568000,"nv":"AVAILABLE","src":["naver"],"ne":"Nuribyeol Camping","ae":"1087-12 Buhang-ro, Buhang-myeon, Gimcheon-si, Gyeongsangbuk-do, Korea","g":["in"]},{"id":"b4079498409","n":"505캠핑","d":"","t":"k","r":"충남","a":"충남 공주시 사곡면 호계황골길 43 505캠핑","lat":36.501151,"lng":127.020257,"m":"실내트랙점프대 안보임","sid":"35222100","u":"","c":1767552320000,"up":1767552458000,"nv":"AVAILABLE","src":["naver"],"ne":"505 Camping","ae":"43 Hogyehwanggol-gil, Sagok-myeon, Gongju-si, Chungcheongnam-do, Korea","g":["in"]},{"id":"b4079479046","n":"숩쏙캠핑장","d":"","t":"k","r":"충남","a":"충남 논산시 벌곡면 벌곡로330번길 29-44","lat":36.219881,"lng":127.298506,"m":"","sid":"1222596830","u":"","c":1767550684000,"up":1767550684000,"nv":"AVAILABLE","src":["naver"],"ne":"Supssok Camping","ae":"29-44 Beolgok-ro 330beon-gil, Beolgok-myeon, Nonsan-si, Chungcheongnam-do, Korea","g":[]},{"id":"b4078644955","n":"멀티버스플래닛 여수","d":"","t":"f","r":"전남","a":"전남 여수시 박람회길 1","lat":34.75053,"lng":127.748056,"m":"","sid":"1321561219","u":"","c":1767529964000,"up":1767529964000,"nv":"AVAILABLE","src":["naver"],"ne":"Multiverse Planet Yeosu","ae":"1 Bangnamhoe-gil, Yeosu-si, Jeollanam-do, Korea","g":["kd"]},{"id":"b4078615789","n":"라라트리 키즈카페","d":"","t":"f","r":"충남","a":"충남 아산시 둔포면 아산밸리중앙로 21","lat":36.923695,"lng":127.050571,"m":"트랙설치되어있고 미니카도 판매함","sid":"1833382932","u":"","c":1767529370000,"up":1767529428000,"nv":"AVAILABLE","src":["naver"],"ne":"Lalatree Kids Cafe","ae":"21 Asanbaellijungang-ro, Dunpo-myeon, Asan-si, Chungcheongnam-do, Korea","g":["pt","kd"]},{"id":"b4078154615","n":"더하루만캠핑장","d":"","t":"k","r":"충북","a":"충북 괴산군 청천면 괴산로상신5길 6-10","lat":36.634499,"lng":127.782382,"m":"","sid":"1127026277","u":"","c":1767519324000,"up":1767519325000,"nv":"AVAILABLE","src":["naver"],"ne":"The Haruman Camping","ae":"6-10 Goesallosangsin5-gil, Cheongcheon-myeon, Goesan-gun, Chungcheongbuk-do, Korea","g":[]},{"id":"b4078142001","n":"토이팩토리","d":"","t":"s","r":"대구","a":"대구 수성구 만촌로 6","lat":35.860238,"lng":128.645986,"m":"","sid":"1853446692","u":"","c":1767519030000,"up":1767519031000,"nv":"AVAILABLE","src":["naver","tamiya"],"ne":"Toy Factory","off":[{"k":"store","n":"토이팩토리","tel":"010-2242-0700"}],"ae":"6 Manchon-ro, Suseong-gu, Daegu, Korea","g":["ts","pt"]},{"id":"tec98aceba6bced94","n":"타미야 플라모델 팩토리 롯데월드몰점","d":"","t":"s","r":"서울","a":"서울특별시 송파구 올림픽로 300","lat":37.5126,"lng":127.1029,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"factory","n":"타미야 플라모델 팩토리 롯데월드몰점","tel":"02-3213-4743","ht":"월-일 10:30 - 22:00"}],"ne":"Tamiya Plamodel Factory Lotte World Mall","ae":"300 Ollimpik-ro, Songpa-gu, Seoul, Korea","g":["ts","pt"]},{"id":"tec9b94eb939cecbb","n":"맨케이브","d":"","t":"s","r":"광주","a":"광주 서구 월드컵4강로 92 (화정동)","lat":35.145032,"lng":126.873549,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"맨케이브","tel":"062-383-8204"}],"ae":"92 Woldeukeop4gang-ro, Seo-gu, Gwangju, Korea","ne":"Maenkeibeu","g":["ts","pt"]},{"id":"tec86a1eb8f84ebac","n":"빵꾸똥꾸문구야 인천첨단송명초점","d":"","t":"s","r":"인천","a":"인천광역시 연수구 송도문화로28번길 81 114동 103호","lat":37.373787,"lng":126.65404,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"빵꾸똥꾸문구야 인천첨단송명초점","tel":"010-9271-3454"}],"ae":"#103, 81 Songdomunhwa-ro 28beon-gil, Yeonsu-gu, Incheon, Korea","ne":"Ppangkkuttongkkumunguya Incheoncheomdansongmyeongchojeom","g":["ts","pt"]},{"id":"tecb6a9eca088eba1","n":"하비팩토리 천안점","d":"","t":"s","r":"충남","a":"충청남도 천안시 동남구 충절로 28, 3층(신부동, 제일빌딩)","lat":36.816538,"lng":127.157973,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"하비팩토리 천안점","tel":"070-7535-7894"}],"ae":"3F, 28 Chungjeol-ro, Dongnam-gu, Cheonan-si, Chungcheongnam-do, Korea","ne":"Habipaektori Cheonanjeom","g":["ts","pt"]},{"id":"tebb3b4ec8898eb8c","n":"부산 홍익화방","d":"","t":"s","r":"부산","a":"부산광역시 서구 보수대로 243","lat":35.11555,"lng":129.017292,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"부산 홍익화방","tel":"051-248-9582"}],"ae":"243 Bosu-daero, Seo-gu, Busan, Korea","ne":"Busan Hongikhwabang","g":["ts","pt"]},{"id":"teca28ceb8f99ec88","n":"해운대RC","d":"","t":"s","r":"부산","a":"부산광역시 해운대구 좌동순환로 473 로데오아울렛 204호","lat":35.163666,"lng":129.169417,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"해운대RC","tel":"051-747-7754"}],"ae":"#204, 473 Jwadongsunhwan-ro, Haeundae-gu, Busan, Korea","ne":"HaeundaeRC","g":["ts","pt"]},{"id":"teca491ec9599eb8c","n":"취미과학","d":"","t":"s","r":"부산","a":"부산광역시 부산진구 중앙대로 665","lat":35.152079,"lng":129.058857,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"취미과학","tel":"051-808-4411"}],"ae":"665 Jungang-daero, Busanjin-gu, Busan, Korea","ne":"Chwimigwahak","g":["ts","pt"]},{"id":"tec9584ec8b9cec95","n":"부산모형","d":"","t":"s","r":"부산","a":"부산광역시 연제구 아시아드대로 99 한림빌딩 3층","lat":35.193374,"lng":129.066353,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"부산모형","tel":"010-8242-0820"}],"ae":"3F, 99 Asiadeu-daero, Yeonje-gu, Busan, Korea","ne":"Busanmohyeong","g":["ts","pt"]},{"id":"teca095eab480eca4","n":"조이앤프렌즈","d":"","t":"s","r":"부산","a":"부산광역시 기장군 정관읍 정관중앙로 45 5층","lat":35.321191,"lng":129.178279,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"조이앤프렌즈","tel":"010-8242-0820"}],"ae":"5F, 45 Jeonggwanjungang-ro, Jeonggwan-eup, Gijang-gun, Busan, Korea","ne":"Joiaenpeurenjeu","g":["ts","pt"]},{"id":"tebaabbec9588eab8","n":"안챔하비(에이메인)","d":"","t":"s","r":"부산","a":"부산광역시 기장군 장안읍 못안길 32","lat":35.378051,"lng":129.260774,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"안챔하비(에이메인)","tel":"010-3129-0510"}],"ae":"32 Mosan-gil, Jangan-eup, Gijang-gun, Busan, Korea","ne":"Anchaemhabi(Eimein)","g":["ts","pt"]},{"id":"tec82acec8381eba1","n":"알씨에프","d":"","t":"s","r":"부산","a":"부산광역시 사상구 사상로 433번길 35","lat":35.18335,"lng":128.984338,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"알씨에프","tel":"051-526-2547"}],"ae":"35 433-beon-gil, Sasang-gu, Busan, Korea","ne":"Alssiepeu","g":["ts","pt"]},{"id":"teca491ec9599eb8c","n":"비스타인터내셔널(SMC MALL)","d":"","t":"s","r":"부산","a":"부산광역시 부산진구 중앙대로 666번길 50 더샵 센트럴스퀘어 B201호","lat":35.151843,"lng":129.060303,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"비스타인터내셔널(SMC MALL)","tel":"070-7872-1115"}],"ae":"50 666-beon-gil, Busanjin-gu, Busan, Korea","ne":"Biseutainteonaesyeoneol(SMC MALL)","g":["ts","pt"]},{"id":"tec9b94ed9884ec9c","n":"세종사이언스하비","d":"","t":"s","r":"세종","a":"세종특별자치시 장군면 월현윗길 32","lat":36.501536,"lng":127.223448,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"세종사이언스하비","tel":"010-5048-7290"}],"ae":"32 Wolhyeonwit-gil, Janggun-myeon, Sejong, Korea","ne":"Sejongsaieonseuhabi","g":["ts","pt"]},{"id":"tebaa85eb8d95eba1","n":"아카데미과학","d":"","t":"s","r":"대구","a":"대구광역시 중구 명덕로 309","lat":35.855379,"lng":128.604014,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"아카데미과학","tel":"053-744-9293"}],"ae":"309 Myeongdeok-ro, Jung-gu, Daegu, Korea","ne":"Akademigwahak","g":["ts","pt"]},{"id":"tebaa85eb8d95eba1","n":"하비힐","d":"","t":"s","r":"대구","a":"대구광역시 중구 명덕로 275 2층 하비힐","lat":35.855575,"lng":128.600113,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"하비힐","tel":"010-3516-9456"}],"ae":"2F, 275 Myeongdeok-ro, Jung-gu, Daegu, Korea","ne":"Habihil","g":["ts","pt"]},{"id":"teca491ec9599eb8c","n":"하비랜드","d":"","t":"s","r":"대구","a":"대구 중구 중앙대로 434 2층","lat":35.871788,"lng":128.594459,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"하비랜드","tel":"053-725-7866"}],"ae":"2F, 434 Jungang-daero, Jung-gu, Daegu, Korea","ne":"Habiraendeu","g":["ts","pt"]},{"id":"tec9691eca780eba1","n":"고플레이알씨(DG)","d":"","t":"s","r":"대구","a":"대구광역시 남구 양지로 16, 3층","lat":35.85082,"lng":128.57461,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"고플레이알씨(DG)","tel":"010-8852-6060"}],"ae":"3F, 16 Yangji-ro, Nam-gu, Daegu, Korea","ne":"Gopeulleialssi(DG)","g":["ts","pt"]},{"id":"t34eab8b83335","n":"슬라임타임","d":"","t":"s","r":"경북","a":"경북 경주시 용황구획 4길 35, 2층 201호","lat":35.88313,"lng":129.227171,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"슬라임타임","tel":"010-5304-0126"}],"ae":"2F #201, 35 4-gil, Gyeongju-si, Gyeongsangbuk-do, Korea","ne":"Seullaimtaim","g":["ts","pt"]},{"id":"tec9ab0ecb998eba1","n":"도기웍스","d":"","t":"s","r":"광주","a":"광주광역시 북구 우치로 112 롯데리아 6층","lat":35.177442,"lng":126.912461,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"도기웍스","tel":"062-251-5639"}],"ae":"6F, 112 Uchi-ro, Buk-gu, Gwangju, Korea","ne":"Dogiwokseu","g":["ts","pt"]},{"id":"tec86a1ed95b4eba1","n":"스카이과학","d":"","t":"s","r":"광주","a":"광주광역시 북구 송해로 20-2","lat":35.200279,"lng":126.901525,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"스카이과학","tel":"062-264-8400"}],"ae":"20-2 Songhae-ro, Buk-gu, Gwangju, Korea","ne":"Seukaigwahak","g":["ts","pt"]},{"id":"t36eab8b83133342d","n":"이로아","d":"","t":"s","r":"전북","a":"전라북도 군산시 구영 6길 134-3, 2층","lat":35.989441,"lng":126.712089,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"이로아","tel":"010-9045-0521"}],"ae":"2F, 134-3 6-gil, Gunsan-si, Jeonbuk, Korea","ne":"Iroa","g":["ts","pt"]},{"id":"teb8c80eb9194ec82","n":"토이고","d":"","t":"s","r":"대전","a":"대전 중구 대둔산로 275, 규현빌딩 4층","lat":36.294131,"lng":127.383414,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"토이고","tel":"1600-9379"}],"ae":"4F, 275 Daedunsan-ro, Jung-gu, Daejeon, Korea","ne":"Toigo","g":["ts","pt"]},{"id":"teab4b4eca095eb8f","n":"PSB-MALL","d":"","t":"s","r":"대전","a":"대전 서구 괴정동 423-3 오렌지타운 3층","lat":36.339918,"lng":127.390673,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"PSB-MALL","tel":"042-537-0083"}],"ae":"3F, 423-3, Goejeong-dong, Seo-gu, Daejeon, Korea","ne":"PSB-MALL","g":["ts","pt"]},{"id":"teab384eba3a1eba1","n":"제페토 미니하우스","d":"","t":"s","r":"대전","a":"대전 유성구 계룡로60번길 62","lat":36.352166,"lng":127.336434,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"제페토 미니하우스","tel":"010-9485-2550"}],"ae":"62 Gyeryong-ro 60beon-gil, Yuseong-gu, Daejeon, Korea","ne":"Jepeto Minihauseu","g":["ts","pt"]},{"id":"tebb3b4ebacb8eba1","n":"언플러그몰","d":"","t":"s","r":"대전","a":"대전 중구 보문로 291번길 12 (선화동) 1층","lat":36.328273,"lng":127.420016,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"언플러그몰","tel":"042-254-0400"}],"ae":"1F, 12 291-beon-gil, Jung-gu, Daejeon, Korea","ne":"Eonpeulleogeumol","g":["ts","pt"]},{"id":"tebb489ec82b0eba1","n":"아카데미 R/C마트","d":"","t":"s","r":"대전","a":"대전광역시 유성구 봉산로8번길 21","lat":36.435497,"lng":127.389284,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"아카데미 R/C마트","tel":"042-934-7242"}],"ae":"21 Bongsan-ro 8beon-gil, Yuseong-gu, Daejeon, Korea","ne":"Akademi R/CMateu","g":["ts","pt"]},{"id":"teb82a8ec82aceba1","n":"BE GUNPLA","d":"","t":"s","r":"충북","a":"충청북도 청주시 상당구 남사로 120","lat":36.631905,"lng":127.488268,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"BE GUNPLA","tel":"043-221-9815"}],"ae":"120 Namsa-ro, Sangdang-gu, Cheongju-si, Chungcheongbuk-do, Korea","ne":"BE GUNPLA","g":["ts","pt"]},{"id":"tec849cebb680eb8c","n":"하비몬","d":"","t":"s","r":"충남","a":"충청남도 천안시 동남구 서부대로 526, 봉서빌딩 3층 302호","lat":36.814018,"lng":127.130329,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"하비몬","tel":"041-576-1987"}],"ae":"3F #302, 526 Seobu-daero, Dongnam-gu, Cheonan-si, Chungcheongnam-do, Korea","ne":"Habimon","g":["ts","pt"]},{"id":"tecb998ec9585eba1","n":"조은터장난감","d":"","t":"s","r":"강원","a":"강원 원주시 치악로 1866-8","lat":37.347225,"lng":127.956498,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"조은터장난감","tel":"033-733-1949"}],"ae":"1866-8 Chiak-ro, Wonju-si, Gangwon-do, Korea","ne":"Joeunteojangnangam","g":["ts","pt"]},{"id":"tec8694ecb998eba1","n":"원주참숯가마캠핑장","d":"","t":"s","r":"강원","a":"강원도 원주시 신림면 솔치로 88","lat":37.264057,"lng":128.202794,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"원주참숯가마캠핑장","tel":"033-252-2136"}],"ae":"88 Solchi-ro, Sillim-myeon, Wonju-si, Gangwon-do, Korea","ne":"Wonjuchamsutgamakaempingjang","g":["ts","pt"]},{"id":"tec9ab0ed9884eba1","n":"모델러","d":"","t":"s","r":"인천","a":"인천광역시 중구 우현로 70 1층","lat":37.473249,"lng":126.629846,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"모델러","tel":"032-762-3611"}],"ae":"1F, 70 Uhyeon-ro, Jung-gu, Incheon, Korea","ne":"Modelleo","g":["ts","pt"]},{"id":"tec8ab9ed9599eba1","n":"MJ HOBBY","d":"","t":"s","r":"인천","a":"인천광역시 서구 승학로 587 (검암동, 로얄프라자) 3층","lat":37.568152,"lng":126.683333,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"MJ HOBBY","tel":"032-564-9056"}],"ae":"3F, 587 Seunghak-ro, Seo-gu, Incheon, Korea","ne":"MJ HOBBY","g":["ts","pt"]},{"id":"tec8ba0ec9ea5eba1","n":"BROTHER WORKS","d":"","t":"s","r":"경기","a":"경기도 평택시 신장로 23","lat":37.079029,"lng":127.052108,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"BROTHER WORKS","tel":"031-665-7263"}],"ae":"23 Sinjang-ro, Pyeongtaek-si, Gyeonggi-do, Korea","ne":"BROTHER WORKS","g":["ts","pt"]},{"id":"teab2bdeab8b0eb8f","n":"㈜알씨마을","d":"","t":"s","r":"경기","a":"경기도 포천시 소홀읍 고모리 629-2","lat":37.800986,"lng":127.163565,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"㈜알씨마을","tel":"070-7094-0007"}],"ae":"629-2, Sohol-eup, Pocheon-si, Gyeonggi-do, Korea","ne":"㈜Alssimaeul","g":["ts","pt"]},{"id":"tec9dbced8ca8eb8f","n":"(주)이디","d":"","t":"s","r":"경기","a":"경기도 남양주시 일패동 767-11","lat":37.615777,"lng":127.177804,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"(주)이디","tel":"031-591-0253"}],"ae":"767-11, Ilpae-dong, Namyangju-si, Gyeonggi-do, Korea","ne":"(Ju)Idi","g":["ts","pt"]},{"id":"teab980ed8faced95","n":"J-FACTORY","d":"","t":"s","r":"경기","a":"경기 김포시 양촌읍 김포한강4로 315-4 (석모리) 2층 제이팩토리RC","lat":37.650935,"lng":126.648375,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"J-FACTORY","tel":"010-8882-4070"}],"ae":"2F, 315-4 Gimpohangang4-ro, Yangchon-eup, Gimpo-si, Gyeonggi-do, Korea","ne":"J-FACTORY","g":["ts","pt"]},{"id":"teba7a4ed8384eb8f","n":"골드핑거","d":"","t":"s","r":"경기","a":"경기도 수원시 영통구 매탄동 1174-6","lat":37.25468,"lng":127.039067,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"골드핑거","tel":"031-257-8347"}],"ae":"1174-6, Maetan-dong, Yeongtong-gu, Suwon-si, Gyeonggi-do, Korea","ne":"Goldeupinggeo","g":["ts","pt"]},{"id":"tec95bced8391eba1","n":"브라이트키즈","d":"","t":"s","r":"경기","a":"경기도 성남시 분당구 야탑로 28, 5층 511호","lat":37.408676,"lng":127.122113,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"브라이트키즈","tel":"031-708-3339"}],"ae":"5F #511, 28 Yatap-ro, Bundang-gu, Seongnam-si, Gyeonggi-do, Korea","ne":"Beuraiteukijeu","g":["ts","pt","kd"]},{"id":"tec84b1eb82a8eb8c","n":"에이로드코리아","d":"","t":"s","r":"경기","a":"경기 성남시 분당구 성남대로 165 천사의도시 1차 오피스텔 지하1층","lat":37.350762,"lng":127.108309,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"에이로드코리아","tel":"070-7720-5949"}],"ae":"165 Seongnam-daero, Bundang-gu, Seongnam-si, Gyeonggi-do, Korea","ne":"Eirodeukoria","g":["ts","pt"]},{"id":"teb8c80ed9994eb8f","n":"알씨비스타","d":"","t":"s","r":"경기","a":"경기도 고양시 일산 서구 대화동 2173-10 1층","lat":37.675002,"lng":126.753908,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"알씨비스타","tel":"031-925-7994"}],"ae":"1F, 2173-10, Daehwa-dong, Seo-gu, Goyang-si, Gyeonggi-do, Korea","ne":"Alssibiseuta","g":["ts","pt"]},{"id":"tebb0b1ec849deba1","n":"일산알씨","d":"","t":"s","r":"경기","a":"경기도 고양시 일산동구 백석로86번길 60-4","lat":37.645913,"lng":126.789551,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"일산알씨","tel":"010-4751-6538"}],"ae":"60-4 Baekseok-ro 86beon-gil, Ilsandong-gu, Goyang-si, Gyeonggi-do, Korea","ne":"Ilsanalssi","g":["ts","pt"]},{"id":"ted9689ec8ba0eb8f","n":"놀이감","d":"","t":"s","r":"경기","a":"경기도 고양시 덕양구 행신동 752-4번지 지하1층","lat":37.616492,"lng":126.834611,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"놀이감","tel":"031-816-8169"}],"ae":", Haengsin-dong, Deogyang-gu, Goyang-si, Gyeonggi-do, Korea","ne":"Norigam","g":["ts","pt"]},{"id":"tec97b0ed9daceba1","n":"네이버하비","d":"","t":"s","r":"서울","a":"서울시 마포구 연희로 11 한국특허정보원빌딩","lat":37.559907,"lng":126.92633,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"네이버하비","tel":"02-3141-9845"}],"ae":"11 Yeonhui-ro, Mapo-gu, Seoul-si, Korea","ne":"Neibeohabi","g":["ts","pt"]},{"id":"tec9691ec9eaceb8f","n":"올포알씨","d":"","t":"s","r":"서울","a":"서울시 서초구 양재동 287-1 신라빌딩 1층","lat":37.474298,"lng":127.04729,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"올포알씨","tel":"02-3463-2258"},{"k":"store","n":"시민수하비","tel":"02-576-4559"}],"ae":"1F, 287-1, Yangjae-dong, Seocho-gu, Seoul-si, Korea","ne":"Olpoalssi","g":["ts","pt"]},{"id":"tecb0bdec8ba0eb8f","n":"파인하비","d":"","t":"s","r":"서울","a":"서울시 종로구 창신동 391-1 도시빌딩 606호","lat":37.571136,"lng":127.015028,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"파인하비","tel":"010-9911-9112"}],"ae":"#606, 391-1, Changsin-dong, Jongno-gu, Seoul-si, Korea","ne":"Painhabi","g":["ts","pt"]},{"id":"tec9691ec9eaceb8f","n":"브이티엑스코리아","d":"","t":"s","r":"서울","a":"서울시 서초구 양재동 80-6 정인빌딩 지층","lat":37.477006,"lng":127.039168,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"브이티엑스코리아","tel":"02-571-8941"}],"ae":"80-6, Yangjae-dong, Seocho-gu, Seoul-si, Korea","ne":"Beuitiekseukoria","g":["ts","pt"]},{"id":"tec9691ec9eaceb8f","n":"하비라인","d":"","t":"s","r":"서울","a":"서울시 서초구 양재동 302-8","lat":37.474225,"lng":127.045155,"m":"","sid":null,"u":"","c":0,"up":0,"nv":"","src":["tamiya"],"off":[{"k":"store","n":"하비라인","tel":"02-572-2341"}],"ae":"302-8, Yangjae-dong, Seocho-gu, Seoul-si, Korea","ne":"Habirain","g":["ts","pt"]}]},P=DATA.places;
+const SRC={name:DATA.folder.name,by:DATA.folder.by,chk:DATA.checked};
+const WEEKLY0=P.flatMap(p=>(p.wk||[]).map(r=>[p.id,r.w,r.tm,r.ti]));
+const NN=P.filter(p=>p.src.includes('naver')).length,NT=P.filter(p=>p.src.includes('tamiya')).length;
+const BASES=[['서울','Seoul',37.566,126.978],['인천','Incheon',37.456,126.705],['수원','Suwon',37.263,127.028],['고양','Goyang',37.658,126.832],['성남','Seongnam',37.42,127.127],['춘천','Chuncheon',37.881,127.73],['강릉','Gangneung',37.752,128.876],['대전','Daejeon',36.351,127.385],['청주','Cheongju',36.642,127.489],['전주','Jeonju',35.824,127.148],['광주','Gwangju',35.16,126.851],['대구','Daegu',35.871,128.601],['창원','Changwon',35.228,128.681],['부산','Busan',35.18,129.075],['제주','Jeju',33.499,126.531]];
+
+const T={ko:{
+sub:'전국 미니카 트랙과 대회, 여기서 한 번에',why:'경기장 위치는 지도에, 대회 소식은 카페에, 트랙 후기는 블로그에 흩어져 있어 찾기 어려웠죠. 그래서 한곳에 모았습니다. 처음 시작하는 분도, 한국을 찾은 외국인 레이서도 가까운 트랙과 이번 주 대회를 바로 찾을 수 있게요.',
+demo:()=>`장소 ${P.length}곳: 네이버 지도 "${SRC.name}"(${SRC.by} 님) ${NN}곳과 한국타미야 공식 사이트 ${NT}곳을 합쳤습니다 (${SRC.chk} 기준). 시제품이라 인증·승인·수정·사진·후기는 이 기기에만 저장됩니다.`,
+c:'경기장',s:'매장',k:'캠핑장 트랙',f:'키즈카페 · 체험',all:'전체',today:'오늘 경기',fav:'즐겨찾기',
+near:'가까운 곳',useLoc:'내 주변 경기장 찾기',myLoc:'내 위치',from:'기준',gpsNo:'이 화면에서는 핸드폰 위치를 쓸 수 없어요. 도시를 골라 주세요.',gpsOk:'내 위치를 찾았어요.',
+open:'영업 중',closed:'영업 종료',todayH:'오늘',newT:'NEW',ver:'운영자 인증',route:'Google Maps',
+dir:'가는 길',gmap:'Google Maps',nmap:'네이버 지도',kmap:'카카오맵',addrEn:'영문 주소',hours:'영업시간',noHours:'아직 등록된 영업시간이 없어요. 지도 앱에서 확인하거나, 운영자가 인증 뒤 직접 넣을 수 있어요.',
+info:'정보',fee:'이용료',links:'관련 링크',feats:'시설',up:'다가오는 경기',noEv:'등록된 경기 일정이 없어요.',noPh:'사진은 운영자가 인증 뒤 올릴 수 있어요.',
+srcN:()=>`네이버 지도 "${SRC.name}" (${SRC.by} 님)`,srcT:'한국타미야 공식 사이트',srcL:'출처',offT:'타미야 공식 정보',ok:{factory:'타미야 플라모델 팩토리',dealer:'타미야 대리점',store:'타미야 공식 취급점',circuit:'타미야 공인 경기장'},storeNote:'취급점은 RC·플라모델 매장도 있어요. 미니카 취급은 매장에 확인하세요.',tel:'전화',offH:'공식 영업시간',revT:'후기',revNone:'아직 후기가 없어요. 첫 후기를 남겨 주세요.',revNick:'닉네임',revStars:'별점',revTxt:'후기 내용',revSend:'후기 남기기',revOk:'후기를 남겼어요.',revCnt:n=>`후기 ${n}개`,chk:'마지막 확인',ownEd:'운영자 수정',
+ownT:'이곳 사장님이세요?',ownP:'인증을 요청하면 관리자가 확인 뒤 승인해요.',ownB:'운영자 인증 요청',edT:'운영자 메뉴',edP:'승인된 운영자는 사진과 정보를 직접 고칠 수 있어요.',edB:'정보 · 사진 수정하기',share:'링크 복사',copied:'링크를 복사했어요.',repB:'폐업했거나 정보가 틀렸나요?',repT:'관리자에게 알리기',repWhy:'무슨 문제인가요?',repMemo:'자세한 내용 (선택)',repSend:'알리기',repOk:'알려 주셔서 고마워요. 관리자가 확인할게요.',rs:{closed:'문을 닫았어요',moved:'다른 곳으로 이사했어요',wrong:'정보가 틀려요'},
+calT:'전국 경기 달력',calWarn:'경기 일정은 참고용입니다. 변동이 있을 수 있으니 참가 전에 해당 경기장에 꼭 문의하시기 바랍니다.',calOwnT:'사장님, 대회를 이 달력에 올리는 방법',calOwn1:'네이버 대표 미니카 카페 "미니카붐"에 게시글을 올리실 때 "전체 공개"로 올리시면 이 달력에 자동으로 반영됩니다. ("멤버 공개" 글은 반영되지 않아요.)',calOwn2:'글에 날짜, 시간, 경기장 이름, 클래스를 적어 주시면 정확하게 올라가요. 예) 1월 18일(일) 16시 · 인천SN미니카경기장 · 오픈 클래스',calOwn3:'매주 같은 정기 경기는 "사장님" 메뉴에서 한 번만 등록하면 매주 자동으로 올라가요.',calOwnNote:'',calSub:'네이버 지도 메모에 적힌 정기 경기와, 인증된 운영자가 올린 정기 경기·대회를 모았어요.',monN:(y,m)=>`${y}년 ${m}월`,dayN:(m,d)=>`${m}월 ${d}일 경기`,monCnt:(m,n)=>`${m}월 전국 경기 ${n}개`,noDay:'이날은 경기가 없어요.',weekly:w=>`매주 ${w}요일`,ownEv:'운영자 등록',
+newsT:'새 소식',newsSub:'네이버 지도 "타미야 미동여지도"에 새로 추가되거나 고쳐진 장소입니다. 미니카붐 카페와 블로그 소식은 네이버 검색 키를 연결한 뒤에 들어옵니다.',nOpen:'새로 추가',nUpd:'정보 수정',
+tipT:'새 경기장 · 트랙 제보',tipSub:'지도에 없는 곳을 알려 주세요. 관리자가 확인하고 넣습니다.',tipName:'장소 이름',tipAddr:'주소 또는 위치',tipMemo:'알려 줄 내용 (영업시간, 트랙 종류, 대회 등)',tipSend:'제보 보내기',tipOk:'제보를 보냈어요. 고마워요!',
+tTeam:'팀 게시판',teamT:'코리아 팀 게시판',teamSub:'전국 미니카 팀들이 팀 소식, 팀 대회, 여행·모임, 팀원 모집을 올리는 곳이에요.',pWrite:'글쓰기',pNick:'닉네임',rkT:'등급',rkNames:['루키','브론즈','실버','골드','플래티넘','다이아몬드'],pTeam:'팀 이름',pCat:'분류',pTitle:'제목',pBody:'내용',pPh:'사진 (선택)',pSend:'올리기',pOk:'글을 올렸어요.',pNone:'아직 글이 없어요. 첫 소식을 올려 보세요.',allTeams:'모든 팀',pc:{news:'팀 소식',race:'팀 대회',trip:'여행 · 모임',join:'팀원 모집'},
+tMap:'지도',tCal:'경기 달력',tNews:'새 소식',tOwner:'사장님',tAdmin:'관리자',
+g:{off:'타미야 공인',l5:'5레인',in:'실내 트랙',pk:'주차 안내',pt:'부품 구매',kd:'아이와 함께',wk:'정기 경기',ts:'타미야 공식 판매점'},
+days:['일','월','화','수','목','금','토']},
+en:{
+sub:'Every Mini 4WD track and race in Korea, in one place',why:'Track locations live on maps, race news in online cafes and reviews in blogs, so they were hard to find. We put them in one place, so beginners and racers visiting Korea can find a nearby track and this week’s races right away.',
+demo:()=>`${P.length} places from the Naver Map list "Tamiya Midong Yeojido" by ${SRC.by} (${NN}) and the official Tamiya Korea website (${NT}), as of ${SRC.chk}. Prototype: approvals, edits, photos and reviews are saved on this device only.`,
+c:'Circuit',s:'Shop',k:'Campsite track',f:'Kids cafe · experience',all:'All',today:'Racing today',fav:'Saved',
+near:'Nearby',useLoc:'Find nearby',myLoc:'My location',from:'From',gpsNo:'Location is not available in this view. Please pick a city.',gpsOk:'Found your location.',
+open:'Open now',closed:'Closed now',todayH:'Today',newT:'NEW',ver:'Verified owner',route:'Google Maps',
+dir:'Getting there',gmap:'Google Maps',nmap:'Naver Map',kmap:'KakaoMap',addrEn:'Address',hours:'Opening hours',noHours:'No opening hours yet. Check a map app, or the verified owner can add them.',
+info:'Notes (Korean)',fee:'Fee',links:'Links',feats:'Features',up:'Upcoming races',noEv:'No races listed yet.',noPh:'Photos can be added by the verified owner.',
+srcN:()=>`Naver Map list "Tamiya Midong Yeojido" (${SRC.by})`,srcT:'Tamiya Korea official website',srcL:'Source',offT:'Official Tamiya info',ok:{factory:'Tamiya Plamodel Factory',dealer:'Tamiya dealer',store:'Official Tamiya retailer',circuit:'Official Tamiya circuit'},storeNote:'Some retailers are RC or model shops. Ask the shop about Mini 4WD stock.',tel:'Phone',offH:'Official opening hours',revT:'Reviews',revNone:'No reviews yet. Be the first to write one.',revNick:'Nickname',revStars:'Rating',revTxt:'Your review',revSend:'Post review',revOk:'Review posted.',revCnt:n=>`${n} reviews`,chk:'Last checked',ownEd:'edited by owner',
+ownT:'Do you run this place?',ownP:'Ask to be verified and the admin will review it.',ownB:'Request owner verification',edT:'Owner menu',edP:'Verified owners can edit photos and details.',edB:'Edit details · photos',share:'Copy link',copied:'Link copied.',repB:'Closed or wrong info?',repT:'Tell the admin',repWhy:'What is wrong?',repMemo:'Details (optional)',repSend:'Send',repOk:'Thanks! The admin will check it.',rs:{closed:'It has closed',moved:'It has moved',wrong:'Some info is wrong'},
+calT:'Race calendar for all of Korea',calWarn:'Race times are for reference only and may change. Please check with the venue before you go.',calOwnT:'For owners: how to get your race on this calendar',calOwn1:'When you post on "Mini4WD Boom", the main Naver cafe for Mini 4WD, choose public (전체 공개) and your race will appear on this calendar automatically. Members-only posts are not included.',calOwn2:'Write the date, time, venue and class in the post, for example: Jan 18 (Sun) 16:00 · Incheon SN Circuit · Open class.',calOwn3:'Weekly races can be added once in the Owners menu and repeat every week.',calOwnNote:'',calSub:'Weekly races from the Naver Map notes, plus races added by verified owners.',monN:(y,m)=>new Date(y,m-1,1).toLocaleDateString('en',{year:'numeric',month:'long'}),dayN:(m,d)=>`Races on ${new Date(2000,m-1,d).toLocaleDateString('en',{month:'short',day:'numeric'})}`,monCnt:(m,n)=>`${n} races in ${new Date(2000,m-1,1).toLocaleDateString('en',{month:'long'})}`,noDay:'No races on this day.',weekly:w=>`Every ${w}`,ownEv:'added by owner',
+newsT:'What’s new',newsSub:'Places recently added or changed in the Naver Map list. Club and blog news come once the Naver search key is connected.',nOpen:'Added',nUpd:'Updated',
+tipT:'Tell us about a track',tipSub:'Know a place that is not on the map? The admin will check it and add it.',tipName:'Place name',tipAddr:'Address or location',tipMemo:'Details (hours, track type, races)',tipSend:'Send',tipOk:'Thanks! Your tip was sent.',
+tTeam:'Teams',teamT:'Korea team board',teamSub:'Mini 4WD teams across Korea share news, team races, trips and meetups, and look for new members.',pWrite:'New post',pNick:'Nickname',rkT:'Rank',rkNames:['Rookie','Bronze','Silver','Gold','Platinum','Diamond'],pTeam:'Team name',pCat:'Category',pTitle:'Title',pBody:'Post',pPh:'Photo (optional)',pSend:'Post',pOk:'Posted.',pNone:'No posts yet. Share the first one.',allTeams:'All teams',pc:{news:'Team news',race:'Team race',trip:'Trip · meetup',join:'Recruiting'},
+tMap:'Map',tCal:'Races',tNews:'New',tOwner:'Owners',tAdmin:'Admin',
+g:{off:'Official Tamiya',l5:'5-lane track',in:'Indoor track',pk:'Parking info',pt:'Parts for sale',kd:'Kid-friendly',wk:'Weekly races',ts:'Official Tamiya dealer'},
+days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']}};
+const COL={c:'#e8112d',s:'#0d2fa8',k:'#1f8a4c',f:'#d97a00'};
+const DAYS=T.ko.days;
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)};
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+
+let edits=load('mc-edits2',{});
+let claims=load('mc-claims2',[]);
+let tips=load('mc-tips',[]);
+let favs=load('mc-favs',[]);
+let reports=load('mc-reports',[]);
+let reviews=load('mc-reviews',[]);
+let posts=load('mc-posts',[]);
+let acct=load('mc-acct',null);
+let added=load('mc-added',[]);added.forEach(p=>{if(!P.some(x=>x.id===p.id))P.push(p)});
+let pickLL=null;
+let postPh='';
+let hidden=load('mc-hidden',[]);
+const RS={closed:'문을 닫았어요',moved:'다른 곳으로 이사했어요',wrong:'정보가 틀려요'};
+const st={pf:'all',team:'',f:'all',v:'map',ym:null,day:null,nf:'all',lang:load('mc-lang',(navigator.language||'ko').startsWith('ko')?'ko':'en'),base:load('mc-base2',{i:0})};
+const L=()=>T[st.lang];
+const t=k=>L()[k];
+
+const place=id=>{const p=P.find(x=>x.id===id);return {...p,...(edits[id]||{})}};
+const nm=p=>st.lang==='en'?p.ne:p.n;
+const verified=id=>claims.some(c=>c.pid===id&&c.st==='ok');
+const isNew=p=>p.c>0&&Date.now()-p.c<45*864e5;
+const revOf=id=>reviews.filter(r=>r.pid===id);
+const avg=id=>{const r=revOf(id);return r.length?(r.reduce((a,x)=>a+x.s,0)/r.length).toFixed(1):null};
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const weekly=()=>{const w=WEEKLY0.filter(r=>!(edits[r[0]]&&edits[r[0]].wk));for(const id in edits)(edits[id].wk||[]).forEach(r=>w.push([id,r.w,r.tm,r.ti,1]));return w};
+const events=()=>{const out=[],n=new Date(),W=weekly();for(let i=-45;i<150;i++){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i),k=ymd(d);W.forEach(([p,w,tm,ti,own])=>{if(d.getDay()===w)out.push({p,d:k,tm,ti,wk:w,own})})}
+for(const id in edits)(edits[id].ev||[]).forEach(e=>out.push({...e,p:id,own:1}));return out.filter(e=>!hidden.includes(e.p)).sort((a,b)=>a.d.localeCompare(b.d)||(a.tm||'').localeCompare(b.tm||''))};
+const racingToday=()=>{const k=ymd(new Date());return new Set(events().filter(e=>e.d===k).map(e=>e.p))};
+const feats=p=>{const g=(p.g||[]).map(x=>x==='5l'?'l5':x);if(weekly().some(r=>r[0]===p.id)&&!g.includes('wk'))g.push('wk');return g};
+
+function hrs(h){if(!h||h==='x')return st.lang==='en'?'Closed':'휴무';const [a,b]=h.split('-');return `${a}:00 – ${b}:00`}
+function openNow(p){if(!p.h)return null;const n=new Date(),h=p.h[n.getDay()];if(!h||h==='x')return false;const [a,b]=h.split('-').map(Number),x=n.getHours()+n.getMinutes()/60;return x>=a&&x<b}
+function dist(a,b,c,d){const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))}
+const baseLL=()=>st.base.gps?[st.base.lat,st.base.lng]:[BASES[st.base.i||0][2],BASES[st.base.i||0][3]];
+const gDir=p=>`https://www.google.com/maps/dir/?api=1&destination=${p.approx?encodeURIComponent(p.a):p.lat+','+p.lng}`;
+
+function art(p,k=0,w=320,h=200){
+const c=COL[p.t],bg=['#0b1a52','#13235f','#1d1d1d'][k%3];
+const lanes=[0,1,2,3].map(i=>`<rect x="${40+i*9}" y="${40+i*9}" width="${w-80-i*18}" height="${h-80-i*18}" rx="${50-i*9}" fill="none" stroke="${i%2?'#fff':c}" stroke-width="7" opacity=".9"/>`).join('');
+const car=`<g transform="translate(${90+k*50},${h-52})"><rect width="44" height="18" rx="5" fill="${c}"/><rect x="10" y="-8" width="20" height="10" rx="3" fill="#fff"/><circle cx="9" cy="19" r="6" fill="#111"/><circle cx="35" cy="19" r="6" fill="#111"/></g>`;
+return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label=""><rect width="${w}" height="${h}" fill="${bg}"/>${lanes}${car}</svg>`}
+const thumb=p=>(p.ph&&p.ph[0])?`<img src="${esc(p.ph[0])}" alt="" style="width:72px;height:56px;object-fit:cover;border-radius:10px;display:block">`:art(p,0,144,112);
+
+/* filters + map + list */
+function visible(){const rt=racingToday();return P.filter(p=>!hidden.includes(p.id)).map(p=>place(p.id)).filter(p=>st.f==='all'||(st.f==='today'?rt.has(p.id):st.f==='fav'?favs.includes(p.id):p.t===st.f))}
+function drawFilters(){
+const o=[['all',t('all')],['c',t('c'),COL.c],['s',t('s'),COL.s],['k',t('k'),COL.k],['f',t('f'),COL.f],['today',t('today'),'#ffd200'],['fav','★ '+t('fav')]];
+$('filters').innerHTML=o.map(([k,l,c])=>`<button class="chip" data-f="${k}" aria-pressed="${st.f===k}">${c?`<span class="dot" style="background:${c}"></span>`:''}${esc(l)}</button>`).join('');
+}
+const X=g=>(g-125.6)*95,Y=l=>(38.75-l)*118;
+const KR=[[126.1,37.73],[126.7,37.95],[127.2,38.3],[128.35,38.62],[128.62,38.15],[129.05,37.68],[129.38,37.0],[129.45,36.05],[129.58,35.75],[129.35,35.4],[129.08,35.07],[128.6,34.85],[127.85,34.72],[127.45,34.55],[126.75,34.3],[126.3,34.5],[126.38,35.05],[126.5,35.6],[126.62,36.0],[126.15,36.62],[126.5,37.02],[126.75,37.3],[126.4,37.5]];
+function drawMap(){
+const ps=visible(),[bl,bg]=baseLL();
+$('map').setAttribute('aria-label',st.lang==='en'?'Map of Mini 4WD places in Korea':'전국 미니카 장소 지도');
+$('map').innerHTML=`<rect width="400" height="720" fill="var(--sea)" rx="12"/>
+<path d="M${KR.map(([g,l])=>X(g).toFixed(1)+' '+Y(l).toFixed(1)).join('L')}Z" fill="var(--land)" stroke="var(--line)" stroke-width="2"/>
+<ellipse cx="${X(126.55)}" cy="${Y(33.38)}" rx="34" ry="16" fill="var(--land)" stroke="var(--line)" stroke-width="2"/>
+<circle cx="${X(bg)}" cy="${Y(bl)}" r="8" fill="var(--yel)" stroke="#000" stroke-width="2"/>
+${ps.map(p=>{const x=X(p.lng),y=Y(p.lat);return `<g class="pin" tabindex="0" role="button" data-p="${p.id}" aria-label="${esc(nm(p))}"><path d="M${x} ${y}l-9 -14a11 11 0 1 1 18 0z" fill="${COL[p.t]}" stroke="#fff" stroke-width="2"/><circle cx="${x}" cy="${y-20}" r="4" fill="#fff"/></g>`}).join('')}`;
+}
+function drawList(){
+const [bl,bg]=baseLL(),rt=racingToday();
+const ps=visible().map(p=>({...p,km:dist(bl,bg,p.lat,p.lng)})).sort((a,c)=>a.km-c.km);
+$('baseNote').textContent=`${t('from')}: ${st.base.gps?t('myLoc'):BASES[st.base.i||0][st.lang==='en'?1:0]} · ${ps.length}`;
+$('list').innerHTML=ps.length?ps.map(p=>{const o=openNow(p),fv=favs.includes(p.id);return `<div class="item"><button class="main" data-p="${p.id}">${thumb(p)}<div><h3>${esc(nm(p))}</h3><span class="tag t-${p.t}">${t(p.t)}</span>${rt.has(p.id)?`<span class="tag" style="background:#ffd200;color:#1a1400">${t('today')}</span>`:''}${isNew(p)?`<span class="tag k-open">${t('newT')}</span>`:''}${verified(p.id)?`<span class="tag ok">${t('ver')}</span>`:''}${avg(p.id)?`<small style="color:#f5a000;font-weight:700">★ ${avg(p.id)} · ${t('revCnt')(revOf(p.id).length)}</small>`:''}${o===null?'':`<small><span class="${o?'open':'closed'}">${o?t('open'):t('closed')}</span> · ${t('todayH')} ${hrs(p.h[new Date().getDay()])}</small>`}${st.lang==='ko'&&p.d?`<small>${esc(p.d)}</small>`:''}<small>${esc(st.lang==='en'?p.ae:p.a)}</small></div></button>
+<div class="side"><button class="star" data-fav="${p.id}" aria-pressed="${fv}" aria-label="${t('fav')}">${fv?'★':'☆'}</button><a class="km" href="${gDir(p)}" target="_blank" rel="noopener">${p.km<10?p.km.toFixed(1):Math.round(p.km)}km<small>${t('route')}</small></a></div></div>`}).join(''):`<p class="empty">—</p>`;
+}
+
+/* detail */
+function openPlace(id){
+const p=place(id),d=new Date().getDay(),ev=events().filter(e=>e.p===id&&e.d>=ymd(new Date())),v=verified(id),o=openNow(p),fv=favs.includes(id),D=t('days'),f=feats(p);
+$('sTitle').textContent=nm(p);
+$('sBody').innerHTML=`
+<div class="gal" tabindex="0">${(p.ph||[]).length?p.ph.map(src=>`<div class="ph"><img src="${esc(src)}" alt=""></div>`).join(''):`<div class="ph">${art(p,0)}</div>`}</div>
+${(p.ph||[]).length?'':`<p class="src" style="margin:-8px 0 0">${t('noPh')}</p>`}
+<div class="row sp"><div class="row"><span class="tag t-${p.t}">${t(p.t)}</span>${v?`<span class="tag ok">${t('ver')}</span>`:''}${o===null?'':`<span class="${o?'open':'closed'}">${o?t('open'):t('closed')}</span>`}</div>
+<div class="row"><button class="star" data-fav="${id}" aria-pressed="${fv}" aria-label="${t('fav')}">${fv?'★':'☆'}</button><button class="btn ghost" data-share="${id}">${t('share')}</button></div></div>
+${st.lang==='en'?`<p style="margin:0;color:var(--mut)">${esc(p.n)}</p>`:''}
+${st.lang==='ko'&&p.d?`<p style="margin:0;font-weight:700">${esc(p.d)}</p>`:''}
+${f.length?`<div><h3>${t('feats')}</h3><div class="feat">${f.map(x=>`<span>${t('g')[x]}</span>`).join('')}</div></div>`:''}
+<div><h3>${t('dir')}</h3><p style="margin:0">${esc(p.a)}</p>${p.ae&&p.ae!==p.a?`<p style="margin:2px 0 10px;color:var(--mut)">${esc(p.ae)}</p>`:'<div style="height:8px"></div>'}<div class="row">
+<a class="btn" href="${gDir(p)}" target="_blank" rel="noopener">${t('gmap')}</a>
+<a class="btn ghost" href="${p.sid?`https://m.place.naver.com/place/${encodeURIComponent(p.sid)}/home`:`https://map.naver.com/p/search/${encodeURIComponent(p.a)}`}" target="_blank" rel="noopener">${t('nmap')}</a>
+<a class="btn ghost" href="${p.approx?`https://map.kakao.com/link/search/${encodeURIComponent(p.a)}`:`https://map.kakao.com/link/to/${encodeURIComponent(p.n)},${p.lat},${p.lng}`}" target="_blank" rel="noopener">${t('kmap')}</a></div></div>
+${p.tel?`<div><h3>${t('tel')}</h3><a href="tel:${esc(p.tel.replace(/[^0-9+]/g,''))}">${esc(p.tel)}</a></div>`:''}${offBlock(p)}
+<div><h3>${t('hours')}</h3>${p.h?`<table>${[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'now':''}"><td>${D[i]}${i===d?` (${t('todayH')})`:''}</td><td>${hrs(p.h[i])}</td></tr>`).join('')}</table>`:p.ht?`<p style="margin:0;white-space:pre-line">${esc(p.ht)}</p>`:(p.off||[]).some(o=>o.ht)?`<p style="margin:0;white-space:pre-line">${esc(p.off.find(o=>o.ht).ht)}</p><p class="src" style="margin:2px 0 0">${t('offH')}</p>`:`<p style="margin:0">${t('noHours')}</p>`}</div>
+${p.i||p.m?`<div><h3>${t('info')}</h3><p style="margin:0;white-space:pre-line">${esc(p.i||p.m)}</p>${p.f?`<p style="margin:4px 0 0"><b>${t('fee')}</b> ${esc(p.f)}</p>`:''}</div>`:''}
+${p.u?`<div><h3>${t('links')}</h3><a href="${esc(p.u)}" target="_blank" rel="noopener" style="overflow-wrap:anywhere">${esc(p.u)}</a></div>`:''}
+<div><h3>${t('up')}</h3>${ev.length?ev.slice(0,6).map(evRow).join(''):`<p class="empty">${t('noEv')}</p>`}</div>
+${revBlock(id)}
+<p class="src">${p.by?t('ownEd')+' '+esc(p.upd)+' · ':''}${t('chk')} ${SRC.chk}</p>
+<details class="panel" id="repBox"><summary style="font-weight:700;cursor:pointer;min-height:28px">${t('repB')}</summary>
+<form class="form" id="repForm" data-id="${id}" style="margin-top:10px"><label>${t('repWhy')}<select id="rWhy">${Object.entries(t('rs')).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label>
+<label>${t('repMemo')}<textarea id="rMemo"></textarea></label><button class="btn red" type="submit">${t('repSend')}</button></form></details>
+<div class="panel">${v?`<h3>${t('edT')}</h3><p style="margin:0 0 10px">${t('edP')}</p><button class="btn red" data-edit="${id}">${t('edB')}</button>`:`<h3>${t('ownT')}</h3><p style="margin:0 0 10px">${t('ownP')}</p><button class="btn yel" data-claim="${id}">${t('ownB')}</button>`}</div>`;
+$('sheet').classList.add('on');$('sheet').querySelector('.box').scrollTop=0;$('sClose').focus();
+}
+function offBlock(p){if(!(p.off||[]).length)return '';
+return `<div><h3>${t('offT')}</h3>${p.off.map(o=>`<p style="margin:0 0 6px"><span class="tag t-${o.k==='circuit'?'c':'s'}">${t('ok')[o.k]}</span> ${esc(o.n)}${o.tel?`<br>${t('tel')} <a href="tel:${esc(o.tel.split('/')[0].replace(/[^0-9+]/g,''))}">${esc(o.tel)}</a>`:''}</p>`).join('')}${p.off.some(o=>o.k==='store')?`<p class="src" style="margin:0">${t('storeNote')}</p>`:''}</div>`}
+function revBlock(id){const r=revOf(id).slice().reverse(),a=avg(id);
+return `<div><h3>${t('revT')}${a?` <span style="color:#f5a000">★ ${a}</span> <small class="src">${t('revCnt')(r.length)}</small>`:''}</h3>
+${r.length?r.map(x=>`<div style="border-bottom:1px solid var(--line);padding:8px 0"><div class="row sp"><span class="row" style="gap:6px"><b>${esc(x.nick)}</b>${badge(x.nick)}</span><span style="color:#f5a000" aria-label="${x.s}/5">${stars(x.s)}</span></div><p style="margin:4px 0;white-space:pre-line">${esc(x.txt)}</p><span class="src">${esc(x.at)}</span></div>`).join(''):`<p class="empty" style="padding:4px 0">${t('revNone')}</p>`}
+<form class="form" id="revForm" data-id="${id}" style="margin-top:10px"><div class="wk" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><label>${t('revNick')}<input id="rvNick" required maxlength="20"></label><label>${t('revStars')}<select id="rvS">${[5,4,3,2,1].map(n=>`<option value="${n}">${stars(n)}</option>`).join('')}</select></label></div>
+<label>${t('revTxt')}<textarea id="rvTxt" required maxlength="500"></textarea></label><button class="btn" type="submit">${t('revSend')}</button></form></div>`}
+function evRow(e){const p=place(e.p),d=pd(e.d),D=t('days'),en=st.lang==='en';return `<button class="ev" data-p="${e.p}"><div class="d ${d.getDay()===0?'sun':d.getDay()===6?'sat':'wd'}"><b>${d.getDate()}</b><span>${en?d.toLocaleDateString('en',{month:'short'}):(d.getMonth()+1)+'월'} ${D[d.getDay()]}</span></div><div><h3>${e.tm?esc(e.tm)+' ':''}${esc(e.ti)}</h3><small>${esc(nm(p))} · ${esc(en?p.ae.split(', ').slice(-2,-1)[0]:p.r)}</small><small>${e.wk!=null?t('weekly')(D[e.wk]):esc(e.c||'')}${e.own?' · '+t('ownEv'):''}</small></div></button>`}
+
+/* owner edit */
+function shrink(file){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const s=Math.min(1,960/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.72))};im.src=r.result};r.readAsDataURL(file)})}
+let draft=null;
+function openEdit(id){
+const p=place(id);
+draft={ph:(p.ph||[]).slice(),wk:weekly().filter(r=>r[0]===id).map(([,w,tm,ti])=>({w,tm,ti}))};
+$('sTitle').textContent=p.n+' 수정';
+$('sBody').innerHTML=`<form class="form" id="editForm" data-id="${id}">
+<h3>사진 (최대 6장)</h3>
+<div class="thumbs" id="eThumbs"></div>
+<label>사진 올리기<input type="file" id="ePh" accept="image/*" multiple></label>
+<h3>영업시간 (예: 14-22, 휴무는 x)</h3>
+<div class="hrs">${[1,2,3,4,5,6,0].map(i=>`<label>${DAYS[i]}요일<input id="eh${i}" value="${esc(p.h?p.h[i]:'')}" placeholder="모름"></label>`).join('')}</div>
+<label>소개<textarea id="eInfo">${esc(p.i||p.m)}</textarea></label>
+<label>이용료<input id="eFee" value="${esc(p.f||'')}"></label>
+<h3>정기 경기 (매주 자동으로 달력에 올라가요)</h3>
+<div id="eWk" class="news"></div>
+<div class="wk"><label>요일<select id="wD">${DAYS.map((d,i)=>`<option value="${i}">${d}</option>`).join('')}</select></label><label>시간<input id="wT" type="time"></label><label>경기 이름<input id="wN" placeholder="예: 오픈 클래스"></label></div>
+<button class="btn ghost" type="button" id="wAdd">정기 경기 추가</button>
+<h3>한 번만 열리는 대회</h3>
+<label>날짜<input id="eDate" type="date"></label>
+<label>대회 이름<input id="eTi" placeholder="예: 1월 챔피언십"></label>
+<label>클래스 · 참가 안내<input id="eC" placeholder="예: 오픈 클래스 · 참가비 5,000원"></label>
+<div class="row"><button class="btn red" type="submit">저장</button><button class="btn ghost" type="button" data-p="${id}">취소</button></div>
+</form>`;
+drawDraft();
+$('sheet').classList.add('on');$('sheet').querySelector('.box').scrollTop=0;
+}
+function drawDraft(){
+$('eThumbs').innerHTML=draft.ph.length?draft.ph.map((s,i)=>`<div class="ph"><img src="${esc(s)}" alt=""><button type="button" data-rmph="${i}">삭제</button></div>`).join(''):'<p class="src" style="margin:0">아직 사진이 없어요.</p>';
+$('eWk').innerHTML=draft.wk.length?draft.wk.map((r,i)=>`<div class="claim row sp"><span>매주 ${DAYS[r.w]}요일 ${esc(r.tm)} ${esc(r.ti)}</span><button class="btn ghost" type="button" data-rmwk="${i}">삭제</button></div>`).join(''):'<p class="src" style="margin:0">정기 경기가 없어요.</p>';
+}
+
+/* calendar */
+function drawCal(){
+const [y,m]=st.ym,first=new Date(y,m,1),start=new Date(y,m,1-first.getDay()),evs=events(),td=ymd(new Date()),D=t('days');
+$('mon').textContent=t('monN')(y,m+1);
+let h=D.map((d,i)=>`<div class="h ${i===0?'sun':i===6?'sat':''}">${d}</div>`).join('');
+for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=ymd(d),n=evs.filter(e=>e.d===k).length;
+h+=`<button data-day="${k}" class="${d.getMonth()!==m?'out':''} ${k===td?'today':''} ${d.getDay()===0?'sun':d.getDay()===6?'sat':''}" aria-pressed="${st.day===k}" aria-label="${k} · ${n}">${d.getDate()}<span class="ds">${'<i></i>'.repeat(Math.min(n,3))}</span></button>`}
+$('cal').innerHTML=h;
+const pre=`${y}-${String(m+1).padStart(2,'0')}`,list=evs.filter(e=>st.day?e.d===st.day:e.d.startsWith(pre));
+$('evTitle').textContent=st.day?t('dayN')(pd(st.day).getMonth()+1,pd(st.day).getDate()):t('monCnt')(m+1,list.length);
+$('evList').innerHTML=list.length?list.map(evRow).join(''):`<p class="empty">${t('noDay')}</p>`;
+}
+
+/* news */
+function drawNews(){
+const KN={open:t('nOpen'),upd:t('nUpd')};
+$('newsF').innerHTML=[['all',t('all')],...Object.entries(KN)].map(([k,l])=>`<button class="chip" data-nf="${k}" aria-pressed="${st.nf===k}">${l}</button>`).join('');
+const items=P.filter(p=>!hidden.includes(p.id)).flatMap(p=>[{p:p.id,k:'open',t:p.c},...(p.up-p.c>864e5?[{p:p.id,k:'upd',t:p.up}]:[])]).sort((a,b)=>b.t-a.t).filter(n=>st.nf==='all'||n.k===st.nf).slice(0,25);
+$('news').innerHTML=items.map(n=>{const p=place(n.p);return `<button class="nw" data-p="${n.p}"><div class="row"><span class="tag k-${n.k}">${KN[n.k]}</span><span class="tag t-${p.t}">${t(p.t)}</span><span class="src">${ymd(new Date(n.t))}</span></div><h3>${esc(nm(p))}</h3><span class="src">${esc(st.lang==='en'?p.ae:(p.d||p.m||p.a))}</span></button>`}).join('');
+}
+
+/* owner + admin */
+const SN={wait:['승인 대기','#b07a00'],ok:['승인됨','#0a8a3a'],no:['거절됨','#e8112d']};
+function drawPick(){const L=pickLL;$('pick').innerHTML=`<rect width="400" height="720" fill="var(--sea)" rx="12"/><path d="M${KR.map(([g,l])=>X(g).toFixed(1)+' '+Y(l).toFixed(1)).join('L')}Z" fill="var(--land)" stroke="var(--line)" stroke-width="2"/><ellipse cx="${X(126.55)}" cy="${Y(33.38)}" rx="34" ry="16" fill="var(--land)" stroke="var(--line)" stroke-width="2"/>${L?`<path d="M${X(L[1])} ${Y(L[0])}l-12 -19a15 15 0 1 1 24 0z" fill="var(--red)" stroke="#fff" stroke-width="2"/>`:''}`}
+function drawOwner(){
+const en=st.lang==='en';
+$('acctBox').innerHTML=acct?`<h3 style="font-size:22px">${esc(acct.name)} ${en?'':'사장님'}</h3><p style="margin:4px 0 10px">${acct.kakao?'<span class="tag" style="background:#FEE500;color:#191600">카카오</span> ':''}${esc(acct.phone)}${acct.email?' · '+esc(acct.email):''}</p><button class="btn ghost" type="button" id="logout">${en?'Log out':'로그아웃'}</button>`:
+`<h3 style="font-size:22px">${en?'Sign up as a venue owner':'운영자 회원가입'}</h3><p class="src" style="margin:4px 0 12px">${en?'Owners sign up first, then verify their place or register a new one.':'경기장·매장 운영자는 먼저 가입해 주세요. 가입한 뒤 내 장소를 인증하거나, 새로 연 곳을 등록할 수 있어요.'}</p>
+${en?'':`<button class="btn" type="button" id="kakao" style="width:100%;background:#FEE500;color:#191600;font-size:17px"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#191600" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.4.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카카오로 간편 가입</button>
+<p class="src" style="text-align:center;margin:10px 0">또는 직접 적어서 가입 (외국인 · 카카오 계정이 없는 분)</p>`}
+<form class="form" id="signForm"><label>${en?'Name':'이름'}<input id="sName" required autocomplete="name"></label><label>${en?'Phone (for bookings and questions)':'연락처 (예약·문의 연락을 받을 번호)'}<input id="sPhone" required inputmode="tel" autocomplete="tel"></label><label>${en?'Email':'이메일'}<input id="sEmail" type="email" required autocomplete="email"></label>
+<label class="row" style="font-weight:500;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="sAgree" required style="width:22px;min-height:22px;flex:none;margin-top:2px"> ${en?'I agree that the admin may contact me to verify my place':'관리자가 인증을 위해 위 연락처로 연락하는 데 동의해요'}</label><button class="btn ${en?'red':'ghost'}" type="submit">${en?'Sign up':'직접 적어서 가입하기'}</button></form>`;
+$('reqBox').hidden=!acct;
+const cur=$('cPlace').value;
+$('cPlace').innerHTML=P.slice().sort((a,b)=>a.n.localeCompare(b.n,'ko')).map(p=>`<option value="${p.id}">${esc(p.n)} (${esc(p.r)})</option>`).join('');
+if(cur)$('cPlace').value=cur;
+drawPick();
+const mine=claims.filter(c=>c.mine);
+$('myClaims').innerHTML=mine.length?mine.map(c=>`<div class="claim"><b>${esc(c.kind==='new'?c.np.n:place(c.pid).n)}</b><span class="src">${c.kind==='new'?'신규 장소 등록':'운영자 인증'} · ${esc(c.at)}</span><span class="st" style="color:${SN[c.st][1]}">${SN[c.st][0]}</span>${c.st==='ok'?`<button class="btn red" data-edit="${c.pid}">정보 · 사진 수정하기</button>`:''}</div>`).join(''):'<p class="empty">아직 보낸 요청이 없어요.</p>';
+}
+function drawAdmin(){
+const w=claims.filter(c=>c.st==='wait').length+tips.filter(x=>x.st==='wait').length+reports.filter(x=>x.st==='wait').length;
+$('claims').innerHTML=claims.length?claims.slice().reverse().map(c=>`<div class="claim"><div class="row sp"><b style="font-size:18px">${c.kind==='new'?'<span class="tag k-open">신규 등록</span> '+esc(c.np.n):esc(place(c.pid).n)}</b><span class="st" style="color:${SN[c.st][1]}">${SN[c.st][0]}</span></div>
+${c.kind==='new'?`<div><span class="tag t-${c.np.t}">${t(c.np.t)}</span> ${esc(c.np.a)}</div>${c.np.tel?`<div>매장 전화 ${esc(c.np.tel)}</div>`:''}${c.np.ht?`<div class="src" style="white-space:pre-line">${esc(c.np.ht)}</div>`:''}${c.np.i?`<div class="src">${esc(c.np.i)}</div>`:''}<div class="src">${c.np.pin?'지도 위치 찍음':'위치 안 찍음 (주소의 도시 기준)'}</div>`:''}<div>운영자 ${esc(c.name)} · ${esc(c.phone)}${c.email?` · ${esc(c.email)}`:''}${c.biz?` · 사업자 ${esc(c.biz)}`:''}</div>${c.note?`<div class="src">"${esc(c.note)}"</div>`:''}<div class="src">요청일 ${esc(c.at)}</div>
+${c.st==='wait'?`<div class="row"><button class="btn" data-ok="${c.id}">승인</button><button class="btn ghost" data-no="${c.id}">거절</button></div>`:`<div class="row"><button class="btn ghost" data-undo="${c.id}">대기로 되돌리기</button></div>`}</div>`).join(''):'<p class="empty">요청이 없어요.</p>';
+$('tips').innerHTML=tips.length?tips.slice().reverse().map(x=>`<div class="claim"><div class="row sp"><b style="font-size:18px">${esc(x.name)}</b><span class="st" style="color:${SN[x.st][1]}">${x.st==='ok'?'확인함':SN[x.st][0]}</span></div><div>${esc(x.addr)}</div>${x.memo?`<div class="src">"${esc(x.memo)}"</div>`:''}<div class="src">제보일 ${esc(x.at)}</div>${x.st==='wait'?`<div class="row"><button class="btn" data-tipok="${x.id}">확인함</button><button class="btn ghost" data-tipno="${x.id}">넣지 않음</button></div>`:''}</div>`).join(''):'<p class="empty">제보가 없어요.</p>';
+$('reports').innerHTML=reports.length?reports.slice().reverse().map(r=>{const p=place(r.pid),hd=hidden.includes(r.pid),n=reports.filter(x=>x.pid===r.pid).length;return `<div class="claim"><div class="row sp"><b style="font-size:18px">${esc(p.n)}</b><span class="st" style="color:${r.st==='wait'?'#b07a00':r.st==='hid'?'#e8112d':'#0a8a3a'}">${r.st==='wait'?'확인 대기':r.st==='hid'?'지도에서 숨김':'문제없음'}</span></div><div><b>${esc(RS[r.why])}</b>${n>1?` · 같은 곳 제보 ${n}건`:''}</div>${r.memo?`<div class="src">"${esc(r.memo)}"</div>`:''}<div class="src">${esc(p.a)} · 제보일 ${esc(r.at)}</div>
+<div class="row">${r.st==='wait'?`<button class="btn red" data-rhide="${r.id}">폐업 처리 (지도에서 숨기기)</button><button class="btn ghost" data-rok="${r.id}">문제없음</button>`:''}<button class="btn ghost" data-p="${r.pid}">장소 보기</button>${p.sid?`<a class="btn ghost" href="https://m.place.naver.com/place/${encodeURIComponent(p.sid)}/home" target="_blank" rel="noopener">네이버에서 확인</a>`:''}</div></div>`}).join(''):'<p class="empty">제보가 없어요.</p>';
+$('postAdmin').innerHTML=posts.length?posts.slice().reverse().map(p=>`<div class="claim"><div class="row sp"><b>${esc(p.title)}</b><span class="src">${esc(t('pc')[p.cat])}</span></div><div class="src">${esc(p.team)} · ${esc(p.at)}</div><div class="row"><button class="btn red" data-pdel="${p.id}">글 지우기</button></div></div>`).join(''):'<p class="empty">글이 없어요.</p>';
+$('revAdmin').innerHTML=reviews.length?reviews.slice().reverse().map(x=>`<div class="claim"><div class="row sp"><b>${esc(place(x.pid).n)}</b><span style="color:#f5a000">${stars(x.s)}</span></div><div>${esc(x.txt)}</div><div class="src">${esc(x.nick)} ${badge(x.nick)} · ${esc(x.at)}</div><div class="row"><button class="btn red" data-rvdel="${x.id}">후기 지우기</button><button class="btn ghost" data-p="${x.pid}">장소 보기</button></div></div>`).join(''):'<p class="empty">후기가 없어요.</p>';
+const sus=P.filter(p=>p.src.includes('naver')&&p.nv&&p.nv!=='AVAILABLE'&&!hidden.includes(p.id));
+$('auto').innerHTML=`<div class="claim"><b>네이버 지도 상태 확인</b><div>${sus.length?`네이버 지도에서 정상 영업으로 표시되지 않은 곳 ${sus.length}곳`:`네이버 목록 ${NN}곳 모두 정상으로 표시돼요.`}</div>${DATA.gone.length?`<div style="margin-top:6px"><b>지난 확인 뒤 목록에서 빠진 곳</b> ${DATA.gone.map(esc).join(', ')}</div>`:''}<div class="src">마지막 확인 ${SRC.chk} · 서버를 붙이면 매일 자동으로 확인해요.</div></div>`+
+sus.map(p=>`<div class="claim"><div class="row sp"><b>${esc(p.n)}</b><span class="st" style="color:#b07a00">폐업 의심</span></div><div class="row"><button class="btn red" data-hide="${p.id}">지도에서 숨기기</button><button class="btn ghost" data-p="${p.id}">장소 보기</button></div></div>`).join('')+
+(hidden.length?`<div class="claim"><b>숨긴 장소 ${hidden.length}곳</b>${hidden.map(id=>`<div class="row sp"><span>${esc(place(id).n)}</span><button class="btn ghost" data-unhide="${id}">다시 보이기</button></div>`).join('')}</div>`:'');
+$('adminLbl').textContent=t('tAdmin')+(w?` (${w})`:'');
+}
+
+/* 등급: 후기 2점, 팀 글 3점. 같은 닉네임으로 쌓여요 (로그인 없는 시제품) */
+const RK=[[0,'#5f6470'],[5,'#9a5b2a'],[15,'#7d8896'],[30,'#b58900'],[60,'#16877b'],[100,'#3d63ff']];
+const pts=n=>reviews.filter(r=>r.nick===n).length*2+posts.filter(p=>p.nick===n).length*3;
+const rank=n=>{const p=pts(n);let i=0;RK.forEach((r,j)=>{if(p>=r[0])i=j});return i};
+const badge=n=>{const i=rank(n);return `<span class="tag" style="background:${RK[i][1]}" title="${pts(n)}">${t('rkNames')[i]}</span>`};
+const TEAMS0=['AG','CROW','언더독'];
+function drawTeam(){
+const pc=t('pc'),teams=[...new Set([...TEAMS0,...posts.map(p=>p.team)])];
+$('rkInfo').innerHTML=(st.lang==='en'?'Ranks (post 3, review 2 points): ':'등급 (글 3점, 후기 2점): ')+RK.map((r,i)=>`<span class="tag" style="background:${r[1]}">${t('rkNames')[i]}</span>${r[0]}+`).join(' ');
+$('teamF').innerHTML=[['all',t('all')],...Object.entries(pc)].map(([k,l])=>`<button class="chip" data-pf="${k}" aria-pressed="${st.pf===k}">${l}</button>`).join('');
+$('teamSel').innerHTML=`<option value="">${t('allTeams')}</option>`+teams.map(x=>`<option${x===st.team?' selected':''}>${esc(x)}</option>`).join('');
+$('teamList').innerHTML=teams.map(x=>`<option value="${esc(x)}">`).join('');
+const cur=$('pCat').value;$('pCat').innerHTML=Object.entries(pc).map(([k,l])=>`<option value="${k}">${l}</option>`).join('');if(cur)$('pCat').value=cur;
+const L=posts.filter(p=>(st.pf==='all'||p.cat===st.pf)&&(!st.team||p.team===st.team)).slice().reverse();
+$('posts').innerHTML=L.length?L.map(p=>`<article class="nw"><div class="row"><span class="tag k-upd">${pc[p.cat]}</span><b>${esc(p.team)}</b><span class="src">${esc(p.at)}</span></div><h3>${esc(p.title)}</h3><div class="row" style="gap:6px">${p.nick?`<span>${esc(p.nick)}</span>${badge(p.nick)}`:''}</div>${p.ph?`<img src="${esc(p.ph)}" alt="" style="width:100%;max-height:320px;object-fit:cover;border-radius:12px">`:''}<p style="margin:0;white-space:pre-line">${esc(p.body)}</p></article>`).join(''):`<p class="empty">${t('pNone')}</p>`;
+}
+function texts(){
+document.documentElement.lang=st.lang;
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+$('hTitle').innerHTML=st.lang==='en'?'Mini 4WD <b>Korea</b> Map':'미니카 <b>전국</b> 지도';
+$('hSub').textContent=t('sub');$('hWhy').textContent=t('why');
+$('lang').textContent=st.lang==='en'?'한국어':'English';
+$('base').innerHTML=(st.base.gps?`<option value="gps">${t('myLoc')}</option>`:'')+BASES.map((b,i)=>`<option value="${i}">${b[st.lang==='en'?1:0]}</option>`).join('');
+$('base').value=st.base.gps?'gps':String(st.base.i||0);
+}
+function all(){texts();drawTeam();drawFilters();drawMap();drawList();drawCal();drawNews();drawOwner();drawAdmin()}
+const VIEWS=['map','cal','news','team','owner','admin'];
+function show(v){st.v=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav.tabs button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);scrollTo(0,0)}
+
+$('base').onchange=e=>{const v=e.target.value;st.base=v==='gps'?st.base:{i:+v};save('mc-base2',st.base);texts();drawMap();drawList()};
+$('gps').onclick=()=>{
+if(!navigator.geolocation){toast(t('gpsNo'));return}
+let done=0;const fail=()=>{if(!done){done=1;toast(t('gpsNo'))}};const to=setTimeout(fail,8000);
+try{navigator.geolocation.getCurrentPosition(p=>{if(done)return;done=1;clearTimeout(to);st.base={gps:1,lat:p.coords.latitude,lng:p.coords.longitude};save('mc-base2',st.base);texts();drawMap();drawList();toast(t('gpsOk'))},()=>{clearTimeout(to);fail()},{timeout:7000,maximumAge:300000})}catch(e){clearTimeout(to);fail()}};
+$('lang').onclick=()=>{st.lang=st.lang==='en'?'ko':'en';save('mc-lang',st.lang);all()};
+const n0=new Date();st.ym=[n0.getFullYear(),n0.getMonth()];
+$('prev').onclick=()=>{st.day=null;st.ym=st.ym[1]?[st.ym[0],st.ym[1]-1]:[st.ym[0]-1,11];drawCal()};
+$('next').onclick=()=>{st.day=null;st.ym=st.ym[1]<11?[st.ym[0],st.ym[1]+1]:[st.ym[0]+1,0];drawCal()};
+const close=()=>$('sheet').classList.remove('on');
+$('sClose').onclick=close;
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Enter'&&e.target.classList?.contains('pin'))openPlace(e.target.dataset.p)});
+
+document.addEventListener('click',async e=>{
+const b=e.target.closest('button,g.pin');if(!b)return;const d=b.dataset;
+if(d.v)show(d.v);
+else if(d.f){st.f=d.f;drawFilters();drawMap();drawList()}
+else if(d.nf){st.nf=d.nf;drawNews()}
+else if(d.day){st.day=st.day===d.day?null:d.day;drawCal()}
+else if(d.fav){const i=favs.indexOf(d.fav);i<0?favs.push(d.fav):favs.splice(i,1);save('mc-favs',favs);document.querySelectorAll(`[data-fav="${d.fav}"]`).forEach(x=>{const on=favs.includes(d.fav);x.setAttribute('aria-pressed',on);x.textContent=on?'★':'☆'});if(st.f==='fav'){drawMap();drawList()}}
+else if(d.share){const p=place(d.share),txt=`${p.n} (${p.ne})\n${p.a}\n${p.ae}\n${gDir(p)}`;try{await navigator.clipboard.writeText(txt);toast(t('copied'))}catch(err){toast(txt)}}
+else if(d.edit)openEdit(d.edit);
+else if(d.claim){close();show('owner');$('cPlace').value=d.claim;(acct?$('cBiz'):$('sName')).focus()}
+else if(d.rmph){draft.ph.splice(+d.rmph,1);drawDraft()}
+else if(d.rmwk){draft.wk.splice(+d.rmwk,1);drawDraft()}
+else if(b.id==='wAdd'){const n=$('wN').value.trim();if(!n){$('wN').focus();return}draft.wk.push({w:+$('wD').value,tm:$('wT').value,ti:n});$('wN').value='';$('wT').value='';drawDraft()}
+else if(d.ok||d.no||d.undo){const c=claims.find(x=>x.id===(d.ok||d.no||d.undo));c.st=d.ok?'ok':d.no?'no':'wait';if(c.kind==='new'){if(c.st==='ok'&&!added.some(p=>p.id===c.pid)){const np={...c.np,id:c.pid,src:['owner'],c:Date.now(),up:Date.now(),g:[],d:'',m:'',ne:c.np.n,ae:c.np.a};added.push(np);P.push(np)}if(c.st!=='ok'){added=added.filter(p=>p.id!==c.pid);const i=P.findIndex(p=>p.id===c.pid);if(i>=0)P.splice(i,1)}save('mc-added',added);drawMap();drawNews();drawCal()}save('mc-claims2',claims);drawAdmin();drawOwner();drawList();toast(d.ok?'승인했어요. 이제 운영자가 정보를 고칠 수 있어요.':d.no?'거절했어요.':'대기로 되돌렸어요.')}
+else if(d.tipok||d.tipno){const x=tips.find(y=>y.id===(d.tipok||d.tipno));x.st=d.tipok?'ok':'no';save('mc-tips',tips);drawAdmin()}
+else if(d.rhide||d.rok){const r=reports.find(x=>x.id===(d.rhide||d.rok));if(d.rhide){reports.forEach(x=>{if(x.pid===r.pid&&x.st==='wait')x.st='hid'});if(!hidden.includes(r.pid))hidden.push(r.pid)}else r.st='ok';save('mc-reports',reports);save('mc-hidden',hidden);refresh();toast(d.rhide?'지도에서 숨겼어요. 아래 "숨긴 장소"에서 되돌릴 수 있어요.':'문제없음으로 표시했어요.')}
+else if(d.hide){if(!hidden.includes(d.hide))hidden.push(d.hide);save('mc-hidden',hidden);refresh();toast('지도에서 숨겼어요.')}
+else if(d.unhide){hidden=hidden.filter(x=>x!==d.unhide);save('mc-hidden',hidden);refresh();toast('다시 지도에 보여요.')}
+else if(d.rq){document.querySelectorAll('[data-rq]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('claimForm').hidden=d.rq!=='old';$('newForm').hidden=d.rq!=='new'}
+else if(b.id==='kakao'){$('kakaoDlg').hidden=false;$('kakaoDlg').querySelector('button').focus()}
+else if(b.id==='kakaoClose'){$('kakaoDlg').hidden=true}
+else if(b.id==='kakaoDemo'){acct={name:'카카오 사용자',phone:'카카오 계정 연락처',email:'',kakao:1,at:ymd(new Date())};save('mc-acct',acct);$('kakaoDlg').hidden=true;drawOwner();toast('카카오로 가입했어요 (시연).')}
+else if(b.id==='logout'){acct=null;save('mc-acct',null);drawOwner()}
+else if(d.pf){st.pf=d.pf;drawTeam()}
+else if(d.pdel){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요';return}posts=posts.filter(p=>p.id!==d.pdel);save('mc-posts',posts);drawAdmin();drawTeam();toast('글을 지웠어요.')}
+else if(d.rvdel){const x=reviews.find(r=>r.id===d.rvdel);if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요';return}reviews=reviews.filter(r=>r.id!==d.rvdel);save('mc-reviews',reviews);drawAdmin();drawList();toast('후기를 지웠어요.')}
+else if(d.p)openPlace(d.p);
+});
+function refresh(){drawMap();drawList();drawCal();drawNews();drawAdmin()}
+$('teamSel').onchange=e=>{st.team=e.target.value;drawTeam()};
+$('pPh').addEventListener('change',async e=>{const f=e.target.files[0];postPh='';if(f){try{postPh=await shrink(f)}catch(err){toast('사진을 읽지 못했어요.')}}});
+$('postForm').addEventListener('submit',e=>{e.preventDefault();
+const p={id:'p'+Date.now(),nick:$('pNick').value.trim(),team:$('pTeam').value.trim(),cat:$('pCat').value,title:$('pTitle').value.trim(),body:$('pBody').value.trim(),ph:postPh,at:ymd(new Date())};
+posts.push(p);if(!save('mc-posts',posts)){p.ph='';save('mc-posts',posts);toast('사진이 커서 글만 올렸어요.')}else toast(t('pOk'));
+postPh='';e.target.reset();drawTeam();drawAdmin()});
+document.addEventListener('change',async e=>{if(e.target.id!=='ePh')return;
+const fs=[...e.target.files].slice(0,6-draft.ph.length);
+for(const f of fs){try{draft.ph.push(await shrink(f))}catch(err){toast('사진을 읽지 못했어요.')}}
+e.target.value='';drawDraft()});
+
+$('claimForm').addEventListener('submit',e=>{e.preventDefault();if(!acct)return;
+claims.push({id:'c'+Date.now(),pid:$('cPlace').value,name:acct.name,phone:acct.phone,email:acct.email,biz:$('cBiz').value.trim(),note:$('cNote').value.trim(),st:'wait',at:ymd(new Date()),mine:1});
+save('mc-claims2',claims);e.target.reset();drawOwner();drawAdmin();toast('요청을 보냈어요. 관리자 승인을 기다려 주세요.')});
+document.addEventListener('submit',e=>{if(e.target.id!=='repForm')return;e.preventDefault();
+reports.push({id:'r'+Date.now(),pid:e.target.dataset.id,why:$('rWhy').value,memo:$('rMemo').value.trim(),st:'wait',at:ymd(new Date())});
+save('mc-reports',reports);drawAdmin();$('repBox').open=false;e.target.reset();toast(t('repOk'))});
+document.addEventListener('submit',e=>{if(e.target.id!=='revForm')return;e.preventDefault();
+const id=e.target.dataset.id;reviews.push({id:'v'+Date.now(),pid:id,nick:$('rvNick').value.trim(),s:+$('rvS').value,txt:$('rvTxt').value.trim(),at:ymd(new Date())});
+save('mc-reviews',reviews);drawList();drawAdmin();drawTeam();openPlace(id);toast(t('revOk'))});
+const cityLL=a=>{const b=BASES.find(b=>a.includes(b[0]));return b?[b[2],b[3]]:[36.5,127.8]};
+$('newForm').addEventListener('submit',e=>{e.preventDefault();if(!acct)return;
+const a=[$('nAddr').value.trim(),$('nAddr2').value.trim()].filter(Boolean).join(' '),ll=pickLL||cityLL(a),id='u'+Date.now();
+claims.push({id:'c'+Date.now(),kind:'new',pid:id,name:acct.name,phone:acct.phone,email:acct.email,biz:$('nBiz').value.trim(),note:'',st:'wait',at:ymd(new Date()),mine:1,
+np:{n:$('nName').value.trim(),t:$('nType').value,a,r:a.split(' ')[0]||'',lat:ll[0],lng:ll[1],approx:1,pin:!!pickLL,tel:$('nTel').value.trim(),ht:$('nHt').value.trim(),i:$('nInfo').value.trim()}});
+save('mc-claims2',claims);e.target.reset();pickLL=null;drawOwner();drawAdmin();toast('등록 요청을 보냈어요. 관리자가 확인한 뒤 지도에 올라가요.')});
+document.addEventListener('submit',e=>{if(e.target.id!=='signForm')return;e.preventDefault();
+acct={name:$('sName').value.trim(),phone:$('sPhone').value.trim(),email:$('sEmail').value.trim(),at:ymd(new Date())};save('mc-acct',acct);drawOwner();toast('가입했어요. 이제 내 장소를 인증하거나 새로 등록할 수 있어요.')});
+$('pick').addEventListener('click',e=>{const sv=$('pick'),pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(sv.getScreenCTM().inverse());pickLL=[38.75-q.y/118,q.x/95+125.6];drawPick();$('pickNote').textContent='위치를 찍었어요. 다시 누르면 옮겨져요. 길찾기는 주소로 안내돼요.'});
+$('tipForm').addEventListener('submit',e=>{e.preventDefault();
+tips.push({id:'t'+Date.now(),name:$('tName').value.trim(),addr:$('tAddr').value.trim(),memo:$('tMemo').value.trim(),st:'wait',at:ymd(new Date())});
+save('mc-tips',tips);e.target.reset();drawAdmin();toast(t('tipOk'))});
+
+document.addEventListener('submit',e=>{if(e.target.id!=='editForm')return;e.preventDefault();
+const id=e.target.dataset.id,old=edits[id]||{},hv=[0,1,2,3,4,5,6].map(i=>$('eh'+i).value.trim()),h=hv.some(Boolean)?hv.map(x=>x||'x'):null;
+const ev=(old.ev||[]).slice();if($('eDate').value&&$('eTi').value.trim())ev.push({d:$('eDate').value,ti:$('eTi').value.trim(),c:$('eC').value.trim()});
+const next={...old,h,i:$('eInfo').value.trim(),f:$('eFee').value.trim(),ev,ph:draft.ph,wk:draft.wk,by:1,upd:ymd(new Date())};
+edits[id]=next;
+if(!save('mc-edits2',edits)){next.ph=draft.ph.slice(0,2);if(!save('mc-edits2',edits)){next.ph=old.ph||[];save('mc-edits2',edits)}toast('사진이 많아 이 기기에 다 저장하지 못했어요.')}else toast('저장했어요.');
+drawMap();drawList();drawCal();openPlace(id)});
+
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS.includes(v))show(v)});
+all();
+{const v=location.hash.slice(1);if(VIEWS.includes(v)&&v!=='map')show(v)}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#claimForm input,#claimForm textarea,#newForm input,#newForm textarea,#tipForm input,#tipForm textarea,#postForm input,#postForm textarea').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

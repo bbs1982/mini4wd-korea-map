@@ -1,0 +1,283 @@
+{
+ "_설명": "네이버 목록 원래 이름(또는 공식 매장 이름) → 영어 이름(ne), 종류(t: c 경기장, s 매장, k 캠핑장, f 키즈카페), 영업시간(h: 일~토), 정기 경기(wk: w 요일 0=일, tm 시간, ti 이름); coords: 공식 사이트에 좌표가 없는 매장의 위치(위도, 경도)",
+ "places": {
+  "인천sn미니카경기장": {
+   "ne": "Incheon SN Mini 4WD Circuit",
+   "wk": [
+    {
+     "w": 6,
+     "tm": "",
+     "ti": "어린이 레이스 (무료)"
+    },
+    {
+     "w": 0,
+     "tm": "",
+     "ti": "어린이 레이스 (무료)"
+    }
+   ],
+   "h": [
+    "12-19",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "12-19"
+   ]
+  },
+  "메모리아": {
+   "ne": "Memoria",
+   "wk": [
+    {
+     "w": 3,
+     "tm": "21:00",
+     "ti": "오픈 클래스 정기전"
+    },
+    {
+     "w": 6,
+     "tm": "15:00",
+     "ti": "M2B 클래스"
+    },
+    {
+     "w": 6,
+     "tm": "17:00",
+     "ti": "M2 클래스"
+    },
+    {
+     "w": 0,
+     "tm": "15:00",
+     "ti": "M2 클래스"
+    },
+    {
+     "w": 0,
+     "tm": "17:00",
+     "ti": "오픈 클래스"
+    }
+   ]
+  },
+  "경기 고양시 덕양구 삼송로 257-4": {
+   "ne": "AG Team Hideout"
+  },
+  "타미야 마리오점": {
+   "ne": "Tamiya Mario Store",
+   "t": "c"
+  },
+  "타미야 홍대점": {
+   "ne": "Tamiya Hongdae Store"
+  },
+  "타미야 분당샤프트": {
+   "ne": "Tamiya Bundang Shaft"
+  },
+  "타미야 빅박스": {
+   "ne": "Tamiya Big Box"
+  },
+  "다람쥐과학": {
+   "ne": "Daramjwi Science"
+  },
+  "브이엑스알": {
+   "ne": "VXR"
+  },
+  "꼬마자동차": {
+   "ne": "Kkoma Jadongcha"
+  },
+  "경남 창원시 마산합포구 수산2길 210": {
+   "ne": "Masan Mini 4WD Circuit"
+  },
+  "퍼즈팩토리": {
+   "ne": "Puzz Factory",
+   "wk": [
+    {
+     "w": 5,
+     "tm": "21:30",
+     "ti": "오픈 클래스"
+    },
+    {
+     "w": 6,
+     "tm": "16:00",
+     "ti": "M2B 클래스"
+    },
+    {
+     "w": 6,
+     "tm": "18:30",
+     "ti": "M2 클래스"
+    },
+    {
+     "w": 0,
+     "tm": "16:00",
+     "ti": "M3 클래스"
+    },
+    {
+     "w": 0,
+     "tm": "18:30",
+     "ti": "M1 클래스"
+    }
+   ]
+  },
+  "브레인스토밍": {
+   "ne": "Brainstorming"
+  },
+  "김해미니카경기장": {
+   "ne": "Gimhae Mini 4WD Circuit"
+  },
+  "그린하우스펜션캠핑장": {
+   "ne": "Green House Pension Camping"
+  },
+  "타미야 토미카 미니카 49몰": {
+   "ne": "Tamiya Tomica Mini 4WD 49 Mall",
+   "wk": [
+    {
+     "w": 6,
+     "tm": "16:00",
+     "ti": "기본킷 레이스"
+    },
+    {
+     "w": 6,
+     "tm": "18:30",
+     "ti": "비기너 · 어드밴스드"
+    },
+    {
+     "w": 0,
+     "tm": "16:00",
+     "ti": "기본킷 레이스"
+    },
+    {
+     "w": 0,
+     "tm": "18:30",
+     "ti": "비기너 · 어드밴스드"
+    }
+   ]
+  },
+  "SMC몰": {
+   "ne": "SMC Mall"
+  },
+  "레인보우 관광농원 캠핑장": {
+   "ne": "Rainbow Farm Camping"
+  },
+  "해미 모꼬지 캠핑장": {
+   "ne": "Haemi Mokkoji Camping"
+  },
+  "캠프그라운드 화온": {
+   "ne": "Campground Hwaon"
+  },
+  "점프": {
+   "ne": "Jump Kids Cafe"
+  },
+  "HP레이싱": {
+   "ne": "HP Racing"
+  },
+  "부산 영도구 하나길 811": {
+   "ne": "Busan Yeongdo LPG Circuit"
+  },
+  "대구 달서구 성서공단로 334": {
+   "ne": "MAIN Mini 4WD"
+  },
+  "경남 진주시 에나로128번길 17": {
+   "ne": "Jinju Nolbang",
+   "t": "c"
+  },
+  "광주 서구 천변좌로 260": {
+   "ne": "Gwangju GS Circuit"
+  },
+  "타미야 광복점": {
+   "ne": "Tamiya Gwangbok Store"
+  },
+  "서울 양천구 신월로15길 1": {
+   "ne": "CROW Team Hideout"
+  },
+  "경기 하남시 서하남로 54": {
+   "ne": "Underdog Team Hideout"
+  },
+  "행복한소풍캠핑장": {
+   "ne": "Happy Picnic Camping"
+  },
+  "엄둔밸리 계곡펜션캠핑장": {
+   "ne": "Eomdun Valley Camping"
+  },
+  "챔피언더블랙벨트 계양점": {
+   "ne": "Champion The Black Belt Gyeyang"
+  },
+  "미니카레이싱카페 미레카": {
+   "ne": "Mini 4WD Racing Cafe Mireka"
+  },
+  "스마일주니어 병점 본점": {
+   "ne": "Smile Junior Byeongjeom"
+  },
+  "타미야 센텀시티점": {
+   "ne": "Tamiya Centum City Store"
+  },
+  "메이크": {
+   "ne": "Make",
+   "wk": [
+    {
+     "w": 0,
+     "tm": "16:00",
+     "ti": "일요 대회"
+    }
+   ]
+  },
+  "부산 동래구 온천천로285번길 19": {
+   "ne": "TPR Yeonsan Circuit"
+  },
+  "타미야 플라모델 팩토리 양재본점": {
+   "ne": "Tamiya Plamodel Factory Yangjae",
+   "t": "c"
+  },
+  "삼성화재 모빌리티뮤지엄": {
+   "ne": "Samsung Fire Mobility Museum"
+  },
+  "타미야 서면삼정타워점": {
+   "ne": "Tamiya Seomyeon Samjeong Tower Store"
+  },
+  "타미야 플라모델 팩토리 용산점": {
+   "ne": "Tamiya Plamodel Factory Yongsan"
+  },
+  "타미야플라모델팩토리 AK플라자수원점": {
+   "ne": "Tamiya Plamodel Factory AK Plaza Suwon"
+  },
+  "타미야 플라모델 팩토리 하남점": {
+   "ne": "Tamiya Plamodel Factory Hanam"
+  },
+  "토이포커스": {
+   "ne": "Toy Focus"
+  },
+  "조이하비": {
+   "ne": "Joy Hobby"
+  },
+  "원주산노리캠핑장": {
+   "ne": "Wonju Sannori Camping"
+  },
+  "누리별캠핑장": {
+   "ne": "Nuribyeol Camping"
+  },
+  "505캠핑": {
+   "ne": "505 Camping"
+  },
+  "숩쏙캠핑장": {
+   "ne": "Supssok Camping"
+  },
+  "멀티버스플래닛 여수": {
+   "ne": "Multiverse Planet Yeosu"
+  },
+  "라라트리 키즈카페": {
+   "ne": "Lalatree Kids Cafe"
+  },
+  "더하루만캠핑장": {
+   "ne": "The Haruman Camping"
+  },
+  "토이팩토리": {
+   "ne": "Toy Factory"
+  },
+  "타미야 플라모델 팩토리 롯데월드몰점": {
+   "ne": "Tamiya Plamodel Factory Lotte World Mall"
+  },
+  "부산챔피언서킷": {
+   "ne": "Busan Champion Circuit"
+  }
+ },
+ "coords": {
+  "타미야 플라모델 팩토리 롯데월드몰점": [
+   37.5126,
+   127.1029
+  ]
+ }
+}
