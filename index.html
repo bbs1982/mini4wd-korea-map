@@ -170,7 +170,7 @@ body.admin-on nav.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
 <button data-v="owner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-t="tOwner"></span></button>
 <button data-v="admin" id="adminTab" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span id="adminLbl" data-t="tAdmin"></span></button>
 </nav>
-<header><div class="in">
+<header id="siteHeader"><div class="in">
 <button class="lang" id="lang" aria-label="Language">English</button>
 <h1 id="hTitle"><b>전국</b> 타미야 미니카 경기장/매장</h1>
 <p id="hSub"></p>
@@ -693,7 +693,7 @@ function drawStats(){const el=$('stats');if(!el)return;const vis=P.filter(p=>!hi
 el.innerHTML=`<div class="row sp"><b>${en?'Nationwide':'전국 등록'} ${vis.length}${en?' places':'곳'}</b><span class="src">${top.map(([r,n])=>esc(r)+' '+n).join(' · ')}</span></div><div class="src" style="margin-top:6px">${en?'Races this week':'이번 주 대회'} ${wk.length}${en?'':'건'}${wk.length?' · '+wk.slice(0,3).map(e=>esc(e.d.slice(5))+' '+esc(e.ti||'')).join(' / '):''}</div><div class="src">${en?'Newest':'신규 등록'}: ${nw.map(p=>esc(nm(p))).join(' · ')}</div>`}
 function all(){texts();drawStats();drawTeam();drawFilters();drawMap();drawList();drawCal();drawNews();drawOwner();drawAdmin()}
 const VIEWS=['map','cal','news','team','owner','admin'];
-function show(v){if(v==='admin'&&!isAdmin())v='map';st.v=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav.tabs button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);scrollTo(0,0)}
+function show(v){document.getElementById('siteHeader').style.display=v==='map'?'':'none';if(v==='admin'&&!isAdmin())v='map';st.v=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav.tabs button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);scrollTo(0,0)}
 
 $('base').onchange=e=>{const v=e.target.value;st.base=v==='gps'?st.base:{i:+v};save('mc-base2',st.base);texts();drawMap();drawList()};
 $('q').addEventListener('input',e=>{st.q=e.target.value.trim();drawMap();drawList()});
