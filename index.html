@@ -233,7 +233,7 @@ body.admin-on nav.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
 <div class="chips" id="teamF"></div>
 <div class="row" style="margin-bottom:12px"><select id="teamSel" aria-label="팀"></select></div>
 <div class="grid two">
-<div class="news" id="posts"></div>
+<div><div class="panel" style="margin-bottom:12px"><h3 style="font-size:20px">팀</h3><div id="teamList2"></div><form class="form" id="teamForm"><label>팀 이름<input id="tmName" required maxlength="30"></label><label>활동 지역<input id="tmRegion" placeholder="예: 경기 고양시"></label><label>팀 소개<textarea id="tmIntro" maxlength="500"></textarea></label><button class="btn red" type="submit">팀 만들기 (로그인 필요)</button></form></div><div class="news" id="posts"></div></div>
 <form class="panel form" id="postForm">
 <h3 style="font-size:22px" data-t="pWrite"></h3>
 <label><span data-t="pNick"></span><input id="pNick" required maxlength="20"></label>
@@ -623,14 +623,14 @@ function drawPick(){const L=pickLL;$('pick').innerHTML=`<rect width="400" height
 function drawOwner(){
 const en=st.lang==='en';
 if(acct){const rl=(ROLE_LBL[en?'en':'ko'][acct.role]||acct.role);
-$('acctBox').innerHTML=`<h3 style="font-size:22px">${esc(acct.name)}</h3><p style="margin:4px 0 10px"><span class="tag" style="background:${acct.role==='admin'?'#e8112d':acct.role==='operator'?'#0a8a3a':'#5f6470'}">${esc(rl)}</span> ${esc(acct.email)}</p><p class="src" style="margin:0 0 10px">${en?'You can request owner verification below.':'아래에서 운영자 인증을 요청할 수 있어요.'}</p><button class="btn ghost" type="button" id="logout">${en?'Log out':'로그아웃'}</button>`}
+$('acctBox').innerHTML=`<h3 style="font-size:22px">${esc(acct.name)}</h3><p style="margin:4px 0 10px"><span class="tag" style="background:${acct.role==='admin'?'#e8112d':acct.role==='operator'?'#0a8a3a':'#5f6470'}">${esc(rl)}</span> ${esc(acct.email)}</p><p class="src" style="margin:0 0 10px">${en?'You can request owner verification below.':'아래에서 운영자 인증을 요청할 수 있어요.'}</p><div class="src" style="margin:0 0 10px">${en?'My page':'마이페이지'} · ${esc((profile&&profile.region)||'')} · ${en?'My posts':'내 글'} ${posts.filter(p=>p.nick===acct.name).length} · ${en?'My reviews':'내 후기'} ${reviews.filter(r=>r.nick===acct.name).length}</div><div class="row"><button class="btn ghost" type="button" id="logout">${en?'Log out':'로그아웃'}</button><button class="btn ghost" type="button" id="withdraw">${en?'Delete account':'회원 탈퇴'}</button></div>`}
 else if(!beOn){$('acctBox').innerHTML=`<h3 style="font-size:22px">${en?'Member login':'회원 로그인'}</h3><p class="src" style="margin:4px 0 0">${en?'The server is not connected, so login is unavailable.':'서버가 연결되지 않아 로그인을 쓸 수 없어요.'}</p>`}
 else{$('acctBox').innerHTML=`<h3 style="font-size:22px">${en?'Member login':'회원 로그인'}</h3><p class="src" style="margin:4px 0 12px">${en?'Log in to request owner verification or register a new place.':'로그인하면 운영자 인증을 요청하거나 새 장소를 등록할 수 있어요.'}</p>
-<form class="form" id="loginForm"><label>${en?'Email':'이메일'}<input id="aEmail" type="email" required autocomplete="email"></label><label>${en?'Password':'비밀번호'}<input id="aPw" type="password" required autocomplete="current-password"></label><button class="btn red" type="submit">${en?'Log in':'로그인'}</button></form>
+<form class="form" id="loginForm"><label>${en?'Email':'이메일'}<input id="aEmail" type="email" required autocomplete="email"></label><label>${en?'Password':'비밀번호'}<input id="aPw" type="password" required autocomplete="current-password"></label><button class="btn red" type="submit">${en?'Log in':'로그인'}</button><button class="btn ghost" type="button" id="pwReset">${en?'Forgot password':'비밀번호 재설정 메일 받기'}</button></form>
 <p class="src" style="text-align:center;margin:14px 0 10px">${en?'New here? Sign up with email':'처음이신가요? 이메일로 가입하세요'}</p>
-<form class="form" id="signForm"><label>${en?'Nickname':'닉네임'}<input id="sNick" required maxlength="20" autocomplete="nickname"></label><label>${en?'Email':'이메일'}<input id="sEmail" type="email" required autocomplete="email"></label><label>${en?'Password (6+ characters)':'비밀번호 (6자 이상)'}<input id="sPw" type="password" required minlength="6" autocomplete="new-password"></label>
-<label class="row" style="font-weight:500;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="sAgree" required style="width:22px;min-height:22px;flex:none;margin-top:2px"> ${en?'I agree that the admin may contact me to verify my place':'관리자가 인증을 위해 연락하는 데 동의해요'}</label><button class="btn ghost" type="submit">${en?'Sign up':'가입하기'}</button></form>
-<p class="src" style="text-align:center;margin:12px 0 0">${en?'Kakao login is not connected yet.':'카카오 로그인은 아직 준비 중이에요.'}</p>`}
+<form class="form" id="signForm"><label>${en?'Nickname':'닉네임'}<input id="sNick" required maxlength="20" autocomplete="nickname"></label><label>${en?'Email':'이메일'}<input id="sEmail" type="email" required autocomplete="email"></label><label>${en?'Password (6+ characters)':'비밀번호 (6자 이상)'}<input id="sPw" type="password" required minlength="6" autocomplete="new-password"></label><label>${en?'Region':'거주 지역'}<input id="sRegion" required placeholder="예: 경기 고양시"></label><label>${en?'Phone':'연락처'}<input id="sPhone2" required inputmode="tel" autocomplete="tel"></label>
+<label class="row" style="font-weight:500;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="sAgree" required style="width:22px;min-height:22px;flex:none;margin-top:2px"> ${en?'I agree to the terms and privacy policy':'서비스 이용약관과 개인정보 처리방침에 동의해요'}</label><button class="btn ghost" type="submit">${en?'Sign up':'가입하기'}</button></form>
+<p class="src" style="text-align:center;margin:12px 0 0">${en?'Kakao/Naver/Google login and phone verification are not connected yet.':'카카오·네이버·구글 로그인과 휴대폰 본인인증은 아직 준비 중이에요.'}</p>`}
 $('reqBox').hidden=!acct;
 const cur=$('cPlace').value;
 $('cPlace').innerHTML=P.slice().sort((a,b)=>a.n.localeCompare(b.n,'ko')).map(p=>`<option value="${p.id}">${esc(p.n)} (${esc(p.r)})</option>`).join('');
@@ -662,7 +662,8 @@ const pts=n=>reviews.filter(r=>r.nick===n).length*2+posts.filter(p=>p.nick===n).
 const rank=n=>{const p=pts(n);let i=0;RK.forEach((r,j)=>{if(p>=r[0])i=j});return i};
 const badge=n=>{const i=rank(n);return `<span class="tag" style="background:${RK[i][1]}" title="${pts(n)}">${t('rkNames')[i]}</span>`};
 const TEAMS0=['AG','CROW','언더독'];
-function drawTeam(){
+async function drawTeams(){const el=$('teamList2');if(!el)return;if(!beOn){el.innerHTML='<p class="empty">서버 연결 후 팀을 볼 수 있어요.</p>';return}try{const ts=await beSelect('teams','select=*&order=created_at.asc');el.innerHTML=ts&&ts.length?ts.map(t=>`<div class="claim"><b>${esc(t.name)}</b><span class="src">${esc(t.region||'')}</span><div>${esc(t.intro||'')}</div><button class="btn ghost" data-jointeam="${t.id}">가입하기</button></div>`).join(''):'<p class="empty">아직 등록된 팀이 없어요.</p>'}catch(e){el.innerHTML='<p class="empty">팀 목록을 불러오지 못했어요.</p>'}}
+function drawTeam(){drawTeams();
 const pc=t('pc'),teams=[...new Set([...TEAMS0,...posts.map(p=>p.team)])];
 $('rkInfo').innerHTML=(st.lang==='en'?'Ranks (post 3, review 2 points): ':'등급 (글 3점, 후기 2점): ')+RK.map((r,i)=>`<span class="tag" style="background:${r[1]}">${t('rkNames')[i]}</span>${r[0]}+`).join(' ');
 $('teamF').innerHTML=[['all',t('all')],...Object.entries(pc)].map(([k,l])=>`<button class="chip" data-pf="${k}" aria-pressed="${st.pf===k}">${l}</button>`).join('');
@@ -730,8 +731,11 @@ else if(d.rhide||d.rok){const r=reports.find(x=>x.id===(d.rhide||d.rok));if(d.rh
 else if(d.hide){if(!hidden.includes(d.hide))hidden.push(d.hide);save('mc-hidden',hidden);refresh();if(beOn&&isAdmin())beReq('hidden_places',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({place_id:d.hide,hidden:true})}).catch(()=>{});toast('지도에서 숨겼어요.')}
 else if(d.unhide){hidden=hidden.filter(x=>x!==d.unhide);save('mc-hidden',hidden);refresh();if(beOn&&isAdmin())beReq('hidden_places?place_id=eq.'+d.unhide,{method:'DELETE',headers:{Prefer:'return=minimal'}}).catch(()=>{});toast('다시 지도에 보여요.')}
 else if(d.rq){document.querySelectorAll('[data-rq]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('claimForm').hidden=d.rq!=='old';$('newForm').hidden=d.rq!=='new'}
+else if(b.id==='pwReset'){const em=$('aEmail').value.trim();if(!em){$('aEmail').focus();return}try{await fetch(BE.supabaseUrl.replace(/\/$/,'')+'/auth/v1/recover',{method:'POST',headers:{apikey:BE.supabaseAnonKey,'Content-Type':'application/json'},body:JSON.stringify({email:em})});toast('재설정 메일을 보냈어요.')}catch(e){toast('메일 전송에 실패했어요.')}}
+else if(b.id==='withdraw'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='한 번 더 누르면 탈퇴해요 (개인정보 삭제, 글은 익명 유지)';return}try{await bePatch('profiles',session.user.id,{nickname:'탈퇴회원',email:null,phone:null,region:null,withdrawn_at:new Date().toISOString()})}catch(e){}const tk=session&&session.access_token;setSession(null);profile=null;syncAcct();drawOwner();applyAdminTab();toast('탈퇴 처리했어요. 개인정보를 지웠어요.')}
 else if(b.id==='logout'){const tk=session&&session.access_token;setSession(null);profile=null;syncAcct();drawOwner();applyAdminTab();toast(st.lang==='en'?'Logged out.':'로그아웃했어요.');
 if(beOn&&tk)fetch(BE.supabaseUrl.replace(/\/$/,'')+'/auth/v1/logout',{method:'POST',headers:{apikey:BE.supabaseAnonKey,Authorization:'Bearer '+tk}}).catch(()=>{})}
+else if(d.jointeam){if(!acct){show('owner');toast('로그인 후 가입할 수 있어요.');return}try{await beReq('team_members',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({team_id:d.jointeam,user_id:session.user.id,role:'member',status:'approved'})});toast('팀에 가입했어요.')}catch(e){toast('가입에 실패했어요. 이미 가입했을 수 있어요.')}}
 else if(d.pf){st.pf=d.pf;drawTeam()}
 else if(d.pdel){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요';return}posts=posts.filter(p=>p.id!==d.pdel);save('mc-posts',posts);drawAdmin();drawTeam();if(beOn&&isAdmin())beDelete('posts',d.pdel).catch(()=>{});toast('글을 지웠어요.')}
 else if(d.rvdel){const x=reviews.find(r=>r.id===d.rvdel);if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요';return}reviews=reviews.filter(r=>r.id!==d.rvdel);save('mc-reviews',reviews);drawAdmin();drawList();if(beOn&&isAdmin())beDelete('reviews',d.rvdel).catch(()=>{});toast('후기를 지웠어요.')}
@@ -774,7 +778,7 @@ else toast('등록 요청을 이 기기에 저장했어요. '+t('localOnly'))});
 document.addEventListener('submit',async e=>{if(e.target.id!=='signForm')return;e.preventDefault();if(!beOn)return;
 const nick=$('sNick').value.trim(),email=$('sEmail').value.trim(),pw=$('sPw').value,en=st.lang==='en';
 try{const j=await authReq('signup',{email,password:pw,data:{nickname:nick}});
-if(j&&j.access_token){setSession(j);await updateNickname(nick);await fetchProfile();drawOwner();applyAdminTab();toast(en?'Signed up and logged in.':'가입하고 로그인했어요. 이제 내 장소를 인증하거나 새로 등록할 수 있어요.')}
+if(j&&j.access_token){setSession(j);await updateNickname(nick);try{await bePatch('profiles',j.user.id,{region:$('sRegion').value.trim(),phone:$('sPhone2').value.trim(),agree_terms:true,agree_privacy:true})}catch(e){}await fetchProfile();drawOwner();applyAdminTab();toast(en?'Signed up and logged in.':'가입하고 로그인했어요. 이제 내 장소를 인증하거나 새로 등록할 수 있어요.')}
 else toast(en?'Sign-up received. Check your email to confirm, then log in.':'가입 신청을 받았어요. 이메일 확인 메일을 눌러 인증한 뒤 로그인해 주세요.')}
 catch(err){toast(authErrMsg(err))}});
 document.addEventListener('submit',async e=>{if(e.target.id!=='loginForm')return;e.preventDefault();if(!beOn)return;
@@ -783,6 +787,7 @@ try{const j=await authReq('token?grant_type=password',{email:$('aEmail').value.t
 setSession(j);await fetchProfile();drawOwner();applyAdminTab();toast(en?'Logged in.':'로그인했어요.')}
 catch(err){toast(authErrMsg(err))}});
 $('pick').addEventListener('click',e=>{const sv=$('pick'),pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(sv.getScreenCTM().inverse());pickLL=[38.75-q.y/118,q.x/95+125.6];drawPick();$('pickNote').textContent='위치를 찍었어요. 다시 누르면 옮겨져요. 길찾기는 주소로 안내돼요.'});
+document.addEventListener('submit',async e=>{if(e.target.id!=='teamForm')return;e.preventDefault();if(!acct){show('owner');toast('로그인 후 팀을 만들 수 있어요.');return}try{const r=await beReq('teams',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({name:$('tmName').value.trim(),region:$('tmRegion').value.trim(),intro:$('tmIntro').value.trim(),leader_id:session.user.id})});const t=Array.isArray(r)?r[0]:r;if(t&&t.id)await beReq('team_members',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({team_id:t.id,user_id:session.user.id,role:'leader',status:'approved'})});e.target.reset();drawTeams();toast('팀을 만들었어요. 팀장이에요.')}catch(err){toast('팀 만들기에 실패했어요. 같은 이름이 있을 수 있어요.')}});
 $('tipForm').addEventListener('submit',e=>{e.preventDefault();
 const tp={id:'t'+Date.now(),name:$('tName').value.trim(),addr:$('tAddr').value.trim(),memo:$('tMemo').value.trim(),st:'wait',at:ymd(new Date())};
 tips.push(tp);save('mc-tips',tips);e.target.reset();drawAdmin();
