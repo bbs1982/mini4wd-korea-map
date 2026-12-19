@@ -168,7 +168,7 @@ body.admin-on nav.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
 <p id="hSub"></p>
 <p id="hSlo" style="font-family:'Black Han Sans',sans-serif;font-size:21px;color:var(--yel);margin:-4px 0 8px"></p>
 <p id="hWhy" style="max-width:640px;font-size:15px;opacity:.92;margin:-6px 0 14px"></p>
-<button class="share-site" id="shareSite" type="button"></button>
+<button class="share-site" id="installApp" type="button" style="background:#111;color:#fff">📱 앱처럼 바로가기 만들기</button><button class="share-site" id="shareSite" type="button"></button>
 <a class="share-site cafe-link" href="https://cafe.naver.com/mn4wd" target="_blank" rel="noopener">네이버 카붐카페 가기</a>
 </div></header>
 <nav class="tabs" aria-label="menu">
@@ -811,6 +811,8 @@ if(beOn)beSend('place_edits',{place_id:id,payload:{h:next.h,i:next.i,f:next.f,ev
 function routeHash(){const h=location.hash.slice(1);
 if(h.startsWith('place=')){const id=decodeURIComponent(h.slice(6));if(P.some(x=>x.id===id)){show('map');openPlace(id);return}}
 if(VIEWS.includes(h))show(h)}
+let deferredInstall=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
+$('installApp').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;return}const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);alert(ios?'아이폰은 아래 공유 버튼(⬆)을 누르고 "홈 화면에 추가"를 선택하면 앱처럼 바로가기가 생겨요.':'브라우저 메뉴(⋮)에서 "앱 설치" 또는 "홈 화면에 추가"를 선택하면 앱처럼 바로가기가 생겨요.')};
 $('shareSite').onclick=async()=>{const url='https://bbs1982.github.io/mini4wd-korea-map/';
 if(navigator.share){try{await navigator.share({title:t('siteShareTitle'),text:t('siteShareText'),url});toast(t('shared'))}catch(err){if(err&&err.name!=='AbortError'){try{await navigator.clipboard.writeText(url);toast(t('copied'))}catch(e2){toast(url)}}}}
 else{try{await navigator.clipboard.writeText(url);toast(t('copied'))}catch(err){toast(url)}}};
