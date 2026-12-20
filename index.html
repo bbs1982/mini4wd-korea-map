@@ -160,6 +160,19 @@ a.tag{color:#fff;text-decoration:underline}
 .bdTitle{font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bdThumb{flex:none;width:56px;height:56px;display:grid;place-items:center;background:var(--line);border-radius:10px;font-size:24px}
 
+/* place calendar */
+.pcgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0}
+.pch{text-align:center;font-weight:700;font-size:13px;padding:4px 0}
+.pcc{min-height:64px;border:1px solid var(--line);border-radius:8px;padding:4px;font-size:11px;overflow:hidden}
+.pcc b{display:block;font-size:13px}
+.pcc span{display:block;line-height:1.35;overflow-wrap:anywhere}
+.pcc span.pcpend{opacity:.65;font-style:italic}
+.pcc.out{opacity:.38}.pcc.today{outline:2px solid var(--red,#e8112d)}
+.pch.sun,.pcc b.sun{color:#e8112d}.pch.sat,.pcc b.sat{color:#2456d6}
+#pcPrint{display:none}
+@media print{@page{size:A4 landscape;margin:12mm}body.pc-printing>*{display:none!important}body.pc-printing>#pcPrint{display:block!important;color:#000;background:#fff}
+#pcPrint h1{font-size:26px;margin:0 0 8px}#pcPrint .btn{display:none!important}#pcPrint .pcc{min-height:96px;font-size:12px;border-color:#999}}
+
 .item{grid-template-columns:72px minmax(0,1fr) auto}
 .item .main{all:unset;display:contents;cursor:pointer}
 .item .side{display:grid;gap:6px;justify-items:end}
@@ -424,6 +437,7 @@ const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 
 let edits=load('mc-edits2',{});
+let apprEd={};/* 서버 승인분 사본: 인쇄/PNG는 이것만 사용 (로컬·대기분 제외) */
 let claims=load('mc-claims2',[]);
 let tips=load('mc-tips',[]);
 let favs=load('mc-favs',[]);
@@ -612,7 +626,7 @@ beSelect('posts','select=id,author_id,nickname,team,category,title,body,pinned,c
 beSelect('place_edits','select=*&status=eq.approved&order=created_at.asc&limit=1000'),beSelect('hidden_places','select=*').catch(()=>[])]);
 const seen=new Set(reviews.map(r=>r.id));(rv||[]).forEach(r=>{if(!seen.has(r.id))reviews.push({id:r.id,pid:r.place_id,nick:r.nickname,s:r.stars,txt:r.body,at:(r.created_at||'').slice(0,10)})});
 posts.forEach(p=>{const sp=(ps||[]).find(x=>x.id===p.id);if(sp){p.uid=sp.author_id||p.uid;p.ats=sp.created_at||p.ats;p.pinned=!!sp.pinned;if(!p.ph)p.phPending=true}});const seenP=new Set(posts.map(p=>p.id));(ps||[]).forEach(p=>{if(!seenP.has(p.id))posts.push({id:p.id,uid:p.author_id||null,nick:p.nickname,team:p.team,cat:p.category,title:p.title,body:p.body,ph:'',phPending:true,pinned:!!p.pinned,at:(p.created_at||'').slice(0,10),ats:p.created_at||''})});
-(ed||[]).forEach(e=>{if(e.payload&&typeof e.payload==='object')edits[e.place_id]={...(edits[e.place_id]||{}),...e.payload}});
+(ed||[]).forEach(e=>{if(e.payload&&typeof e.payload==='object'){edits[e.place_id]={...(edits[e.place_id]||{}),...e.payload};const a=apprEd[e.place_id]||(apprEd[e.place_id]={});['wk','ev'].forEach(k=>{if(k in e.payload)a[k]=Array.isArray(e.payload[k])?JSON.parse(JSON.stringify(e.payload[k])):e.payload[k]})}});
 (hd||[]).forEach(h=>{if(h.hidden&&!hidden.includes(h.place_id))hidden.push(h.place_id)});
 try{const cm=await beSelect('comments','select=*&status=eq.approved&order=created_at.asc&limit=2000');if(Array.isArray(cm))comments=cm.map(c=>({id:c.id,pid:c.post_id,parent:c.parent_id||null,uid:c.author_id,nick:c.nickname,body:c.body,at:(c.created_at||'').slice(0,16).replace('T',' ')}))}catch(e){}
 try{const lk=await beSelect('post_likes','select=post_id,user_id&limit=5000');if(Array.isArray(lk)){likeCnt={};lk.forEach(x=>{likeCnt[x.post_id]=(likeCnt[x.post_id]||0)+1;if(acct&&x.user_id===acct.uid)myLikes.add(x.post_id)})}}catch(e){}
@@ -741,6 +755,7 @@ ${p.i||p.m?`<div><h3>${t('info')}</h3><p style="margin:0;white-space:pre-line">$
 ${!(p.h||p.ht||(p.off||[]).some(o=>o.ht))&&!(p.i||p.m)?`<div class="panel"><h3>${t('noInfoT')}</h3><p style="margin:0 0 10px">${t('noInfoP')}</p><button class="btn yel" type="button" data-inqgo="1">${t('inqT')}</button></div>`:''}
 ${p.u?`<div><h3>${t('links')}</h3><a href="${esc(p.u)}" target="_blank" rel="noopener" style="overflow-wrap:anywhere">${esc(p.u)}</a></div>`:''}
 <div><h3>${t('up')}</h3>${ev.length?ev.slice(0,6).map(evRow).join(''):`<p class="empty">${t('noEv')}</p>`}</div>
+${pcCalBlock(id)}
 ${resBlock(id)}
 ${taBlock(id)}
 ${revBlock(id)}
@@ -832,6 +847,60 @@ function drawDraft(){
 $('eThumbs').innerHTML=draft.ph.length?draft.ph.map((s,i)=>`<div class="ph"><img src="${esc(s)}" alt=""><button type="button" data-rmph="${i}">삭제</button></div>`).join(''):'<p class="src" style="margin:0">아직 사진이 없어요.</p>';
 $('eWk').innerHTML=draft.wk.length?draft.wk.map((r,i)=>`<div class="claim row sp"><span>매주 ${DAYS[r.w]}요일 ${esc(r.tm)} ${esc(r.ti)}</span><button class="btn ghost" type="button" data-rmwk="${i}">삭제</button></div>`).join(''):'<p class="src" style="margin:0">정기 경기가 없어요.</p>';
 }
+
+
+/* place calendar print (stage1, approved data only) */
+const PC_T={ko:{t:'경기장 달력',pr:'인쇄/PDF 저장',png:'PNG 저장',note:'운영자가 등록한 일정만 표시해요. 인쇄/PNG에는 승인된 일정만 들어가요. 일정은 변동될 수 있어요.',pend:'승인 대기',more:'+{n}건',none:'이 달 일정이 없어요.'},
+en:{t:'Track calendar',pr:'Print / Save PDF',png:'Save PNG',note:'Operator-registered schedule only. Print/PNG include approved events only. Dates may change.',pend:'Pending approval',more:'+{n} more',none:'No events this month.'},
+ja:{t:'サーキットカレンダー',pr:'印刷/PDF保存',png:'PNG保存',note:'運営者登録の日程のみ。印刷/PNGは承認済みのみ。変更の場合があります。',pend:'承認待ち',more:'他{n}件',none:'今月の予定はありません。'},
+'zh-TW':{t:'賽場行事曆',pr:'列印/儲存PDF',png:'儲存PNG',note:'僅顯示營運者登記行程。列印/PNG僅含已核准行程，可能變更。',pend:'待核准',more:'另有{n}項',none:'本月沒有活動。'},
+'zh-HK':{t:'賽場行事曆',pr:'列印/儲存PDF',png:'儲存PNG',note:'僅顯示營運者登記行程。列印/PNG僅含已核准行程，可能變更。',pend:'待核准',more:'另有{n}項',none:'本月沒有活動。'},
+zh:{t:'赛场日历',pr:'打印/保存PDF',png:'保存PNG',note:'仅显示运营者登记日程。打印/PNG仅含已批准日程，可能变更。',pend:'待批准',more:'另有{n}项',none:'本月没有活动。'},
+th:{t:'ปฏิทินสนาม',pr:'พิมพ์/บันทึก PDF',png:'บันทึก PNG',note:'เฉพาะตารางที่ผู้ดำเนินการลงทะเบียน พิมพ์/PNG เฉพาะที่อนุมัติ อาจเปลี่ยนแปลง',pend:'รออนุมัติ',more:'อีก {n} รายการ',none:'ไม่มีกิจกรรมเดือนนี้'},
+id:{t:'Kalender trek',pr:'Cetak / Simpan PDF',png:'Simpan PNG',note:'Hanya jadwal dari operator. Cetak/PNG hanya yang disetujui. Dapat berubah.',pend:'Menunggu persetujuan',more:'+{n} lagi',none:'Tidak ada acara bulan ini.'},
+vi:{t:'Lịch đường đua',pr:'In / Lưu PDF',png:'Lưu PNG',note:'Chỉ lịch do chủ sân đăng ký. In/PNG chỉ gồm lịch đã duyệt. Có thể thay đổi.',pend:'Chờ duyệt',more:'+{n} nữa',none:'Tháng này không có sự kiện.'},
+km:{t:'ប្រតិទិនទីលាន',pr:'បោះពុម្ព/រក្សា PDF',png:'រក្សា PNG',note:'តែកាលវិភាគដែលប្រតិបត្តិករបានចុះឈ្មោះ។ បោះពុម្ព/PNG តែដែលបានអនុម័ត អាចផ្លាស់ប្តូរ',pend:'រង់ចាំអនុម័ត',more:'+{n} ទៀត',none:'គ្មានព្រឹត្តិការណ៍ខែនេះ'},
+ar:{t:'تقويم الحلبة',pr:'طباعة / حفظ PDF',png:'حفظ PNG',note:'جدول المشغّل المسجل فقط. الطباعة/PNG للمعتمد فقط. قد يتغير.',pend:'بانتظار الموافقة',more:'+{n} أخرى',none:'لا فعاليات هذا الشهر.'},
+tl:{t:'Kalendaryo ng track',pr:'I-print / I-save PDF',png:'I-save PNG',note:'Iskedyul na inirehistro ng operator lang. Print/PNG aprubado lang. Maaaring magbago.',pend:'Naghihintay ng approval',more:'+{n} pa',none:'Walang event ngayong buwan.'},
+ms:{t:'Kalendar trek',pr:'Cetak / Simpan PDF',png:'Simpan PNG',note:'Jadual didaftar operator sahaja. Cetak/PNG yang diluluskan sahaja. Boleh berubah.',pend:'Menunggu kelulusan',more:'+{n} lagi',none:'Tiada acara bulan ini.'}};
+const pcT=k=>(PC_T[st.lang]||PC_T.en)[k]||PC_T.en[k];
+let pcYm=null,pcId=null;
+function pcEvents(id,y,m,pend,appr){if(hidden.includes(id))return[];const out=[],pre=`${y}-${String(m+1).padStart(2,'0')}`,last=new Date(y,m+1,0).getDate();
+const pushWk=(w,tm,ti,pd)=>{for(let d=1;d<=last;d++){const dt=new Date(y,m,d);if(dt.getDay()===w)out.push({d:ymd(dt),tm:tm||'',ti:String(ti||'').slice(0,60),pend:pd?1:0})}};
+if(appr){const a=apprEd[id]||{};(a.wk||[]).forEach(r=>{if(r)pushWk(r.w,r.tm,r.ti,0)});(a.ev||[]).forEach(e=>{if(e&&typeof e.d==='string'&&e.d.startsWith(pre))out.push({d:e.d,tm:e.tm||'',ti:String(e.ti||'').slice(0,60),pend:0})})}
+else{weekly().filter(r=>r[0]===id&&r[4]).forEach(([p,w,tm,ti])=>pushWk(w,tm,ti,0));
+((edits[id]||{}).ev||[]).forEach(e=>{if(e&&typeof e.d==='string'&&e.d.startsWith(pre))out.push({d:e.d,tm:e.tm||'',ti:String(e.ti||'').slice(0,60),pend:0})})}
+if(pend){const seen=new Set(out.map(e=>e.d+'|'+e.tm+'|'+e.ti));
+(window.__pendingEdits||[]).filter(e=>e&&e.place_id===id&&e.payload).forEach(e=>{const pl=e.payload;
+(pl.wk||[]).forEach(r=>{const before=out.length;pushWk(r.w,r.tm,r.ti,1);for(let i=out.length-1;i>=before;i--){const k=out[i].d+'|'+out[i].tm+'|'+out[i].ti;if(seen.has(k))out.splice(i,1);else seen.add(k)}});
+(pl.ev||[]).forEach(ev=>{if(ev&&typeof ev.d==='string'&&ev.d.startsWith(pre)){const it={d:ev.d,tm:ev.tm||'',ti:String(ev.ti||'').slice(0,60),pend:1},k=it.d+'|'+it.tm+'|'+it.ti;if(!seen.has(k)){seen.add(k);out.push(it)}}})})}
+return out.sort((a,b)=>a.d.localeCompare(b.d)||String(a.tm).localeCompare(String(b.tm))||a.pend-b.pend)}
+function pcCalBlock(id,appr){if(hidden.includes(id))return'';const now=new Date();if(pcId!==id||!pcYm){pcId=id;pcYm=[now.getFullYear(),now.getMonth()]}
+const[y,m]=pcYm,evs=pcEvents(id,y,m,appr?0:1,appr),first=new Date(y,m,1),start=new Date(y,m,1-first.getDay()),D=t('days'),td=ymd(now);
+let cells=D.map((d,i)=>`<div class="pch ${i===0?'sun':i===6?'sat':''}">${esc(d)}</div>`).join('');
+for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=ymd(d),day=evs.filter(e=>e.d===k);
+cells+=`<div class="pcc ${d.getMonth()!==m?'out':''} ${k===td?'today':''}"><b class="${d.getDay()===0?'sun':d.getDay()===6?'sat':''}">${d.getDate()}</b>${day.map(e=>`<span${e.pend?' class="pcpend"':''}>${e.tm?esc(e.tm)+' ':''}${esc(e.ti)}${e.pend?' ('+esc(pcT('pend'))+')':''}</span>`).join('')}</div>`}
+return `<div id="pcCal"><div class="row sp"><h3>${esc(pcT('t'))} · ${esc(t('monN')(y,m+1))}</h3><div class="row"><button class="btn ghost" type="button" data-pcnav="-1" aria-label="prev">‹</button><button class="btn ghost" type="button" data-pcnav="1" aria-label="next">›</button></div></div>
+<div class="pcgrid">${cells}</div>${evs.length?'':`<p class="empty">${esc(pcT('none'))}</p>`}
+<p class="src">${esc(pcT('note'))} ${ymd(now)}</p>
+<div class="row"><button class="btn" type="button" data-pcprint="1">${esc(pcT('pr'))}</button><button class="btn ghost" type="button" data-pcpng="1">${esc(pcT('png'))}</button></div></div>`}
+function pcPrint(){if(!pcId||hidden.includes(pcId))return;let pa=document.getElementById('pcPrint');
+if(!pa){pa=document.createElement('div');pa.id='pcPrint';document.body.appendChild(pa)}
+pa.innerHTML=`<h1>${esc(nm(place(pcId)))}</h1>`+pcCalBlock(pcId,1).replace('id="pcCal"','id="pcCalPrint"');document.body.classList.add('pc-printing');
+const done=()=>{document.body.classList.remove('pc-printing');pa.innerHTML='';removeEventListener('afterprint',done)};addEventListener('afterprint',done);setTimeout(()=>window.print(),50)}
+function pcFit(x,txt,maxW){txt=String(txt||'');if(x.measureText(txt).width<=maxW)return txt;let lo=0,hi=txt.length;while(lo<hi){const mid=(lo+hi+1)>>1;if(x.measureText(txt.slice(0,mid)+'…').width<=maxW)lo=mid;else hi=mid-1}return txt.slice(0,lo)+'…'}
+function pcPng(){if(!pcId||hidden.includes(pcId))return;const[y,m]=pcYm,evs=pcEvents(pcId,y,m,0,1),D=t('days'),c=document.createElement('canvas');c.width=1240;c.height=1754;const x=c.getContext('2d');
+x.fillStyle='#fff';x.fillRect(0,0,1240,1754);x.fillStyle='#111';x.font='bold 54px sans-serif';x.fillText(pcFit(x,nm(place(pcId)),1120),60,90);
+x.font='bold 40px sans-serif';x.fillText(t('monN')(y,m+1),60,150);
+const gx=60,gy=190,gw=1120,cw=gw/7,ch=230;x.font='bold 30px sans-serif';
+D.forEach((d,i)=>{x.fillStyle=i===0?'#e8112d':i===6?'#2456d6':'#111';x.fillText(pcFit(x,String(d),cw-24),gx+i*cw+12,gy+36)});
+const first=new Date(y,m,1),start=new Date(y,m,1-first.getDay());
+for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=ymd(d),cx=gx+(i%7)*cw,cy=gy+50+Math.floor(i/7)*ch;
+x.strokeStyle='#bbb';x.strokeRect(cx,cy,cw,ch);x.fillStyle=d.getMonth()!==m?'#aaa':d.getDay()===0?'#e8112d':d.getDay()===6?'#2456d6':'#111';
+x.font='bold 32px sans-serif';x.fillText(String(d.getDate()),cx+10,cy+40);x.fillStyle='#111';x.font='22px sans-serif';
+const day=evs.filter(e=>e.d===k),show=day.length>5?day.slice(0,4):day;show.forEach((e,j)=>{x.fillText(pcFit(x,(e.tm?e.tm+' ':'')+e.ti,cw-16),cx+8,cy+76+j*30)});if(day.length>5)x.fillText(pcT('more').replace('{n}',day.length-4),cx+8,cy+76+4*30)}
+x.font='26px sans-serif';x.fillStyle='#555';x.fillText(pcFit(x,pcT('note')+' '+ymd(new Date()),1120),60,1700);
+const a=document.createElement('a');a.download=`calendar-${pcId}-${y}-${String(m+1).padStart(2,'0')}.png`;a.href=c.toDataURL('image/png');a.click()}
 
 /* calendar */
 function drawCal(){
@@ -1006,7 +1075,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Enter'&&e
 document.addEventListener('click',async e=>{
 if(e.target.closest('[data-apply]'))return;
 const b=e.target.closest('button,g.pin,[data-phzoom]');if(!b)return;const d=b.dataset;
-if(d.inqgo){const f=$('inqForm');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});const n=$('iqNick');if(n)n.focus()}return}
+if(d.pcnav){const n=+d.pcnav;pcYm=pcYm[1]+n<0?[pcYm[0]-1,11]:pcYm[1]+n>11?[pcYm[0]+1,0]:[pcYm[0],pcYm[1]+n];const el=document.getElementById('pcCal');if(el){el.outerHTML=pcCalBlock(pcId);const nb=document.querySelector(`[data-pcnav="${n}"]`);if(nb)nb.focus()}else openPlace(pcId)}
+else if(d.pcprint)pcPrint();
+else if(d.pcpng)pcPng();
+else if(d.inqgo){const f=$('inqForm');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});const n=$('iqNick');if(n)n.focus()}return}
 if(d.bdcat){st.pf=d.bdcat;bdView='list';bdPost=null;bdHash();drawTeam();scrollTo(0,0)}
 else if(d.bdpost){bdPost=d.bdpost;bdView='detail';openCmt.add(isNaN(+d.bdpost)?d.bdpost:+d.bdpost);bdHash();drawTeam();scrollTo(0,0)}
 else if(d.bdback){if(bdDepth>0){bdDepth--;history.back()}else{bdView='list';bdPost=null;bdHash();drawTeam()}}

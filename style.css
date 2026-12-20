@@ -123,3 +123,16 @@ a.tag{color:#fff;text-decoration:underline}
 .bdMain{flex:1;min-width:0;display:grid;gap:4px}
 .bdTitle{font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bdThumb{flex:none;width:56px;height:56px;display:grid;place-items:center;background:var(--line);border-radius:10px;font-size:24px}
+
+/* place calendar */
+.pcgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0}
+.pch{text-align:center;font-weight:700;font-size:13px;padding:4px 0}
+.pcc{min-height:64px;border:1px solid var(--line);border-radius:8px;padding:4px;font-size:11px;overflow:hidden}
+.pcc b{display:block;font-size:13px}
+.pcc span{display:block;line-height:1.35;overflow-wrap:anywhere}
+.pcc span.pcpend{opacity:.65;font-style:italic}
+.pcc.out{opacity:.38}.pcc.today{outline:2px solid var(--red,#e8112d)}
+.pch.sun,.pcc b.sun{color:#e8112d}.pch.sat,.pcc b.sat{color:#2456d6}
+#pcPrint{display:none}
+@media print{@page{size:A4 landscape;margin:12mm}body.pc-printing>*{display:none!important}body.pc-printing>#pcPrint{display:block!important;color:#000;background:#fff}
+#pcPrint h1{font-size:26px;margin:0 0 8px}#pcPrint .btn{display:none!important}#pcPrint .pcc{min-height:96px;font-size:12px;border-color:#999}}
