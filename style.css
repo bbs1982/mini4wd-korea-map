@@ -130,6 +130,7 @@ a.tag{color:#fff;text-decoration:underline}
 .pcc{min-height:64px;border:1px solid var(--line);border-radius:8px;padding:4px;font-size:11px;overflow:hidden}
 .pcc b{display:block;font-size:13px}
 .pcc span{display:block;line-height:1.35;overflow-wrap:anywhere}
+.pcc span.pcpend{opacity:.65;font-style:italic}
 .pcc.out{opacity:.38}.pcc.today{outline:2px solid var(--red,#e8112d)}
 .pch.sun,.pcc b.sun{color:#e8112d}.pch.sat,.pcc b.sat{color:#2456d6}
 #pcPrint{display:none}
