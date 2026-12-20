@@ -2,7 +2,7 @@
 // 홈 화면 설치(PWA)를 위해 필요합니다. 버전을 올리면 옛 캐시가 정리됩니다.
 const CACHE = 'mini4wd-map-v4';
 const CORE = ['./', 'index.html', 'backend-config.js', 'manifest.webmanifest',
-  'favicon.svg', 'icon-maskable.svg', 'og.png'];
+  'favicon.svg', 'icon-maskable.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
