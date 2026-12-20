@@ -1,8 +1,8 @@
 // 서비스 워커: 네트워크 우선, 실패하면 캐시로 오프라인 폴백.
 // 홈 화면 설치(PWA)를 위해 필요합니다. 버전을 올리면 옛 캐시가 정리됩니다.
-const CACHE = 'mini4wd-map-v3';
+const CACHE = 'mini4wd-map-v4';
 const CORE = ['./', 'index.html', 'backend-config.js', 'manifest.webmanifest',
-  'favicon.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og.png'];
+  'favicon.svg', 'icon-maskable.svg', 'og.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
