@@ -437,6 +437,7 @@ const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 
 let edits=load('mc-edits2',{});
+let apprEd={};/* 서버 승인분 사본: 인쇄/PNG는 이것만 사용 (로컬·대기분 제외) */
 let claims=load('mc-claims2',[]);
 let tips=load('mc-tips',[]);
 let favs=load('mc-favs',[]);
@@ -625,7 +626,7 @@ beSelect('posts','select=id,author_id,nickname,team,category,title,body,pinned,c
 beSelect('place_edits','select=*&status=eq.approved&order=created_at.asc&limit=1000'),beSelect('hidden_places','select=*').catch(()=>[])]);
 const seen=new Set(reviews.map(r=>r.id));(rv||[]).forEach(r=>{if(!seen.has(r.id))reviews.push({id:r.id,pid:r.place_id,nick:r.nickname,s:r.stars,txt:r.body,at:(r.created_at||'').slice(0,10)})});
 posts.forEach(p=>{const sp=(ps||[]).find(x=>x.id===p.id);if(sp){p.uid=sp.author_id||p.uid;p.ats=sp.created_at||p.ats;p.pinned=!!sp.pinned;if(!p.ph)p.phPending=true}});const seenP=new Set(posts.map(p=>p.id));(ps||[]).forEach(p=>{if(!seenP.has(p.id))posts.push({id:p.id,uid:p.author_id||null,nick:p.nickname,team:p.team,cat:p.category,title:p.title,body:p.body,ph:'',phPending:true,pinned:!!p.pinned,at:(p.created_at||'').slice(0,10),ats:p.created_at||''})});
-(ed||[]).forEach(e=>{if(e.payload&&typeof e.payload==='object')edits[e.place_id]={...(edits[e.place_id]||{}),...e.payload}});
+(ed||[]).forEach(e=>{if(e.payload&&typeof e.payload==='object'){edits[e.place_id]={...(edits[e.place_id]||{}),...e.payload};const a=apprEd[e.place_id]||(apprEd[e.place_id]={});['wk','ev'].forEach(k=>{if(k in e.payload)a[k]=Array.isArray(e.payload[k])?JSON.parse(JSON.stringify(e.payload[k])):e.payload[k]})}});
 (hd||[]).forEach(h=>{if(h.hidden&&!hidden.includes(h.place_id))hidden.push(h.place_id)});
 try{const cm=await beSelect('comments','select=*&status=eq.approved&order=created_at.asc&limit=2000');if(Array.isArray(cm))comments=cm.map(c=>({id:c.id,pid:c.post_id,parent:c.parent_id||null,uid:c.author_id,nick:c.nickname,body:c.body,at:(c.created_at||'').slice(0,16).replace('T',' ')}))}catch(e){}
 try{const lk=await beSelect('post_likes','select=post_id,user_id&limit=5000');if(Array.isArray(lk)){likeCnt={};lk.forEach(x=>{likeCnt[x.post_id]=(likeCnt[x.post_id]||0)+1;if(acct&&x.user_id===acct.uid)myLikes.add(x.post_id)})}}catch(e){}
@@ -864,17 +865,18 @@ tl:{t:'Kalendaryo ng track',pr:'I-print / I-save PDF',png:'I-save PNG',note:'Isk
 ms:{t:'Kalendar trek',pr:'Cetak / Simpan PDF',png:'Simpan PNG',note:'Jadual didaftar operator sahaja. Cetak/PNG yang diluluskan sahaja. Boleh berubah.',pend:'Menunggu kelulusan',more:'+{n} lagi',none:'Tiada acara bulan ini.'}};
 const pcT=k=>(PC_T[st.lang]||PC_T.en)[k]||PC_T.en[k];
 let pcYm=null,pcId=null;
-function pcEvents(id,y,m,pend){const out=[],pre=`${y}-${String(m+1).padStart(2,'0')}`,last=new Date(y,m+1,0).getDate();
+function pcEvents(id,y,m,pend,appr){if(hidden.includes(id))return[];const out=[],pre=`${y}-${String(m+1).padStart(2,'0')}`,last=new Date(y,m+1,0).getDate();
 const pushWk=(w,tm,ti,pd)=>{for(let d=1;d<=last;d++){const dt=new Date(y,m,d);if(dt.getDay()===w)out.push({d:ymd(dt),tm:tm||'',ti:String(ti||'').slice(0,60),pend:pd?1:0})}};
-weekly().filter(r=>r[0]===id&&r[4]).forEach(([p,w,tm,ti])=>pushWk(w,tm,ti,0));
-((edits[id]||{}).ev||[]).forEach(e=>{if(e&&typeof e.d==='string'&&e.d.startsWith(pre))out.push({d:e.d,tm:e.tm||'',ti:String(e.ti||'').slice(0,60),pend:0})});
+if(appr){const a=apprEd[id]||{};(a.wk||[]).forEach(r=>{if(r)pushWk(r.w,r.tm,r.ti,0)});(a.ev||[]).forEach(e=>{if(e&&typeof e.d==='string'&&e.d.startsWith(pre))out.push({d:e.d,tm:e.tm||'',ti:String(e.ti||'').slice(0,60),pend:0})})}
+else{weekly().filter(r=>r[0]===id&&r[4]).forEach(([p,w,tm,ti])=>pushWk(w,tm,ti,0));
+((edits[id]||{}).ev||[]).forEach(e=>{if(e&&typeof e.d==='string'&&e.d.startsWith(pre))out.push({d:e.d,tm:e.tm||'',ti:String(e.ti||'').slice(0,60),pend:0})})}
 if(pend){const seen=new Set(out.map(e=>e.d+'|'+e.tm+'|'+e.ti));
 (window.__pendingEdits||[]).filter(e=>e&&e.place_id===id&&e.payload).forEach(e=>{const pl=e.payload;
 (pl.wk||[]).forEach(r=>{const before=out.length;pushWk(r.w,r.tm,r.ti,1);for(let i=out.length-1;i>=before;i--){const k=out[i].d+'|'+out[i].tm+'|'+out[i].ti;if(seen.has(k))out.splice(i,1);else seen.add(k)}});
 (pl.ev||[]).forEach(ev=>{if(ev&&typeof ev.d==='string'&&ev.d.startsWith(pre)){const it={d:ev.d,tm:ev.tm||'',ti:String(ev.ti||'').slice(0,60),pend:1},k=it.d+'|'+it.tm+'|'+it.ti;if(!seen.has(k)){seen.add(k);out.push(it)}}})})}
 return out.sort((a,b)=>a.d.localeCompare(b.d)||String(a.tm).localeCompare(String(b.tm))||a.pend-b.pend)}
-function pcCalBlock(id){const now=new Date();if(pcId!==id||!pcYm){pcId=id;pcYm=[now.getFullYear(),now.getMonth()]}
-const[y,m]=pcYm,evs=pcEvents(id,y,m,1),first=new Date(y,m,1),start=new Date(y,m,1-first.getDay()),D=t('days'),td=ymd(now);
+function pcCalBlock(id,appr){if(hidden.includes(id))return'';const now=new Date();if(pcId!==id||!pcYm){pcId=id;pcYm=[now.getFullYear(),now.getMonth()]}
+const[y,m]=pcYm,evs=pcEvents(id,y,m,appr?0:1,appr),first=new Date(y,m,1),start=new Date(y,m,1-first.getDay()),D=t('days'),td=ymd(now);
 let cells=D.map((d,i)=>`<div class="pch ${i===0?'sun':i===6?'sat':''}">${esc(d)}</div>`).join('');
 for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=ymd(d),day=evs.filter(e=>e.d===k);
 cells+=`<div class="pcc ${d.getMonth()!==m?'out':''} ${k===td?'today':''}"><b class="${d.getDay()===0?'sun':d.getDay()===6?'sat':''}">${d.getDate()}</b>${day.map(e=>`<span${e.pend?' class="pcpend"':''}>${e.tm?esc(e.tm)+' ':''}${esc(e.ti)}${e.pend?' ('+esc(pcT('pend'))+')':''}</span>`).join('')}</div>`}
@@ -882,12 +884,12 @@ return `<div id="pcCal"><div class="row sp"><h3>${esc(pcT('t'))} · ${esc(t('mon
 <div class="pcgrid">${cells}</div>${evs.length?'':`<p class="empty">${esc(pcT('none'))}</p>`}
 <p class="src">${esc(pcT('note'))} ${ymd(now)}</p>
 <div class="row"><button class="btn" type="button" data-pcprint="1">${esc(pcT('pr'))}</button><button class="btn ghost" type="button" data-pcpng="1">${esc(pcT('png'))}</button></div></div>`}
-function pcPrint(){const el=document.getElementById('pcCal');if(!el)return;let pa=document.getElementById('pcPrint');
+function pcPrint(){if(!pcId||hidden.includes(pcId))return;let pa=document.getElementById('pcPrint');
 if(!pa){pa=document.createElement('div');pa.id='pcPrint';document.body.appendChild(pa)}
-pa.innerHTML=`<h1>${esc(nm(place(pcId)))}</h1>`+el.innerHTML;pa.querySelectorAll('.pcpend').forEach(n=>n.remove());document.body.classList.add('pc-printing');
+pa.innerHTML=`<h1>${esc(nm(place(pcId)))}</h1>`+pcCalBlock(pcId,1).replace('id="pcCal"','id="pcCalPrint"');document.body.classList.add('pc-printing');
 const done=()=>{document.body.classList.remove('pc-printing');pa.innerHTML='';removeEventListener('afterprint',done)};addEventListener('afterprint',done);setTimeout(()=>window.print(),50)}
 function pcFit(x,txt,maxW){txt=String(txt||'');if(x.measureText(txt).width<=maxW)return txt;let lo=0,hi=txt.length;while(lo<hi){const mid=(lo+hi+1)>>1;if(x.measureText(txt.slice(0,mid)+'…').width<=maxW)lo=mid;else hi=mid-1}return txt.slice(0,lo)+'…'}
-function pcPng(){const[y,m]=pcYm,evs=pcEvents(pcId,y,m),D=t('days'),c=document.createElement('canvas');c.width=1240;c.height=1754;const x=c.getContext('2d');
+function pcPng(){if(!pcId||hidden.includes(pcId))return;const[y,m]=pcYm,evs=pcEvents(pcId,y,m,0,1),D=t('days'),c=document.createElement('canvas');c.width=1240;c.height=1754;const x=c.getContext('2d');
 x.fillStyle='#fff';x.fillRect(0,0,1240,1754);x.fillStyle='#111';x.font='bold 54px sans-serif';x.fillText(pcFit(x,nm(place(pcId)),1120),60,90);
 x.font='bold 40px sans-serif';x.fillText(t('monN')(y,m+1),60,150);
 const gx=60,gy=190,gw=1120,cw=gw/7,ch=230;x.font='bold 30px sans-serif';
@@ -897,7 +899,7 @@ for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const
 x.strokeStyle='#bbb';x.strokeRect(cx,cy,cw,ch);x.fillStyle=d.getMonth()!==m?'#aaa':d.getDay()===0?'#e8112d':d.getDay()===6?'#2456d6':'#111';
 x.font='bold 32px sans-serif';x.fillText(String(d.getDate()),cx+10,cy+40);x.fillStyle='#111';x.font='22px sans-serif';
 const day=evs.filter(e=>e.d===k),show=day.length>5?day.slice(0,4):day;show.forEach((e,j)=>{x.fillText(pcFit(x,(e.tm?e.tm+' ':'')+e.ti,cw-16),cx+8,cy+76+j*30)});if(day.length>5)x.fillText(pcT('more').replace('{n}',day.length-4),cx+8,cy+76+4*30)}
-x.font='26px sans-serif';x.fillStyle='#555';x.fillText(pcT('note')+' '+ymd(new Date()),60,1700);
+x.font='26px sans-serif';x.fillStyle='#555';x.fillText(pcFit(x,pcT('note')+' '+ymd(new Date()),1120),60,1700);
 const a=document.createElement('a');a.download=`calendar-${pcId}-${y}-${String(m+1).padStart(2,'0')}.png`;a.href=c.toDataURL('image/png');a.click()}
 
 /* calendar */
