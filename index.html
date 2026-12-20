@@ -576,9 +576,9 @@ const CHIP={"ko": "직영/대리점", "en": "Tamiya direct/dealer", "ja": "直�
 
 const BD_I18N={ko:{gTeam:'팀·클럽',gRace:'대회·경기',gInfo:'미니카 정보',gComm:'소통',back:'← 목록',allPosts:'전체 글'},en:{gTeam:'Teams & clubs',gRace:'Races',gInfo:'Mini 4WD info',gComm:'Community',back:'← List',allPosts:'All posts'},ja:{gTeam:'チーム・クラブ',gRace:'大会・レース',gInfo:'ミニ四駆情報',gComm:'交流',back:'← 一覧',allPosts:'全投稿'},zh:{gTeam:'车队·俱乐部',gRace:'比赛',gInfo:'迷你四驱信息',gComm:'交流',back:'← 列表',allPosts:'全部帖子'},'zh-TW':{gTeam:'車隊·俱樂部',gRace:'比賽',gInfo:'迷你四驅資訊',gComm:'交流',back:'← 列表',allPosts:'全部文章'},'zh-HK':{gTeam:'車隊·俱樂部',gRace:'比賽',gInfo:'迷你四驅資訊',gComm:'交流',back:'← 列表',allPosts:'全部文章'},th:{gTeam:'ทีม·คลับ',gRace:'การแข่งขัน',gInfo:'ข้อมูล Mini 4WD',gComm:'ชุมชน',back:'← รายการ',allPosts:'โพสต์ทั้งหมด'},id:{gTeam:'Tim & klub',gRace:'Balapan',gInfo:'Info Mini 4WD',gComm:'Komunitas',back:'← Daftar',allPosts:'Semua postingan'},vi:{gTeam:'Đội & câu lạc bộ',gRace:'Giải đấu',gInfo:'Thông tin Mini 4WD',gComm:'Cộng đồng',back:'← Danh sách',allPosts:'Tất cả bài'},km:{gTeam:'ក្រុម·ក្លឹប',gRace:'ការប្រកួត',gInfo:'ព័ត៌មាន Mini 4WD',gComm:'សហគមន៍',back:'← បញ្ជី',allPosts:'ប្រកាសទាំងអស់'},ar:{gTeam:'الفرق والنوادي',gRace:'السباقات',gInfo:'معلومات Mini 4WD',gComm:'المجتمع',back:'← القائمة',allPosts:'كل المنشورات'},tl:{gTeam:'Teams & clubs',gRace:'Karera',gInfo:'Info ng Mini 4WD',gComm:'Komunidad',back:'← Listahan',allPosts:'Lahat ng post'},ms:{gTeam:'Pasukan & kelab',gRace:'Perlumbaan',gInfo:'Info Mini 4WD',gComm:'Komuniti',back:'← Senarai',allPosts:'Semua pos'}};
 const BD_GROUPS=[['gTeam',['news','join']],['gRace',['race','trip']],['gInfo',['info','qna']],['gComm',['used','free','suggest']]];
-let bdView='home',bdPost=null;
+let bdView='home',bdPost=null,bdDepth=0;
 function bdT(k){return (BD_I18N[st.lang]||BD_I18N.en)[k]||BD_I18N.en[k]||k}
-function bdHash(){const h=bdView==='detail'&&bdPost?'#team/post/'+bdPost:bdView==='list'?'#team/cat/'+st.pf:'#team';if(location.hash!==h)history.pushState(null,'',h)}
+function bdHash(){const h=bdView==='detail'&&bdPost?'#team/post/'+bdPost:bdView==='list'?'#team/cat/'+st.pf:'#team';if(location.hash!==h){history.pushState(null,'',h);bdDepth++}}
 const st={pf:'all',sort:'new',pq:'',team:'',f:'all',q:'',region:'all',v:'map',ym:null,day:null,nf:'all',lang:(()=>{const saved=load('mc-lang',null);if(saved&&T[saved])return saved;const ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']);for(const raw of ls){const l=String(raw||'').toLowerCase();if(l.startsWith('zh-tw')||l.startsWith('zh-hant'))return'zh-TW';if(l.startsWith('zh-hk')||l.startsWith('zh-mo'))return'zh-HK';const base=l.split('-')[0];if(base==='fil')return'tl';if(T[base])return base}return'en'})(),base:load('mc-base2',{i:0})};
 const L=()=>T[st.lang];
 const t=k=>L()[k];
@@ -960,8 +960,8 @@ const drafts={};document.querySelectorAll('.cmtForm').forEach(f=>{const ta=f.que
 const q=st.pq.trim().toLowerCase();
 const L=posts.filter(p=>(st.pf==='all'||p.cat===st.pf)&&(!st.team||p.team===st.team)&&(!q||(p.title+' '+p.body+' '+(p.nick||'')+' '+(p.team||'')).toLowerCase().includes(q)))
 .slice().sort((a,b)=>((b.pinned?1:0)-(a.pinned?1:0))||(st.sort==='hot'?((likeOf(b.id)-likeOf(a.id))||String(b.ats||b.at||'').localeCompare(String(a.ats||a.at||''))):(String(b.ats||b.at||'').localeCompare(String(a.ats||a.at||''))||String(b.id).localeCompare(String(a.id)))));
-const bh=$('boardHome');if(bh){bh.innerHTML=BD_GROUPS.map(([g,cats])=>`<div class="bdGroup"><h3>${esc(bdT(g))}</h3>${cats.map(c=>{const n=posts.filter(p=>p.cat===c).length;return `<button class="bdCat" type="button" data-bdcat="${c}" aria-pressed="${bdView!=='home'&&st.pf===c}"><span>${esc(pc[c]||c)}</span><span class="src">${n}</span></button>`}).join('')}</div>`).join('')+`<button class="bdCat bdAll" type="button" data-bdcat="all" aria-pressed="${bdView!=='home'&&st.pf==='all'}"><span>${esc(bdT('allPosts'))}</span><span class="src">${posts.length}</span></button>`}
-if(bdView==='detail'&&bdPost){const p=posts.find(x=>String(x.id)===String(bdPost));$('posts').innerHTML=p?`<button class="btn ghost" type="button" data-bdback="1" style="margin-bottom:10px">${esc(bdT('back'))}</button>`+postHtml(p):`<p class="empty">${t('pNone')}</p>`}
+const bh=$('boardHome');if(bh){bh.innerHTML=BD_GROUPS.map(([g,cats])=>`<div class="bdGroup"><h3>${esc(bdT(g))}</h3>${cats.map(c=>{const n=posts.filter(p=>p.cat===c&&(!st.team||p.team===st.team)).length;return `<button class="bdCat" type="button" data-bdcat="${c}" aria-pressed="${bdView!=='home'&&st.pf===c}"><span>${esc(pc[c]||c)}</span><span class="src">${n}</span></button>`}).join('')}</div>`).join('')+`<button class="bdCat bdAll" type="button" data-bdcat="all" aria-pressed="${bdView!=='home'&&st.pf==='all'}"><span>${esc(bdT('allPosts'))}</span><span class="src">${posts.filter(p=>!st.team||p.team===st.team).length}</span></button>`}
+if(bdView==='detail'&&bdPost){const p=posts.find(x=>String(x.id)===String(bdPost));$('posts').innerHTML=p?`<button class="btn ghost" type="button" data-bdback="1" style="margin-bottom:10px">${esc(bdT('back'))}</button>`+postHtml(p):`<button class="btn ghost" type="button" data-bdback="1" style="margin-bottom:10px">${esc(bdT('back'))}</button><p class="empty">${t('pNone')}</p>`}
 else if(bdView==='home'&&!q){$('posts').innerHTML=''}
 else{$('posts').innerHTML=L.length?L.map(p=>{const cs=cmtsOf(p.id);return `<button class="bdRow" type="button" data-bdpost="${esc(p.id)}"><span class="bdMain"><span class="bdTitle">${p.pinned?'📌 ':''}${esc(trDisp('p:'+p.id,p.title))}</span><span class="src">${esc(pc[p.cat]||p.cat||'')} · ${esc(p.nick||'')} · ${esc(p.at||'')} · 💬 ${cs.length} · ❤️ ${likeOf(p.id)}</span></span><span class="bdThumb" aria-hidden="true">🏎️</span></button>`}).join(''):`<p class="empty">${q?t('pNoSearch'):t('pNone')}</p>`}
 document.querySelectorAll('.cmtForm').forEach(f=>{if(drafts[f.dataset.pid])f.querySelector('textarea').value=drafts[f.dataset.pid]});
@@ -1009,7 +1009,7 @@ const b=e.target.closest('button,g.pin,[data-phzoom]');if(!b)return;const d=b.da
 if(d.inqgo){const f=$('inqForm');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});const n=$('iqNick');if(n)n.focus()}return}
 if(d.bdcat){st.pf=d.bdcat;bdView='list';bdPost=null;bdHash();drawTeam();scrollTo(0,0)}
 else if(d.bdpost){bdPost=d.bdpost;bdView='detail';openCmt.add(isNaN(+d.bdpost)?d.bdpost:+d.bdpost);bdHash();drawTeam();scrollTo(0,0)}
-else if(d.bdback){bdView='list';bdPost=null;bdHash();drawTeam()}
+else if(d.bdback){if(bdDepth>0){bdDepth--;history.back()}else{bdView='list';bdPost=null;bdHash();drawTeam()}}
 else if(d.v)show(d.v);
 else if(d.f){st.f=d.f;drawFilters();drawMap();drawList()}
 else if(d.nf){st.nf=d.nf;drawNews()}
@@ -1058,9 +1058,9 @@ else if(d.phload){loadPostPhotos([d.phload])}
 else if(d.phnav){const[id,dir]=d.phnav.split('|');const p=posts.find(x=>x.id===id);const n=phArr(p).length;phIdx[id]=(((phIdx[id]||0)+(+dir))%n+n)%n;drawTeam()}
 else if(d.phzoom){const img=b;img.style.maxHeight=img.style.maxHeight==='none'?'320px':'none';img.style.objectFit=img.style.maxHeight==='none'?'contain':'cover'}
 else if(d.pedit){const p=posts.find(x=>x.id===d.pedit);if(!p||!acct||p.uid!==acct.uid)return;if(p.phPending){await loadPostPhotos([p.id]);if(p.phPending){toast(t('serverFail'));return}}editPostId=p.id;$('pNick').value=p.nick||'';$('pTeam').value=p.team||'';$('pCat').value=p.cat;$('pTitle').value=p.title;$('pBody').value=p.body;postPhs=phArr(p).slice();drawPhPrev();$('postForm').scrollIntoView({behavior:'smooth'});toast(t('pEdit'))}
-else if(d.pdel2){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=t('pDelSure');return}const p=posts.find(x=>x.id===d.pdel2);if(!p||!acct||p.uid!==acct.uid)return;posts=posts.filter(x=>x.id!==d.pdel2);comments=comments.filter(c=>c.pid!==d.pdel2);savePosts();drawTeam();drawAdmin();if(beOn)beDelete('posts',d.pdel2).catch(()=>toast(t('serverFail')));toast(t('pDel'))}
+else if(d.pdel2){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=t('pDelSure');return}const p=posts.find(x=>x.id===d.pdel2);if(!p||!acct||p.uid!==acct.uid)return;posts=posts.filter(x=>x.id!==d.pdel2);comments=comments.filter(c=>c.pid!==d.pdel2);savePosts();bdView='list';bdPost=null;bdHash();drawTeam();drawAdmin();if(beOn)beDelete('posts',d.pdel2).catch(()=>toast(t('serverFail')));toast(t('pDel'))}
 else if(d.pf){st.pf=d.pf;bdView='list';bdPost=null;bdHash();drawTeam()}
-else if(d.pdel){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요';return}posts=posts.filter(p=>p.id!==d.pdel);savePosts();drawAdmin();drawTeam();if(beOn&&isAdmin())beDelete('posts',d.pdel).catch(()=>{});toast('글을 지웠어요.')}
+else if(d.pdel){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요';return}posts=posts.filter(p=>p.id!==d.pdel);savePosts();if(bdPost===d.pdel){bdView='list';bdPost=null;bdHash()}drawAdmin();drawTeam();if(beOn&&isAdmin())beDelete('posts',d.pdel).catch(()=>{});toast('글을 지웠어요.')}
 else if(d.rvdel){const x=reviews.find(r=>r.id===d.rvdel);if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요';return}reviews=reviews.filter(r=>r.id!==d.rvdel);save('mc-reviews',reviews);drawAdmin();drawList();if(beOn&&isAdmin())beDelete('reviews',d.rvdel).catch(()=>{});toast('후기를 지웠어요.')}
 else if(d.resdel){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=t('pDelSure');return}const r=results.find(x=>x.id===d.resdel);results=results.filter(x=>x.id!==d.resdel);save('mc-results',results);if(r)openPlace(r.pid);drawCal();if(beOn&&/^[0-9a-f-]{36}$/i.test(d.resdel))beDelete('results',d.resdel).catch(()=>toast(t('serverFail')))}
 else if(d.tadel){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=t('pDelSure');return}const r=timeattacks.find(x=>x.id===d.tadel);timeattacks=timeattacks.filter(x=>x.id!==d.tadel);save('mc-timeattack',timeattacks);if(r)openPlace(r.pid);if(beOn&&/^[0-9a-f-]{36}$/i.test(d.tadel))beDelete('timeattack',d.tadel).catch(()=>toast(t('serverFail')))}
@@ -1086,10 +1086,10 @@ let phs=postPhs.slice(0,4);while(phs.length&&JSON.stringify(phs).length>1800000)
 const vals={nick:($('pNick').value.trim()||acct.name||'').slice(0,20),team:$('pTeam').value.trim(),cat:$('pCat').value,title:$('pTitle').value.trim(),body:$('pBody').value.trim(),ph:phs.length?JSON.stringify(phs):''};
 if(editPostId){const p=posts.find(x=>x.id===editPostId);if(p&&p.uid===acct.uid){Object.assign(p,vals);savePosts();
 if(beOn&&/^[0-9a-f-]{36}$/i.test(p.id)){try{await bePatch('posts',p.id,{nickname:vals.nick,team:vals.team,category:vals.cat,title:vals.title,body:vals.body,photo_data:vals.ph||null});toast(t('serverSaved'))}catch(err){toast(t('serverFail'))}}}
-editPostId=null;postPhs=[];drawPhPrev();e.target.reset();drawTeam();drawAdmin();return}
+const eid=p?p.id:null;editPostId=null;postPhs=[];drawPhPrev();e.target.reset();if(eid){bdView='detail';bdPost=eid;bdHash()}drawTeam();drawAdmin();return}
 const p={id:'p'+Date.now(),uid:acct.uid,...vals,at:ymd(new Date()),ats:new Date().toISOString()};
 posts.push(p);if(!savePosts()){const keep=p.ph;p.ph='';savePosts();p.ph=keep}
-postPhs=[];drawPhPrev();e.target.reset();drawTeam();drawAdmin();toast(t('pOk'));
+postPhs=[];drawPhPrev();e.target.reset();st.pf=p.cat;bdView='list';bdPost=null;bdHash();drawTeam();drawAdmin();toast(t('pOk'));
 if(beOn){try{const r=await beReq('posts?select=id,created_at',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({author_id:acct.uid,nickname:p.nick,team:p.team,category:p.cat,title:p.title,body:p.body,photo_data:p.ph||null,status:'approved'})});
 const row=Array.isArray(r)?r[0]:r;if(row&&row.id){comments.forEach(c=>{if(c.pid===p.id)c.pid=row.id});p.id=row.id;p.ats=row.created_at||p.ats;savePosts();drawTeam()}toast(t('serverSaved'))}catch(err){toast(t('serverFail'))}}});
 document.addEventListener('change',async e=>{if(e.target.id!=='ePh')return;
@@ -1163,10 +1163,10 @@ if(!save('mc-edits2',edits)){next.ph=draft.ph.slice(0,2);if(!save('mc-edits2',ed
 drawMap();drawList();drawCal();openPlace(id);
 if(beOn)beSend('place_edits',{place_id:id,payload:{h:next.h,i:next.i,f:next.f,ev:next.ev,wk:next.wk,ph:(next.ph||[]).filter(x=>x.length<400000).slice(0,2),by:1,upd:next.upd},status:'pending'},t('editPending'))});
 
-function routeHash(){const h=location.hash.slice(1);
+function routeHash(){const h=location.hash.slice(1);try{
 if(h.startsWith('place=')){const id=decodeURIComponent(h.slice(6));if(P.some(x=>x.id===id)){show('map');openPlace(id);return}}
-if(h==='team'||h.startsWith('team/')){show('team');const parts=h.split('/');if(parts[1]==='cat'&&parts[2]){st.pf=decodeURIComponent(parts[2]);bdView='list';bdPost=null}else if(parts[1]==='post'&&parts[2]){bdPost=decodeURIComponent(parts[2]);bdView='detail'}else{bdView='home';bdPost=null}drawTeam();return}
-if(VIEWS.includes(h))show(h)}
+if(h==='team'||h.startsWith('team/')){show('team');const parts=h.split('/');if(parts[1]==='cat'&&parts[2]){const c=decodeURIComponent(parts[2]);st.pf=(c==='all'||Object.prototype.hasOwnProperty.call(t('pc'),c))?c:'all';bdView='list';bdPost=null}else if(parts[1]==='post'&&parts[2]){bdPost=decodeURIComponent(parts[2]);bdView='detail'}else{bdView='home';bdPost=null}drawTeam();return}
+if(VIEWS.includes(h))show(h)}catch(err){bdView='home';bdPost=null;show('map')}}
 let deferredInstall=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
 $('installApp').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;return}const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);alert(t(ios?'installIos':'installOther'))};
 $('shareSite').onclick=async()=>{const url='https://bbs1982.github.io/mini4wd-korea-map/';
