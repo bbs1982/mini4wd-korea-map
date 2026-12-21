@@ -309,6 +309,7 @@ const DAYS=T.ko.days;
 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'#';
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)};
@@ -500,7 +501,7 @@ async function beReq(path,opt={},retry=true){const r=await fetch(BE.supabaseUrl.
 if(r.status===401&&retry&&session&&session.refresh_token){__refreshing=__refreshing||refreshSession().finally(()=>__refreshing=null);if(await __refreshing)return beReq(path,opt,false);
 setSession(null);profile=null;syncAcct();applyAdminTab();drawOwner();drawTeam();toast(t('sessExpired'));throw new Error('server 401')}
 if(!r.ok)throw new Error('server '+r.status);const tx=await r.text();return tx?JSON.parse(tx):null}
-const beInsert=(table,row)=>beReq(table,{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(row)});
+const beInsert=(table,row)=>{const body=JSON.stringify(row);if(body.length>900000)throw new Error('payload too large');return beReq(table,{method:'POST',headers:{Prefer:'return=minimal'},body})};
 const beSelect=(table,q)=>beReq(table+'?'+q);
 async function beSend(table,row,okMsg){if(!beOn)return false;try{await beInsert(table,row);if(okMsg)toast(okMsg);return true}catch(e){toast(t('serverFail'));return false}}
 const bePatch=(table,id,row)=>beReq(table+'?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(row)});
@@ -553,7 +554,7 @@ for(let i=0;i<3;i++){try{await beReq('profiles?id=eq.'+encodeURIComponent(sessio
 const place=id=>{const p=P.find(x=>x.id===id);return {...p,...(edits[id]||{})}};
 const nm=p=>st.lang==='ko'?p.n:(p.ne||p.n);
 const verified=id=>claims.some(c=>c.pid===id&&c.st==='ok');
-const tags=p=>(p.ts||[p.t]).map(x=>`<span class="tag t-${x}">${t(x)}</span>`).join('');
+const tags=p=>(p.ts||[p.t]).map(x=>`<span class="tag t-${esc(x)}">${esc(t(x))}</span>`).join('');
 const isNew=p=>p.c>0&&Date.now()-p.c<45*864e5;
 const revOf=id=>reviews.filter(r=>r.pid===id);
 const avg=id=>{const r=revOf(id);return r.length?(r.reduce((a,x)=>a+x.s,0)/r.length).toFixed(1):null};
@@ -751,7 +752,7 @@ ${p.tel?`<div><h3>${t('tel')}</h3><a href="tel:${esc(p.tel.replace(/[^0-9+]/g,''
 <div><h3>${t('hours')}</h3>${p.h?`<table>${[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'now':''}"><td>${D[i]}${i===d?` (${t('todayH')})`:''}</td><td>${hrs(p.h[i])}</td></tr>`).join('')}</table>`:p.ht?`<p style="margin:0;white-space:pre-line">${esc(cleanHt(p.ht))}</p>`:(p.off||[]).some(o=>o.ht)?`<p style="margin:0;white-space:pre-line">${esc(cleanHt(p.off.find(o=>o.ht).ht))}</p><p class="src" style="margin:2px 0 0">${t('offH')}</p>`:`<p style="margin:0">${t('noHours')}</p>`}</div>
 ${p.i||p.m?`<div><h3>${t('info')}</h3><p style="margin:0;white-space:pre-line">${esc(p.i||p.m)}</p>${p.f?`<p style="margin:4px 0 0"><b>${t('fee')}</b> ${esc(p.f)}</p>`:''}</div>`:''}
 ${!(p.h||p.ht||(p.off||[]).some(o=>o.ht))&&!(p.i||p.m)?`<div class="panel"><h3>${t('noInfoT')}</h3><p style="margin:0 0 10px">${t('noInfoP')}</p><button class="btn yel" type="button" data-inqgo="1">${t('inqT')}</button></div>`:''}
-${p.u?`<div><h3>${t('links')}</h3><a href="${esc(p.u)}" target="_blank" rel="noopener" style="overflow-wrap:anywhere">${esc(p.u)}</a></div>`:''}
+${p.u?`<div><h3>${t('links')}</h3><a href="${esc(safeUrl(p.u))}" target="_blank" rel="noopener" style="overflow-wrap:anywhere">${esc(p.u)}</a></div>`:''}
 <div><h3>${t('up')}</h3>${ev.length?ev.slice(0,6).map(evRow).join(''):`<p class="empty">${t('noEv')}</p>`}</div>
 ${pcCalBlock(id)}
 ${resBlock(id)}
@@ -808,7 +809,7 @@ if(feats(p).includes('wk'))out.push(`<span class="tag" style="background:#1f8a4c
 return out.join('')}
 function drawRules(){const el=$('ruleBox');if(!el)return;el.innerHTML=`<ul style="margin:0;padding-inline-start:18px;display:grid;gap:4px">${(t('clsLines')||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><ul style="margin:8px 0 0;padding-inline-start:18px;display:grid;gap:4px">${(t('ruleLines')||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
 const rr=$('resRecent');if(rr){const L=results.slice().sort((a,b)=>String(b.d).localeCompare(String(a.d))||a.rank-b.rank).slice(0,6);rr.innerHTML=L.length?L.map(r=>resRow(r,true)).join(''):`<p class="empty" style="padding:4px 0">${t('resNone')}</p>`}}
-function evRow(e){const p=e.p?place(e.p):null,d=pd(e.d),D=t('days'),en=st.lang==='en',tg=p?'button':'a';return `<${tg} class="ev${e.off?' offc':''}" ${p?`data-p="${e.p}"`:`href="${esc(e.u)}" target="_blank" rel="noopener"`}><div class="d ${d.getDay()===0?'sun':d.getDay()===6?'sat':'wd'}"><b>${d.getDate()}</b><span>${st.lang==='ko'?(d.getMonth()+1)+'월':d.toLocaleDateString(st.lang,{month:'short'})} ${D[d.getDay()]}</span></div><div>${e.off?`<span class="tag" style="background:#e8112d">${t('offEv')}</span>`:''}${e.cafe?`<span class="tag" style="background:#03C75A">${t('cafeEv')}</span>`:''}<h3>${e.tm?esc(e.tm)+' ':''}${esc(e.ti)}</h3>${evTagHtml(e)}<small>${p?esc(nm(p))+' · '+esc(st.lang==='ko'?p.r:regName(p.r)):esc(e.v||t('offEv'))}</small><small>${e.wk!=null?t('weekly')(D[e.wk]):esc(e.c||'')}${e.own?' · '+t('ownEv'):''}${e.off&&!p?' · '+t('offLink'):''}${e.cafe?' · '+t('cafeLink'):''}</small></div></${tg}>${e.off&&p?`<a class="offl" href="${esc(e.u)}" target="_blank" rel="noopener">${t('offLink')}</a>`:''}`}
+function evRow(e){const p=e.p?place(e.p):null,d=pd(e.d),D=t('days'),en=st.lang==='en',tg=p?'button':'a';return `<${tg} class="ev${e.off?' offc':''}" ${p?`data-p="${e.p}"`:`href="${esc(safeUrl(e.u))}" target="_blank" rel="noopener"`}><div class="d ${d.getDay()===0?'sun':d.getDay()===6?'sat':'wd'}"><b>${d.getDate()}</b><span>${st.lang==='ko'?(d.getMonth()+1)+'월':d.toLocaleDateString(st.lang,{month:'short'})} ${D[d.getDay()]}</span></div><div>${e.off?`<span class="tag" style="background:#e8112d">${t('offEv')}</span>`:''}${e.cafe?`<span class="tag" style="background:#03C75A">${t('cafeEv')}</span>`:''}<h3>${e.tm?esc(e.tm)+' ':''}${esc(e.ti)}</h3>${evTagHtml(e)}<small>${p?esc(nm(p))+' · '+esc(st.lang==='ko'?p.r:regName(p.r)):esc(e.v||t('offEv'))}</small><small>${e.wk!=null?t('weekly')(D[e.wk]):esc(e.c||'')}${e.own?' · '+t('ownEv'):''}${e.off&&!p?' · '+t('offLink'):''}${e.cafe?' · '+t('cafeLink'):''}</small></div></${tg}>${e.off&&p?`<a class="offl" href="${esc(safeUrl(e.u))}" target="_blank" rel="noopener">${t('offLink')}</a>`:''}`}
 
 /* owner edit */
 function shrink(file,maxPx=1280){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{let s=Math.min(1,maxPx/Math.max(im.width,im.height)),q=.82,out='';for(let i=0;i<6;i++){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));c.getContext('2d').drawImage(im,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);if(out.length<350000)break;q-=.12;s*=.85}ok(out)};im.src=r.result};r.readAsDataURL(file)})}
@@ -951,7 +952,7 @@ $('myClaims').innerHTML=mine.length?mine.map(c=>`<div class="claim"><b>${esc(c.k
 function drawAdmin(){
 const w=claims.filter(c=>c.st==='wait').length+tips.filter(x=>x.st==='wait').length+reports.filter(x=>x.st==='wait').length;
 $('claims').innerHTML=claims.length?claims.slice().reverse().map(c=>`<div class="claim"><div class="row sp"><b style="font-size:18px">${c.kind==='new'?'<span class="tag k-open">신규 등록</span> '+esc(c.np.n):esc(place(c.pid).n)}</b><span class="st" style="color:${SN[c.st][1]}">${SN[c.st][0]}</span></div>
-${c.kind==='new'?`<div><span class="tag t-${c.np.t}">${t(c.np.t)}</span> ${esc(c.np.a)}</div>${c.np.tel?`<div>매장 전화 ${esc(c.np.tel)}</div>`:''}${c.np.ht?`<div class="src" style="white-space:pre-line">${esc(c.np.ht)}</div>`:''}${c.np.i?`<div class="src">${esc(c.np.i)}</div>`:''}<div class="src">${c.np.pin?'지도 위치 찍음':'위치 안 찍음 (주소의 도시 기준)'}</div>`:''}<div>운영자 ${esc(c.name)} · ${esc(c.phone)}${c.email?` · ${esc(c.email)}`:''}${c.biz?` · 사업자 ${esc(c.biz)}`:''}</div>${c.note?`<div class="src">"${esc(c.note)}"</div>`:''}<div class="src">요청일 ${esc(c.at)}</div>
+${c.kind==='new'?`<div><span class="tag t-${esc(c.np.t)}">${t(c.np.t)}</span> ${esc(c.np.a)}</div>${c.np.tel?`<div>매장 전화 ${esc(c.np.tel)}</div>`:''}${c.np.ht?`<div class="src" style="white-space:pre-line">${esc(c.np.ht)}</div>`:''}${c.np.i?`<div class="src">${esc(c.np.i)}</div>`:''}<div class="src">${c.np.pin?'지도 위치 찍음':'위치 안 찍음 (주소의 도시 기준)'}</div>`:''}<div>운영자 ${esc(c.name)} · ${esc(c.phone)}${c.email?` · ${esc(c.email)}`:''}${c.biz?` · 사업자 ${esc(c.biz)}`:''}</div>${c.note?`<div class="src">"${esc(c.note)}"</div>`:''}<div class="src">요청일 ${esc(c.at)}</div>
 ${c.st==='wait'?`<div class="row"><button class="btn" data-ok="${c.id}">승인</button><button class="btn ghost" data-no="${c.id}">거절</button></div>`:`<div class="row"><button class="btn ghost" data-undo="${c.id}">대기로 되돌리기</button></div>`}</div>`).join(''):'<p class="empty">요청이 없어요.</p>';
 $('tips').innerHTML=tips.length?tips.slice().reverse().map(x=>`<div class="claim"><div class="row sp"><b style="font-size:18px">${esc(x.name)}</b><span class="st" style="color:${SN[x.st][1]}">${x.st==='ok'?'확인함':SN[x.st][0]}</span></div><div>${esc(x.addr)}</div>${x.memo?`<div class="src">"${esc(x.memo)}"</div>`:''}<div class="src">제보일 ${esc(x.at)}</div>${x.st==='wait'?`<div class="row"><button class="btn" data-tipok="${x.id}">확인함</button><button class="btn ghost" data-tipno="${x.id}">넣지 않음</button></div>`:''}</div>`).join(''):'<p class="empty">제보가 없어요.</p>';
 $('reports').innerHTML=reports.length?reports.slice().reverse().map(r=>{const p=place(r.pid),hd=hidden.includes(r.pid),n=reports.filter(x=>x.pid===r.pid).length;return `<div class="claim"><div class="row sp"><b style="font-size:18px">${esc(p.n)}</b><span class="st" style="color:${r.st==='wait'?'#b07a00':r.st==='hid'?'#e8112d':'#0a8a3a'}">${r.st==='wait'?'확인 대기':r.st==='hid'?'지도에서 숨김':'문제없음'}</span></div><div><b>${esc(RS[r.why])}</b>${n>1?` · 같은 곳 제보 ${n}건`:''}</div>${r.memo?`<div class="src">"${esc(r.memo)}"</div>`:''}<div class="src">${esc(p.a)} · 제보일 ${esc(r.at)}</div>
@@ -1238,7 +1239,7 @@ const next={...old,h,i:$('eInfo').value.trim(),f:$('eFee').value.trim(),ev,ph:dr
 edits[id]=next;
 if(!save('mc-edits2',edits)){next.ph=draft.ph.slice(0,2);if(!save('mc-edits2',edits)){next.ph=old.ph||[];save('mc-edits2',edits)}toast('사진이 많아 이 기기에 다 저장하지 못했어요.')}else toast('저장했어요.');
 drawMap();drawList();drawCal();openPlace(id);
-if(beOn)beSend('place_edits',{place_id:id,payload:{h:next.h,i:next.i,f:next.f,ev:next.ev,wk:next.wk,ph:(next.ph||[]).filter(x=>x.length<400000).slice(0,2),by:1,upd:next.upd},status:'pending'},t('editPending'))});
+if(beOn)beSend('place_edits',{place_id:id,author_id:(session&&session.user&&session.user.id)||null,payload:{h:next.h,i:next.i,f:next.f,ev:next.ev,wk:next.wk,ph:(next.ph||[]).filter(x=>x.length<400000).slice(0,2),by:1,upd:next.upd},status:'pending'},t('editPending'))});
 
 function routeHash(){const h=location.hash.slice(1);try{
 if(h.startsWith('place=')){const id=decodeURIComponent(h.slice(6));if(P.some(x=>x.id===id)){show('map');openPlace(id);return}}
