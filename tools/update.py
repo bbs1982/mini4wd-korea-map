@@ -349,7 +349,10 @@ def build_html(data):
     src = open(os.path.join(ROOT, 'src.html'), encoding='utf-8').read()
     css = open(os.path.join(ROOT, 'style.css'), encoding='utf-8').read()
     js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(src.replace('__CSS__', css).replace('__DATA__', js))
+    assert '__CSS__' in src and '__DATA__' in src, 'src.html 플레이스홀더 없음 — 빌드 중단'
+    out = src.replace('__CSS__', css).replace('__DATA__', js)
+    assert '__CSS__' not in out and '__DATA__' not in out, '플레이스홀더 치환 실패 — 빌드 중단'
+    open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(out)
 
 
 def main():
@@ -358,14 +361,21 @@ def main():
         # 네이버·타미야 사이트가 해외(GitHub 서버)에서 가끔 막혀, 실패하면 마지막으로 받은 목록을 그대로 씀
         cpath = os.path.join(HERE, 'source_cache.json')
         cache = json.load(open(cpath, encoding='utf-8')) if os.path.exists(cpath) else {}
+
+        def guard(name, new_n, old_n):  # 급감 가드: 파싱 이상으로 0건·급감이면 채택하지 않음
+            if old_n >= 10 and new_n < old_n * 0.8:
+                raise ValueError(f'{name} 급감 {old_n} -> {new_n}건 (80% 미만), 마지막 목록 사용')
+
         try:
             folder, bm = fetch_naver()
+            guard('네이버', len(bm), len(cache.get('naver', {}).get('bookmarks', [])))
             cache['naver'] = {'folder': folder, 'bookmarks': bm}
         except Exception as e:
             print('네이버 지도 접속 실패, 마지막 목록 사용:', e)
             folder, bm = cache['naver']['folder'], cache['naver']['bookmarks']
         try:
             official, coords = fetch_tamiya()
+            guard('타미야', len(official), len(cache.get('tamiya', {}).get('official', [])))
             cache['tamiya'] = {'official': official, 'coords': coords}
         except Exception as e:
             print('타미야 사이트 접속 실패, 마지막 목록 사용:', e)
@@ -375,12 +385,15 @@ def main():
                 cache[key] = fn()
             except Exception as e:
                 print(f'대회 일정({key}) 접속 실패, 마지막 목록 사용:', e)
-        json.dump(cache, open(cpath, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         places = build_places(folder, bm, official, coords)
         now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m-%d')
         old = {}
         if os.path.exists(path):
             old = {p['id']: p for p in json.load(open(path, encoding='utf-8'))['places']}
+        if len(old) >= 10 and len(places) < len(old) * 0.8:  # 급감 가드: 캐시·데이터 오염 방지
+            print(f'장소 급감 {len(old)} -> {len(places)}곳 (80% 미만) — 업데이트 중단, 기존 데이터 유지')
+            sys.exit(1)
+        json.dump(cache, open(cpath, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         first = not old
         for p in places:  # 공식 목록에서 처음 본 날 = 새로 추가된 날 (맨 처음 실행 때는 0 = 기준)
             if p['c'] is None:

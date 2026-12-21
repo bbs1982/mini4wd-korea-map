@@ -70,7 +70,12 @@ def main():
     events = [e for e in old.get('events', []) if e.get('date', '') >= today.isoformat()]
     seen = {(e.get('date'), e.get('title')) for e in events}
     added = 0
+    try:
+        place_names = [p['n'] for p in json.loads((ROOT / 'data.json').read_text(encoding='utf-8'))['places']]
+    except Exception:
+        place_names = []
     for title, aid in articles():
+        title = re.sub(r'\\u([0-9a-fA-F]{4})', lambda m: chr(int(m.group(1), 16)), title)  # \uXXXX 해제
         title = re.sub(r'\s+', ' ', title).strip()
         if not any(k in title for k in KEYWORDS):
             continue
@@ -80,7 +85,7 @@ def main():
         tm = re.search(r'(\d{1,2}):(\d{2})', title)
         events.append({
             'date': dt.isoformat(),
-            'place': '',
+            'place': next((n for n in place_names if n and n in title), ''),
             'time': f'{int(tm.group(1)):02d}:{tm.group(2)}' if tm else '',
             'title': title[:80],
             'url': f'https://m.cafe.naver.com/ca-fe/web/cafes/{CLUB}/articles/{aid}',
