@@ -235,6 +235,16 @@ def region(a):
     return next((v for k, v in REG if a.startswith(k)), a.split()[0] if a else '')
 
 
+def country_of(p):
+    """주소와 좌표가 둘 다 한국일 때만 'KR'. 확인할 수 없으면 None."""
+    a = (p.get('a') or '').strip()
+    lat, lng = p.get('lat'), p.get('lng')
+    if (any(a.startswith(k) for k, _ in REG) and isinstance(lat, (int, float)) and isinstance(lng, (int, float))
+            and 33.0 <= lat <= 38.7 and 124.5 <= lng <= 132.0):
+        return 'KR'
+    return None
+
+
 def build_places(folder, bookmarks, official, coords):
     places = []
     for b in bookmarks:
@@ -324,6 +334,9 @@ def build_places(folder, bookmarks, official, coords):
         if p['t'] == 'f' or re.search('어린이|키즈', tx): g.append('kd')
         if p.get('wk'): g.append('wk')
         p['g'] = g
+        cc = country_of(p)
+        if cc:
+            p['cc'] = cc
     seen = {}
     for p in places:  # 주소 앞부분이 같은 공식 매장은 id가 겹쳐서 뒤엣것에 번호를 붙임
         seen[p['id']] = seen.get(p['id'], 0) + 1

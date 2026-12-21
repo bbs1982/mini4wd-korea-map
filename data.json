@@ -60,6 +60,7 @@
 "kd",
 "wk"
 ],
+"cc": "KR",
 "ts": [
 "c"
 ]
@@ -114,6 +115,7 @@
 "g": [
 "wk"
 ],
+"cc": "KR",
 "ts": [
 "c"
 ]
@@ -139,6 +141,7 @@
 "ne": "AG Team Hideout",
 "ae": "257-4 Samsong-ro, Deogyang-gu, Goyang-si, Gyeonggi-do, Korea",
 "g": [],
+"cc": "KR",
 "ts": [
 "c"
 ]
@@ -183,6 +186,7 @@
 "pt",
 "kd"
 ],
+"cc": "KR",
 "ts": [
 "c",
 "s"
@@ -226,6 +230,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -268,6 +273,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "c",
 "s"
@@ -312,6 +318,7 @@
 "pk",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "c",
 "s"
@@ -340,6 +347,7 @@
 "g": [
 "pk"
 ],
+"cc": "KR",
 "ts": [
 "c"
 ]
@@ -376,6 +384,7 @@
 "off",
 "5l"
 ],
+"cc": "KR",
 "ts": [
 "c"
 ]
@@ -401,6 +410,7 @@
 "ne": "Kkoma Jadongcha",
 "ae": "3F, 132 Samgaksan-ro, Gangbuk-gu, Seoul, Korea",
 "g": [],
+"cc": "KR",
 "ts": [
 "c",
 "s"
@@ -427,6 +437,7 @@
 "ne": "Masan Mini 4WD Circuit",
 "ae": "210 Susan2-gil, Masanhappo-gu, Changwon-si, Gyeongsangnam-do, Korea",
 "g": [],
+"cc": "KR",
 "ts": [
 "c"
 ]
@@ -481,6 +492,7 @@
 "g": [
 "wk"
 ],
+"cc": "KR",
 "ts": [
 "c"
 ]
@@ -517,6 +529,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -559,6 +572,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "c",
 "s"
@@ -585,6 +599,7 @@
 "ne": "Green House Pension Camping",
 "ae": "91-6 Daehyeon-gil, Sannae-myeon, Gyeongju-si, Gyeongsangbuk-do, Korea",
 "g": [],
+"cc": "KR",
 "ts": [
 "k"
 ]
@@ -634,6 +649,7 @@
 "g": [
 "wk"
 ],
+"cc": "KR",
 "ts": [
 "c",
 "s"
@@ -670,6 +686,7 @@
 "g": [
 "off"
 ],
+"cc": "KR",
 "ts": [
 "c",
 "s"
@@ -696,6 +713,7 @@
 "ne": "Rainbow Farm Camping",
 "ae": "1034 Mulhangyegok-ro, Sangchon-myeon, Yeongdong-gun, Chungcheongbuk-do, Korea",
 "g": [],
+"cc": "KR",
 "ts": [
 "k"
 ]
@@ -721,6 +739,7 @@
 "ne": "Haemi Mokkoji Camping",
 "ae": "458 Gwanteo-ro, Haemi-myeon, Seosan-si, Chungcheongnam-do, Korea",
 "g": [],
+"cc": "KR",
 "ts": [
 "k"
 ]
@@ -746,6 +765,7 @@
 "ne": "Campground Hwaon",
 "ae": "512-37 Goryongsan-ro, Yeongin-myeon, Asan-si, Chungcheongnam-do, Korea",
 "g": [],
+"cc": "KR",
 "ts": [
 "k"
 ]
@@ -773,6 +793,7 @@
 "g": [
 "kd"
 ],
+"cc": "KR",
 "ts": [
 "f",
 "c"
@@ -810,6 +831,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "c",
 "s"
@@ -836,6 +858,7 @@
 "ne": "Busan Yeongdo LPG Circuit",
 "ae": "811 Hana-gil, Yeongdo-gu, Busan, Korea",
 "g": [],
+"cc": "KR",
 "ts": [
 "c"
 ]
@@ -861,6 +884,7 @@
 "ne": "MAIN Mini 4WD",
 "ae": "334 Seongseogongdan-ro, Dalseo-gu, Daegu, Korea",
 "g": [],
+"cc": "KR",
 "ts": [
 "c"
 ]
@@ -886,6 +910,7 @@
 "ne": "Jinju Nolbang",
 "ae": "17 Ena-ro 128beon-gil, Jinju-si, Gyeongsangnam-do, Korea",
 "g": [],
+"cc": "KR",
 "ts": [
 "c"
 ]
@@ -911,6 +936,7 @@
 "ne": "Gwangju GS Circuit",
 "ae": "260 Cheonbyeonjwa-ro, Seo-gu, Gwangju, Korea",
 "g": [],
+"cc": "KR",
 "ts": [
 "c"
 ]
@@ -960,6 +986,7 @@
 "5l",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "c",
 "s"
@@ -988,6 +1015,7 @@
 "g": [
 "pk"
 ],
+"cc": "KR",
 "ts": [
 "c"
 ]
@@ -1015,6 +1043,7 @@
 "g": [
 "in"
 ],
+"cc": "KR",
 "ts": [
 "c"
 ]
@@ -1040,6 +1069,7 @@
 "ne": "Happy Picnic Camping",
 "ae": "902-15 Manisan-ro, Hwado-myeon, Ganghwa-gun, Incheon, Korea",
 "g": [],
+"cc": "KR",
 "ts": [
 "k"
 ]
@@ -1065,6 +1095,7 @@
 "ne": "Eomdun Valley Camping",
 "ae": "145 Eomdun-gil, Mureungdowon-myeon, Yeongwol-gun, Gangwon-do, Korea",
 "g": [],
+"cc": "KR",
 "ts": [
 "k"
 ]
@@ -1092,6 +1123,7 @@
 "g": [
 "kd"
 ],
+"cc": "KR",
 "ts": [
 "f",
 "c"
@@ -1118,6 +1150,7 @@
 "ne": "Mini 4WD Racing Cafe Mireka",
 "ae": "7F #703, 73 Nongogae-ro, Namdong-gu, Incheon, Korea",
 "g": [],
+"cc": "KR",
 "ts": [
 "c"
 ]
@@ -1145,6 +1178,7 @@
 "g": [
 "kd"
 ],
+"cc": "KR",
 "ts": [
 "f"
 ]
@@ -1187,6 +1221,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -1222,6 +1257,7 @@
 "pk",
 "wk"
 ],
+"cc": "KR",
 "ts": [
 "c"
 ]
@@ -1247,6 +1283,7 @@
 "ne": "TPR Yeonsan Circuit",
 "ae": "19 Oncheoncheon-ro 285beon-gil, Dongnae-gu, Busan, Korea",
 "g": [],
+"cc": "KR",
 "ts": [
 "c"
 ]
@@ -1290,6 +1327,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "c",
 "s"
@@ -1318,6 +1356,7 @@
 "g": [
 "kd"
 ],
+"cc": "KR",
 "ts": [
 "f"
 ]
@@ -1360,6 +1399,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -1402,6 +1442,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "c",
 "s"
@@ -1446,6 +1487,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "c",
 "s"
@@ -1490,6 +1532,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "c",
 "s"
@@ -1527,6 +1570,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -1563,6 +1607,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -1588,6 +1633,7 @@
 "ne": "Wonju Sannori Camping",
 "ae": "50 Jaesadong-gil, Sillim-myeon, Wonju-si, Gangwon-do, Korea",
 "g": [],
+"cc": "KR",
 "ts": [
 "k",
 "c"
@@ -1616,6 +1662,7 @@
 "g": [
 "in"
 ],
+"cc": "KR",
 "ts": [
 "k",
 "c"
@@ -1644,6 +1691,7 @@
 "g": [
 "in"
 ],
+"cc": "KR",
 "ts": [
 "k",
 "c"
@@ -1670,6 +1718,7 @@
 "ne": "Supssok Camping",
 "ae": "29-44 Beolgok-ro 330beon-gil, Beolgok-myeon, Nonsan-si, Chungcheongnam-do, Korea",
 "g": [],
+"cc": "KR",
 "ts": [
 "k"
 ]
@@ -1697,6 +1746,7 @@
 "g": [
 "kd"
 ],
+"cc": "KR",
 "ts": [
 "f"
 ]
@@ -1725,6 +1775,7 @@
 "pt",
 "kd"
 ],
+"cc": "KR",
 "ts": [
 "f",
 "c",
@@ -1752,6 +1803,7 @@
 "ne": "The Haruman Camping",
 "ae": "6-10 Goesallosangsin5-gil, Cheongcheon-myeon, Goesan-gun, Chungcheongbuk-do, Korea",
 "g": [],
+"cc": "KR",
 "ts": [
 "k"
 ]
@@ -1788,6 +1840,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -1824,6 +1877,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -1859,6 +1913,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -1894,6 +1949,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -1929,6 +1985,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -1964,6 +2021,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -1999,6 +2057,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2034,6 +2093,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2069,6 +2129,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2104,6 +2165,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2139,6 +2201,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2174,6 +2237,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2209,6 +2273,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2244,6 +2309,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2279,6 +2345,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2314,6 +2381,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2349,6 +2417,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2384,6 +2453,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2419,6 +2489,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2454,6 +2525,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2489,6 +2561,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2524,6 +2597,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2559,6 +2633,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2594,6 +2669,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2629,6 +2705,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2664,6 +2741,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2699,6 +2777,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2734,6 +2813,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2769,6 +2849,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2804,6 +2885,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2839,6 +2921,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2874,6 +2957,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2909,6 +2993,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2944,6 +3029,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -2979,6 +3065,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -3014,6 +3101,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -3049,6 +3137,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -3084,6 +3173,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -3120,6 +3210,7 @@
 "pt",
 "kd"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -3155,6 +3246,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -3190,6 +3282,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -3225,6 +3318,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -3260,6 +3354,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -3295,6 +3390,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -3335,6 +3431,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -3370,6 +3467,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -3405,6 +3503,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]
@@ -3440,6 +3539,7 @@
 "ts",
 "pt"
 ],
+"cc": "KR",
 "ts": [
 "s"
 ]

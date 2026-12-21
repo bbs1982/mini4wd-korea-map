@@ -453,6 +453,21 @@ tl:{applyUrl:'Link ng entry (opsyonal, https)',noInfoT:'Ikaw ba ang nagpapatakbo
 ms:{applyUrl:'Pautan daftar (pilihan, https)',noInfoT:'Anda mengurus tempat ini? Tambah info',noInfoP:'Waktu operasi dan pengenalan belum ada. Tambah selepas pengesahan, atau beritahu melalui Bertanya.'}};
 AE_I18N['zh-HK']=Object.assign({},AE_I18N['zh-TW']);
 Object.keys(AE_I18N).forEach(k=>{if(T[k])Object.assign(T[k],AE_I18N[k])});
+const LOC_I18N={
+ko:{gpsWait:'위치를 찾는 중이에요…',gpsDenied:'위치 권한이 꺼져 있어요. 브라우저에서 허용하거나 도시를 골라 주세요.',gpsFail:'위치를 확인하지 못했어요. 다시 누르거나 도시를 골라 주세요.',gpsOut:'지도 범위 밖이라 점은 표시하지 않아요. 목록은 내 위치에서 가까운 순이에요.'},
+en:{gpsWait:'Finding your location…',gpsDenied:'Location permission is off. Allow it in your browser or pick a city.',gpsFail:'Could not get your location. Try again or pick a city.',gpsOut:'You are outside this map, so no dot is shown. The list is sorted by distance from you.'},
+ja:{gpsOk:'現在地が見つかりました。',gpsWait:'現在地を確認しています…',gpsDenied:'位置情報の許可がオフです。ブラウザで許可するか、都市を選んでください。',gpsFail:'現在地を取得できませんでした。もう一度押すか、都市を選んでください。',gpsOut:'地図の範囲外のため点は表示しません。一覧は現在地から近い順です。'},
+zh:{gpsOk:'已找到您的位置。',gpsWait:'正在查找您的位置…',gpsDenied:'定位权限已关闭。请在浏览器中允许，或选择城市。',gpsFail:'无法获取您的位置。请重试或选择城市。',gpsOut:'您在地图范围之外，不显示位置点。列表按与您的距离排序。'},
+'zh-TW':{gpsOk:'已找到您的位置。',gpsWait:'正在尋找您的位置…',gpsDenied:'定位權限已關閉。請在瀏覽器中允許，或選擇城市。',gpsFail:'無法取得您的位置。請重試或選擇城市。',gpsOut:'您在地圖範圍之外，不顯示位置點。清單依與您的距離排序。'},
+'zh-HK':{gpsOk:'已找到您的位置。',gpsWait:'正在尋找您的位置…',gpsDenied:'定位權限已關閉。請在瀏覽器中允許，或選擇城市。',gpsFail:'無法取得您的位置。請再試或選擇城市。',gpsOut:'您在地圖範圍之外，不顯示位置點。清單按與您的距離排序。'},
+th:{gpsOk:'พบตำแหน่งของคุณแล้ว',gpsWait:'กำลังค้นหาตำแหน่งของคุณ…',gpsDenied:'ยังไม่ได้อนุญาตตำแหน่ง โปรดอนุญาตในเบราว์เซอร์หรือเลือกเมือง',gpsFail:'ไม่สามารถระบุตำแหน่งได้ ลองอีกครั้งหรือเลือกเมือง',gpsOut:'คุณอยู่นอกแผนที่ จึงไม่แสดงจุด รายการเรียงตามระยะทางจากคุณ'},
+id:{gpsOk:'Lokasi Anda ditemukan.',gpsWait:'Mencari lokasi Anda…',gpsDenied:'Izin lokasi nonaktif. Izinkan di browser atau pilih kota.',gpsFail:'Lokasi tidak dapat diperoleh. Coba lagi atau pilih kota.',gpsOut:'Anda berada di luar peta, jadi titik tidak ditampilkan. Daftar diurutkan dari yang terdekat.'},
+tl:{gpsOk:'Nahanap ang lokasyon mo.',gpsWait:'Hinahanap ang lokasyon mo…',gpsDenied:'Naka-off ang pahintulot sa lokasyon. Payagan ito sa browser o pumili ng lungsod.',gpsFail:'Hindi makuha ang lokasyon mo. Subukan muli o pumili ng lungsod.',gpsOut:'Nasa labas ka ng mapa kaya walang tuldok. Nakaayos ang listahan ayon sa layo mula sa iyo.'},
+ms:{gpsOk:'Lokasi anda ditemui.',gpsWait:'Mencari lokasi anda…',gpsDenied:'Kebenaran lokasi dimatikan. Benarkan dalam pelayar atau pilih bandar.',gpsFail:'Lokasi anda tidak dapat diperoleh. Cuba lagi atau pilih bandar.',gpsOut:'Anda berada di luar peta, jadi titik tidak dipaparkan. Senarai disusun mengikut jarak dari anda.'},
+vi:{gpsOk:'Đã tìm thấy vị trí của bạn.',gpsWait:'Đang tìm vị trí của bạn…',gpsDenied:'Quyền vị trí đang tắt. Hãy cho phép trong trình duyệt hoặc chọn thành phố.',gpsFail:'Không lấy được vị trí. Hãy thử lại hoặc chọn thành phố.',gpsOut:'Bạn đang ở ngoài bản đồ nên không hiện chấm. Danh sách xếp theo khoảng cách từ bạn.'},
+km:{gpsOk:'បានរកឃើញទីតាំងរបស់អ្នក។',gpsWait:'កំពុងស្វែងរកទីតាំងរបស់អ្នក…',gpsDenied:'ការអនុញ្ញាតទីតាំងត្រូវបានបិទ។ សូមអនុញ្ញាតក្នុងកម្មវិធីរុករក ឬជ្រើសរើសទីក្រុង។',gpsFail:'មិនអាចរកទីតាំងរបស់អ្នកបានទេ។ សូមព្យាយាមម្តងទៀត ឬជ្រើសរើសទីក្រុង។',gpsOut:'អ្នកនៅក្រៅផែនទី ដូច្នេះមិនបង្ហាញចំណុចទេ។ បញ្ជីតម្រៀបតាមចម្ងាយពីអ្នក។'},
+ar:{gpsOk:'تم تحديد موقعك.',gpsWait:'جارٍ تحديد موقعك…',gpsDenied:'إذن الموقع متوقف. اسمح به في المتصفح أو اختر مدينة.',gpsFail:'تعذر تحديد موقعك. حاول مرة أخرى أو اختر مدينة.',gpsOut:'أنت خارج نطاق الخريطة، لذلك لا تظهر النقطة. القائمة مرتبة حسب المسافة منك.'}};
+Object.keys(LOC_I18N).forEach(k=>{if(T[k])Object.assign(T[k],LOC_I18N[k])});
 const TRIP_I18N={ja:'旅行・集まり',zh:'旅行·聚会','zh-TW':'旅行·聚會','zh-HK':'旅行·聚會',th:'ทริป·พบปะ',id:'Perjalanan / kumpul',vi:'Du lịch / gặp gỡ',km:'ដំណើរ·ជួបជុំ',ar:'رحلات / لقاءات',tl:'Biyahe / meetup',ms:'Perjalanan / perjumpaan'};
 Object.keys(TRIP_I18N).forEach(k=>{if(T[k])T[k].pc=Object.assign({},T[k].pc,{trip:TRIP_I18N[k]})});
 
@@ -471,7 +486,7 @@ const BD_GROUPS=[['gTeam',['news','join']],['gRace',['race','trip']],['gInfo',['
 let bdView='home',bdPost=null,bdDepth=0;
 function bdT(k){return (BD_I18N[st.lang]||BD_I18N.en)[k]||BD_I18N.en[k]||k}
 function bdHash(){const h=bdView==='detail'&&bdPost?'#team/post/'+bdPost:bdView==='list'?'#team/cat/'+st.pf:'#team';if(location.hash!==h){history.pushState(null,'',h);bdDepth++}}
-const st={pf:'all',sort:'new',pq:'',team:'',f:'all',q:'',region:'all',v:'map',ym:null,day:null,nf:'all',lang:(()=>{const saved=load('mc-lang',null);if(saved&&T[saved])return saved;const ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']);for(const raw of ls){const l=String(raw||'').toLowerCase();if(l.startsWith('zh-tw')||l.startsWith('zh-hant'))return'zh-TW';if(l.startsWith('zh-hk')||l.startsWith('zh-mo'))return'zh-HK';const base=l.split('-')[0];if(base==='fil')return'tl';if(T[base])return base}return'en'})(),base:load('mc-base2',{i:0})};
+const st={pf:'all',sort:'new',pq:'',team:'',f:'all',q:'',region:'all',v:'map',ym:null,day:null,nf:'all',lang:(()=>{const saved=load('mc-lang',null);if(saved&&T[saved])return saved;const ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']);for(const raw of ls){const l=String(raw||'').toLowerCase();if(l.startsWith('zh-tw')||l.startsWith('zh-hant'))return'zh-TW';if(l.startsWith('zh-hk')||l.startsWith('zh-mo'))return'zh-HK';const base=l.split('-')[0];if(base==='fil')return'tl';if(T[base])return base}return'en'})(),base:(b=>b&&b.gps&&!(Number.isFinite(b.lat)&&Number.isFinite(b.lng))?{i:0}:b)(load('mc-base2',{i:0}))};
 const L=()=>T[st.lang];
 const t=k=>L()[k];
 
@@ -591,6 +606,9 @@ const o=[['all',t('all')],['c',t('c'),COL.c],['s',t('s'),COL.s],['k',t('k'),COL.
 $('filters').innerHTML=o.map(([k,l,c])=>`<button class="chip" data-f="${k}" aria-pressed="${st.f===k}">${c?`<span class="dot" style="background:${c}"></span>`:''}${esc(l)}</button>`).join('');
 }
 const X=g=>(g-125.6)*95,Y=l=>(38.75-l)*118;
+const pinY=l=>Y(l<34?l+0.57:l);/* 제주는 지도 그림에 맞춰 올려 그림 */
+const onMap=(a,g)=>X(g)>=0&&X(g)<=400&&pinY(a)>=0&&pinY(a)<=620;
+const meMark=(a,g)=>`<g id="meMark" pointer-events="none" role="img" aria-label="${esc(t('myLoc'))}"><circle cx="${X(g)}" cy="${pinY(a)}" r="16" fill="var(--yel)" fill-opacity=".35" stroke="#000" stroke-width="1"/><circle cx="${X(g)}" cy="${pinY(a)}" r="7" fill="var(--yel)" stroke="#000" stroke-width="2.5"/></g>`;
 const KR=[[126.1,37.73],[126.7,37.95],[127.2,38.3],[128.35,38.62],[128.62,38.15],[129.05,37.68],[129.38,37.0],[129.45,36.05],[129.58,35.75],[129.35,35.4],[129.08,35.07],[128.6,34.85],[127.85,34.72],[127.45,34.55],[126.75,34.3],[126.3,34.5],[126.38,35.05],[126.5,35.6],[126.62,36.0],[126.15,36.62],[126.5,37.02],[126.75,37.3],[126.4,37.5]];
 function drawMap(){
 const ps=visible(),[bl,bg]=baseLL();
@@ -598,8 +616,8 @@ $('map').setAttribute('aria-label',st.lang==='en'?'Map of Mini 4WD places in Kor
 $('map').innerHTML=`<rect width="400" height="720" fill="var(--sea)" rx="12"/>
 <path d="M${KR.map(([g,l])=>X(g).toFixed(1)+' '+Y(l).toFixed(1)).join('L')}Z" fill="var(--land)" stroke="var(--line)" stroke-width="2"/>
 <ellipse cx="${X(126.55)}" cy="${Y(33.95)}" rx="34" ry="16" fill="var(--land)" stroke="var(--line)" stroke-width="2"/>
-<circle cx="${X(bg)}" cy="${Y(bl)}" r="8" fill="var(--yel)" stroke="#000" stroke-width="2"/>
-${ps.map(p=>{const x=X(p.lng),y=Y(p.lat<34?p.lat+0.57:p.lat);return `<g class="pin" tabindex="0" role="button" data-p="${p.id}" aria-label="${esc(nm(p))}"><path d="M${x} ${y}l-9 -14a11 11 0 1 1 18 0z" fill="${COL[p.t]}" stroke="#fff" stroke-width="2"/><circle cx="${x}" cy="${y-20}" r="4" fill="#fff"/>${(p.off||[]).some(o=>o.k==='factory'||o.k==='dealer')?`<text x="${x+10}" y="${y-24}" font-size="13" fill="#e8a200">★</text>`:''}</g>`}).join('')}`;
+${st.base.gps?'':`<circle cx="${X(bg)}" cy="${pinY(bl)}" r="8" fill="var(--yel)" stroke="#000" stroke-width="2"/>`}
+${ps.map(p=>{const x=X(p.lng),y=pinY(p.lat);return `<g class="pin" tabindex="0" role="button" data-p="${p.id}" aria-label="${esc(nm(p))}"><path d="M${x} ${y}l-9 -14a11 11 0 1 1 18 0z" fill="${COL[p.t]}" stroke="#fff" stroke-width="2"/><circle cx="${x}" cy="${y-20}" r="4" fill="#fff"/>${(p.off||[]).some(o=>o.k==='factory'||o.k==='dealer')?`<text x="${x+10}" y="${y-24}" font-size="13" fill="#e8a200">★</text>`:''}</g>`}).join('')}${st.base.gps&&onMap(bl,bg)?meMark(bl,bg):''}`;
 }
 function drawList(){
 const [bl,bg]=baseLL(),rt=racingToday();
@@ -939,8 +957,10 @@ $('q').addEventListener('input',e=>{st.q=e.target.value.trim();drawMap();drawLis
 $('region').onchange=e=>{st.region=e.target.value;drawMap();drawList()};
 $('gps').onclick=()=>{
 if(!navigator.geolocation){toast(t('gpsNo'));return}
-let done=0;const fail=()=>{if(!done){done=1;toast(t('gpsNo'))}};const to=setTimeout(fail,8000);
-try{navigator.geolocation.getCurrentPosition(p=>{if(done)return;done=1;clearTimeout(to);st.base={gps:1,lat:p.coords.latitude,lng:p.coords.longitude};save('mc-base2',st.base);texts();drawMap();drawList();toast(t('gpsOk'))},()=>{clearTimeout(to);fail()},{timeout:7000,maximumAge:300000})}catch(e){clearTimeout(to);fail()}};
+toast(t('gpsWait'));
+const to=setTimeout(()=>toast(t('gpsFail')),8000);/* 허용을 늦게 눌러도 위치는 반영됨 */
+const fail=e=>{clearTimeout(to);toast(t(e&&e.code===1?'gpsDenied':'gpsFail'))};
+try{navigator.geolocation.getCurrentPosition(p=>{clearTimeout(to);const{latitude:lat,longitude:lng}=p.coords;st.base={gps:1,lat,lng};save('mc-base2',st.base);texts();drawMap();drawList();toast(t(onMap(lat,lng)?'gpsOk':'gpsOut'))},fail,{timeout:7000,maximumAge:300000})}catch(e){fail()}};
 document.addEventListener('change',e=>{if(e.target.id!=='langSel')return;st.lang=e.target.value;save('mc-lang',st.lang);trOn.clear();all()});
 const n0=new Date();st.ym=[n0.getFullYear(),n0.getMonth()];
 $('prev').onclick=()=>{st.day=null;st.ym=st.ym[1]?[st.ym[0],st.ym[1]-1]:[st.ym[0]-1,11];drawCal()};
