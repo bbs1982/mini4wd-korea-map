@@ -251,6 +251,7 @@
 <div class="news" id="auto"></div></div>
 </div>
 </section>
+<p style="text-align:center;margin:24px 0"><a href="privacy.html">개인정보 처리방침</a></p>
 </main>
 
 
@@ -836,7 +837,7 @@ $('acctBox').innerHTML=`<h3 style="font-size:22px">1. ${t('loginT')}</h3><p clas
 <button class="btn ghost" type="button" id="googleLogin" style="width:100%;margin-bottom:8px">${t('googleB')}</button><button class="btn" type="button" id="kakaoLogin" style="width:100%;margin-bottom:10px;background:#FEE500;color:#191600">${t('kakaoB')}</button><form class="form" id="loginForm"><label>${t('loginIdEmail')}<input id="aEmail" required autocomplete="username"></label><label>${t('password')}<input id="aPw" type="password" required autocomplete="current-password"></label><button class="btn red" type="submit">${t('loginBtn')}</button><button class="btn ghost" type="button" id="pwReset">${t('pwForgot')}</button></form>
 <hr style="border:0;border-top:2px solid var(--line);margin:20px 0 14px"><h3 style="font-size:22px;margin-bottom:10px">2. ${t('signupT')}</h3>
 <div class="chips" id="joinTabs"><button class="chip" type="button" data-join="member" aria-pressed="${jt==='member'}">${t('joinMember')}</button><button class="chip" type="button" data-join="owner" aria-pressed="${jt==='owner'}">${t('joinOwner')}</button></div><p class="src" id="joinNote" style="margin:0 0 10px">${jt==='owner'?t('joinNoteO'):t('joinNoteM')}</p><form class="form" id="signForm"><label>${t('nickLbl')}<input id="sNick" required maxlength="20" autocomplete="nickname"></label><label>${t('loginIdLbl')}<input id="sLoginId" required maxlength="20" pattern="[A-Za-z0-9_]+" autocomplete="username" placeholder="abc123"></label><label>${t('pwLbl')}<input id="sPw" type="password" required minlength="6" autocomplete="new-password"></label><label>${t('emailLbl')}<input id="sEmail" type="email" required autocomplete="email"></label><label>${t('ctry')}<input id="sCountry" list="countryList" autocomplete="country-name" placeholder="${esc(t('ctryPh'))}" value="${esc(countryLabel(COUNTRIES.find(c=>c[0]===LANG_COUNTRY[st.lang])||COUNTRIES[0]))}"><datalist id="countryList">${COUNTRIES.map(c=>`<option value="${esc(countryLabel(c))}"></option>`).join('')}</datalist></label><label>${t('regionLbl')}<input id="sRegion"></label><label>${t('phoneLbl')}<input id="sPhone2" inputmode="tel" autocomplete="tel"></label>
-<label class="row" style="font-weight:500;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="sAgree" required style="width:22px;min-height:22px;flex:none;margin-top:2px"> ${t('agree')}</label><button class="btn ghost" type="submit">${t('signupBtn')}</button></form>
+<label class="row" style="font-weight:500;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="sAgree" required style="width:22px;min-height:22px;flex:none;margin-top:2px"> ${t('agree')} <a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a></label><button class="btn ghost" type="submit">${t('signupBtn')}</button></form>
 <p class="src" style="text-align:center;margin:12px 0 0">${t('phoneVerif')}</p>`}
 $('reqBox').hidden=!acct;
 const cur=$('cPlace').value;
