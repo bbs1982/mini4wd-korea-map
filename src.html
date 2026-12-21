@@ -103,7 +103,7 @@
 <div class="searchbar"><input id="q" type="search" autocomplete="off"><select id="region" aria-label="지역"></select></div>
 <div class="chips" id="filters"></div>
 <div class="grid two">
-<div class="panel"><svg id="map" viewBox="0 0 400 620" role="img"></svg></div>
+<div class="panel"><select id="country"></select><div id="lmWrap" hidden><div id="lmap"></div><div class="lm-tools"><button class="btn ghost" type="button" id="lmMove" aria-pressed="false" hidden></button><button class="btn ghost" type="button" id="lmDetail"></button></div><p class="src" id="lmNote"></p></div><svg id="map" viewBox="0 0 400 620" role="img"></svg></div>
 <div>
 <div class="row sp" style="margin-bottom:10px">
 <h2 class="sec" style="margin:0" data-t="near"></h2>
@@ -251,7 +251,7 @@
 <div class="news" id="auto"></div></div>
 </div>
 </section>
-<p style="text-align:center;margin:24px 0"><a href="privacy.html">개인정보 처리방침</a></p>
+<p style="text-align:center;margin:24px 0"><a href="privacy.html" id="ppLink">개인정보 처리방침</a></p>
 </main>
 
 
@@ -487,7 +487,7 @@ const BD_GROUPS=[['gTeam',['news','join']],['gRace',['race','trip']],['gInfo',['
 let bdView='home',bdPost=null,bdDepth=0;
 function bdT(k){return (BD_I18N[st.lang]||BD_I18N.en)[k]||BD_I18N.en[k]||k}
 function bdHash(){const h=bdView==='detail'&&bdPost?'#team/post/'+bdPost:bdView==='list'?'#team/cat/'+st.pf:'#team';if(location.hash!==h){history.pushState(null,'',h);bdDepth++}}
-const st={pf:'all',sort:'new',pq:'',team:'',f:'all',q:'',region:'all',v:'map',ym:null,day:null,nf:'all',lang:(()=>{const saved=load('mc-lang',null);if(saved&&T[saved])return saved;const ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']);for(const raw of ls){const l=String(raw||'').toLowerCase();if(l.startsWith('zh-tw')||l.startsWith('zh-hant'))return'zh-TW';if(l.startsWith('zh-hk')||l.startsWith('zh-mo'))return'zh-HK';const base=l.split('-')[0];if(base==='fil')return'tl';if(T[base])return base}return'en'})(),base:(b=>b&&b.gps&&!(Number.isFinite(b.lat)&&Number.isFinite(b.lng))?{i:0}:b)(load('mc-base2',{i:0}))};
+const st={cc:'KR',pf:'all',sort:'new',pq:'',team:'',f:'all',q:'',region:'all',v:'map',ym:null,day:null,nf:'all',lang:(()=>{const saved=load('mc-lang',null);if(saved&&T[saved])return saved;const ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']);for(const raw of ls){const l=String(raw||'').toLowerCase();if(l.startsWith('zh-tw')||l.startsWith('zh-hant'))return'zh-TW';if(l.startsWith('zh-hk')||l.startsWith('zh-mo'))return'zh-HK';const base=l.split('-')[0];if(base==='fil')return'tl';if(T[base])return base}return'en'})(),base:(b=>b&&b.gps&&!(Number.isFinite(b.lat)&&Number.isFinite(b.lng))?{i:0}:b)(load('mc-base2',{i:0}))};
 const L=()=>T[st.lang];
 const t=k=>L()[k];
 
@@ -598,6 +598,7 @@ const thumb=p=>(p.ph&&p.ph[0])?`<img src="${esc(p.ph[0])}" alt="" style="width:7
 /* filters + map + list */
 function visible(){const rt=racingToday(),rw=st.f==='weekend'?racingWeekend():null,q=st.q.replace(/\s+/g,'').toLowerCase();
 return P.filter(p=>!hidden.includes(p.id)).map(p=>place(p.id)).filter(p=>
+(p.cc||'KR')===st.cc&&
 (st.region==='all'||p.r===st.region)&&
 (!q||[p.n,p.ne,p.a,p.ae,p.r,p.d,p.m].join(' ').replace(/\s+/g,'').toLowerCase().includes(q))&&
 (!st.tamiyaOnly||(p.off||[]).some(o=>o.k==='factory'||o.k==='dealer'))&&
@@ -611,7 +612,69 @@ const pinY=l=>Y(l<34?l+0.57:l);/* 제주는 지도 그림에 맞춰 올려 그�
 const onMap=(a,g)=>X(g)>=0&&X(g)<=400&&pinY(a)>=0&&pinY(a)<=620;
 const meMark=(a,g)=>`<g id="meMark" pointer-events="none" role="img" aria-label="${esc(t('myLoc'))}"><circle cx="${X(g)}" cy="${pinY(a)}" r="16" fill="var(--yel)" fill-opacity=".35" stroke="#000" stroke-width="1"/><circle cx="${X(g)}" cy="${pinY(a)}" r="7" fill="var(--yel)" stroke="#000" stroke-width="2.5"/></g>`;
 const KR=[[126.1,37.73],[126.7,37.95],[127.2,38.3],[128.35,38.62],[128.62,38.15],[129.05,37.68],[129.38,37.0],[129.45,36.05],[129.58,35.75],[129.35,35.4],[129.08,35.07],[128.6,34.85],[127.85,34.72],[127.45,34.55],[126.75,34.3],[126.3,34.5],[126.38,35.05],[126.5,35.6],[126.62,36.0],[126.15,36.62],[126.5,37.02],[126.75,37.3],[126.4,37.5]];
+/* ---- 세계 지도 (Leaflet, 실패하면 기존 SVG) ---- */
+var LM={map:null,pins:null,land:null,tile:null,fitted:false,cc:null};
+const TILE_URL='https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const CC_VIEW={KR:[36,127.8,6],JP:[37,138,5],TW:[23.7,121,7],CN:[35,104,3],HK:[22.35,114.15,10],TH:[15,101,5],ID:[-2.5,118,4],VN:[16,107,5],PH:[12.5,122,5],MY:[4,109,5],SG:[1.35,103.82,10],KH:[12.5,105,6],AE:[24.2,54.3,6],US:[39,-98,3]};
+/* 순서: 상세 버튼|접속 안내|기본 지도|장소 없음|로딩 실패|지도 움직이기|확대|축소|방침 링크 */
+const MAPT={ko:'상세 지도 보기|누르면 OpenStreetMap 서버에 IP 주소와 보는 지도 영역이 전달됩니다|기본 지도|등록된 장소가 없어요|지도를 불러오지 못했어요|지도 움직이기|확대|축소|개인정보 처리방침',
+en:'Show detailed map|Your IP address and the viewed map area will be sent to OpenStreetMap servers|Basic map|No places registered|Could not load the map|Move map|Zoom in|Zoom out|Privacy Policy',
+ja:'詳細地図を表示|IPアドレスと表示中の地図範囲がOpenStreetMapのサーバーに送られます|基本地図|登録された場所はありません|地図を読み込めませんでした|地図を動かす|拡大|縮小|プライバシーポリシー',
+zh:'查看详细地图|您的IP地址和所查看的地图区域将发送到OpenStreetMap服务器|基本地图|暂无登记地点|地图加载失败|移动地图|放大|缩小|隐私政策',
+'zh-TW':'查看詳細地圖|您的IP位址和所查看的地圖區域將傳送到OpenStreetMap伺服器|基本地圖|尚無登錄地點|地圖載入失敗|移動地圖|放大|縮小|隱私權政策',
+'zh-HK':'查看詳細地圖|您的IP位址和所查看的地圖區域將傳送到OpenStreetMap伺服器|基本地圖|尚無登錄地點|地圖載入失敗|移動地圖|放大|縮小|私隱政策',
+th:'ดูแผนที่ละเอียด|ที่อยู่ IP และบริเวณแผนที่ที่คุณดูจะถูกส่งไปยังเซิร์ฟเวอร์ OpenStreetMap|แผนที่พื้นฐาน|ยังไม่มีสถานที่ลงทะเบียน|โหลดแผนที่ไม่สำเร็จ|เลื่อนแผนที่|ซูมเข้า|ซูมออก|นโยบายความเป็นส่วนตัว',
+id:'Lihat peta detail|Alamat IP dan area peta yang dilihat akan dikirim ke server OpenStreetMap|Peta dasar|Belum ada tempat terdaftar|Peta gagal dimuat|Geser peta|Perbesar|Perkecil|Kebijakan Privasi',
+vi:'Xem bản đồ chi tiết|Địa chỉ IP và khu vực bản đồ bạn xem sẽ được gửi đến máy chủ OpenStreetMap|Bản đồ cơ bản|Chưa có địa điểm nào|Không tải được bản đồ|Di chuyển bản đồ|Phóng to|Thu nhỏ|Chính sách quyền riêng tư',
+tl:'Tingnan ang detalyadong mapa|Ipapadala sa mga server ng OpenStreetMap ang iyong IP address at ang tinitingnang bahagi ng mapa|Pangunahing mapa|Wala pang nakarehistrong lugar|Hindi ma-load ang mapa|Igalaw ang mapa|Palakihin|Paliitin|Patakaran sa Privacy',
+ms:'Lihat peta terperinci|Alamat IP dan kawasan peta yang dilihat akan dihantar ke pelayan OpenStreetMap|Peta asas|Tiada tempat didaftarkan|Peta gagal dimuatkan|Gerakkan peta|Zum masuk|Zum keluar|Dasar Privasi',
+km:'មើលផែនទីលម្អិត|អាសយដ្ឋាន IP និងតំបន់ផែនទីដែលអ្នកមើល នឹងត្រូវផ្ញើទៅម៉ាស៊ីនមេ OpenStreetMap|ផែនទីមូលដ្ឋាន|មិនទាន់មានទីតាំងចុះបញ្ជី|មិនអាចផ្ទុកផែនទីបានទេ|ផ្លាស់ទីផែនទី|ពង្រីក|បង្រួម|គោលការណ៍ឯកជនភាព',
+ar:'عرض الخريطة التفصيلية|سيتم إرسال عنوان IP ومنطقة الخريطة المعروضة إلى خوادم OpenStreetMap|الخريطة الأساسية|لا توجد أماكن مسجلة|تعذر تحميل الخريطة|تحريك الخريطة|تكبير|تصغير|سياسة الخصوصية'};
+const mt=i=>(MAPT[st.lang]||MAPT.en).split('|')[i];
+function ccName(c){try{return new Intl.DisplayNames([st.lang],{type:'region'}).of(c[0])}catch(e){return c[2]}}
+function lmTexts(){
+$('country').setAttribute('aria-label',t('ctry'));
+$('country').innerHTML=COUNTRIES.filter(c=>c[0]!=='XX').map(c=>`<option value="${c[0]}">${c[1]} ${esc(ccName(c))}</option>`).join('');$('country').value=st.cc;
+$('lmDetail').textContent=LM.tile?mt(2):mt(0);$('lmNote').textContent=mt(1);$('lmMove').textContent=mt(5);$('ppLink').textContent=mt(8);
+const zi=document.querySelector('#lmap .leaflet-control-zoom-in'),zo=document.querySelector('#lmap .leaflet-control-zoom-out');
+[[zi,6],[zo,7]].forEach(([e,i])=>{if(e){e.title=mt(i);e.setAttribute('aria-label',mt(i))}})}
+function lmColor(v){const e=$('lmWrap');e.style.color=`var(${v})`;const c=getComputedStyle(e).color;e.style.color='';return c}
+const lmLandStyle=()=>({fillColor:lmColor('--land'),fillOpacity:1,color:lmColor('--line'),weight:1});
+const lmIcon=p=>L_.divIcon({className:'lm-pin',iconSize:[24,34],iconAnchor:[12,34],html:`<svg viewBox="-12 -34 24 34" width="24" height="34"><path d="M0 0l-9 -14a11 11 0 1 1 18 0z" fill="${COL[p.t]}" stroke="#fff" stroke-width="2"/><circle cx="0" cy="-20" r="4" fill="#fff"/>${(p.off||[]).some(o=>o.k==='factory'||o.k==='dealer')?'<text x="3" y="-23" font-size="13" fill="#e8a200">★</text>':''}</svg>`});
+var L_=null;
+function lmDraw(){
+if(!LM.map)return;LM.pins.clearLayers();
+visible().forEach(p=>{const m=L_.marker([p.lat,p.lng],{icon:lmIcon(p),title:nm(p),alt:nm(p),keyboard:true}).addTo(LM.pins);m.on('click',()=>openPlace(p.id));m.on('keypress',e=>{if(e.originalEvent.key==='Enter')openPlace(p.id)})});
+const [a,g]=baseLL(),gps=!!st.base.gps;/* 좌표로 지도를 움직이지 않고 점만 표시 */
+L_.marker([a,g],{interactive:false,keyboard:false,zIndexOffset:1000,icon:L_.divIcon({className:gps?'lm-me':'lm-base',iconSize:gps?[32,32]:[16,16],html:gps?`<span id="meMark" role="img" aria-label="${esc(t('myLoc'))}"></span>`:''})}).addTo(LM.pins)}
+function lmFit(){const el=$('lmap');if(!LM.map||!el.clientWidth)return;LM.map.invalidateSize();if(LM.fitted)return;LM.fitted=true;lmGo()}
+function lmGo(){const v=CC_VIEW[st.cc];if(st.cc==='KR')LM.map.fitBounds([[33.1,125.6],[38.7,129.7]],{animate:false});else if(v)LM.map.setView([v[0],v[1]],v[2],{animate:false})}
+function lmDrag(on){['dragging','touchZoom'].forEach(k=>LM.map[k][on?'enable':'disable']());$('lmMove').setAttribute('aria-pressed',on)}
+function lmToggle(){
+if(LM.tile){LM.map.removeLayer(LM.tile);LM.tile=null;LM.map.setMaxZoom(8);LM.land.addTo(LM.map)}
+else{LM.map.removeLayer(LM.land);LM.map.setMaxZoom(19);LM.tile=L_.tileLayer(TILE_URL,{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(LM.map)}
+lmTexts()}
+async function lmInit(){
+try{
+await new Promise((ok,no)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='vendor/leaflet/leaflet.css';c.onload=ok;c.onerror=no;document.head.appendChild(c)});
+await new Promise((ok,no)=>{const s=document.createElement('script');s.src='vendor/leaflet/leaflet.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const r=await fetch('vendor/geo/world.json');if(!r.ok)throw new Error(r.status);const geo=await r.json();
+L_=window.L.noConflict?window.L.noConflict():window.L;
+$('lmWrap').hidden=false;$('map').style.display='none';
+const touch=matchMedia('(pointer:coarse)').matches;
+const map=L_.map('lmap',{center:[36,127.8],zoom:6,minZoom:2,maxZoom:8,scrollWheelZoom:false,dragging:!touch,touchZoom:!touch,worldCopyJump:true});
+map.attributionControl.setPrefix('Leaflet');
+LM.land=L_.geoJSON(geo,{interactive:false,renderer:L_.canvas({padding:.5}),style:lmLandStyle}).addTo(map);
+LM.pins=L_.layerGroup().addTo(map);LM.map=map;
+$('lmMove').hidden=!touch;$('lmMove').onclick=()=>lmDrag(!map.dragging.enabled());
+$('lmDetail').onclick=lmToggle;
+map.on('click',()=>map.scrollWheelZoom.enable());map.on('mouseout',()=>map.scrollWheelZoom.disable());
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>LM.land.setStyle(lmLandStyle()));
+new ResizeObserver(lmFit).observe($('lmap'));
+lmTexts();lmFit();lmDraw();
+}catch(e){LM.map=null;$('lmWrap').hidden=true;$('map').style.display='';toast(mt(4))}}
 function drawMap(){
+lmDraw();
 const ps=visible(),[bl,bg]=baseLL();
 $('map').setAttribute('aria-label',st.lang==='en'?'Map of Mini 4WD places in Korea':'전국 미니카 장소 지도');
 $('map').innerHTML=`<rect width="400" height="720" fill="var(--sea)" rx="12"/>
@@ -625,7 +688,7 @@ const [bl,bg]=baseLL(),rt=racingToday();
 const ps=visible().map(p=>({...p,km:dist(bl,bg,p.lat,p.lng)})).sort((a,c)=>a.km-c.km);
 $('baseNote').textContent=`${t('from')}: ${st.base.gps?t('myLoc'):BASES[st.base.i||0][st.lang==='ko'?0:1]} · ${ps.length}`;
 $('list').innerHTML=ps.length?ps.map(p=>{const o=openNow(p),fv=favs.includes(p.id);return `<div class="item"><button class="main" data-p="${p.id}">${thumb(p)}<div><h3>${esc(nm(p))}</h3>${tags(p)}${qualTags(p)}${rt.has(p.id)?`<span class="tag" style="background:#ffd200;color:#1a1400">${t('today')}</span>`:''}${isNew(p)?`<span class="tag k-open">${t('newT')}</span>`:''}${verified(p.id)?`<span class="tag ok">${t('ver')}</span>`:''}${avg(p.id)?`<small style="color:#f5a000;font-weight:700">★ ${avg(p.id)} · ${t('revCnt')(revOf(p.id).length)}</small>`:''}${(()=>{const th=todayHours(p);return th?`<small>${th.open===null?'':`<span class="${th.open?'open':'closed'}">${th.open?t('open'):t('closed')}</span> · `}${esc(th.text)}</small>`:''})()}${st.lang==='ko'&&p.d?`<small>${esc(p.d)}</small>`:''}<small>${esc(st.lang==='ko'?p.a:(p.ae||p.a))}</small></div></button>
-<div class="side"><button class="star" data-fav="${p.id}" aria-pressed="${fv}" aria-label="${t('fav')}">${fv?'★':'☆'}</button><a class="km" href="${gDir(p)}" target="_blank" rel="noopener">${p.km<10?p.km.toFixed(1):Math.round(p.km)}km<small>${t('route')}</small></a></div></div>`}).join(''):`<p class="empty">${t('noResult')}</p>`;
+<div class="side"><button class="star" data-fav="${p.id}" aria-pressed="${fv}" aria-label="${t('fav')}">${fv?'★':'☆'}</button><a class="km" href="${gDir(p)}" target="_blank" rel="noopener">${p.km<10?p.km.toFixed(1):Math.round(p.km)}km<small>${t('route')}</small></a></div></div>`}).join(''):`<p class="empty">${P.some(p=>(p.cc||'KR')===st.cc)?t('noResult'):mt(3)}</p>`;
 }
 
 /* detail */
@@ -837,7 +900,7 @@ $('acctBox').innerHTML=`<h3 style="font-size:22px">1. ${t('loginT')}</h3><p clas
 <button class="btn ghost" type="button" id="googleLogin" style="width:100%;margin-bottom:8px">${t('googleB')}</button><button class="btn" type="button" id="kakaoLogin" style="width:100%;margin-bottom:10px;background:#FEE500;color:#191600">${t('kakaoB')}</button><form class="form" id="loginForm"><label>${t('loginIdEmail')}<input id="aEmail" required autocomplete="username"></label><label>${t('password')}<input id="aPw" type="password" required autocomplete="current-password"></label><button class="btn red" type="submit">${t('loginBtn')}</button><button class="btn ghost" type="button" id="pwReset">${t('pwForgot')}</button></form>
 <hr style="border:0;border-top:2px solid var(--line);margin:20px 0 14px"><h3 style="font-size:22px;margin-bottom:10px">2. ${t('signupT')}</h3>
 <div class="chips" id="joinTabs"><button class="chip" type="button" data-join="member" aria-pressed="${jt==='member'}">${t('joinMember')}</button><button class="chip" type="button" data-join="owner" aria-pressed="${jt==='owner'}">${t('joinOwner')}</button></div><p class="src" id="joinNote" style="margin:0 0 10px">${jt==='owner'?t('joinNoteO'):t('joinNoteM')}</p><form class="form" id="signForm"><label>${t('nickLbl')}<input id="sNick" required maxlength="20" autocomplete="nickname"></label><label>${t('loginIdLbl')}<input id="sLoginId" required maxlength="20" pattern="[A-Za-z0-9_]+" autocomplete="username" placeholder="abc123"></label><label>${t('pwLbl')}<input id="sPw" type="password" required minlength="6" autocomplete="new-password"></label><label>${t('emailLbl')}<input id="sEmail" type="email" required autocomplete="email"></label><label>${t('ctry')}<input id="sCountry" list="countryList" autocomplete="country-name" placeholder="${esc(t('ctryPh'))}" value="${esc(countryLabel(COUNTRIES.find(c=>c[0]===LANG_COUNTRY[st.lang])||COUNTRIES[0]))}"><datalist id="countryList">${COUNTRIES.map(c=>`<option value="${esc(countryLabel(c))}"></option>`).join('')}</datalist></label><label>${t('regionLbl')}<input id="sRegion"></label><label>${t('phoneLbl')}<input id="sPhone2" inputmode="tel" autocomplete="tel"></label>
-<label class="row" style="font-weight:500;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="sAgree" required style="width:22px;min-height:22px;flex:none;margin-top:2px"> ${t('agree')} <a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a></label><button class="btn ghost" type="submit">${t('signupBtn')}</button></form>
+<label class="row" style="font-weight:500;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="sAgree" required style="width:22px;min-height:22px;flex:none;margin-top:2px"> ${t('agree')} <a href="privacy.html" target="_blank" rel="noopener">${mt(8)}</a></label><button class="btn ghost" type="submit">${t('signupBtn')}</button></form>
 <p class="src" style="text-align:center;margin:12px 0 0">${t('phoneVerif')}</p>`}
 $('reqBox').hidden=!acct;
 const cur=$('cPlace').value;
@@ -934,6 +997,7 @@ document.querySelectorAll('.cmtForm').forEach(f=>{if(drafts[f.dataset.pid])f.que
 renderTeamBoard();observePostPhotos();
 }
 function texts(){
+lmTexts();
 document.documentElement.lang=st.lang;
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
 $('hTitle').innerHTML=st.lang==='ko'?'<b>전국</b> 타미야 미니카 경기장/매장':st.lang==='ja'?'タミヤ ミニ四駆 <b>韓国</b> サーキット＆ショップ':st.lang==='zh'?'田宫迷你四驱 <b>韩国</b> 赛场与商店':'Tamiya Mini 4WD <b>Korea</b> Tracks &amp; Shops';
@@ -956,12 +1020,13 @@ function show(v){document.getElementById('siteHeader').style.display=v==='map'?'
 $('base').onchange=e=>{const v=e.target.value;st.base=v==='gps'?st.base:{i:+v};save('mc-base2',st.base);texts();drawMap();drawList()};
 $('q').addEventListener('input',e=>{st.q=e.target.value.trim();drawMap();drawList()});
 $('region').onchange=e=>{st.region=e.target.value;drawMap();drawList()};
+$('country').onchange=e=>{st.cc=e.target.value;st.region='all';$('region').value='all';drawMap();drawList();if(LM.map)lmGo()};
 $('gps').onclick=()=>{
 if(!navigator.geolocation){toast(t('gpsNo'));return}
 toast(t('gpsWait'));
 const to=setTimeout(()=>toast(t('gpsFail')),8000);/* 허용을 늦게 눌러도 위치는 반영됨 */
 const fail=e=>{clearTimeout(to);toast(t(e&&e.code===1?'gpsDenied':'gpsFail'))};
-try{navigator.geolocation.getCurrentPosition(p=>{clearTimeout(to);const{latitude:lat,longitude:lng}=p.coords;st.base={gps:1,lat,lng};save('mc-base2',st.base);texts();drawMap();drawList();toast(t(onMap(lat,lng)?'gpsOk':'gpsOut'))},fail,{timeout:7000,maximumAge:300000})}catch(e){fail()}};
+try{navigator.geolocation.getCurrentPosition(p=>{clearTimeout(to);const{latitude:lat,longitude:lng}=p.coords;st.base={gps:1,lat,lng};save('mc-base2',st.base);texts();drawMap();drawList();toast(t(LM.map||onMap(lat,lng)?'gpsOk':'gpsOut'))},fail,{timeout:7000,maximumAge:300000})}catch(e){fail()}};
 document.addEventListener('change',e=>{if(e.target.id!=='langSel')return;st.lang=e.target.value;save('mc-lang',st.lang);trOn.clear();all()});
 const n0=new Date();st.ym=[n0.getFullYear(),n0.getMonth()];
 $('prev').onclick=()=>{st.day=null;st.ym=st.ym[1]?[st.ym[0],st.ym[1]-1]:[st.ym[0]-1,11];drawCal()};
@@ -1144,7 +1209,7 @@ $('shareSite').onclick=async()=>{const url='https://bbs1982.github.io/mini4wd-ko
 if(navigator.share){try{await navigator.share({title:t('siteShareTitle'),text:t('siteShareText'),url});toast(t('shared'))}catch(err){if(err&&err.name!=='AbortError'){try{await navigator.clipboard.writeText(url);toast(t('copied'))}catch(e2){toast(url)}}}}
 else{try{await navigator.clipboard.writeText(url);toast(t('copied'))}catch(err){toast(url)}}};
 addEventListener('hashchange',routeHash);
-all();routeHash();beLoad();cafeLoad();initAuth();
+all();routeHash();beLoad();cafeLoad();initAuth();lmInit();
 if(location.hash.includes('access_token')||location.hash.includes('error')){const q=new URLSearchParams(location.hash.slice(1));const at=q.get('access_token'),rt=q.get('refresh_token'),typ=q.get('type'),err=q.get('error_description')||q.get('error');
 if(err){history.replaceState(null,'',location.pathname+'#owner');show('owner');toast(t('oauthFail')+err)}
 else if(at){fetch(BE.supabaseUrl.replace(/\/$/,'')+'/auth/v1/user',{headers:{apikey:BE.supabaseAnonKey,Authorization:'Bearer '+at}}).then(r=>{if(!r.ok)throw new Error('server '+r.status);return r.json()}).then(async u=>{setSession({access_token:at,refresh_token:rt,user:u});await fetchProfile();if(typ==='recovery')window.__recovery=true;drawOwner();drawTeam();applyAdminTab();history.replaceState(null,'',location.pathname+'#owner');show('owner');const prov=u&&u.app_metadata&&u.app_metadata.provider;toast(typ==='recovery'?t('pwNewT'):prov==='google'?t('oauthGoogle'):prov==='kakao'?t('oauthKakao'):t('oauthOk'))}).catch(()=>{history.replaceState(null,'',location.pathname+'#owner');show('owner');toast(t('oauthFail'))})}}

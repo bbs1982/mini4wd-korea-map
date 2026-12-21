@@ -152,3 +152,15 @@ header .share-site{min-height:34px;padding:4px 12px;font-size:14px}
 .panel:has(>#map){align-self:start;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}
 #map{max-height:min(58vh,calc(100vh - 122px))}
 }
+
+/* 세계 지도 */
+#country{width:100%;margin-bottom:8px}
+#lmWrap{position:relative;z-index:0;isolation:isolate}
+#lmap{height:min(58vh,560px);min-height:320px;background:var(--sea);border-radius:12px}
+#lmap .lm-pin{background:none;border:0}
+#lmap .lm-pin svg{display:block;overflow:visible}
+#lmap .lm-base{background:var(--yel);border:2px solid #000;border-radius:50%;box-sizing:border-box}
+#lmap .lm-me{pointer-events:none}
+#lmap .lm-me span{display:block;width:16px;height:16px;margin:0;border:2.5px solid #000;border-radius:50%;background:var(--yel);box-shadow:0 0 0 8px rgba(255,210,0,.4)}
+.lm-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#lmNote{margin:6px 0 0}
