@@ -378,8 +378,7 @@ header .share-site{min-height:34px;padding:4px 12px;font-size:14px}
 <p class="src" style="margin:0">지도에 이미 있는 내 경기장·매장을 고르세요. 관리자가 승인하면 사진, 영업시간, 소개, 정기 경기, 대회를 직접 고칠 수 있어요.</p>
 <label>내 경기장·매장<select id="cPlace" required></select></label>
 <label>연락처<input id="cPhone" inputmode="tel" autocomplete="tel" placeholder="예: 010-0000-0000"></label>
-<label>사업자등록번호<input id="cBiz" inputmode="numeric" placeholder="000-00-00000"></label>
-<label>관리자에게 남길 말<textarea id="cNote" placeholder="예: 매장 간판 사진을 카톡으로 보내드릴게요"></textarea></label>
+<label>운영 증빙 설명<textarea id="cNote" placeholder="예: 매장 공식 SNS 주소, 간판 사진 링크, 매장 전화로 확인 가능"></textarea></label>
 <button class="btn red" type="submit">인증 요청 보내기</button>
 </form>
 <form class="panel form" id="newForm" hidden>
@@ -394,7 +393,7 @@ header .share-site{min-height:34px;padding:4px 12px;font-size:14px}
 <label>영업시간<textarea id="nHt" placeholder="예: 평일 14:00 - 22:00&#10;주말 10:00 - 22:00"></textarea></label>
 <label>소개 (트랙 종류, 레인 수, 정기 경기 등)<textarea id="nInfo"></textarea></label>
 <label>연락처<input id="nPhone" inputmode="tel" autocomplete="tel" placeholder="예: 010-0000-0000"></label>
-<label>사업자등록번호<input id="nBiz" inputmode="numeric" placeholder="000-00-00000"></label>
+<label>운영 증빙 설명<textarea id="nNote" placeholder="예: 매장 공식 SNS 주소, 간판 사진 링크, 매장 전화로 확인 가능"></textarea></label>
 <button class="btn red" type="submit">등록 요청 보내기</button>
 </form>
 </div>
@@ -688,7 +687,7 @@ const beDelete=(table,id)=>beReq(table+'?id=eq.'+id,{method:'DELETE',headers:{Pr
 const beAudit=(action,target,detail={})=>{if(!beOn||!session||!session.user)return;beInsert('audit_log',{actor:session.user.id,action:String(action).slice(0,60),target:target?String(target).slice(0,120):null,detail}).catch(()=>{})};
 async function beAdminLoad(){if(!beOn||!isAdmin())return;try{
 const [cl,tp,rp,pe]=await Promise.all([beSelect('claims','select=*&order=created_at.asc'),beSelect('tips','select=*&order=created_at.asc'),beSelect('reports','select=*&order=created_at.asc'),beSelect('place_edits','select=*&status=eq.pending&order=created_at.asc')]);
-claims=(cl||[]).map(c=>({id:c.id,kind:c.kind,pid:c.place_id,name:c.name,phone:c.phone,email:c.email,biz:c.biz_no,note:c.note,np:c.payload||{},st:c.status==='approved'?'ok':c.status==='rejected'?'no':'wait',at:(c.created_at||'').slice(0,10),uid:c.user_id}));
+claims=(cl||[]).map(c=>({id:c.id,kind:c.kind,pid:c.place_id,name:c.name,phone:c.phone,email:c.email,note:c.note,np:c.payload||{},st:c.status==='approved'?'ok':c.status==='rejected'?'no':'wait',at:(c.created_at||'').slice(0,10),uid:c.user_id}));
 tips=(tp||[]).map(x=>({id:x.id,name:x.name,addr:x.address,memo:x.memo,st:x.status==='approved'?'ok':x.status==='rejected'?'no':'wait',at:(x.created_at||'').slice(0,10)}));
 reports=(rp||[]).map(r=>({id:r.id,pid:r.place_id,why:r.reason,memo:r.memo,st:r.status==='hidden'?'hid':r.status==='approved'?'ok':'wait',at:(r.created_at||'').slice(0,10)}));
 window.__pendingEdits=pe||[];
@@ -1132,7 +1131,7 @@ $('myClaims').innerHTML=mine.length?mine.map(c=>`<div class="claim"><b>${esc(c.k
 function drawAdmin(){
 const w=claims.filter(c=>c.st==='wait').length+tips.filter(x=>x.st==='wait').length+reports.filter(x=>x.st==='wait').length;
 $('claims').innerHTML=claims.length?claims.slice().reverse().map(c=>`<div class="claim"><div class="row sp"><b style="font-size:18px">${c.kind==='new'?'<span class="tag k-open">신규 등록</span> '+esc(c.np.n):esc(place(c.pid).n)}</b><span class="st" style="color:${SN[c.st][1]}">${SN[c.st][0]}</span></div>
-${c.kind==='new'?`<div><span class="tag t-${esc(c.np.t)}">${t(c.np.t)}</span> ${esc(c.np.a)}</div>${c.np.tel?`<div>매장 전화 ${esc(c.np.tel)}</div>`:''}${c.np.ht?`<div class="src" style="white-space:pre-line">${esc(c.np.ht)}</div>`:''}${c.np.i?`<div class="src">${esc(c.np.i)}</div>`:''}<div class="src">${c.np.pin?'지도 위치 찍음':'위치 안 찍음 (주소의 도시 기준)'}</div>`:''}<div>운영자 ${esc(c.name)} · ${esc(c.phone)}${c.email?` · ${esc(c.email)}`:''}${c.biz?` · 사업자 ${esc(c.biz)}`:''}</div>${c.note?`<div class="src">"${esc(c.note)}"</div>`:''}<div class="src">요청일 ${esc(c.at)}</div>
+${c.kind==='new'?`<div><span class="tag t-${esc(c.np.t)}">${t(c.np.t)}</span> ${esc(c.np.a)}</div>${c.np.tel?`<div>매장 전화 ${esc(c.np.tel)}</div>`:''}${c.np.ht?`<div class="src" style="white-space:pre-line">${esc(c.np.ht)}</div>`:''}${c.np.i?`<div class="src">${esc(c.np.i)}</div>`:''}<div class="src">${c.np.pin?'지도 위치 찍음':'위치 안 찍음 (주소의 도시 기준)'}</div>`:''}<div>운영자 ${esc(c.name)} · ${esc(c.phone)}${c.email?` · ${esc(c.email)}`:''}</div>${c.note?`<div class="src">"${esc(c.note)}"</div>`:''}<div class="src">요청일 ${esc(c.at)}</div>
 ${c.st==='wait'?`<div class="row"><button class="btn" data-ok="${c.id}">승인</button><button class="btn ghost" data-no="${c.id}">거절</button></div>`:`<div class="row"><button class="btn ghost" data-undo="${c.id}">대기로 되돌리기</button></div>`}</div>`).join(''):'<p class="empty">요청이 없어요.</p>';
 $('tips').innerHTML=tips.length?tips.slice().reverse().map(x=>`<div class="claim"><div class="row sp"><b style="font-size:18px">${esc(x.name)}</b><span class="st" style="color:${SN[x.st][1]}">${x.st==='ok'?'확인함':SN[x.st][0]}</span></div><div>${esc(x.addr)}</div>${x.memo?`<div class="src">"${esc(x.memo)}"</div>`:''}<div class="src">제보일 ${esc(x.at)}</div>${x.st==='wait'?`<div class="row"><button class="btn" data-tipok="${x.id}">확인함</button><button class="btn ghost" data-tipno="${x.id}">넣지 않음</button></div>`:''}</div>`).join(''):'<p class="empty">제보가 없어요.</p>';
 $('reports').innerHTML=reports.length?reports.slice().reverse().map(r=>{const p=place(r.pid),hd=hidden.includes(r.pid),n=reports.filter(x=>x.pid===r.pid).length;return `<div class="claim"><div class="row sp"><b style="font-size:18px">${esc(p.n)}</b><span class="st" style="color:${r.st==='wait'?'#b07a00':r.st==='hid'?'#e8112d':'#0a8a3a'}">${r.st==='wait'?'확인 대기':r.st==='hid'?'지도에서 숨김':'문제없음'}</span></div><div><b>${esc(RS[r.why])}</b>${n>1?` · 같은 곳 제보 ${n}건`:''}</div>${r.memo?`<div class="src">"${esc(r.memo)}"</div>`:''}<div class="src">${esc(p.a)} · 제보일 ${esc(r.at)}</div>
@@ -1273,7 +1272,7 @@ else if(d.share){const p=place(d.share),url=location.origin+location.pathname+'#
 if(navigator.share){try{await navigator.share({title:p.n,text:txt,url});toast(t('shared'))}catch(err){if(err&&err.name!=='AbortError'){try{await navigator.clipboard.writeText(url);toast(t('copied'))}catch(e2){toast(url)}}}}
 else{try{await navigator.clipboard.writeText(url);toast(t('copied'))}catch(err){toast(url)}}}
 else if(d.edit)openEdit(d.edit);
-else if(d.claim){close();show('owner');$('cPlace').value=d.claim;(acct?$('cBiz'):($('aEmail')||$('cBiz'))).focus()}
+else if(d.claim){close();show('owner');$('cPlace').value=d.claim;(acct?$('cPhone'):($('aEmail')||$('cPhone'))).focus()}
 else if(d.rmph){draft.ph.splice(+d.rmph,1);drawDraft()}
 else if(d.rmwk){draft.wk.splice(+d.rmwk,1);drawDraft()}
 else if(b.id==='wAdd'){const n=$('wN').value.trim();if(!n){$('wN').focus();return}draft.wk.push({w:+$('wD').value,tm:$('wT').value,ti:n});$('wN').value='';$('wT').value='';drawDraft()}
@@ -1351,9 +1350,9 @@ for(const f of fs){try{draft.ph.push(await shrink(f))}catch(err){toast('사진�
 e.target.value='';drawDraft()});
 
 $('claimForm').addEventListener('submit',async e=>{e.preventDefault();if(!acct)return;
-const c={id:'c'+Date.now(),pid:$('cPlace').value,name:acct.name,phone:$('cPhone').value.trim(),email:acct.email,biz:$('cBiz').value.trim(),note:$('cNote').value.trim(),st:'wait',at:ymd(new Date()),mine:1};
+const c={id:'c'+Date.now(),pid:$('cPlace').value,name:acct.name,phone:$('cPhone').value.trim(),email:acct.email,note:$('cNote').value.trim(),st:'wait',at:ymd(new Date()),mine:1};
 claims.push(c);save('mc-claims2',claims);e.target.reset();drawOwner();drawAdmin();
-if(beOn){if(await beSend('claims',{kind:'existing',user_id:(session&&session.user&&session.user.id)||null,place_id:c.pid,name:c.name,phone:c.phone,email:c.email,biz_no:c.biz,note:c.note,payload:{},status:'pending'}))toast('요청을 보냈어요. 관리자 승인을 기다려 주세요.')}
+if(beOn){if(await beSend('claims',{kind:'existing',user_id:(session&&session.user&&session.user.id)||null,place_id:c.pid,name:c.name,phone:c.phone,email:c.email,note:c.note,payload:{},status:'pending'}))toast('요청을 보냈어요. 관리자 승인을 기다려 주세요.')}
 else toast('요청을 이 기기에 저장했어요. '+t('localOnly'))});
 document.addEventListener('submit',e=>{if(e.target.id!=='repForm')return;e.preventDefault();
 const r={id:'r'+Date.now(),pid:e.target.dataset.id,why:$('rWhy').value,memo:$('rMemo').value.trim(),st:'wait',at:ymd(new Date())};
@@ -1367,10 +1366,10 @@ if(beOn)beSend('reviews',{place_id:id,nickname:rv.nick,stars:rv.s,body:rv.txt,st
 const cityLL=a=>{const b=BASES.find(b=>a.includes(b[0]));return b?[b[2],b[3]]:[36.5,127.8]};
 $('newForm').addEventListener('submit',e=>{e.preventDefault();if(!acct)return;
 const a=[$('nAddr').value.trim(),$('nAddr2').value.trim()].filter(Boolean).join(' '),ll=pickLL||cityLL(a),id='u'+Date.now();
-const c={id:'c'+Date.now(),kind:'new',pid:id,name:acct.name,phone:$('nPhone').value.trim(),email:acct.email,biz:$('nBiz').value.trim(),note:'',st:'wait',at:ymd(new Date()),mine:1,
+const c={id:'c'+Date.now(),kind:'new',pid:id,name:acct.name,phone:$('nPhone').value.trim(),email:acct.email,note:$('nNote').value.trim(),st:'wait',at:ymd(new Date()),mine:1,
 np:{n:$('nName').value.trim(),t:$('nType').value,a,r:a.split(' ')[0]||'',lat:ll[0],lng:ll[1],approx:1,pin:!!pickLL,tel:$('nTel').value.trim(),ht:$('nHt').value.trim(),i:$('nInfo').value.trim()}};
 claims.push(c);save('mc-claims2',claims);e.target.reset();pickLL=null;drawOwner();drawAdmin();
-if(beOn){beSend('claims',{kind:'new',user_id:(session&&session.user&&session.user.id)||null,place_id:id,name:c.name,phone:c.phone,email:c.email,biz_no:c.biz,note:'',payload:c.np,status:'pending'}).then(ok=>{if(ok)toast('등록 요청을 보냈어요. 관리자가 확인한 뒤 지도에 올라가요.')})}
+if(beOn){beSend('claims',{kind:'new',user_id:(session&&session.user&&session.user.id)||null,place_id:id,name:c.name,phone:c.phone,email:c.email,note:c.note,payload:c.np,status:'pending'}).then(ok=>{if(ok)toast('등록 요청을 보냈어요. 관리자가 확인한 뒤 지도에 올라가요.')})}
 else toast('등록 요청을 이 기기에 저장했어요. '+t('localOnly'))});
 document.addEventListener('submit',async e=>{if(e.target.id!=='pwNewForm')return;e.preventDefault();if($('pw1').value!==$('pw2').value){toast(t('pwMismatch'));return}try{const r=await fetch(BE.supabaseUrl.replace(/\/$/,'')+'/auth/v1/user',{method:'PUT',headers:{apikey:BE.supabaseAnonKey,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({password:$('pw1').value})});if(!r.ok)throw new Error('server '+r.status);window.__recovery=false;drawOwner();toast(t('pwChanged'))}catch(err){toast(t('pwChangeFail'))}});
 document.addEventListener('submit',async e=>{if(e.target.id!=='signForm')return;e.preventDefault();if(!beOn)return;
