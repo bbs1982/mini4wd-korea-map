@@ -22,11 +22,13 @@ jobs:
           python-version: '3.12'
       - name: 네이버 지도 + 타미야 공식 사이트 다시 받아오기
         run: python3 -I tools/update.py
-      - name: 바뀐 내용 저장
+      - name: 네이버 카페 대회 일정 받아오기
+        run: python3 -I tools/cafe_events.py
+      - name: 바뀐 내용 저장        
         run: |
           git config user.name "mini4wd-bot"
           git config user.email "mini4wd-bot@users.noreply.github.com"
-          git add data.json index.html tools/source_cache.json
+          git add data.json index.html tools/source_cache.json cafe-events.json
           git diff --cached --quiet || git commit -m "정보 자동 업데이트 $(date -u +%F)"
           git pull --rebase -X theirs origin main || true
           git push
