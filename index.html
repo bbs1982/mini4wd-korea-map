@@ -166,10 +166,11 @@ body.admin-on nav.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
 a.tag{color:#fff;text-decoration:underline}
 
 /* 게시판 개편 1단계 */
-#boardHome{display:grid;gap:14px;margin-bottom:14px}
-@media(min-width:900px){#boardHome{grid-template-columns:repeat(2,minmax(0,1fr))}.bdAll{grid-column:1/-1}}
-.bdGroup h3{margin:0 0 6px;font-size:17px}
-.bdCat{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:10px 14px;margin-bottom:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;font:inherit;font-weight:700;color:inherit;cursor:pointer;text-align:start}
+#boardHome{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.bdCat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;background:var(--card);border:1px solid var(--line);border-radius:12px;font:inherit;color:inherit;cursor:pointer;text-align:center}
+.bdIc{font-size:20px;line-height:1.2}
+.bdNm{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.bdCat .src{font-size:11px}
 .bdCat[aria-pressed="true"]{border-color:var(--blue2);box-shadow:inset 0 0 0 1px var(--blue2)}
 .bdRow{display:flex;gap:12px;align-items:center;width:100%;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;font:inherit;color:inherit;cursor:pointer;text-align:start}
 .bdMain{flex:1;min-width:0;display:grid;gap:4px}
@@ -332,7 +333,6 @@ header .share-site{min-height:34px;padding:4px 12px;font-size:14px}
 
 <section class="view" id="v-team">
 <h2 class="sec" data-t="teamT"></h2>
-<p class="src" style="margin-top:-6px" data-t="teamSub"></p>
 <p class="src" id="rkInfo" style="margin-top:-4px"></p>
 <div class="row" style="margin-bottom:12px"><input id="postQ" type="search" style="flex:1;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:8px 14px"><select id="postSort" aria-label="sort" style="min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:8px"></select></div>
 <div id="boardHome"></div><div class="chips" id="teamF"></div>
@@ -1209,7 +1209,7 @@ const drafts={};document.querySelectorAll('.cmtForm').forEach(f=>{const ta=f.que
 const q=st.pq.trim().toLowerCase();
 const L=posts.filter(p=>(st.pf==='all'||catOf(p)===st.pf)&&(!st.team||p.team===st.team)&&(!q||(p.title+' '+p.body+' '+(p.nick||'')+' '+(p.team||'')).toLowerCase().includes(q)))
 .slice().sort((a,b)=>((b.pinned?1:0)-(a.pinned?1:0))||(st.sort==='hot'?((likeOf(b.id)-likeOf(a.id))||String(b.ats||b.at||'').localeCompare(String(a.ats||a.at||''))):(String(b.ats||b.at||'').localeCompare(String(a.ats||a.at||''))||String(b.id).localeCompare(String(a.id)))));
-const bh=$('boardHome');if(bh){bh.innerHTML=BD_GROUPS.map(([g,cats])=>`<div class="bdGroup"><h3>${esc(bdT(g))}</h3>${cats.map(c=>{const n=posts.filter(p=>catOf(p)===c&&(!st.team||p.team===st.team)).length;return `<button class="bdCat" type="button" data-bdcat="${c}" aria-pressed="${bdView!=='home'&&st.pf===c}"><span>${esc(pc[c]||c)}</span><span class="src">${n}</span></button>`}).join('')}</div>`).join('')+`<button class="bdCat bdAll" type="button" data-bdcat="all" aria-pressed="${bdView!=='home'&&st.pf==='all'}"><span>${esc(bdT('allPosts'))}</span><span class="src">${posts.filter(p=>!st.team||p.team===st.team).length}</span></button>`}
+const bh=$('boardHome');if(bh){const BD_ICON={all:'🗂️',free:'💬',intro:'🌱',tuning:'🔧',qna:'❓',suggest:'💡'};const bdBtn=(c,label,n)=>`<button class="bdCat" type="button" data-bdcat="${c}" aria-pressed="${bdView!=='home'&&st.pf===c}"><span class="bdIc">${BD_ICON[c]||'💬'}</span><span class="bdNm">${esc(label)}</span><span class="src">${n}</span></button>`;bh.innerHTML=bdBtn('all',bdT('allPosts'),posts.filter(p=>!st.team||p.team===st.team).length)+PC5.map(c=>bdBtn(c,pc[c]||c,posts.filter(p=>catOf(p)===c&&(!st.team||p.team===st.team)).length)).join('')}
 if(bdView==='detail'&&bdPost){const p=posts.find(x=>String(x.id)===String(bdPost));$('posts').innerHTML=p?`<button class="btn ghost" type="button" data-bdback="1" style="margin-bottom:10px">${esc(bdT('back'))}</button>`+postHtml(p):`<button class="btn ghost" type="button" data-bdback="1" style="margin-bottom:10px">${esc(bdT('back'))}</button><p class="empty">${t('pNone')}</p>`}
 else if(bdView==='home'&&!q){$('posts').innerHTML=''}
 else{$('posts').innerHTML=L.length?L.map(p=>{const cs=cmtsOf(p.id);return `<button class="bdRow" type="button" data-bdpost="${esc(p.id)}"><span class="bdMain"><span class="bdTitle">${p.pinned?'📌 ':''}${esc(trDisp('p:'+p.id,p.title))}</span><span class="src">${esc(pc[catOf(p)])} · ${esc(p.nick||'')} · ${esc(p.at||'')} · 💬 ${cs.length} · ❤️ ${likeOf(p.id)}</span></span><span class="bdThumb" aria-hidden="true">🏎️</span></button>`}).join(''):`<p class="empty">${q?t('pNoSearch'):t('pNone')}</p>`}
