@@ -1,1 +1,33 @@
-{"events":[{"date":"2026-12-20","place":"수원VXR경기장","time":"11:30","title":"아시아챌린지 예선2차전","url":"https://cafe.naver.com/f-e/cafes/14154176/articles/272481"},{"date":"2026-12-20","place":"인천SN경기장","time":"16:00","title":"튜닝레이스(m2, m2b)","url":"https://cafe.naver.com/f-e/cafes/14154176/articles/272492"},{"date":"2026-12-20","place":"인천SN경기장","time":"17:00","title":"기본형레이스(m3)","url":"https://cafe.naver.com/f-e/cafes/14154176/articles/272492"},{"date":"2026-12-20","place":"일산 경기장 49몰","time":"","title":"일요일 130기본킷/B-MAX","url":"https://cafe.naver.com/f-e/cafes/14154176/articles/272441"},{"date":"2026-12-20","place":"타미야 마리오점","time":"","title":"이벤트경기 M2(어드밴스드)","url":"https://cafe.naver.com/f-e/cafes/14154176/articles/272413"},{"date":"2026-12-20","place":"진주놀방","time":"","title":"정기 레이스","url":"https://cafe.naver.com/f-e/cafes/14154176/articles/272392"},{"date":"2026-12-20","place":"HP레이싱","time":"","title":"오픈클래스 연말 레이스","url":"https://cafe.naver.com/f-e/cafes/14154176/articles/272365"},{"date":"2026-12-25","place":"인천SN경기장","time":"16:00","title":"크리스마스 레이스 M3","url":"https://cafe.naver.com/f-e/cafes/14154176/articles/272328"},{"date":"2026-12-25","place":"인천SN경기장","time":"17:30","title":"크리스마스 레이스 M2","url":"https://cafe.naver.com/f-e/cafes/14154176/articles/272328"},{"date":"2026-12-25","place":"타미야 마리오점","time":"","title":"모두가하는 산타레이스","url":"https://cafe.naver.com/f-e/cafes/14154176/articles/272451"}],"updated":"2026-12-20"}
+{
+  "updated": "2026-12-21",
+  "events": [
+    {
+      "date": "2026-12-25",
+      "place": "인천SN경기장",
+      "time": "16:00",
+      "title": "크리스마스 레이스 M3",
+      "url": "https://cafe.naver.com/f-e/cafes/14154176/articles/272328"
+    },
+    {
+      "date": "2026-12-25",
+      "place": "인천SN경기장",
+      "time": "17:30",
+      "title": "크리스마스 레이스 M2",
+      "url": "https://cafe.naver.com/f-e/cafes/14154176/articles/272328"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "",
+      "title": "크리스마스이벤트 라이트레이스(M3스피드)",
+      "place": "수원VXR경기장",
+      "url": "https://cafe.naver.com/f-e/cafes/14154176/articles/272506"
+    },
+    {
+      "date": "2026-12-25",
+      "place": "타미야 마리오점",
+      "time": "",
+      "title": "모두가하는 산타레이스",
+      "url": "https://cafe.naver.com/f-e/cafes/14154176/articles/272451"
+    }
+  ]
+}
