@@ -138,16 +138,17 @@ a.tag{color:#fff;text-decoration:underline}
 @media print{@page{size:A4 landscape;margin:12mm}body.pc-printing>*{display:none!important}body.pc-printing>#pcPrint{display:block!important;color:#000;background:#fff}
 #pcPrint h1{font-size:26px;margin:0 0 8px}#pcPrint .btn{display:none!important}#pcPrint .pcc{min-height:96px;font-size:12px;border-color:#999}}
 
-/* PC map visibility: keep map in first screen, chips one row, map sticky */
+/* PC map visibility */
 @media(min-width:900px){
-header{padding:12px 16px 28px}
-header h1{font-size:36px}
-header p{margin:4px 0 8px;font-size:14px}
-header #hSlo{font-size:18px!important;margin:0 0 4px!important}
-header #hWhy{font-size:14px!important;margin:0 0 10px!important}
-header .share-site{min-height:40px;padding:7px 14px;font-size:15px}
-#filters{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:6px;scrollbar-width:thin}
-#filters .chip{flex:none;white-space:nowrap}
+div:has(>#langSel){height:0;padding:0 12px!important;position:relative;z-index:2;transform:translateY(10px)}
+header{padding:10px 16px 22px}
+header .in>p:first-child{margin:0 0 2px!important;font-size:12px!important}
+header h1{font-size:28px}
+header #hSub,header #hWhy{display:none}
+header #hSlo{font-size:16px!important;margin:0 0 4px!important}
+header .share-site{min-height:34px;padding:4px 12px;font-size:14px}
+#v-map.on{display:flex;flex-direction:column}
+#v-map>#stats{order:5;margin:12px 0 0!important}
 .panel:has(>#map){align-self:start;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}
 #map{max-height:min(58vh,calc(100vh - 122px))}
 }
