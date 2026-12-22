@@ -93,7 +93,7 @@
 <p id="hSub"></p>
 <p id="hSlo" style="font-family:'Black Han Sans',sans-serif;font-size:21px;color:var(--yel);margin:-4px 0 8px"></p>
 <p id="hWhy" style="max-width:640px;font-size:15px;opacity:.92;margin:-6px 0 14px"></p>
-<button class="share-site" id="installApp" type="button" style="background:#111;color:#fff">📱 앱처럼 바로가기 만들기</button><button class="share-site" id="shareSite" type="button"></button>
+<button class="share-site" id="installApp" type="button" style="background:#111;color:#fff">📱 바로가기</button><button class="share-site" id="shareSite" type="button"></button>
 <a class="share-site cafe-link" id="cafeLink" href="https://cafe.naver.com/mn4wd" target="_blank" rel="noopener">네이버 카붐카페 가기</a>
 </div></header>
 
@@ -269,7 +269,7 @@ const BASES=[['서울','Seoul',37.566,126.978],['인천','Incheon',37.456,126.70
 const T={ko:{
 sub:'전국 미니카 트랙과 대회, 여기서 한 번에',slo:'어릴 적 그 설레던 마음으로, 다시 한번 전국에 미니카 붐을!',why:'어릴 적엔 동네마다 트랙이 있었죠. 그 붐이 다시 오길 바라는 마음으로, 전국 경기장과 매장, 대회 일정을 한곳에 모았습니다. 처음 시작하는 분도, 한국을 찾은 외국인 레이서도 가까운 트랙을 바로 찾을 수 있게요.',
 demo:()=>`장소 ${P.length}곳: 네이버 지도 "${SRC.name}"(${SRC.by} 님) ${NN}곳과 한국타미야 공식 사이트 ${NT}곳을 합쳤습니다 (${SRC.chk} 기준). 서버 연결 전에는 인증·승인·수정·사진·후기가 이 기기에만 저장돼 다른 방문자에게 보이지 않습니다.`,
-c:'경기장',s:'매장',k:'캠핑장 트랙',f:'키즈카페 · 체험',all:'전체',today:'오늘 경기',weekend:'이번 주말 경기',fav:'즐겨찾기',searchPh:'이름·주소·지역으로 검색 (예: 49몰, 일산)',allRegion:'모든 지역',noResult:'조건에 맞는 장소가 없어요. 검색어나 지역을 바꿔 보세요.',share:'공유',shared:'공유했어요.',siteShare:'이 사이트 공유하기',siteShareTitle:'전국 타미야 미니카 경기장/매장',siteShareText:'전국 미니카 트랙과 대회, 여기서 한 번에! 가까운 경기장과 이번 주말 대회를 찾아보세요.',serverSaved:'서버에 저장했어요.',serverFail:'서버 저장에 실패해 이 기기에만 남겼어요.',editPending:'수정 내용을 보냈어요. 관리자 확인 뒤 반영됩니다.',localOnly:'서버 연결 전이라 이 기기에만 저장돼요.',
+c:'경기장',s:'매장',k:'캠핑장 트랙',f:'키즈카페 · 체험',all:'전체',today:'오늘 경기',weekend:'이번 주말 경기',fav:'즐겨찾기',searchPh:'이름·주소·지역으로 검색 (예: 49몰, 일산)',allRegion:'모든 지역',noResult:'조건에 맞는 장소가 없어요. 검색어나 지역을 바꿔 보세요.',share:'공유',shared:'공유했어요.',siteShare:'공유하기',siteShareTitle:'전국 타미야 미니카 경기장/매장',siteShareText:'전국 미니카 트랙과 대회, 여기서 한 번에! 가까운 경기장과 이번 주말 대회를 찾아보세요.',serverSaved:'서버에 저장했어요.',serverFail:'서버 저장에 실패해 이 기기에만 남겼어요.',editPending:'수정 내용을 보냈어요. 관리자 확인 뒤 반영됩니다.',localOnly:'서버 연결 전이라 이 기기에만 저장돼요.',
 near:'가까운 곳',useLoc:'내 주변 경기장 찾기',myLoc:'내 위치',from:'기준',gpsNo:'이 화면에서는 핸드폰 위치를 쓸 수 없어요. 도시를 골라 주세요.',gpsOk:'내 위치를 찾았어요.',
 open:'영업 중',closed:'영업 종료',todayH:'오늘',newT:'NEW',ver:'운영자 인증',route:'Google Maps',
 dir:'가는 길',gmap:'Google Maps',nmap:'네이버 지도',kmap:'카카오맵',addrEn:'영문 주소',hours:'영업시간',noHours:'아직 등록된 영업시간이 없어요. 지도 앱에서 확인하거나, 운영자가 인증 뒤 직접 넣을 수 있어요.',
@@ -286,7 +286,7 @@ days:['일','월','화','수','목','금','토']},
 en:{
 sub:'Every Mini 4WD track and race in Korea, in one place',slo:'With the thrill we felt as kids, let’s bring the Mini 4WD boom back to all of Korea!',why:'When we were kids, every neighborhood had a track. Hoping that boom comes back, we put Korea’s tracks, shops and race dates in one place, so beginners and visiting racers can find a nearby track right away.',
 demo:()=>`${P.length} places from the Naver Map list "Tamiya Midong Yeojido" by ${SRC.by} (${NN}) and the official Tamiya Korea website (${NT}), as of ${SRC.chk}. Until the server is connected, approvals, edits, photos and reviews are saved on this device only and are not visible to other visitors.`,
-c:'Circuit',s:'Shop',k:'Campsite track',f:'Kids cafe · experience',all:'All',today:'Racing today',weekend:'This weekend',fav:'Saved',searchPh:'Search name, address or region',allRegion:'All regions',noResult:'No places match. Try another search or region.',share:'Share',shared:'Shared.',siteShare:'Share this site',siteShareTitle:'Tamiya Mini 4WD Korea Tracks & Shops',siteShareText:'Every Mini 4WD track and race in Korea, in one place!',serverSaved:'Saved to the server.',serverFail:'Server save failed; kept on this device only.',editPending:'Sent. It will appear after admin review.',localOnly:'Saved on this device only until the server is connected.',
+c:'Circuit',s:'Shop',k:'Campsite track',f:'Kids cafe · experience',all:'All',today:'Racing today',weekend:'This weekend',fav:'Saved',searchPh:'Search name, address or region',allRegion:'All regions',noResult:'No places match. Try another search or region.',share:'Share',shared:'Shared.',siteShare:'Share',siteShareTitle:'Tamiya Mini 4WD Korea Tracks & Shops',siteShareText:'Every Mini 4WD track and race in Korea, in one place!',serverSaved:'Saved to the server.',serverFail:'Server save failed; kept on this device only.',editPending:'Sent. It will appear after admin review.',localOnly:'Saved on this device only until the server is connected.',
 near:'Nearby',useLoc:'Find nearby',myLoc:'My location',from:'From',gpsNo:'Location is not available in this view. Please pick a city.',gpsOk:'Found your location.',
 open:'Open now',closed:'Closed now',todayH:'Today',newT:'NEW',ver:'Verified owner',route:'Google Maps',
 dir:'Getting there',gmap:'Google Maps',nmap:'Naver Map',kmap:'KakaoMap',addrEn:'Address',hours:'Opening hours',noHours:'No opening hours yet. Check a map app, or the verified owner can add them.',
@@ -399,8 +399,8 @@ ms:{inqT:'Bertanya',inqSub:'Tinggalkan soalan tentang waktu, perlumbaan, sewaan;
 AUTH['zh-HK']=Object.assign({},AUTH['zh-TW']);
 Object.keys(AUTH).forEach(k=>{if(T[k])Object.assign(T[k],AUTH[k])});
 
-const HDR={ko:{appBtn:'📱 앱처럼 바로가기 만들기',cafeBtn:'네이버 카붐카페 가기',statNation:'전국 등록',statPlaces:'곳',statWeek:'이번 주 대회',statNew:'신규 등록',installIos:'아이폰은 아래 공유 버튼(⬆)을 누르고 "홈 화면에 추가"를 선택하면 앱처럼 바로가기가 생겨요.',installOther:'브라우저 메뉴(⋮)에서 "앱 설치" 또는 "홈 화면에 추가"를 선택하면 앱처럼 바로가기가 생겨요.'},
-en:{appBtn:'📱 Add app shortcut',cafeBtn:'Naver Mini4WD Boom cafe',statNation:'Nationwide',statPlaces:' places',statWeek:'Races this week',statNew:'Newest',installIos:'On iPhone, tap the Share button (⬆) below and choose "Add to Home Screen".',installOther:'In the browser menu (⋮), choose "Install app" or "Add to Home Screen".'},
+const HDR={ko:{appBtn:'📱 바로가기',cafeBtn:'네이버 카붐카페 가기',statNation:'전국 등록',statPlaces:'곳',statWeek:'이번 주 대회',statNew:'신규 등록',installIos:'공유(⬆) → 홈 화면에 추가',installOther:'메뉴(⋮) → 앱 설치'},
+en:{appBtn:'📱 Add app shortcut',cafeBtn:'Naver Mini4WD Boom cafe',statNation:'Nationwide',statPlaces:' places',statWeek:'Races this week',statNew:'Newest',installIos:'Share (⬆) → Add to Home Screen',installOther:'Menu (⋮) → Install app'},
 ja:{appBtn:'📱 アプリ風ショートカット',cafeBtn:'NAVERミニ四駆ブームカフェ',statNation:'全国登録',statPlaces:'か所',statWeek:'今週の大会',statNew:'新規登録',installIos:'iPhoneは下の共有ボタン(⬆)から「ホーム画面に追加」を選んでください。',installOther:'ブラウザメニュー(⋮)から「アプリをインストール」または「ホーム画面に追加」を選んでください。'},
 zh:{appBtn:'📱 添加应用快捷方式',cafeBtn:'Naver 迷你四驱 Boom 社区',statNation:'全国登记',statPlaces:'处',statWeek:'本周比赛',statNew:'最新登记',installIos:'iPhone 请点下方分享按钮(⬆)，选择“添加到主屏幕”。',installOther:'请在浏览器菜单(⋮)中选择“安装应用”或“添加到主屏幕”。'},
 'zh-TW':{appBtn:'📱 加入應用程式捷徑',cafeBtn:'Naver 迷你四驅 Boom 社群',statNation:'全國登記',statPlaces:'處',statWeek:'本週比賽',statNew:'最新登記',installIos:'iPhone 請點下方分享按鈕(⬆)，選擇「加入主畫面」。',installOther:'請在瀏覽器選單(⋮)中選擇「安裝應用程式」或「加入主畫面」。'},
@@ -1200,10 +1200,11 @@ function routeHash(){const h=location.hash.slice(1);try{
 if(h.startsWith('place=')){const id=decodeURIComponent(h.slice(6));if(P.some(x=>x.id===id)){show('map');openPlace(id);return}}
 if(h==='team'||h.startsWith('team/')){show('team');const parts=h.split('/');if(parts[1]==='cat'&&parts[2]){const c=decodeURIComponent(parts[2]);st.pf=(c==='all'||Object.prototype.hasOwnProperty.call(t('pc'),c))?c:'all';bdView='list';bdPost=null}else if(parts[1]==='post'&&parts[2]){bdPost=decodeURIComponent(parts[2]);bdView='detail'}else{bdView='home';bdPost=null}drawTeam();return}
 if(VIEWS.includes(h))show(h)}catch(err){bdView='home';bdPost=null;show('map')}}
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('installApp').hidden=true;
 let deferredInstall=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
-$('installApp').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;return}const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);alert(t(ios?'installIos':'installOther'))};
+$('installApp').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;return}const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);toast(t(ios?'installIos':'installOther'))};
 $('shareSite').onclick=async()=>{const url='https://bbs1982.github.io/mini4wd-korea-map/';
-if(navigator.share){try{await navigator.share({title:t('siteShareTitle'),text:t('siteShareText'),url});toast(t('shared'))}catch(err){if(err&&err.name!=='AbortError'){try{await navigator.clipboard.writeText(url);toast(t('copied'))}catch(e2){toast(url)}}}}
+if(navigator.share){try{await navigator.share({title:t('siteShareTitle'),url});toast(t('shared'))}catch(err){if(err&&err.name!=='AbortError'){try{await navigator.clipboard.writeText(url);toast(t('copied'))}catch(e2){toast(url)}}}}
 else{try{await navigator.clipboard.writeText(url);toast(t('copied'))}catch(err){toast(url)}}};
 addEventListener('hashchange',routeHash);
 all();routeHash();beLoad();cafeLoad();initAuth();lmInit();
