@@ -333,6 +333,7 @@ header .share-site{min-height:34px;padding:4px 12px;font-size:14px}
 <section class="view" id="v-team">
 <h2 class="sec" data-t="teamT"></h2>
 <p class="panel" id="roNote" style="margin-bottom:12px"></p>
+<div id="knowledge" style="margin-bottom:16px"></div>
 <div class="row" style="margin-bottom:12px"><input id="postQ" type="search" style="flex:1;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:8px 14px"><select id="postSort" aria-label="sort" style="min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:8px"></select></div>
 <div id="boardHome"></div><div class="chips" id="teamF"></div>
 <div class="row" style="margin-bottom:12px"><select id="teamSel" aria-label="팀"></select></div>
@@ -1153,7 +1154,18 @@ return `<div style="border-top:1px solid var(--line);padding:8px 0 8px ${depth?1
 function postHtml(p){const pc=t('pc'),mine=acct&&p.uid&&p.uid===acct.uid,cs=cmtsOf(p.id),roots=cs.filter(c=>!c.parent||!cs.some(x=>x.id===c.parent));
 const cmtBox=openCmt.has(p.id)?`<div style="margin-top:10px">${roots.length?roots.map(c=>cmtHtml(c,0)).join(''):''}</div>`:'';
 return `<article class="nw"><div class="row"><span class="tag k-upd">${pc[catOf(p)]}</span>${p.pinned?`<span class="tag" style="background:#7a5a00">${t('tmPinned')}</span>`:''}${likeOf(p.id)>=3?`<span class="tag" style="background:#e8112d">🔥 ${t('pHot')}</span>`:''}<b>${esc(p.team)}</b><span class="src">${esc(p.at)}</span></div><h3>${esc(trDisp('p:'+p.id,p.title))}</h3><div class="row" style="gap:6px">${p.nick?`<span>${esc(p.nick)}</span>`:''}</div><p style="margin:0;white-space:pre-line">${esc(trDisp('p:'+p.id,p.body))}</p><div class="row" style="margin-top:10px"><span class="src">❤️ ${likeOf(p.id)}</span><button class="btn ghost" type="button" data-cmt="${p.id}">💬 ${t('pComment')} ${cs.length}</button><button class="btn ghost" type="button" data-tr="p|${p.id}">🌐 ${trOn.has('p:'+p.id)?t('trOrig'):t('trShow')}</button></div>${cmtBox}</article>`}
-function drawTeam(){const rn=$('roNote');if(rn)rn.textContent=bdT('roNote');if(window.__teams)renderTeams(window.__teams);drawInfo();
+
+const KN={ko:{t:'📚 지식센터',src:'출처',upd:'갱신일',items:[
+['🏁 대회 규정','공식 대회는 타미야 순정 부품 사용이 기본이고, 차체·모터·전지 규격과 코스 이탈·재출발 판정은 대회마다 다를 수 있어요. 참가 전 해당 대회 공지와 공식 규정을 꼭 확인하세요.','타미야 미니사구 공식','https://www.tamiya.com/english/mini4wd/'],
+['🌱 입문 정보','처음에는 완성 키트 한 대와 AA 전지, 기본 공구로 시작하면 충분해요. 조립 후 바퀴가 부드럽게 도는지, 전지 접점이 닿는지 확인하고 가까운 경기장에서 천천히 달려 보세요.','타미야 미니사구 공식','https://www.tamiya.com/english/mini4wd/'],
+['🔧 튜닝 정보','속도는 모터만이 아니라 롤러·브레이크·기어비·타이어 조합으로 정해져요. 한 번에 하나씩 바꾸고 기록을 남기면 내 차에 맞는 세팅을 찾기 쉬워요.','타미야 미니사구 공식','https://www.tamiya.com/english/mini4wd/']]},
+en:{t:'📚 Knowledge center',src:'Source',upd:'Updated',items:[
+['🏁 Race rules','Official races generally require genuine Tamiya parts; chassis, motor, battery specs and course-out rules vary by event. Always check the event notice and official rules before entering.','Tamiya Mini 4WD official','https://www.tamiya.com/english/mini4wd/'],
+['🌱 Getting started','One kit, AA batteries and basic tools are enough to start. After building, check that the wheels spin freely and battery contacts touch, then run slowly at a nearby track.','Tamiya Mini 4WD official','https://www.tamiya.com/english/mini4wd/'],
+['🔧 Tuning','Speed comes from the combination of motor, rollers, brakes, gear ratio and tires. Change one thing at a time and keep notes to find your setup.','Tamiya Mini 4WD official','https://www.tamiya.com/english/mini4wd/']]}};
+function drawKnowledge(){const el=$('knowledge');if(!el)return;const k=KN[st.lang]||KN.en;el.innerHTML=`<h3 style="font-size:22px;margin:0 0 10px">${k.t}</h3><div class="grid two">${k.items.map(i=>`<article class="panel"><b>${i[0]}</b><p style="white-space:pre-line">${i[1]}</p><div class="src">${k.src}: <a href="${i[3]}" target="_blank" rel="noopener">${i[2]}</a> · ${k.upd}: 2026-12-22</div></article>`).join('')}</div>`}
+
+function drawTeam(){drawKnowledge();const rn=$('roNote');if(rn)rn.textContent=bdT('roNote');if(window.__teams)renderTeams(window.__teams);drawInfo();
 const pc=t('pc'),teams=[...new Set([...TEAMS0,...posts.map(p=>p.team)])];
 const pq=$('postQ');if(pq){pq.placeholder=t('pSearchPh');if(pq.value!==st.pq)pq.value=st.pq}
 const ln=$('postLoginNote');if(ln)ln.innerHTML=acct?'':`<p class="src" style="margin:0 0 10px">${t('pLoginWrite')} <button class="btn ghost" type="button" data-gologin="1">${t('pLoginGo')}</button></p>`;
