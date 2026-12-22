@@ -340,36 +340,7 @@ header .share-site{min-height:34px;padding:4px 12px;font-size:14px}
 
 <section class="view" id="v-team">
 <h2 class="sec" data-t="teamT"></h2>
-<p class="panel" id="roNote" style="margin-bottom:12px"></p>
-<div id="knowledge" style="margin-bottom:16px"></div>
-<div class="row" style="margin-bottom:12px"><input id="postQ" type="search" style="flex:1;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:8px 14px"><select id="postSort" aria-label="sort" style="min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:8px"></select></div>
-<div id="boardHome"></div><div class="chips" id="teamF"></div>
-<div class="row" style="margin-bottom:12px"><select id="teamSel" aria-label="팀"></select></div>
-<div class="grid two">
-<div><div class="news" id="posts"></div></div>
-<form class="panel form" id="postForm" hidden>
-<h3 style="font-size:22px" data-t="pWrite"></h3><div id="postLoginNote"></div>
-<label><span data-t="pNick"></span><input id="pNick" required maxlength="20"></label>
-<label><span data-t="pTeam"></span><input id="pTeam" required maxlength="30" list="teamList"><datalist id="teamList"></datalist></label>
-<label><span data-t="pCat"></span><select id="pCat"></select></label>
-<label><span data-t="pTitle"></span><input id="pTitle" required maxlength="60"></label>
-<label><span data-t="pBody"></span><textarea id="pBody" required maxlength="2000"></textarea></label>
-<button class="btn red" type="submit" data-t="pSend"></button>
-</form>
-</div>
-<div class="panel teamZone" id="teamZone">
-<div class="teamModes" role="tablist">
-<button class="chip" type="button" data-tmode="find" aria-pressed="true"><span data-t="tmFind"></span></button>
-<button class="chip" type="button" data-tmode="board" aria-pressed="false"><span data-t="tmBoard"></span></button>
-</div>
-<div id="tmPaneFind"><div id="teamList2" class="teamCards"></div>
-<form class="form" id="teamEditForm" hidden style="margin-top:14px"><h3 style="font-size:20px" data-t="tmEditTeam"></h3><input type="hidden" id="teId"><label><span data-t="tmName"></span><input id="teName" required maxlength="30"></label><label><span data-t="tmRegion"></span><input id="teRegion" maxlength="60"></label><label><span data-t="tmIntro"></span><textarea id="teIntro" maxlength="500"></textarea></label><div class="row"><button class="btn red" type="submit"><span data-t="tmSaveTeam"></span></button><button class="btn ghost" type="button" data-tecancel="1"><span data-t="pCancel"></span></button></div></form></div>
-<div id="tmPaneBoard" hidden>
-<div class="row"><select id="tmBoardSel" style="flex:1"></select></div>
-<div class="news" id="teamPosts" style="margin-top:12px"></div>
-</div>
-<div id="tmPaneMake" hidden><form class="form" id="teamForm"><label><span data-t="tmName"></span><input id="tmName" required maxlength="30"></label><label><span data-t="tmRegion"></span><input id="tmRegion" maxlength="60"></label><label><span data-t="tmIntro"></span><textarea id="tmIntro" maxlength="500"></textarea></label><button class="btn red" type="submit"><span data-t="tmCreate"></span></button></form></div>
-</div>
+<div id="knowledge"></div>
 </section>
 
 <section class="view" id="v-owner">
@@ -463,7 +434,7 @@ ownT:'이곳 사장님이세요?',ownP:'인증을 요청하면 관리자가 확�
 calT:'전국 경기 달력',calWarn:'경기 일정은 참고용입니다. 변동이 있을 수 있으니 참가 전에 해당 경기장에 꼭 문의하시기 바랍니다.',calOwnT:'사장님, 대회를 이 달력에 올리는 방법',calOwn1:'네이버 카페 "미니카붐" 최근 글의 경기 일정은 하루 한 번 확인해 이 달력에 반영합니다. 카페에 대회 글을 올리시면 달력에도 올라가요.',calOwn2:'한국타미야 공식 일정과 네이버 지도 메모에 적힌 정기 경기도 함께 표시됩니다.',calOwn3:'매주 같은 정기 경기는 "사장님" 메뉴에서 운영자 인증 뒤 등록할 수 있어요.',calOwnNote:'',calSub:'네이버 카페 "미니카붐" 경기 일정(하루 한 번 확인해 반영)과 한국타미야 공식 대회, 정기 경기를 모았어요.',monN:(y,m)=>`${y}년 ${m}월`,dayN:(m,d)=>`${m}월 ${d}일 경기`,monCnt:(m,n)=>`${m}월 전국 경기 ${n}개`,noDay:'이날은 경기가 없어요.',weekly:w=>`매주 ${w}요일`,ownEv:'운영자 등록',offEv:'한국타미야 공식',cafeEv:'네이버 카페',cfAll:'모든 경기',cfOnly:'대회만',offLink:'한국타미야 공지 보기 ›',cafeLink:'카페 글 보기 ›',
 newsT:'새 소식',newsSub:'네이버 지도 "타미야 미동여지도"에 새로 추가되거나 고쳐진 장소입니다. 카페·블로그 소식 연동은 준비 중입니다.',nOpen:'새로 추가',nUpd:'정보 수정',
 tipT:'새 경기장 · 트랙 제보',tipSub:'지도에 없는 곳을 알려 주세요. 관리자가 확인하고 넣습니다.',tipName:'장소 이름',tipAddr:'주소 또는 위치',tipMemo:'알려 줄 내용 (영업시간, 트랙 종류, 대회 등)',tipSend:'제보 보내기',tipOk:'제보를 보냈어요. 고마워요!',
-tTeam:'게시판',teamT:'게시판',teamSub:'전국 미니카 팀들이 팀 소식, 팀 대회, 여행·모임, 팀원 모집을 올리는 곳이에요.',pWrite:'글쓰기',pNick:'닉네임',pTeam:'팀 이름',pCat:'분류',pTitle:'제목',pBody:'내용',pSend:'올리기',pOk:'글을 올렸어요.',pNone:'아직 글이 없어요.',allTeams:'모든 팀',pSearchPh:'제목·내용으로 글 검색',pHot:'인기글',pLike:'좋아요',pComment:'댓글',pReply:'답글',pCmtPh:'댓글을 입력하세요',pCmtSend:'댓글 달기',pLoginWrite:'글쓰기는 로그인한 회원만 할 수 있어요.',pLoginGo:'로그인 / 회원가입',pEdit:'수정',pDel:'삭제',pDelSure:'한 번 더 누르면 삭제돼요',pSave:'수정 저장',pCancel:'취소',pTeamShow:'팀 목록 펼치기',pTeamHide:'팀 목록 접기',pNoSearch:'검색 결과가 없어요.',pc:{news:'팀 소식',race:'팀 대회',join:'팀원 모집',info:'미니카 정보 공유',qna:'질문·답변',used:'중고 거래',free:'자유게시판',suggest:'건의하기',trip:'여행·모임'},
+tTeam:'지식센터',teamT:'지식센터',teamSub:'전국 미니카 팀들이 팀 소식, 팀 대회, 여행·모임, 팀원 모집을 올리는 곳이에요.',pWrite:'글쓰기',pNick:'닉네임',pTeam:'팀 이름',pCat:'분류',pTitle:'제목',pBody:'내용',pSend:'올리기',pOk:'글을 올렸어요.',pNone:'아직 글이 없어요.',allTeams:'모든 팀',pSearchPh:'제목·내용으로 글 검색',pHot:'인기글',pLike:'좋아요',pComment:'댓글',pReply:'답글',pCmtPh:'댓글을 입력하세요',pCmtSend:'댓글 달기',pLoginWrite:'글쓰기는 로그인한 회원만 할 수 있어요.',pLoginGo:'로그인 / 회원가입',pEdit:'수정',pDel:'삭제',pDelSure:'한 번 더 누르면 삭제돼요',pSave:'수정 저장',pCancel:'취소',pTeamShow:'팀 목록 펼치기',pTeamHide:'팀 목록 접기',pNoSearch:'검색 결과가 없어요.',pc:{news:'팀 소식',race:'팀 대회',join:'팀원 모집',info:'미니카 정보 공유',qna:'질문·답변',used:'중고 거래',free:'자유게시판',suggest:'건의하기',trip:'여행·모임'},
 tMap:'지도',tCal:'대회일정',tNews:'경기장 새소식',tOwner:'로그인',tInfo:'미니카 정보 공유',tAdmin:'관리자',
 g:{off:'타미야 공인',l5:'5레인',in:'실내 트랙',pk:'주차 안내',pt:'부품 구매',kd:'아이와 함께',wk:'정기 경기',ts:'타미야 공식 판매점'},
 days:['일','월','화','수','목','금','토']},
@@ -480,7 +451,7 @@ ownT:'Do you run this place?',ownP:'Ask to be verified and the admin will review
 calT:'Race calendar for all of Korea',calWarn:'Race times are for reference only and may change. Please check with the venue before you go.',calOwnT:'For owners: how to get your race on this calendar',calOwn1:'Race schedules from recent "Mini4WD Boom" Naver cafe posts are checked once a day and reflected on this calendar.',calOwn2:'Official Tamiya Korea races and weekly races from the Naver Map notes are shown together.',calOwn3:'Weekly races can be entered after owner verification in the login menu.',calOwnNote:'',calSub:'Naver cafe race schedules (checked once a day), official Tamiya Korea races, and weekly races in one calendar.',monN:(y,m)=>new Date(y,m-1,1).toLocaleDateString('en',{year:'numeric',month:'long'}),dayN:(m,d)=>`Races on ${new Date(2000,m-1,d).toLocaleDateString('en',{month:'short',day:'numeric'})}`,monCnt:(m,n)=>`${n} races in ${new Date(2000,m-1,1).toLocaleDateString('en',{month:'long'})}`,noDay:'No races on this day.',weekly:w=>`Every ${w}`,ownEv:'added by owner',offEv:'Tamiya Korea official',cafeEv:'Naver cafe',cfAll:'All races',cfOnly:'Official races only',offLink:'Tamiya Korea notice ›',cafeLink:'Cafe post ›',
 newsT:'What’s new',newsSub:'Places recently added or changed in the Naver Map list.',nOpen:'Added',nUpd:'Updated',
 tipT:'Tell us about a track',tipSub:'Know a place that is not on the map? The admin will check it and add it.',tipName:'Place name',tipAddr:'Address or location',tipMemo:'Details (hours, track type, races)',tipSend:'Send',tipOk:'Thanks! Your tip was sent.',
-tTeam:'Board',teamT:'Community board',teamSub:'Mini 4WD teams share news, team races, info and recruiting, and look for new members.',pWrite:'New post',pNick:'Nickname',pTeam:'Team name',pCat:'Category',pTitle:'Title',pBody:'Post',pSend:'Post',pOk:'Posted.',pNone:'No posts yet.',allTeams:'All teams',pSearchPh:'Search posts by title or text',pHot:'Popular',pLike:'Like',pComment:'Comments',pReply:'Reply',pCmtPh:'Write a comment',pCmtSend:'Comment',pLoginWrite:'Only logged-in members can write posts.',pLoginGo:'Log in / Sign up',pEdit:'Edit',pDel:'Delete',pDelSure:'Tap again to delete',pSave:'Save changes',pCancel:'Cancel',pTeamShow:'Show teams',pTeamHide:'Hide teams',pNoSearch:'No posts match your search.',pc:{news:'Team news',race:'Team race',join:'Recruiting',info:'Info sharing',qna:'Q&A',used:'Used market',free:'Free board',suggest:'Suggestions',trip:'Trip / meetup'},
+tTeam:'Knowledge',teamT:'Knowledge center',teamSub:'Mini 4WD teams share news, team races, info and recruiting, and look for new members.',pWrite:'New post',pNick:'Nickname',pTeam:'Team name',pCat:'Category',pTitle:'Title',pBody:'Post',pSend:'Post',pOk:'Posted.',pNone:'No posts yet.',allTeams:'All teams',pSearchPh:'Search posts by title or text',pHot:'Popular',pLike:'Like',pComment:'Comments',pReply:'Reply',pCmtPh:'Write a comment',pCmtSend:'Comment',pLoginWrite:'Only logged-in members can write posts.',pLoginGo:'Log in / Sign up',pEdit:'Edit',pDel:'Delete',pDelSure:'Tap again to delete',pSave:'Save changes',pCancel:'Cancel',pTeamShow:'Show teams',pTeamHide:'Hide teams',pNoSearch:'No posts match your search.',pc:{news:'Team news',race:'Team race',join:'Recruiting',info:'Info sharing',qna:'Q&A',used:'Used market',free:'Free board',suggest:'Suggestions',trip:'Trip / meetup'},
 tMap:'Map',tCal:'Races',tNews:'New',tOwner:'Log in',tInfo:'Info sharing',tAdmin:'Admin',
 g:{off:'Official Tamiya',l5:'5-lane track',in:'Indoor track',pk:'Parking info',pt:'Parts for sale',kd:'Kid-friendly',wk:'Weekly races',ts:'Official Tamiya dealer'},
 days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']}};
@@ -525,16 +496,16 @@ if(!out)throw new Error('empty');trCache[k]=out;const keys=Object.keys(trCache);
 let hidden=load('mc-hidden',[]);
 window.__myPlaces=[];
 const RS={closed:'문을 닫았어요',moved:'다른 곳으로 이사했어요',wrong:'정보가 틀려요'};
-T.ja=Object.assign({},T.en,{tMap:'地図',tCal:'大会日程',tNews:'サーキット新着',tTeam:'掲示板',tOwner:'ログイン',c:'サーキット',s:'ショップ',all:'すべて',today:'今日のレース',weekend:'今週末のレース',fav:'お気に入り',searchPh:'名前・住所・地域で検索',allRegion:'すべての地域',sub:'韓国のミニ四駆サーキットと大会を一度に',siteShare:'このサイトを共有'});
-T.zh=Object.assign({},T.en,{tMap:'地图',tCal:'比赛日程',tNews:'赛场动态',tTeam:'论坛',tOwner:'登录',c:'赛场',s:'商店',all:'全部',today:'今日比赛',weekend:'本周末比赛',fav:'收藏',searchPh:'按名称·地址·地区搜索',allRegion:'所有地区',sub:'韩国迷你四驱赛场与比赛一站查看',siteShare:'分享本站'});
+T.ja=Object.assign({},T.en,{tMap:'地図',tCal:'大会日程',tNews:'サーキット新着',tTeam:'知識センター',tOwner:'ログイン',c:'サーキット',s:'ショップ',all:'すべて',today:'今日のレース',weekend:'今週末のレース',fav:'お気に入り',searchPh:'名前・住所・地域で検索',allRegion:'すべての地域',sub:'韓国のミニ四駆サーキットと大会を一度に',siteShare:'このサイトを共有'});
+T.zh=Object.assign({},T.en,{tMap:'地图',tCal:'比赛日程',tNews:'赛场动态',tTeam:'知识中心',tOwner:'登录',c:'赛场',s:'商店',all:'全部',today:'今日比赛',weekend:'本周末比赛',fav:'收藏',searchPh:'按名称·地址·地区搜索',allRegion:'所有地区',sub:'韩国迷你四驱赛场与比赛一站查看',siteShare:'分享本站'});
 ['zh-TW','zh-HK','th','id','vi','km','ar'].forEach(k=>T[k]=Object.assign({},T.en));
-Object.assign(T['zh-TW'],{tMap:'地圖',tCal:'比賽日程',tNews:'賽場動態',tTeam:'論壇',tOwner:'登入'});
+Object.assign(T['zh-TW'],{tMap:'地圖',tCal:'比賽日程',tNews:'賽場動態',tTeam:'知識中心',tOwner:'登入'});
 Object.assign(T['zh-HK'],T['zh-TW']);
-Object.assign(T.th,{tMap:'แผนที่',tCal:'ตารางแข่ง',tNews:'ข่าวสนาม',tTeam:'บอร์ด',tOwner:'เข้าสู่ระบบ'});
-Object.assign(T.id,{tMap:'Peta',tCal:'Jadwal Lomba',tNews:'Info Trek',tTeam:'Forum',tOwner:'Masuk'});
-Object.assign(T.vi,{tMap:'Bản đồ',tCal:'Lịch đua',tNews:'Tin sân đua',tTeam:'Diễn đàn',tOwner:'Đăng nhập'});
-Object.assign(T.km,{tMap:'ផែនទី',tCal:'កាលវិភាគប្រកួត',tNews:'ព័ត៌មានទីលាន',tTeam:'វេទិកា',tOwner:'ចូល'});
-Object.assign(T.ar,{tMap:'الخريطة',tCal:'جدول السباقات',tNews:'أخبار الحلبات',tTeam:'المنتدى',tOwner:'تسجيل الدخول'});
+Object.assign(T.th,{tMap:'แผนที่',tCal:'ตารางแข่ง',tNews:'ข่าวสนาม',tTeam:'ความรู้',tOwner:'เข้าสู่ระบบ'});
+Object.assign(T.id,{tMap:'Peta',tCal:'Jadwal Lomba',tNews:'Info Trek',tTeam:'Pengetahuan',tOwner:'Masuk'});
+Object.assign(T.vi,{tMap:'Bản đồ',tCal:'Lịch đua',tNews:'Tin sân đua',tTeam:'Kiến thức',tOwner:'Đăng nhập'});
+Object.assign(T.km,{tMap:'ផែនទី',tCal:'កាលវិភាគប្រកួត',tNews:'ព័ត៌មានទីលាន',tTeam:'ចំណេះដឹង',tOwner:'ចូល'});
+Object.assign(T.ar,{tMap:'الخريطة',tCal:'جدول السباقات',tNews:'أخبار الحلبات',tTeam:'المعرفة',tOwner:'تسجيل الدخول'});
 Object.assign(T.ja,{pSearchPh:'タイトル・本文で検索',pHot:'人気投稿',pLike:'いいね',pComment:'コメント',pReply:'返信',pCmtPh:'コメントを入力',pCmtSend:'コメントする',pLoginWrite:'投稿はログインした会員のみ可能です。',pLoginGo:'ログイン / 会員登録',pEdit:'編集',pDel:'削除',pDelSure:'もう一度押すと削除されます',pSave:'変更を保存',pCancel:'キャンセル',pTeamShow:'チーム一覧を開く',pTeamHide:'チーム一覧を閉じる',pNoSearch:'検索結果がありません。',pPrev:'前の写真',pNext:'次の写真'});
 Object.assign(T.zh,{pSearchPh:'按标题·内容搜索',pHot:'热门帖',pLike:'点赞',pComment:'评论',pReply:'回复',pCmtPh:'输入评论',pCmtSend:'发表评论',pLoginWrite:'只有登录会员才能发帖。',pLoginGo:'登录 / 注册',pEdit:'编辑',pDel:'删除',pDelSure:'再点一次即可删除',pSave:'保存修改',pCancel:'取消',pTeamShow:'展开团队列表',pTeamHide:'收起团队列表',pNoSearch:'没有搜索结果。',pPrev:'上一张',pNext:'下一张'});
 Object.assign(T['zh-TW'],{pSearchPh:'依標題·內容搜尋',pHot:'熱門貼文',pLike:'按讚',pComment:'留言',pReply:'回覆',pCmtPh:'輸入留言',pCmtSend:'留言',pLoginWrite:'只有登入會員才能發文。',pLoginGo:'登入 / 註冊',pEdit:'編輯',pDel:'刪除',pDelSure:'再點一次即可刪除',pSave:'儲存修改',pCancel:'取消',pTeamShow:'展開團隊列表',pTeamHide:'收起團隊列表',pNoSearch:'沒有搜尋結果。',pPrev:'上一張',pNext:'下一張'});
@@ -545,8 +516,8 @@ Object.assign(T.vi,{pSearchPh:'Tìm bài viết',pHot:'Bài nổi bật',pLike:'
 Object.assign(T.km,{pSearchPh:'ស្វែងរកប្រកាស',pHot:'ពេញនិយម',pLike:'ចូលចិត្ត',pComment:'មតិ',pReply:'ឆ្លើយ',pCmtPh:'សរសេរមតិ',pCmtSend:'ផ្ញើ',pLoginWrite:'មានតែសមាជិកដែលបានចូលប៉ុណ្ណោះទើបសរសេរបាន។',pLoginGo:'ចូល / ចុះឈ្មោះ',pEdit:'កែ',pDel:'លុប',pDelSure:'ចុចម្ដងទៀតដើម្បីលុប',pSave:'រក្សាទុក',pCancel:'បោះបង់',pTeamShow:'បង្ហាញក្រុម',pTeamHide:'លាក់ក្រុម',pNoSearch:'គ្មានលទ្ធផលទេ។',pPrev:'រូបមុន',pNext:'រូបបន្ទាប់'});
 Object.assign(T.ar,{pSearchPh:'ابحث في المنشورات',pHot:'شائع',pLike:'إعجاب',pComment:'تعليقات',pReply:'رد',pCmtPh:'اكتب تعليقًا',pCmtSend:'تعليق',pLoginWrite:'يمكن للأعضاء المسجلين فقط الكتابة.',pLoginGo:'تسجيل الدخول / إنشاء حساب',pEdit:'تعديل',pDel:'حذف',pDelSure:'اضغط مرة أخرى للحذف',pSave:'حفظ',pCancel:'إلغاء',pTeamShow:'إظهار الفرق',pTeamHide:'إخفاء الفرق',pNoSearch:'لا توجد نتائج.',pPrev:'الصورة السابقة',pNext:'الصورة التالية'});
 
-T.tl=Object.assign({},T.en,{tMap:'Mapa',tCal:'Iskedyul ng Karera',tNews:'Balita sa Track',tTeam:'Board',tOwner:'Mag-login',c:'Track',s:'Tindahan',all:'Lahat',today:'Karera ngayon',weekend:'Ngayong weekend',fav:'Paborito',searchPh:'Maghanap ng pangalan, address o rehiyon',allRegion:'Lahat ng rehiyon',sub:'Lahat ng Mini 4WD track at karera sa Korea, sa isang lugar',siteShare:'Ibahagi ang site na ito',pSearchPh:'Maghanap ng post',pHot:'Sikat',pLike:'Gusto',pComment:'Mga komento',pReply:'Sumagot',pCmtPh:'Sumulat ng komento',pCmtSend:'Magkomento',pLoginWrite:'Ang mga naka-login na miyembro lang ang makakasulat.',pLoginGo:'Mag-login / Mag-sign up',pEdit:'I-edit',pDel:'Tanggalin',pDelSure:'I-tap muli para tanggalin',pSave:'I-save',pCancel:'Kanselahin',pTeamShow:'Ipakita ang mga team',pTeamHide:'Itago ang mga team',pNoSearch:'Walang nahanap.',pPrev:'Nakaraang larawan',pNext:'Susunod na larawan'});
-T.ms=Object.assign({},T.en,{tMap:'Peta',tCal:'Jadual Perlumbaan',tNews:'Berita Trek',tTeam:'Papan',tOwner:'Log masuk',c:'Trek',s:'Kedai',all:'Semua',today:'Perlumbaan hari ini',weekend:'Hujung minggu ini',fav:'Kegemaran',searchPh:'Cari nama, alamat atau wilayah',allRegion:'Semua wilayah',sub:'Semua trek dan perlumbaan Mini 4WD di Korea, di satu tempat',siteShare:'Kongsi laman ini',pSearchPh:'Cari siaran',pHot:'Popular',pLike:'Suka',pComment:'Komen',pReply:'Balas',pCmtPh:'Tulis komen',pCmtSend:'Komen',pLoginWrite:'Hanya ahli yang log masuk boleh menulis.',pLoginGo:'Log masuk / Daftar',pEdit:'Ubah',pDel:'Padam',pDelSure:'Ketik lagi untuk padam',pSave:'Simpan',pCancel:'Batal',pTeamShow:'Tunjuk pasukan',pTeamHide:'Sembunyi pasukan',pNoSearch:'Tiada hasil.',pPrev:'Foto sebelumnya',pNext:'Foto seterusnya'});
+T.tl=Object.assign({},T.en,{tMap:'Mapa',tCal:'Iskedyul ng Karera',tNews:'Balita sa Track',tTeam:'Knowledge',tOwner:'Mag-login',c:'Track',s:'Tindahan',all:'Lahat',today:'Karera ngayon',weekend:'Ngayong weekend',fav:'Paborito',searchPh:'Maghanap ng pangalan, address o rehiyon',allRegion:'Lahat ng rehiyon',sub:'Lahat ng Mini 4WD track at karera sa Korea, sa isang lugar',siteShare:'Ibahagi ang site na ito',pSearchPh:'Maghanap ng post',pHot:'Sikat',pLike:'Gusto',pComment:'Mga komento',pReply:'Sumagot',pCmtPh:'Sumulat ng komento',pCmtSend:'Magkomento',pLoginWrite:'Ang mga naka-login na miyembro lang ang makakasulat.',pLoginGo:'Mag-login / Mag-sign up',pEdit:'I-edit',pDel:'Tanggalin',pDelSure:'I-tap muli para tanggalin',pSave:'I-save',pCancel:'Kanselahin',pTeamShow:'Ipakita ang mga team',pTeamHide:'Itago ang mga team',pNoSearch:'Walang nahanap.',pPrev:'Nakaraang larawan',pNext:'Susunod na larawan'});
+T.ms=Object.assign({},T.en,{tMap:'Peta',tCal:'Jadual Perlumbaan',tNews:'Berita Trek',tTeam:'Pengetahuan',tOwner:'Log masuk',c:'Trek',s:'Kedai',all:'Semua',today:'Perlumbaan hari ini',weekend:'Hujung minggu ini',fav:'Kegemaran',searchPh:'Cari nama, alamat atau wilayah',allRegion:'Semua wilayah',sub:'Semua trek dan perlumbaan Mini 4WD di Korea, di satu tempat',siteShare:'Kongsi laman ini',pSearchPh:'Cari siaran',pHot:'Popular',pLike:'Suka',pComment:'Komen',pReply:'Balas',pCmtPh:'Tulis komen',pCmtSend:'Komen',pLoginWrite:'Hanya ahli yang log masuk boleh menulis.',pLoginGo:'Log masuk / Daftar',pEdit:'Ubah',pDel:'Padam',pDelSure:'Ketik lagi untuk padam',pSave:'Simpan',pCancel:'Batal',pTeamShow:'Tunjuk pasukan',pTeamHide:'Sembunyi pasukan',pNoSearch:'Tiada hasil.',pPrev:'Foto sebelumnya',pNext:'Foto seterusnya'});
 /* 글로벌: 국가 목록 (코드, 국기, 이름) — 국가와 표시 언어는 별도 관리 */
 const COUNTRIES=[['KR','🇰🇷','대한민국'],['JP','🇯🇵','일본'],['TW','🇹🇼','대만'],['CN','🇨🇳','중국'],['HK','🇭🇰','홍콩'],['TH','🇹🇭','태국'],['ID','🇮🇩','인도네시아'],['VN','🇻🇳','베트남'],['PH','🇵🇭','필리핀'],['MY','🇲🇾','말레이시아'],['SG','🇸🇬','싱가포르'],['KH','🇰🇭','캄보디아'],['AE','🇦🇪','아랍에미리트'],['US','🇺🇸','미국'],['XX','🌐','기타']];
 const countryLabel=c=>c[1]+' '+c[2]+' ('+c[0]+')';
@@ -1178,29 +1149,9 @@ en:{t:'📚 Knowledge center',src:'Source',upd:'Updated',items:[
 ['🏁 Race rules','Official races generally require genuine Tamiya parts; chassis, motor, battery specs and course-out rules vary by event. Always check the event notice and official rules before entering.','Tamiya Mini 4WD official','https://www.tamiya.com/english/mini4wd/'],
 ['🌱 Getting started','One kit, AA batteries and basic tools are enough to start. After building, check that the wheels spin freely and battery contacts touch, then run slowly at a nearby track.','Tamiya Mini 4WD official','https://www.tamiya.com/english/mini4wd/'],
 ['🔧 Tuning','Speed comes from the combination of motor, rollers, brakes, gear ratio and tires. Change one thing at a time and keep notes to find your setup.','Tamiya Mini 4WD official','https://www.tamiya.com/english/mini4wd/']]}};
-function drawKnowledge(){const el=$('knowledge');if(!el)return;const k=KN[st.lang]||KN.en;el.innerHTML=`<h3 style="font-size:22px;margin:0 0 10px">${k.t}</h3><div class="grid two">${k.items.map(i=>`<article class="panel"><b>${i[0]}</b><p style="white-space:pre-line">${i[1]}</p><div class="src">${k.src}: <a href="${i[3]}" target="_blank" rel="noopener">${i[2]}</a> · ${k.upd}: 2026-12-22</div></article>`).join('')}</div>`}
+function drawKnowledge(){const el=$('knowledge');if(!el)return;const k=KN[st.lang]||KN.en;el.innerHTML=`<div class="grid two">${k.items.map(i=>`<article class="panel"><b>${i[0]}</b><p style="white-space:pre-line">${i[1]}</p><div class="src">${k.src}: <a href="${i[3]}" target="_blank" rel="noopener">${i[2]}</a> · ${k.upd}: 2026-12-22</div></article>`).join('')}</div>`}
 
-function drawTeam(){drawKnowledge();const rn=$('roNote');if(rn)rn.textContent=bdT('roNote');if(window.__teams)renderTeams(window.__teams);drawInfo();
-const pc=t('pc'),teams=[...new Set([...TEAMS0,...posts.map(p=>p.team)])];
-const pq=$('postQ');if(pq){pq.placeholder=t('pSearchPh');if(pq.value!==st.pq)pq.value=st.pq}
-const ln=$('postLoginNote');if(ln)ln.innerHTML=acct?'':`<p class="src" style="margin:0 0 10px">${t('pLoginWrite')} <button class="btn ghost" type="button" data-gologin="1">${t('pLoginGo')}</button></p>`;
-if(acct&&$('pNick')&&!$('pNick').value)$('pNick').value=acct.name||'';
-$('teamF').innerHTML=[['all',t('all')],...Object.entries(pc)].map(([k,l])=>`<button class="chip" data-pf="${k}" aria-pressed="${st.pf===k}">${l}</button>`).join('');
-$('teamSel').innerHTML=`<option value="">${t('allTeams')}</option>`+teams.map(x=>`<option${x===st.team?' selected':''}>${esc(x)}</option>`).join('');
-$('teamList').innerHTML=teams.map(x=>`<option value="${esc(x)}">`).join('');
-const cur=$('pCat').value;$('pCat').innerHTML=Object.entries(pc).map(([k,l])=>`<option value="${k}">${l}</option>`).join('');if(cur)$('pCat').value=cur;
-const psel=$('postSort');if(psel){psel.innerHTML=`<option value="new">${t('sortNew')}</option><option value="hot">${t('sortHot')}</option>`;psel.value=st.sort||'new'}
-const drafts={};document.querySelectorAll('.cmtForm').forEach(f=>{const ta=f.querySelector('textarea');if(ta&&ta.value)drafts[f.dataset.pid]=ta.value});
-const q=st.pq.trim().toLowerCase();
-const L=posts.filter(p=>(st.pf==='all'||catOf(p)===st.pf)&&(!st.team||p.team===st.team)&&(!q||(p.title+' '+p.body+' '+(p.nick||'')+' '+(p.team||'')).toLowerCase().includes(q)))
-.slice().sort((a,b)=>((b.pinned?1:0)-(a.pinned?1:0))||(st.sort==='hot'?((likeOf(b.id)-likeOf(a.id))||String(b.ats||b.at||'').localeCompare(String(a.ats||a.at||''))):(String(b.ats||b.at||'').localeCompare(String(a.ats||a.at||''))||String(b.id).localeCompare(String(a.id)))));
-const bh=$('boardHome');if(bh){const BD_ICON={all:'🗂️',free:'💬',intro:'🌱',tuning:'🔧',qna:'❓',suggest:'💡'};const bdBtn=(c,label,n)=>`<button class="bdCat" type="button" data-bdcat="${c}" aria-pressed="${bdView!=='home'&&st.pf===c}"><span class="bdIc">${BD_ICON[c]||'💬'}</span><span class="bdNm">${esc(label)}</span><span class="src">${n}</span></button>`;bh.innerHTML=bdBtn('all',bdT('allPosts'),posts.filter(p=>!st.team||p.team===st.team).length)+PC5.map(c=>bdBtn(c,pc[c]||c,posts.filter(p=>catOf(p)===c&&(!st.team||p.team===st.team)).length)).join('')}
-if(bdView==='detail'&&bdPost){const p=posts.find(x=>String(x.id)===String(bdPost));$('posts').innerHTML=p?`<button class="btn ghost" type="button" data-bdback="1" style="margin-bottom:10px">${esc(bdT('back'))}</button>`+postHtml(p):`<button class="btn ghost" type="button" data-bdback="1" style="margin-bottom:10px">${esc(bdT('back'))}</button><p class="empty">${t('pNone')}</p>`}
-else if(bdView==='home'&&!q){$('posts').innerHTML=''}
-else{$('posts').innerHTML=L.length?L.map(p=>{const cs=cmtsOf(p.id);return `<button class="bdRow" type="button" data-bdpost="${esc(p.id)}"><span class="bdMain"><span class="bdTitle">${p.pinned?'📌 ':''}${esc(trDisp('p:'+p.id,p.title))}</span><span class="src">${esc(pc[catOf(p)])} · ${esc(p.nick||'')} · ${esc(p.at||'')} · 💬 ${cs.length} · ❤️ ${likeOf(p.id)}</span></span><span class="bdThumb" aria-hidden="true">🏎️</span></button>`}).join(''):`<p class="empty">${q?t('pNoSearch'):t('pNone')}</p>`}
-document.querySelectorAll('.cmtForm').forEach(f=>{if(drafts[f.dataset.pid])f.querySelector('textarea').value=drafts[f.dataset.pid]});
-renderTeamBoard();
-}
+function drawTeam(){drawKnowledge()}
 function texts(){
 lmTexts();
 document.documentElement.lang=st.lang;
@@ -1307,17 +1258,17 @@ else if(d.rvdel){const x=reviews.find(r=>r.id===d.rvdel);if(b.dataset.sure!=='1'
 else if(d.p)openPlace(d.p);
 });
 function refresh(){drawMap();drawList();drawCal();drawNews();drawAdmin()}
-$('teamSel').onchange=e=>{st.team=e.target.value;drawTeam()};
+const _ts=$('teamSel');if(_ts)_ts.onchange=e=>{st.team=e.target.value;drawTeam()};
 const tmSel=$('tmBoardSel');if(tmSel)tmSel.onchange=e=>{tmBoardTeam=e.target.value;renderTeamBoard()};
-$('postQ').addEventListener('input',e=>{st.pq=e.target.value;if(st.pq&&bdView==='home')bdView='list';drawTeam()});
-$('postSort').addEventListener('change',e=>{st.sort=e.target.value;drawTeam()});
+const _pq=$('postQ');if(_pq)_pq.addEventListener('input',e=>{st.pq=e.target.value;if(st.pq&&bdView==='home')bdView='list';drawTeam()});
+const _ps=$('postSort');if(_ps)_ps.addEventListener('change',e=>{st.sort=e.target.value;drawTeam()});
 document.addEventListener('submit',async e=>{const f=e.target.closest&&e.target.closest('.cmtForm');if(!f)return;e.preventDefault();toast(bdT('roNote'));return;
 if(!acct){show('owner');toast(t('pLoginWrite'));return}
 const pid=f.dataset.pid,body=f.querySelector('textarea').value.trim();if(!body)return;
 const c={id:'c'+Date.now(),pid,parent:replyTo[pid]||null,uid:acct.uid,nick:acct.name||'',body,at:ymd(new Date())+' '+new Date().toTimeString().slice(0,5)};
 comments.push(c);save('mc-comments',comments);delete replyTo[pid];drawTeam();
 if(beOn&&/^[0-9a-f-]{36}$/i.test(pid)){try{const r=await beReq('comments',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({post_id:pid,parent_id:(c.parent&&/^[0-9a-f-]{36}$/i.test(c.parent))?c.parent:null,author_id:acct.uid,nickname:c.nick.slice(0,20)||'member',body,status:'approved'})});const row=Array.isArray(r)?r[0]:r;if(row&&row.id){c.id=row.id;c.at=(row.created_at||'').slice(0,16).replace('T',' ');save('mc-comments',comments);drawTeam()}}catch(err){toast(t('serverFail'))}}});
-$('postForm').addEventListener('submit',async e=>{e.preventDefault();toast(bdT('roNote'));return;
+const _pf=$('postForm');if(_pf)_pf.addEventListener('submit',async e=>{e.preventDefault();toast(bdT('roNote'));return;
 if(!acct){show('owner');toast(t('pLoginWrite'));return}
 const vals={nick:($('pNick').value.trim()||acct.name||'').slice(0,20),team:$('pTeam').value.trim(),cat:$('pCat').value,title:$('pTitle').value.trim(),body:$('pBody').value.trim()};
 if(editPostId){const p=posts.find(x=>x.id===editPostId);if(p&&p.uid===acct.uid){Object.assign(p,vals);savePosts();
