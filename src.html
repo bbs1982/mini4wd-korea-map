@@ -531,6 +531,7 @@ const place=id=>{const p=P.find(x=>x.id===id);return {...p,...(edits[id]||{})}};
 const nm=p=>st.lang==='ko'?p.n:(p.ne||p.n);
 const verified=id=>claims.some(c=>c.pid===id&&c.st==='ok');
 const tags=p=>(p.ts||[p.t]).map(x=>`<span class="tag t-${esc(x)}">${esc(t(x))}</span>`).join('');
+const dtags=p=>(p.ts||[p.t]).map(x=>`<span class="tag t-${esc(x)}">${esc(st.lang==='ko'&&x==='c'?'트랙':t(x))}</span>`).join('');
 const isNew=p=>p.c>0&&Date.now()-p.c<45*864e5;
 const revOf=id=>reviews.filter(r=>r.pid===id);
 const avg=id=>{const r=revOf(id);return r.length?(r.reduce((a,x)=>a+x.s,0)/r.length).toFixed(1):null};
@@ -722,7 +723,7 @@ $('sTitle').textContent=nm(p);
 $('sBody').innerHTML=`
 <div class="gal" tabindex="0">${(p.ph||[]).length?p.ph.map(src=>`<div class="ph"><img src="${esc(src)}" alt=""></div>`).join(''):`<div class="ph">${art(p,0)}</div>`}</div>
 ${(p.ph||[]).length?'':`<p class="src" style="margin:-8px 0 0">${t('noPh')}</p>`}
-<div class="row sp"><div class="row">${tags(p)}${v?`<span class="tag ok">${t('ver')}</span>`:''}${(()=>{const th=todayHours(p);return th&&th.open!==null?`<span class="${th.open?'open':'closed'}">${th.open?t('open'):t('closed')}</span>`:''})()}</div>
+<div class="row sp"><div class="row">${dtags(p)}${v?`<span class="tag ok">${t('ver')}</span>`:''}${(()=>{const th=todayHours(p);return th&&th.open!==null?`<span class="${th.open?'open':'closed'}">${th.open?t('open'):t('closed')}</span>`:''})()}</div>
 <div class="row"><button class="repbtn srep" type="button" data-repgo="1" aria-label="${t('repGo')}" aria-controls="repBox" aria-expanded="false">⚠ ${t('repS')}</button><button class="star" data-fav="${id}" aria-pressed="${fv}" aria-label="${t('fav')}">${fv?'★':'☆'}</button><button class="btn ghost" data-share="${id}">${t('share')}</button></div></div>
 ${st.lang==='en'?`<p style="margin:0;color:var(--mut)">${esc(p.n)}</p>`:''}
 ${st.lang==='ko'&&p.d?`<p style="margin:0;font-weight:700">${esc(p.d)}</p>`:''}
@@ -750,7 +751,7 @@ const _rb=$('repBox');if(_rb)_rb.addEventListener('toggle',()=>{const g=document
 $('sheet').classList.add('on');$('sheet').querySelector('.box').scrollTop=0;$('sClose').focus();
 }
 function offBlock(p){if(!(p.off||[]).length)return '';
-return `<div><h3>${t('offT')}</h3>${p.off.map(o=>`<p style="margin:0 0 6px"><span class="tag t-${o.k==='circuit'?'c':'s'}">${t('ok')[o.k]}</span> ${esc(o.n)}${o.tel?`<br>${t('tel')} <a href="tel:${esc(o.tel.split('/')[0].replace(/[^0-9+]/g,''))}">${esc(o.tel)}</a>`:''}</p>`).join('')}${p.off.some(o=>o.k==='store')?`<p class="src" style="margin:0">${t('storeNote')}</p>`:''}</div>`}
+return `<div><h3>${t('offT')}</h3>${p.off.map(o=>`<p style="margin:0 0 6px"><span class="tag t-${o.k==='circuit'?'c':'s'}">${st.lang==='ko'?t('ok')[o.k].replace(/경기장/g,'트랙'):t('ok')[o.k]}</span> ${esc(o.n)}${o.tel?`<br>${t('tel')} <a href="tel:${esc(o.tel.split('/')[0].replace(/[^0-9+]/g,''))}">${esc(o.tel)}</a>`:''}</p>`).join('')}${p.off.some(o=>o.k==='store')?`<p class="src" style="margin:0">${t('storeNote')}</p>`:''}</div>`}
 function revBlock(id){const r=revOf(id).slice().reverse(),a=avg(id);
 return `<div><h3>${t('revT')}${a?` <span style="color:#f5a000">★ ${a}</span> <small class="src">${t('revCnt')(r.length)}</small>`:''}</h3>
 ${r.length?r.map(x=>`<div style="border-bottom:1px solid var(--line);padding:8px 0"><div class="row sp"><span class="row" style="gap:6px"><b>${esc(x.nick)}</b></span><span style="color:#f5a000" aria-label="${x.s}/5">${stars(x.s)}</span></div><p style="margin:4px 0;white-space:pre-line">${esc(x.txt)}</p><span class="src">${esc(x.at)}</span></div>`).join(''):`<p class="empty" style="padding:4px 0">${t('revNone')}</p>`}
