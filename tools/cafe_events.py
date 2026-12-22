@@ -100,6 +100,9 @@ def main():
 
 
 if __name__ == '__main__':
+    if '--collect' not in sys.argv:
+        print('자동 수집이 꺼져 있어 외부 수집 없이 종료합니다.')
+        sys.exit(0)
     try:
         main()
     except Exception as e:
