@@ -198,7 +198,6 @@ header .in>p:first-child{margin:0 0 2px!important;font-size:12px!important}
 header h1{font-size:28px}
 header #hSub,header #hWhy{display:none}
 header #hSlo{font-size:16px!important;margin:0 0 4px!important}
-header .share-site{min-height:34px;padding:4px 12px;font-size:14px}
 #v-map.on{display:flex;flex-direction:column}
 #v-map>#stats{order:5;margin:12px 0 0!important}
 .panel:has(>#map){align-self:start;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}
@@ -263,7 +262,9 @@ header .share-site{min-height:34px;padding:4px 12px;font-size:14px}
 .ev .d.wd{background:#1a8a46}.ev .d.sat{background:#1d4ed8}.ev .d.sun{background:#e8112d}
 .notice{background:light-dark(#fff8d6,#2a2410);border-inline-start:4px solid var(--yel);padding:8px 12px;border-radius:8px;font-size:14px;margin:0 0 12px}
 .wk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);gap:8px}
-.cafe-link{background:#03C75A !important;color:#fff !important;margin-left:8px}
+.hdr-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px;margin-top:12px;max-width:520px}
+.hdr-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;border-radius:14px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;font-size:12px;font-weight:800;padding:7px 2px;cursor:pointer}
+.hdr-tile .ic{font-size:22px;line-height:1.1}
 .share-site{display:inline-flex;text-decoration:none;align-items:center;gap:8px;background:#FEE500;color:#191600;border:0;border-radius:99px;padding:10px 18px;min-height:48px;font-weight:800;font-size:16px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 </style>
 </head>
@@ -283,9 +284,7 @@ header .share-site{min-height:34px;padding:4px 12px;font-size:14px}
 <p style="margin:0 0 6px;font-weight:800;letter-spacing:.14em;font-size:15px;text-transform:uppercase;opacity:.95">Kaboom Map <span style="letter-spacing:0;text-transform:none;opacity:.85">카붐맵</span></p>
 <h1 id="hTitle"><b>전국</b> 타미야 미니카 경기장/매장</h1>
 <p id="hSub"></p>
-<button class="share-site" id="aboutBtn" type="button" style="background:transparent;color:#fff;border:1px solid #ffffff88"></button>
-<button class="share-site" id="installApp" type="button" style="background:#111;color:#fff">📱 바로가기</button><button class="share-site" id="shareSite" type="button"></button>
-<a class="share-site cafe-link" id="cafeLink" href="https://cafe.naver.com/mn4wd" target="_blank" rel="noopener">네이버 카붐카페 가기</a>
+<div class="hdr-tiles" role="group" aria-label="바로가기 메뉴"><button class="hdr-tile" id="aboutBtn" type="button"><span class="ic" aria-hidden="true">📖</span><span id="aboutLbl">이야기</span></button><button class="hdr-tile" id="installApp" type="button"><span class="ic" aria-hidden="true">📱</span><span id="installLbl">바로가기</span></button><button class="hdr-tile" id="shareSite" type="button"><span class="ic" aria-hidden="true">🔗</span><span id="shareLbl">공유</span></button><a class="hdr-tile" id="cafeLink" href="https://cafe.naver.com/mn4wd" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">☕</span><span id="cafeLbl">카페 ↗</span></a></div>
 </div></header>
 <dialog id="aboutDlg" aria-labelledby="aboutSlo" style="border:0;border-radius:18px;padding:0;max-width:min(92vw,520px);max-height:80vh">
 <div style="padding:26px 24px;background:linear-gradient(160deg,#123a8f,#0a1f4d);color:#fff">
@@ -1180,8 +1179,8 @@ lmTexts();
 document.documentElement.lang=st.lang;
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
 $('hTitle').innerHTML=st.lang==='ko'?'<b>전국</b> 타미야 미니카 경기장/매장':st.lang==='ja'?'タミヤ ミニ四駆 <b>韓国</b> サーキット＆ショップ':st.lang==='zh'?'田宫迷你四驱 <b>韩国</b> 赛场与商店':'Tamiya Mini 4WD <b>Korea</b> Tracks &amp; Shops';
-$('hSub').textContent=t('sub');$('aboutSlo').textContent=t('slo');$('aboutWhy').textContent=t('why');$('aboutBtn').textContent=st.lang==='ko'?'카붐맵 이야기 ›':'About Kaboom Map ›';$('aboutGo').textContent=st.lang==='ko'?'지도 보러 가기':'Go to the map';
-const ls=document.getElementById('langSel');if(ls)ls.value=st.lang;$('shareSite').textContent='🔗 '+t('siteShare');$('installApp').textContent=t('appBtn');const cl=document.getElementById('cafeLink');if(cl)cl.textContent=t('cafeBtn');
+$('hSub').textContent=t('sub');$('aboutSlo').textContent=t('slo');$('aboutWhy').textContent=t('why');$('aboutLbl').textContent=st.lang==='ko'?'이야기':'About';$('aboutBtn').setAttribute('aria-label',st.lang==='ko'?'카붐맵 이야기':'About Kaboom Map');$('aboutGo').textContent=st.lang==='ko'?'지도 보러 가기':'Go to the map';
+const ls=document.getElementById('langSel');if(ls)ls.value=st.lang;$('shareLbl').textContent=t('share');$('shareSite').setAttribute('aria-label',t('siteShare'));$('installLbl').textContent=t('appBtn').replace('📱 ','');$('installApp').setAttribute('aria-label',t('appBtn'));const cl=document.getElementById('cafeLink');if(cl){$('cafeLbl').textContent=(st.lang==='ko'?'카페':'Cafe')+' ↗';cl.setAttribute('aria-label',t('cafeBtn'))}
 $('base').innerHTML=(st.base.gps?`<option value="gps">${t('myLoc')}</option>`:'')+BASES.map((b,i)=>`<option value="${i}">${b[st.lang==='ko'?0:1]}</option>`).join('');
 $('base').value=st.base.gps?'gps':String(st.base.i||0);
 $('q').placeholder=t('searchPh');$('q').value=st.q;

@@ -147,7 +147,6 @@ header .in>p:first-child{margin:0 0 2px!important;font-size:12px!important}
 header h1{font-size:28px}
 header #hSub,header #hWhy{display:none}
 header #hSlo{font-size:16px!important;margin:0 0 4px!important}
-header .share-site{min-height:34px;padding:4px 12px;font-size:14px}
 #v-map.on{display:flex;flex-direction:column}
 #v-map>#stats{order:5;margin:12px 0 0!important}
 .panel:has(>#map){align-self:start;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}
