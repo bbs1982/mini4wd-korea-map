@@ -283,11 +283,17 @@ header .share-site{min-height:34px;padding:4px 12px;font-size:14px}
 <p style="margin:0 0 6px;font-weight:800;letter-spacing:.14em;font-size:15px;text-transform:uppercase;opacity:.95">Kaboom Map <span style="letter-spacing:0;text-transform:none;opacity:.85">카붐맵</span></p>
 <h1 id="hTitle"><b>전국</b> 타미야 미니카 경기장/매장</h1>
 <p id="hSub"></p>
-<p id="hSlo" style="font-family:'Black Han Sans',sans-serif;font-size:21px;color:var(--yel);margin:-4px 0 8px"></p>
-<p id="hWhy" style="max-width:640px;font-size:15px;opacity:.92;margin:-6px 0 14px"></p>
+<button class="share-site" id="aboutBtn" type="button" style="background:transparent;color:#fff;border:1px solid #ffffff88"></button>
 <button class="share-site" id="installApp" type="button" style="background:#111;color:#fff">📱 바로가기</button><button class="share-site" id="shareSite" type="button"></button>
 <a class="share-site cafe-link" id="cafeLink" href="https://cafe.naver.com/mn4wd" target="_blank" rel="noopener">네이버 카붐카페 가기</a>
 </div></header>
+<dialog id="aboutDlg" aria-labelledby="aboutSlo" style="border:0;border-radius:18px;padding:0;max-width:min(92vw,520px);max-height:80vh">
+<div style="padding:26px 24px;background:linear-gradient(160deg,#123a8f,#0a1f4d);color:#fff">
+<button id="aboutClose" type="button" aria-label="Close" style="float:right;background:transparent;border:0;color:#fff;font-size:22px;cursor:pointer;min-width:44px;min-height:44px">✕</button>
+<p id="aboutSlo" style="font-family:'Black Han Sans',sans-serif;font-size:24px;color:var(--yel);margin:0 0 12px"></p>
+<p id="aboutWhy" style="font-size:16px;line-height:1.6;opacity:.95;margin:0 0 18px"></p>
+<button id="aboutGo" type="button" class="share-site" style="background:var(--yel);color:#111"></button>
+</div></dialog>
 
 <main>
 <section class="view on" id="v-map">
@@ -1174,7 +1180,7 @@ lmTexts();
 document.documentElement.lang=st.lang;
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
 $('hTitle').innerHTML=st.lang==='ko'?'<b>전국</b> 타미야 미니카 경기장/매장':st.lang==='ja'?'タミヤ ミニ四駆 <b>韓国</b> サーキット＆ショップ':st.lang==='zh'?'田宫迷你四驱 <b>韩国</b> 赛场与商店':'Tamiya Mini 4WD <b>Korea</b> Tracks &amp; Shops';
-$('hSub').textContent=t('sub');$('hWhy').textContent=t('why');$('hSlo').textContent=t('slo');
+$('hSub').textContent=t('sub');$('aboutSlo').textContent=t('slo');$('aboutWhy').textContent=t('why');$('aboutBtn').textContent=st.lang==='ko'?'카붐맵 이야기 ›':'About Kaboom Map ›';$('aboutGo').textContent=st.lang==='ko'?'지도 보러 가기':'Go to the map';
 const ls=document.getElementById('langSel');if(ls)ls.value=st.lang;$('shareSite').textContent='🔗 '+t('siteShare');$('installApp').textContent=t('appBtn');const cl=document.getElementById('cafeLink');if(cl)cl.textContent=t('cafeBtn');
 $('base').innerHTML=(st.base.gps?`<option value="gps">${t('myLoc')}</option>`:'')+BASES.map((b,i)=>`<option value="${i}">${b[st.lang==='ko'?0:1]}</option>`).join('');
 $('base').value=st.base.gps?'gps':String(st.base.i||0);
@@ -1363,7 +1369,14 @@ if(!save('mc-edits2',edits)){next.ph=draft.ph.slice(0,2);if(!save('mc-edits2',ed
 drawMap();drawList();drawCal();openPlace(id);
 if(beOn)beSend('place_edits',{place_id:id,author_id:(session&&session.user&&session.user.id)||null,payload:{h:next.h,i:next.i,f:next.f,tel:next.tel,ev:next.ev,wk:next.wk,ph:(next.ph||[]).filter(x=>x.length<400000).slice(0,2),by:1,upd:next.upd},status:'pending'},t('editPending'))});
 
+function openAbout(){const d=$('aboutDlg');if(d.showModal){if(!d.open)d.showModal()}else d.setAttribute('open','')}
+function closeAbout(){const d=$('aboutDlg');if(d.open)d.close();else d.removeAttribute('open');if(location.hash==='#about')history.replaceState(null,'','#map')}
+$('aboutBtn').onclick=()=>{history.replaceState(null,'','#about');openAbout()};
+$('aboutClose').onclick=closeAbout;$('aboutGo').onclick=closeAbout;
+$('aboutDlg').addEventListener('click',e=>{if(e.target===$('aboutDlg'))closeAbout()});
+$('aboutDlg').addEventListener('close',()=>{if(location.hash==='#about')history.replaceState(null,'','#map')});
 function routeHash(){const h=location.hash.slice(1);try{
+if(h==='about'){show('map');history.replaceState(null,'','#about');openAbout();return}
 if(h.startsWith('place=')){const id=decodeURIComponent(h.slice(6));if(P.some(x=>x.id===id)){show('map');openPlace(id);return}}
 if(h==='team'||h.startsWith('team/')){show('team');const parts=h.split('/');if(parts[1]==='cat'&&parts[2]){const c=decodeURIComponent(parts[2]);st.pf=(c==='all'||Object.prototype.hasOwnProperty.call(t('pc'),c))?c:'all';bdView='list';bdPost=null}else if(parts[1]==='post'&&parts[2]){bdPost=decodeURIComponent(parts[2]);bdView='detail'}else{bdView='home';bdPost=null}drawTeam();return}
 if(VIEWS.includes(h))show(h)}catch(err){bdView='home';bdPost=null;show('map')}}
