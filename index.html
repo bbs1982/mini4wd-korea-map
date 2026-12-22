@@ -233,12 +233,14 @@ header .share-site{min-height:34px;padding:4px 12px;font-size:14px}
 #selBanner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:2px solid var(--yel);border-radius:12px;padding:8px 12px;margin-bottom:10px;font-weight:800}
 #selBanner .btn{min-height:40px;padding:6px 14px;flex:none}
 
-.item{grid-template-columns:72px minmax(0,1fr)}
+.item{grid-template-columns:72px minmax(0,1fr);position:relative}
+.item h3{padding-inline-end:62px}
 .item .main{all:unset;display:contents;cursor:pointer}
 .item .acts{grid-column:1/-1;display:flex;align-items:center;gap:8px}
 .item .acts .km{margin-inline-start:auto}
-.repbtn{border:2px solid var(--line);background:none;border-radius:10px;min-height:44px;padding:6px 12px;font-weight:700;color:var(--mut);font-size:14px;white-space:nowrap;cursor:pointer}
-@media(max-width:359px){.repbtn{padding:6px 8px}.repbtn .repword{display:none}}
+.repbtn{position:absolute;top:6px;inset-inline-end:6px;border:1px solid var(--line);background:var(--card);border-radius:99px;min-height:28px;padding:2px 8px;font-weight:700;color:var(--mut);font-size:11px;white-space:nowrap;cursor:pointer;z-index:1}
+.repbtn.srep{position:static;min-height:32px;font-size:12px}
+@media(max-width:359px){.repbtn{padding:2px 6px}.repbtn .repword{display:none}.item h3{padding-inline-end:34px}}
 .km{font-weight:700;color:var(--blue2);font-size:15px;text-decoration:none;border:2px solid var(--line);border-radius:10px;padding:6px 8px;min-height:44px;display:grid;place-items:center;line-height:1.1;text-align:center}
 .km small{font-size:11px;color:var(--mut);font-weight:500}
 .star{border:0;background:none;width:44px;height:44px;font-size:24px;line-height:1;color:var(--mut)}
@@ -891,7 +893,7 @@ if(LM.sel){const picked=ps.filter(p=>LM.sel.includes(p.id));if(picked.length)ps=
 const bn=$('selBanner');if(LM.sel){bn.hidden=false;bn.innerHTML=`<span>${esc(lx(6).replace('{n}',ps.length))}</span><button type="button" class="btn ghost" data-selclear="1">${esc(lx(7))}</button>`}else{bn.hidden=true;bn.innerHTML=''}
 $('baseNote').textContent=`${t('from')}: ${st.base.gps?t('myLoc'):BASES[st.base.i||0][st.lang==='ko'?0:1]} · ${ps.length}`;
 $('list').innerHTML=ps.length?ps.map(p=>{const o=openNow(p),fv=favs.includes(p.id);return `<div class="item"><button class="main" data-p="${p.id}">${thumb(p)}<div><h3>${esc(nm(p))}</h3>${tags(p)}${qualTags(p)}${rt.has(p.id)?`<span class="tag" style="background:#ffd200;color:#1a1400">${t('today')}</span>`:''}${isNew(p)?`<span class="tag k-open">${t('newT')}</span>`:''}${verified(p.id)?`<span class="tag ok">${t('ver')}</span>`:''}${avg(p.id)?`<small style="color:#f5a000;font-weight:700">★ ${avg(p.id)} · ${t('revCnt')(revOf(p.id).length)}</small>`:''}${(()=>{const th=todayHours(p);return th?`<small>${th.open===null?'':`<span class="${th.open?'open':'closed'}">${th.open?t('open'):t('closed')}</span> · `}${esc(th.text)}</small>`:''})()}${st.lang==='ko'&&p.d?`<small>${esc(p.d)}</small>`:''}<small>${esc(st.lang==='ko'?p.a:(p.ae||p.a))}</small></div></button>
-<div class="acts"><button class="star" data-fav="${p.id}" aria-pressed="${fv}" aria-label="${t('fav')}">${fv?'★':'☆'}</button>${LM.map?`<button class="star lm-go" type="button" data-mapgo="${p.id}" aria-label="${esc(lx(3))}" title="${esc(lx(3))}">📍</button>`:''}<button class="repbtn" type="button" data-repcard="${p.id}" aria-label="${t('repGo')}: ${esc(nm(p))}">⚠ <span class="repword">${t('repS')}</span></button><a class="km" href="${gDir(p)}" target="_blank" rel="noopener">${p.km<10?p.km.toFixed(1):Math.round(p.km)}km<small>${t('route')}</small></a></div></div>`}).join(''):`<p class="empty">${P.some(p=>(p.cc||'KR')===st.cc)?t('noResult'):mt(3)}</p>`;
+<div class="acts"><button class="star" data-fav="${p.id}" aria-pressed="${fv}" aria-label="${t('fav')}">${fv?'★':'☆'}</button>${LM.map?`<button class="star lm-go" type="button" data-mapgo="${p.id}" aria-label="${esc(lx(3))}" title="${esc(lx(3))}">📍</button>`:''}<a class="km" href="${gDir(p)}" target="_blank" rel="noopener">${p.km<10?p.km.toFixed(1):Math.round(p.km)}km<small>${t('route')}</small></a></div><button class="repbtn" type="button" data-repcard="${p.id}" aria-label="${t('repGo')}: ${esc(nm(p))}">⚠ <span class="repword">${t('repS')}</span></button></div>`}).join(''):`<p class="empty">${P.some(p=>(p.cc||'KR')===st.cc)?t('noResult'):mt(3)}</p>`;
 }
 
 /* detail */
@@ -904,8 +906,7 @@ $('sBody').innerHTML=`
 <div class="gal" tabindex="0">${(p.ph||[]).length?p.ph.map(src=>`<div class="ph"><img src="${esc(src)}" alt=""></div>`).join(''):`<div class="ph">${art(p,0)}</div>`}</div>
 ${(p.ph||[]).length?'':`<p class="src" style="margin:-8px 0 0">${t('noPh')}</p>`}
 <div class="row sp"><div class="row">${tags(p)}${v?`<span class="tag ok">${t('ver')}</span>`:''}${(()=>{const th=todayHours(p);return th&&th.open!==null?`<span class="${th.open?'open':'closed'}">${th.open?t('open'):t('closed')}</span>`:''})()}</div>
-<div class="row"><button class="star" data-fav="${id}" aria-pressed="${fv}" aria-label="${t('fav')}">${fv?'★':'☆'}</button><button class="btn ghost" data-share="${id}">${t('share')}</button></div></div>
-<div class="row"><button class="btn ghost" type="button" data-repgo="1" aria-controls="repBox" aria-expanded="false">⚠ ${t('repGo')}</button></div>
+<div class="row"><button class="repbtn srep" type="button" data-repgo="1" aria-label="${t('repGo')}" aria-controls="repBox" aria-expanded="false">⚠ ${t('repS')}</button><button class="star" data-fav="${id}" aria-pressed="${fv}" aria-label="${t('fav')}">${fv?'★':'☆'}</button><button class="btn ghost" data-share="${id}">${t('share')}</button></div></div>
 ${st.lang==='en'?`<p style="margin:0;color:var(--mut)">${esc(p.n)}</p>`:''}
 ${st.lang==='ko'&&p.d?`<p style="margin:0;font-weight:700">${esc(p.d)}</p>`:''}
 ${f.length?`<div><h3>${t('feats')}</h3><div class="feat">${f.map(x=>`<span>${t('g')[x]}</span>`).join('')}</div></div>`:''}
