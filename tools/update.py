@@ -358,6 +358,9 @@ def build_html(data):
 def main():
     path = os.path.join(ROOT, 'data.json')
     if '--build' not in sys.argv:
+        print('자동 수집이 꺼져 있어 외부 수집 없이 종료합니다. 빌드는 --build를 사용하세요.')
+        return
+    if False:
         # 네이버·타미야 사이트가 해외(GitHub 서버)에서 가끔 막혀, 실패하면 마지막으로 받은 목록을 그대로 씀
         cpath = os.path.join(HERE, 'source_cache.json')
         cache = json.load(open(cpath, encoding='utf-8')) if os.path.exists(cpath) else {}
