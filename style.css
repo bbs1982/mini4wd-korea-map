@@ -174,3 +174,9 @@ header .share-site{min-height:34px;padding:4px 12px;font-size:14px}
 .lm-legend span{display:inline-flex;align-items:center;gap:4px}
 .lm-legend i{width:10px;height:10px;border-radius:50%}
 .lm-legend b{color:#e8a200}
+
+/* 지도 숫자 선택 → 목록 연동 */
+#lmap .lm-cl.lm-sel{border:4px solid var(--yel);box-shadow:0 0 0 2px #000,0 1px 6px rgba(0,0,0,.5)}
+#lmap .lm-selpin svg{filter:drop-shadow(0 0 3px var(--yel)) drop-shadow(0 0 3px var(--yel))}
+#selBanner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:2px solid var(--yel);border-radius:12px;padding:8px 12px;margin-bottom:10px;font-weight:800}
+#selBanner .btn{min-height:40px;padding:6px 14px;flex:none}
