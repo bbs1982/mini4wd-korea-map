@@ -90,7 +90,7 @@ main{max-width:1240px;margin:auto;padding:16px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .sp{justify-content:space-between}
 select{min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:6px 10px}
-nav.tabs{position:sticky;top:0;background:var(--card);border-bottom:2px solid var(--line);box-shadow:0 2px 10px rgba(5,10,40,.14);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));z-index:20}
+nav.tabs{position:sticky;top:0;background:var(--card);border-bottom:2px solid var(--line);box-shadow:0 2px 10px rgba(5,10,40,.14);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));z-index:20}
 nav.tabs button{border:0;background:none;padding:9px 2px 11px;min-height:64px;font-size:14px;font-weight:800;line-height:1.15;color:light-dark(#2b3358,#c6cdea);display:grid;justify-items:center;align-content:center;gap:3px}
 nav.tabs button span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;max-width:100%;overflow-wrap:anywhere;word-break:keep-all}
 nav.tabs button svg{width:28px;height:28px;stroke-width:2.5;flex:none}
@@ -149,7 +149,7 @@ a.ev{color:inherit;text-decoration:none}
 .ev.offc .d{box-shadow:0 0 0 3px #ffd200}
 .offl{display:block;font-size:13px;font-weight:700;color:var(--blue2);padding:2px 0 10px 76px;border-bottom:1px solid var(--line);margin-top:-1px}
 
-body.admin-on nav.tabs{grid-template-columns:repeat(7,minmax(0,1fr))}
+body.admin-on nav.tabs{grid-template-columns:repeat(8,minmax(0,1fr))}
 .searchbar{display:flex;gap:8px;margin-bottom:10px}
 .searchbar input{flex:1;min-width:0;border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card);min-height:48px}
 .searchbar select{flex:none;max-width:42%}
@@ -233,7 +233,7 @@ header #hSlo{font-size:16px!important;margin:0 0 4px!important}
 #selBanner .btn{min-height:40px;padding:6px 14px;flex:none}
 
 /* 코스 메이커 탭: 화면 가득 채우는 iframe */
-#courseFrame{display:block;width:100%;height:calc(100dvh - 66px);min-height:480px;border:0;background:#f7f6f3}
+#courseFrame,#bracketFrame{display:block;width:100%;height:calc(100dvh - 66px);min-height:480px;border:0;background:#f7f6f3}
 
 .item{grid-template-columns:72px minmax(0,1fr);position:relative}
 .item h3{padding-inline-end:62px}
@@ -274,6 +274,7 @@ header #hSlo{font-size:16px!important;margin:0 0 4px!important}
 <button data-v="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-t="tCal"></span></button>
 <button data-v="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg><span data-t="tNews"></span></button>
 <button data-v="course"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 12h6a3 3 0 0 1 3 3v5M21 9h-5a3 3 0 0 0-3 3"/></svg><span data-t="tCourse"></span></button>
+<button data-v="bracket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h5v4H4zM4 15h5v4H4zM9 7h4v10H9M13 12h4M17 9h3v6h-3"/></svg><span data-t="tBracket"></span></button>
 <button data-v="team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20a6 6 0 0 1 12 0M10 20a6 6 0 0 1 12 0"/></svg><span data-t="tTeam"></span></button>
 <button data-v="owner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-t="tOwner"></span></button>
 <button data-v="admin" id="adminTab" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span id="adminLbl" data-t="tAdmin"></span></button>
@@ -352,6 +353,7 @@ header #hSlo{font-size:16px!important;margin:0 0 4px!important}
 </form>
 </section>
 <section class="view" id="v-course"><iframe id="courseFrame" title="Mini 4WD Course Maker" data-src="course.html" allow="fullscreen" loading="lazy"></iframe></section>
+<section class="view" id="v-bracket"><iframe id="bracketFrame" title="Mini 4WD Bracket" data-src="bracket.html" allow="fullscreen" loading="lazy"></iframe></section>
 
 <section class="view" id="v-team">
 <h2 class="sec" data-t="teamT"></h2>
@@ -535,6 +537,8 @@ T.tl=Object.assign({},T.en,{tMap:'Mapa',tCal:'Iskedyul ng Karera',tNews:'Balita 
 T.ms=Object.assign({},T.en,{tMap:'Peta',tCal:'Jadual Perlumbaan',tNews:'Berita Trek',tTeam:'Pengetahuan',tOwner:'Log masuk',c:'Trek',s:'Kedai',all:'Semua',today:'Perlumbaan hari ini',weekend:'Hujung minggu ini',fav:'Kegemaran',searchPh:'Cari nama, alamat atau wilayah',allRegion:'Semua wilayah',sub:'Semua trek dan perlumbaan Mini 4WD di Korea, di satu tempat',siteShare:'Kongsi laman ini',pSearchPh:'Cari siaran',pHot:'Popular',pLike:'Suka',pComment:'Komen',pReply:'Balas',pCmtPh:'Tulis komen',pCmtSend:'Komen',pLoginWrite:'Hanya ahli yang log masuk boleh menulis.',pLoginGo:'Log masuk / Daftar',pEdit:'Ubah',pDel:'Padam',pDelSure:'Ketik lagi untuk padam',pSave:'Simpan',pCancel:'Batal',pTeamShow:'Tunjuk pasukan',pTeamHide:'Sembunyi pasukan',pNoSearch:'Tiada hasil.',pPrev:'Foto sebelumnya',pNext:'Foto seterusnya'});
 /* 코스 메이커 탭 이름 (번역 없는 언어는 영어) */
 const CMN={ko:'코스 메이커',ja:'コースメーカー',zh:'赛道编辑器','zh-TW':'賽道編輯器','zh-HK':'賽道編輯器'};Object.keys(T).forEach(k=>{T[k].tCourse=CMN[k]||'Course maker'});
+/* 대진표 탭 이름 (번역 없는 언어는 영어) */
+const BKN={ko:'대진표',ja:'対戦表',zh:'对阵表','zh-TW':'對戰表','zh-HK':'對戰表'};Object.keys(T).forEach(k=>{T[k].tBracket=BKN[k]||'Bracket'});
 /* 글로벌: 국가 목록 (코드, 국기, 이름) — 국가와 표시 언어는 별도 관리 */
 const COUNTRIES=[['KR','🇰🇷','대한민국'],['JP','🇯🇵','일본'],['TW','🇹🇼','대만'],['CN','🇨🇳','중국'],['HK','🇭🇰','홍콩'],['TH','🇹🇭','태국'],['ID','🇮🇩','인도네시아'],['VN','🇻🇳','베트남'],['PH','🇵🇭','필리핀'],['MY','🇲🇾','말레이시아'],['SG','🇸🇬','싱가포르'],['KH','🇰🇭','캄보디아'],['AE','🇦🇪','아랍에미리트'],['US','🇺🇸','미국'],['XX','🌐','기타']];
 const countryLabel=c=>c[1]+' '+c[2]+' ('+c[0]+')';
@@ -1192,8 +1196,8 @@ $('region').value=regs.includes(st.region)?st.region:'all';st.region=$('region')
 function drawStats(){const el=$('stats');if(!el)return;const vis=P.filter(p=>!hidden.includes(p.id));const regs={};vis.forEach(p=>{if(p.r)regs[p.r]=(regs[p.r]||0)+1});const top=Object.entries(regs).sort((a,b)=>b[1]-a[1]).slice(0,5);const wk=events().filter(e=>{const d=new Date(e.d);const n=new Date();return d>=new Date(n.getFullYear(),n.getMonth(),n.getDate())&&d<new Date(n.getFullYear(),n.getMonth(),n.getDate()+7)});const nw=vis.slice().sort((a,b)=>b.c-a.c).slice(0,3);const en=st.lang==='en';
 el.innerHTML=`<div class="row sp"><b>${t('statNation')} ${vis.length}${t('statPlaces')}</b><span class="src">${top.map(([r,n])=>esc(regName(r))+' '+n).join(' · ')}</span></div><div class="src" style="margin-top:6px">${t('statWeek')} ${wk.length}${wk.length?' · '+wk.slice(0,3).map(e=>esc(e.d.slice(5))+' '+esc(e.ti||'')).join(' / '):''}</div><div class="src">${t('statNew')}: ${nw.map(p=>esc(nm(p))).join(' · ')}</div>`}
 function all(){texts();drawStats();drawTeam();drawFilters();drawMap();drawList();drawCal();drawNews();drawOwner();drawAdmin()}
-const VIEWS=['map','cal','news','course','team','owner','admin'];
-function show(v){if(v==='course'){const f=document.getElementById('courseFrame');if(f&&!f.getAttribute('src'))f.setAttribute('src',f.dataset.src)}document.getElementById('siteHeader').style.display=v==='map'?'':'none';if(v==='admin'&&!isAdmin())v='map';st.v=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav.tabs button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(location.hash.slice(1)!==v&&!(v==='team'&&location.hash.startsWith('#team/')))history.replaceState(null,'','#'+v);scrollTo(0,0)}
+const VIEWS=['map','cal','news','course','bracket','team','owner','admin'];
+function show(v){if(v==='course'||v==='bracket'){const f=document.getElementById(v+'Frame');if(f&&!f.getAttribute('src'))f.setAttribute('src',f.dataset.src)}document.getElementById('siteHeader').style.display=v==='map'?'':'none';if(v==='admin'&&!isAdmin())v='map';st.v=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav.tabs button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(location.hash.slice(1)!==v&&!(v==='team'&&location.hash.startsWith('#team/')))history.replaceState(null,'','#'+v);scrollTo(0,0)}
 
 $('base').onchange=e=>{lmClearSel();const v=e.target.value;st.base=v==='gps'?st.base:{i:+v};save('mc-base2',st.base);texts();drawMap();drawList()};
 $('q').addEventListener('input',e=>{lmClearSel();st.q=e.target.value.trim();drawMap();drawList()});

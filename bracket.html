@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>토너먼트 대진표 만들기</title>
+<meta name="claude:search" content="참가자 이름을 넣으면 토너먼트 대진표를 만들어 주는 도구입니다. 한국어, 일본어, 영어로 쓸 수 있습니다. 한 번 지면 탈락하는 방식으로 한 경기 2명 또는 3명, 패자부활전을 고르고, 경기마다 승자를 눌러 올립니다. 한 라운드 우승자를 뺀 나머지로 다음 라운드를 자동으로 만들고 우승자 게시판에 남깁니다. 대회 대진표 생성기, 브래킷 메이커라고도 부릅니다.">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--mute:#8a8a84;--line:#dcdad2;--acc:#e8590c;--accsoft:#fff0e6;--win:#e6f4ea;--winink:#1b6b3a;}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--card:#22221f;--ink:#f1f0ea;--mute:#8d8c84;--line:#3a3a35;--acc:#ff8a4c;--accsoft:#3a2a1f;--win:#1f3a29;--winink:#7fd69a;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:20px 16px 4px;max-width:1100px;margin:0 auto}
+h1{margin:0;font-size:22px}
+header p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.setup{max-width:1100px;margin:12px auto;padding:0 16px;display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.setup{grid-template-columns:1.2fr 1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.panel h2{margin:0 0 8px;font-size:14px;color:var(--mute);font-weight:600}
+textarea{width:100%;min-height:170px;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;background:var(--bg);color:var(--ink)}
+.opt{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.opt label{flex:1 1 140px;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;font-size:14px;background:var(--bg)}
+.opt label small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt label:has(input:checked){border-color:var(--acc);background:var(--accsoft)}
+.opt label:has(input:focus-visible){outline:2px solid var(--acc)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:9px;cursor:pointer}
+button.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+.msg{color:#c92a2a;font-size:13px;min-height:18px;margin-top:6px}
+#out{max-width:1100px;margin:0 auto;padding:0 16px 40px}
+.champ{margin:6px 0 14px;padding:14px;border-radius:12px;background:var(--win);color:var(--winink);font-weight:700;font-size:18px;text-align:center}
+.sec{margin-top:18px}
+.sec>h3{margin:0 0 8px;font-size:15px}
+.scroll{overflow-x:auto;padding-bottom:10px}
+.board{display:flex;gap:18px;align-items:stretch;min-width:min-content}
+.col{display:flex;flex-direction:column;justify-content:space-around;gap:10px;width:190px;flex:0 0 190px}
+.col>.ct{font-size:12px;color:var(--mute);text-align:center;font-weight:600}
+.col>.cm{display:flex;flex-direction:column;justify-content:space-around;gap:10px;flex:1}
+.m{border:1px solid var(--line);background:var(--card);border-radius:9px;overflow:hidden;font-size:14px}
+.m .no{font-size:11px;color:var(--mute);padding:3px 8px 0;text-align:center}
+.m .p{display:flex;justify-content:center;align-items:center;text-align:center;gap:6px;padding:9px 8px;border-top:1px solid var(--line);cursor:pointer;min-height:40px;font-size:15px;font-weight:700;letter-spacing:.01em}
+.m .no+.p{border-top:0}
+.m .p:hover{background:var(--accsoft)}
+.m .p.empty{color:var(--mute);cursor:default;font-style:italic;font-weight:500;font-size:13px}
+.m .p.empty:hover{background:transparent}
+.m .p.win{background:var(--win);color:var(--winink);font-weight:800}
+.m .p.lose{color:var(--mute);text-decoration:line-through;font-weight:600}
+.m .p .sd{font-size:11px;color:var(--mute);font-weight:400;text-decoration:none}
+.m.bye{opacity:.5}
+.m.hid{visibility:hidden}
+input[type=text]{flex:1 1 180px;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit;background:var(--bg);color:var(--ink)}
+.m.rep{border-style:dashed}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
+.tab{padding:8px 14px;font-weight:700}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.notice{background:var(--accsoft);border:1px solid var(--acc);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px}
+.rank{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.rank h3{margin:0 0 6px;font-size:15px}
+.rank ol{margin:0;padding-left:0;list-style:none}
+.rank li{padding:6px 0;border-top:1px solid var(--line);font-size:16px}
+.rank li:first-child{border-top:0}
+.rank li b{display:inline-block;min-width:110px;color:var(--mute);font-weight:600;font-size:14px}
+.rank li .nmv{font-weight:800}
+.rank .foot{margin-top:6px;color:var(--mute);font-size:13px}
+.hint{color:var(--mute);font-size:12px;margin:2px 0 8px}
+</style>
+<style>
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.lang{display:flex;gap:4px}
+.lang button{padding:5px 10px;font-size:13px}
+.lang button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+button.warn{border-color:#c92a2a;color:#c92a2a;font-weight:700}
+.actions{max-width:1100px;margin:12px auto 0;padding:0 16px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.act{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.act button{width:100%}
+.act small{color:var(--mute);font-size:12px;line-height:1.4}
+.ta{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:8px;background:var(--bg);overflow:hidden}
+.ta textarea{flex:1;min-width:0;min-height:380px;border:0;border-radius:0;background:transparent;font-size:15px;line-height:1.6;padding:10px 10px 28px;white-space:pre;overflow:auto;resize:vertical}
+.gut{flex:0 0 auto;min-width:38px;overflow:hidden;text-align:right;padding:10px 8px 28px 8px;font-size:15px;line-height:1.6;color:var(--mute);background:var(--card);border-right:1px solid var(--line);user-select:none;font-variant-numeric:tabular-nums}
+.gut .nx{opacity:.45}
+.mk{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.mk .primary{padding:11px 20px;font-size:16px}
+.cnt{font-weight:700;font-size:15px}
+.cnt.over{color:#c92a2a}
+.mkd{display:block;margin-top:6px;color:var(--mute);font-size:12px;line-height:1.4}
+body{cursor:grab}
+body.panning,body.panning *{cursor:grabbing!important;user-select:none}
+.act small,.hint,.msg{cursor:inherit}
+.col{width:152px;flex:0 0 152px}
+.m .p.gr{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:0;padding:6px 6px}
+.m .p.gr .ln{white-space:nowrap}
+.m .p.gr>span{text-align:left;padding-left:2px;letter-spacing:0}
+.m .p.gr .ln{font-style:normal;font-size:11px;font-weight:600;color:var(--mute);text-align:left;text-decoration:none}
+.m .p.gr.win .ln{color:inherit;opacity:1;font-size:14px;font-weight:800}
+.m .p.gr i{display:block}
+.m .p.lose{text-decoration:none}
+.m .p.lose span{text-decoration:line-through}
+.m .p.gr .rk{margin-left:0;justify-self:end}
+.m .p span{min-width:0;overflow-wrap:anywhere;transition:font-size .12s}
+.m .p.win{background:#2b8a3e;color:#fff;font-size:17px;font-weight:800;min-height:46px;box-shadow:inset 4px 0 0 #8ce99a}
+.m .p.win:hover{background:#2b8a3e}
+.m .p.gr.win .ln{color:#fff;opacity:1;font-size:14px;font-weight:800}
+.m .p.win .rk{background:#fff;color:#2b8a3e}
+.m .p.lose{font-size:14px;opacity:.6}
+.tabs{align-items:center}
+.fitbtn{margin-left:auto;padding:6px 12px;font-size:13px}
+.fitbtn.on{background:var(--accsoft);border-color:var(--acc);font-weight:700}
+.col.multi{width:auto;flex:0 0 auto}
+.cm.multi{display:grid;grid-auto-flow:column;grid-auto-columns:152px;gap:8px 8px;align-content:space-around}
+.board.dense .cm{gap:6px}
+.board.dense .cm.multi{gap:6px 8px}
+.board.dense .m .p.gr{min-height:30px;padding:3px 5px;font-size:14px;grid-template-columns:38px 1fr auto}
+.board.dense .m .p.win{font-size:16px;min-height:32px}
+.board.dense .m .p.lose{font-size:12px}
+/* 열 제목(N강·준결승·결승)과 조 박스 강조 */
+.col>.ct{font-size:17px;font-weight:800;color:var(--ink,#222);letter-spacing:.02em;padding:5px 8px;margin-bottom:2px;border-bottom:3px solid #2b8a3e}
+.m{border:2.5px solid #3a3a36;border-radius:12px;box-shadow:0 2px 0 rgba(0,0,0,.14),0 4px 10px rgba(0,0,0,.06)}
+.m .no{font-size:14px;font-weight:800;color:#fff;background:#3a3a36;padding:3px 8px;text-align:center;letter-spacing:.03em}
+.m .p+.p{border-top:1.5px solid #bdbdb6}
+.m.bye{border-style:dashed;border-color:#8a8a82;box-shadow:none}
+.m.bye .no{background:#8a8a82}
+.m.rep{border-color:#c2570c}
+.m.rep .no{background:#c2570c}
+.board.dense .m .no{font-size:13px;padding:2px 6px;line-height:1.3}
+.board.dense .col>.ct{font-size:16px;padding:4px 6px}
+
+.board.dense .col{gap:6px}
+/* 조 칸 세로 높이를 약 60%로 압축 */
+.m .no{padding:1px 8px;line-height:1.25;font-size:13px}
+.m .p{min-height:0}
+.m .p.gr{padding:2px 6px;min-height:24px;line-height:1.2;font-size:14px}
+.m .p.win{min-height:28px;font-size:16px}
+.m .p.lose{font-size:13px}
+.m .p.gr .ln{font-size:10px}
+.m .p.gr.win .ln{font-size:12px}
+.board.dense .m .no{font-size:12px;padding:0 6px;line-height:1.2}
+.board.dense .m .p.gr{min-height:20px;padding:1px 5px;font-size:13px}
+.board.dense .m .p.win{min-height:24px;font-size:14px}
+.board.dense .m .p.lose{font-size:12px}
+.m .p.sec{background:#d3f0d8;color:#1b5e2c;font-weight:800;font-size:15px;min-height:26px}
+.m .p.gr.sec .ln{color:#1b5e2c;font-size:12px;font-weight:800;opacity:1}
+.board.dense .m .p.sec{font-size:13px;min-height:22px}
+.viewbtn{margin-left:8px;padding:8px 16px;font-size:16px;font-weight:800;background:#fff;border:2px solid #2b8a3e;color:#1f6b2e;border-radius:10px;white-space:nowrap}
+.viewbtn:hover{background:#e8f6ea}
+.viewbtn~.fitbtn{margin-left:8px}
+.seg{margin-left:auto;display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;border-radius:0;padding:7px 12px;font-size:13px;font-weight:600;background:transparent;color:var(--ink,#222)}
+.seg button.on{background:#2b8a3e;color:#fff}
+.seg~.fitbtn{margin-left:8px}
+.board.vert{display:flex;flex-direction:column-reverse;align-items:stretch;gap:20px;width:100%}
+.board.vert .col{width:auto;flex:none;gap:8px}
+.board.vert .col>.ct{text-align:left;width:100%}
+.board.vert .cm{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:10px;flex:none}
+.board.vert .m{width:152px;flex:0 0 152px}
+.board.vert .col>.ct{border-bottom:3px solid #2b8a3e}
+.act[hidden]{display:none}
+.addT{font-size:17px;font-weight:800;white-space:nowrap}
+#addname{flex:1 1 200px;min-width:150px;font-size:16px;padding:9px 10px}
+.addbtn{padding:10px 22px;font-size:17px;font-weight:800;background:#fff;color:#1f6b2e;border:3px solid #2b8a3e;border-radius:10px;box-shadow:0 3px 0 #2b8a3e;white-space:nowrap}
+.addbtn:hover{background:#e8f6ea}
+#addbar .panel{border:3px solid #1c7ed6;border-radius:12px}
+.kmback{display:inline-block;margin:0 0 8px;padding:8px 14px;font-size:14px;font-weight:800;color:#fff;background:#1c7ed6;border:2px solid #1864ab;border-radius:10px;text-decoration:none;white-space:nowrap}
+.kmback:hover{background:#1971c2}
+.resetbar{padding:8px 14px;font-size:14px;font-weight:700;background:#fff;color:#b02a00;border:2px solid #b02a00;border-radius:8px;white-space:nowrap}
+.resetbar.warn{background:#b02a00;color:#fff}
+.addbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #2b8a3e}
+.lockbtn{margin-left:auto;padding:8px 14px;font-size:15px;font-weight:800;border:2px solid #555;border-radius:10px;background:#fff;color:#333;white-space:nowrap}
+.lockbtn.on{background:#b02a00;border-color:#8a1f00;color:#fff}
+.lockbtn~.viewbtn{margin-left:8px}
+.notice.lockn{background:#ffe3dc;border-color:#e0a090;color:#7a1f00;font-weight:600}
+body.locked .p[data-id]{cursor:not-allowed}
+#pwmodal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;cursor:default}
+#pwmodal[hidden]{display:none}
+#sharemodal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;cursor:default;padding:12px}
+#sharemodal[hidden]{display:none}
+.shbox{width:min(480px,100%)}
+#shTitle{font-weight:800;font-size:17px;margin-bottom:8px}
+#shText{width:100%;font-size:14px;line-height:1.5;padding:8px;border:1px solid var(--line);border-radius:8px;resize:vertical;font-family:inherit;white-space:pre;overflow:auto}
+#shMsg{min-height:20px;font-size:13px;color:#1f6b2e;margin:6px 0}
+.sharebtn{background:#e7f1ff;border-color:#1c7ed6;color:#0b4a99;font-weight:700}
+.pwbox{background:#fff;color:#222;border-radius:14px;padding:20px;width:min(360px,90vw);box-shadow:0 10px 40px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:10px}
+#pwTitle{font-size:16px;font-weight:700;line-height:1.4}
+#pwIn{font-size:18px;padding:10px;border:2px solid #999;border-radius:8px}
+#pwMsg{min-height:18px;font-size:13px;color:#b02a00;font-weight:600}
+.pwbtns{display:flex;gap:8px;justify-content:flex-end}
+.pwbtns button{padding:9px 18px;font-size:15px}
+.actions{margin-top:14px;margin-bottom:24px;grid-template-columns:repeat(3,minmax(0,200px));justify-content:center;gap:8px}
+.act{padding:6px 8px;gap:3px;border-radius:10px}
+.act button{padding:5px 8px;font-size:13px}
+.act small{font-size:11px;line-height:1.3}
+.tab.pend{opacity:.45;border-style:dashed;cursor:not-allowed}
+.printbtn{margin-left:12px;padding:6px 12px;font-size:13px;font-weight:700;background:#2b8a3e;color:#fff;border:2px solid #1f6b2e;border-radius:8px;box-shadow:0 2px 0 #1f6b2e;white-space:nowrap}
+.printbtn:hover{background:#237a35}
+.tabs{flex-wrap:wrap;row-gap:8px}
+.tabs .tools{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center}
+.tabs .tools>*{margin:0!important}
+.tabs .tools .printbtn{margin-left:8px!important}
+.zoomctl{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.zoomctl .zl{font-size:12px;color:var(--mute);padding:0 8px;white-space:nowrap}
+.zoomctl button{border:0;border-left:1px solid var(--line);border-radius:0;padding:6px 8px;font-size:12px;background:transparent;white-space:nowrap}
+.zoomctl button.on{background:#2b8a3e;color:#fff;font-weight:700}
+.scroll{cursor:grab}
+#out .scroll.zx{overflow:auto;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);min-height:220px;touch-action:pan-x pan-y}
+@media (pointer:coarse){#out .scroll{overflow:auto;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);min-height:220px;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}}
+.m.finalm{border:3px solid #111;outline:3px solid #d62828;outline-offset:2px;box-shadow:0 4px 10px rgba(214,40,40,.35);border-radius:12px;margin:5px}
+.m.finalm .no{background:linear-gradient(#e03131,#c92a2a);color:#fff;font-size:16px;font-weight:900;letter-spacing:0;white-space:nowrap;padding:5px 6px;border-bottom:3px solid #111;text-shadow:0 1px 0 #7a1010}
+.m.finalm .no::before{content:'🏆 '}
+.m.finalm .p.gr{border-top-color:#111}
+.m.finalm .p.win{background:#111;color:#ffd43b}
+.m.finalm .p.sec{background:#ffe3e3;color:#7a1010}
+#printview{position:fixed;inset:0;z-index:60;background:#fff;color:#000;overflow:auto;color-scheme:light;cursor:default}
+#printview[hidden]{display:none}
+.pv-tools{position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:#f1f1ee;border-bottom:1px solid #ccc}
+.pv-tools button{color:#000}
+.pv-hint{flex:1 1 300px;font-size:12px;color:#444;line-height:1.4}
+.pv-msg{flex:1 1 100%;font-size:13px;color:#b02a00;font-weight:600}
+@media print{body>*:not(#printview){display:none!important}#printview{position:static;overflow:visible}.pv-tools{display:none}}
+.rk{font-style:normal;font-size:11px;background:var(--winink);color:var(--win);border-radius:6px;padding:0 6px;margin-left:6px;align-self:center}
+</style>
+<header>
+<a id="kmback" class="kmback" href="https://bbs1982.github.io/mini4wd-korea-map/" target="_blank" rel="noopener" data-i18n="kmBack"></a>
+<div class="top">
+<h1 data-i18n="title"></h1>
+<div class="lang" role="group" aria-label="Language">
+<button type="button" data-lang="ko">한국어</button>
+<button type="button" data-lang="ja">日本語</button>
+<button type="button" data-lang="en">English</button>
+</div>
+</div>
+<p data-i18n="intro"></p>
+</header>
+<section class="setup">
+<div class="panel">
+<h2 data-i18n="playersH"></h2>
+<div class="ta"><div id="gut" class="gut" aria-hidden="true"></div><textarea id="names" wrap="off" spellcheck="false"></textarea></div>
+<div class="mk"><button class="primary" id="make" data-i18n="make"></button><span id="cnt" class="cnt"></span></div>
+<small class="mkd" data-i18n="makeD"></small>
+<div class="msg" id="msg"></div>
+</div>
+<div class="panel">
+<div id="gopts">
+<h2 data-i18n="gH"></h2>
+<div class="opt">
+<label><input type="radio" name="g" value="2" checked><span data-i18n="g2"></span><small data-i18n="g2S"></small></label>
+<label><input type="radio" name="g" value="3"><span data-i18n="g3"></span><small data-i18n="g3S"></small></label>
+</div>
+<div id="advopts" hidden>
+<h2 data-i18n="advH"></h2>
+<div class="opt">
+<label><input type="radio" name="adv" value="1" checked><span data-i18n="adv1"></span><small data-i18n="adv1S"></small></label>
+<label><input type="radio" name="adv" value="2"><span data-i18n="adv2"></span><small data-i18n="adv2S"></small></label>
+</div>
+</div>
+<h2 data-i18n="rsH"></h2>
+<div class="opt">
+<label><input type="radio" name="rs" value="fixed" checked><span data-i18n="fixed"></span><small data-i18n="fixedS"></small></label>
+<label><input type="radio" name="rs" value="shuffle"><span data-i18n="shuffle"></span><small data-i18n="shuffleS"></small></label>
+</div>
+<h2 data-i18n="rpH"></h2>
+<div class="opt">
+<label><input type="radio" name="rp" value="off" checked><span data-i18n="rpOff"></span><small data-i18n="rpOffS"></small></label>
+<label><input type="radio" name="rp" value="on"><span data-i18n="rpOn"></span><small data-i18n="rpOnS"></small></label>
+</div>
+</div>
+<h2 data-i18n="trH"></h2>
+<div class="opt">
+<label><input type="radio" name="tr" value="1"><span data-trn="1"></span></label><label><input type="radio" name="tr" value="2"><span data-trn="2"></span></label><label><input type="radio" name="tr" value="3" checked><span data-trn="3"></span></label><label><input type="radio" name="tr" value="4"><span data-trn="4"></span></label><label><input type="radio" name="tr" value="5"><span data-trn="5"></span></label><label><input type="radio" name="tr" value="6"><span data-trn="6"></span></label>
+</div>
+<small class="mkd" data-i18n="trD" style="display:block;margin:-4px 0 10px"></small>
+<h2 data-i18n="seatH"></h2>
+<div class="opt">
+<label><input type="radio" name="seed" value="random" checked><span data-i18n="random"></span><small data-i18n="randomS"></small></label>
+<label><input type="radio" name="seed" value="order"><span data-i18n="order"></span><small data-i18n="orderS"></small></label>
+</div>
+</div>
+</section>
+<div id="addbar" hidden style="max-width:1100px;margin:0 auto 10px;padding:0 16px">
+<div class="panel" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+<strong class="addT" data-i18n="addT"></strong>
+<input id="addname" type="text" maxlength="30" autocomplete="off">
+<button id="add" type="button" class="addbtn" data-i18n="add"></button>
+<button id="undoadd" type="button" hidden data-i18n="undo"></button>
+<button id="resetbar" type="button" class="resetbar" data-i18n="resetBar" style="margin-left:auto"></button>
+<span id="addmsg" class="hint" style="margin:0" data-i18n="addHint"></span>
+</div></div>
+<div id="out"></div>
+<section class="actions">
+<div class="act" hidden><button id="apply" type="button" disabled></button><small data-i18n="applyD"></small></div>
+<div class="act" hidden><button id="sample" type="button" data-i18n="sample"></button><small data-i18n="sampleD"></small></div>
+<div class="act"><button id="clear" type="button" disabled data-i18n="clear"></button><small data-i18n="clearD"></small></div>
+<div class="act"><button id="resetall" type="button" disabled data-i18n="resetAll"></button><small data-i18n="resetAllD"></small></div>
+<div class="act"><button id="pwchg" type="button" data-i18n="pwChange"></button><small data-i18n="pwChangeD"></small></div>
+</section>
+<div id="sharemodal" hidden><div class="pwbox shbox"><div id="shTitle"></div><textarea id="shText" readonly rows="12"></textarea><div id="shMsg"></div><div class="pwbtns"><button type="button" class="primary" id="shCopy"></button><button type="button" id="shSend" hidden></button><button type="button" id="shClose"></button></div></div></div>
+<div id="pwmodal" hidden><div class="pwbox"><div id="pwTitle"></div><input id="pwIn" type="password" autocomplete="off" maxlength="40"><div id="pwMsg"></div><div class="pwbtns"><button type="button" class="primary" id="pwOk" data-i18n="pwOk"></button><button type="button" id="pwNo" data-i18n="pwNo"></button></div></div></div>
+<div id="printview" hidden>
+<style id="pcss"></style>
+<div class="pv-tools">
+<button type="button" class="primary" id="pvSave"></button>
+<button type="button" id="pvNow"></button>
+<button type="button" id="pvClose"></button>
+<div class="pv-hint" id="pvHint"></div>
+<div class="pv-msg" id="pvMsg"></div>
+</div>
+<div id="pvSheet"></div>
+</div>
+
+<script>
+// ---- 대진표 로직 ----
+const BYE = -1;
+function seedOrder(S){let o=[1];while(o.length<S){const n=o.length*2;o=o.flatMap(x=>[x,n+1-x]);}return o;}
+function roundName(c){return c===1?'결승':c===2?'준결승':(c*2)+'강';}
+function build(N,mode,order){
+  const dbl = mode==='double';
+  const k = Math.max(dbl?2:1, Math.ceil(Math.log2(N)));
+  const S = 1<<k;
+  const st = {N,S,k,mode,m:{},order:[],cols:{wb:[],lb:[],gf:[]},champ:null};
+  const mk = id => (st.m[id]={id,s:[null,null],done:false,w:null,l:null,ws:-1,wTo:null,lTo:null}, st.order.push(id), st.m[id]);
+  for(let r=1;r<=k;r++){
+    const c=S>>r, ids=[];
+    for(let i=0;i<c;i++){
+      const x=mk(`W${r}-${i}`); ids.push(x.id);
+      if(r<k) x.wTo={id:`W${r+1}-${i>>1}`,slot:i&1};
+      else if(dbl) x.wTo={id:'F1',slot:0};
+      if(dbl) x.lTo = r===1 ? {id:`L1-${i>>1}`,slot:i&1} : {id:`L${2*(r-1)}-${i}`,slot:1};
+    }
+    st.cols.wb.push({title: dbl ? (r===k?{k:'wbF'}:{k:'wbR',n:r}) : roundName(c), ids});
+  }
+  if(dbl){
+    const last=2*(k-1);
+    for(let l=1;l<=last;l++){
+      const c=S>>(Math.ceil(l/2)+1), ids=[];
+      for(let i=0;i<c;i++){
+        const x=mk(`L${l}-${i}`); ids.push(x.id);
+        if(l===last) x.wTo={id:'F1',slot:1};
+        else if(l%2===1) x.wTo={id:`L${l+1}-${i}`,slot:0};
+        else x.wTo={id:`L${l+1}-${i>>1}`,slot:i&1};
+      }
+      st.cols.lb.push({title: l===last?{k:'lbF'}:{k:'lbR',n:l}, ids});
+    }
+    mk('F1'); mk('F2');
+    st.cols.gf.push({title:{k:'gf'},ids:['F1']},{title:{k:'gf2'},ids:['F2']});
+  }
+  let n=0; st.num={}; st.order.forEach(id=>st.num[id]=++n);
+  const seeds=seedOrder(S);
+  for(let i=0;i<S/2;i++){
+    const a=seeds[2*i], b=seeds[2*i+1];
+    const pid=x=>order?order[x-1]:x-1;
+    st.m[`W1-${i}`].s=[a<=N?pid(a):BYE, b<=N?pid(b):BYE];
+  }
+  for(let i=0;i<S/2;i++) auto(st,st.m[`W1-${i}`]);
+  return st;
+}
+function place(st,t,v){const m=st.m[t.id];m.s[t.slot]=v;auto(st,m);}
+function auto(st,m){
+  if(m.done) return;
+  const [a,b]=m.s; if(a===null||b===null) return;
+  if(a===BYE||b===BYE) finish(st,m,a===BYE?1:0);
+}
+function finish(st,m,ws){
+  m.done=true; m.ws=ws; m.w=m.s[ws]; m.l=m.s[1-ws];
+  if(m.id==='F1'){
+    if(ws===0) st.champ=m.w; else st.m.F2.s=[m.s[0],m.s[1]];
+    return;
+  }
+  if(m.wTo) place(st,m.wTo,m.w); else st.champ=m.w;
+  if(m.lTo) place(st,m.lTo,m.l);
+}
+function applyPicks(st,picks){
+  for(let pass=0;pass<40;pass++){
+    let ch=false;
+    for(const id of st.order){
+      const m=st.m[id];
+      if(m.done||m.s[0]===null||m.s[1]===null) continue;
+      const p=picks[id]; if(p===undefined) continue;
+      const ws=m.s[0]===p?0:m.s[1]===p?1:-1;
+      if(ws>=0){finish(st,m,ws);ch=true;}
+    }
+    if(!ch) break;
+  }
+  for(const id of Object.keys(picks)) if(!st.m[id]||!st.m[id].done) delete picks[id];
+}
+function parseNames(text){
+  return text.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+// ---- 싱글 방식: 한 경기에 g명, 상위 adv명이 다음 라운드로 (선택: 패자부활전) ----
+function evenSizes(R,g){
+  const G=Math.ceil(R/g),base=Math.floor(R/G),extra=R%G,sizes=[];
+  for(let i=0;i<G;i++) sizes.push(i>=G-extra?base+1:base);
+  return sizes;
+}
+function needOf(size,isFinal,adv){return isFinal?1:size<=2?1:Math.min(adv,size-1);}
+function advTotal(sizes,isFinal,adv){return sizes.reduce((a,s)=>a+needOf(s,isFinal,adv),0);}
+function planG(N,g,rep,adv){
+  adv=adv||1;
+  const first=evenSizes(N,g),fin0=first.length===1;
+  const plan=[{sizes:first,rep:false,final:fin0}];
+  if(fin0) return plan;
+  let R=advTotal(first,false,adv);
+  if(rep){
+    const L=N-R;
+    if(L>=2){const rs=evenSizes(L,g);plan.push({sizes:rs,rep:true,final:false});R+=advTotal(rs,false,adv);}
+  }
+  for(;;){
+    const s=evenSizes(R,g),f=s.length===1;
+    plan.push({sizes:s,rep:false,final:f});
+    if(f) break;
+    R=advTotal(s,false,adv);
+  }
+  return plan;
+}
+function interleave(a,b){
+  const res=[];
+  for(let i=0;i<Math.max(a.length,b.length);i++){if(i<a.length)res.push(a[i]);if(i<b.length)res.push(b[i]);}
+  return res;
+}
+const asArr=v=>Array.isArray(v)?v:(v===undefined?[]:[v]);
+function buildG(N,g,reshuffle,picks,perms,rep,order,adv){
+  // 한 조에서 클릭한 사람은 모두 다음 라운드로 올라간다(1명 이상). 결승만 1·2·3등 순위를 매긴다.
+  const st={kind:'g',N,g,adv:1,reshuffle,plan:[],rounds:[],champ:null};
+  const arrange=(list,key)=>{
+    if(!reshuffle) return list;
+    if(list.some(v=>v===null)) return list.map(()=>null);
+    if(!perms[key]||perms[key].length!==list.length) perms[key]=shuffle(list.map((_,i)=>i));
+    return perms[key].map(i=>list[i]);
+  };
+  // 조별 첫 번째 승자들을 먼저, 나머지 승자들은 거꾸로 이어 붙여 같은 조 사람끼리 바로 다시 만나지 않게 함
+  const seq=groups=>{
+    const a=[],b=[];
+    groups.forEach(gr=>{
+      if(gr.done){a.push(gr.w[0]);for(let i=1;i<gr.w.length;i++)b.push(gr.w[i]);}
+      else a.push(null);
+    });
+    return a.concat(b.reverse());
+  };
+  let entries=order?order.slice():Array.from({length:N},(_,i)=>i), ws0=null, isRep=false;
+  for(let r=0;r<12;r++){
+    const sizes=evenSizes(entries.length,g);
+    const final=!isRep&&sizes.length===1;
+    st.plan.push({sizes,rep:isRep,final});
+    let pos=0;const groups=[];
+    for(let j=0;j<sizes.length;j++){
+      const slots=entries.slice(pos,pos+sizes[j]);pos+=sizes[j];
+      const need=final&&sizes[j]>=2?sizes[j]:1;
+      const gr={id:`G${r}-${j}`,slots,done:false,w:null,sel:[],need,auto:false,rep:isRep,final:!!final};
+      if(slots.every(v=>v!==null)){
+        if(slots.length===1){gr.done=true;gr.auto=true;gr.w=[slots[0]];gr.sel=gr.w;}
+        else{
+          const sel=[];
+          for(const v of asArr(picks[gr.id])) if(slots.includes(v)&&!sel.includes(v)&&(!final||sel.length<need)) sel.push(v);
+          if(final&&need>=2&&sel.length===need-1){const last=slots.find(v=>!sel.includes(v));if(last!==undefined)sel.push(last);}
+          gr.sel=sel;
+          if(final?sel.length===need:sel.length>=1){gr.done=true;gr.w=sel;}
+        }
+      }
+      groups.push(gr);
+    }
+    st.rounds.push(groups);
+    if(final){st.champ=groups[0].done?groups[0].w[0]:null;break;}
+    const w=seq(groups);
+    if(r===0&&rep){
+      const losers=[];
+      groups.forEach(gr=>{
+        if(gr.done) gr.slots.forEach(v=>{if(!gr.w.includes(v))losers.push(v);});
+        else for(let i=0;i<gr.slots.length-1;i++) losers.push(null);
+      });
+      if(losers.length>=2){ws0=w;entries=arrange(losers,1);isRep=true;continue;}
+      entries=arrange(w,r+1);
+    }else if(isRep){
+      entries=arrange(interleave(ws0,w),r+1);isRep=false;
+    }else{
+      entries=arrange(w,r+1);
+    }
+  }
+  st.drawn=r=>!reshuffle||r===0||!st.rounds[r].some(x=>x.slots.includes(null));
+  for(const id of Object.keys(picks)){
+    let found=null;
+    for(const rd of st.rounds)for(const x of rd)if(x.id===id)found=x;
+    if(!found){delete picks[id];continue;}
+    if(found.slots.every(v=>v!==null)){
+      const arr=asArr(picks[id]).filter(v=>found.slots.includes(v));
+      if(arr.length) picks[id]=arr; else delete picks[id];
+    }
+  }
+  return st;
+}
+</script>
+
+<script>
+// ---- 언어 ----
+const T={
+ko:{
+ title:'토너먼트 대진표 만들기',
+ intro:'참가자를 한 줄에 한 명씩 적고 방식을 고르세요. 한 라운드가 끝나 우승자가 나오면, 그 사람을 뺀 나머지끼리 다음 라운드가 자동으로 만들어집니다 (최대 6라운드).',
+ playersH:'참가자 (한 줄에 한 명)', playersPh:'예)\n김민수\n이서준\n박지호\n...',
+ modeH:'방식', modeSingle:'싱글 엘리미네이션', modeSingleS:'한 번 지면 탈락', modeDouble:'더블 엘리미네이션', modeDoubleS:'두 번 지면 탈락',
+ gH:'한 경기에 몇 명씩?', g2:'2명', g2S:'1대1', g3:'3명', g3S:'세 명이 한 경기',
+ advH:'3명 경기에서 몇 명이 올라가나요?', adv1:'1등만', adv1S:'나머지 둘은 탈락', adv2:'1·2등', adv2S:'3등만 탈락',
+ rsH:'이긴 사람끼리 다음 라운드', fixed:'짜인 대로', fixedS:'대진표 순서 그대로', shuffle:'매번 섞기', shuffleS:'라운드가 끝나면 추첨',
+ rpH:'패자부활전', rpOff:'없음', rpOffS:'지면 바로 탈락', rpOn:'있음', rpOnS:'1라운드 진 사람끼리 다시 겨뤄서 이긴 사람이 2라운드로',
+ dnote:'더블 엘리미네이션은 1대1, 짜인 대로만 되고, 패자부활전은 패자조가 대신합니다.',
+ seatH:'첫 라운드 자리 배치', random:'무작위', randomS:'섞어서 배치', order:'입력 순서', orderS:'위에 적은 순서대로',
+ make:'대진표 만들기', makeD:'위에 적은 이름으로 처음부터 새로 만듭니다. (이미 한 결과는 사라져요)',
+ apply:'방식 바꿔 실행', applyDiff:n=>`바뀐 방식으로 ${n}라운드 실행`, applyD:'참가자는 그대로 두고, 아래 방식만 바꿔서 지금 보는 라운드를 다시 짭니다.',
+ sample:'예시 이름 넣기', sampleD:'연습용 이름 8개를 이름 칸에 채워 줍니다.',
+ clear:'이번 라운드 결과 지우기', clearD:'지금 보는 라운드에서 누른 승자만 지우고, 같은 참가자로 다시 시작합니다.',
+ resetAll:'전체 새로고침', resetAllD:'모든 라운드와 결과를 지우고 대회를 처음부터 다시 시작합니다.', resetAllConfirm:'정말 처음부터? 한 번 더 누르세요',
+ add:'접수하기 ↵', addT:'대회 접수하기', undo:'변경 되돌리기', addPh:'이름이나 닉네임', addHint:'이름이나 닉네임을 적고 접수하기(또는 엔터)를 누르면 대진표에 바로 들어가요.',
+ errMin:'참가자를 두 명 이상 적어 주세요.', errMax:'참가자는 최대 64명까지 가능합니다.', keepMin:'참가자가 두 명 이상 있어야 해서, 대진표는 그대로 두었어요.',
+ pRename:n=>`이름 ${n}명 수정`, pAdd:n=>`${n}명 추가`, pRemove:n=>`${n}명 제외`, sep:', ', applied:' 반영됨',
+ reshuffledNote:' (아직 결과가 없어서 이번 라운드를 다시 섞었어요)', dropped:n=>` · 바뀐 대진표에 맞지 않는 결과 ${n}개가 지워졌어요`,
+ undone:'변경을 되돌렸어요', optsApplied:n=>`${n}라운드를 바뀐 방식으로 다시 짰어요`,
+ champChanged:(k,n)=>`${k}라운드 우승자가 바뀌어서 그 뒤 ${n}개 라운드가 지워졌어요.`,
+ autoNext:(k,name,rest)=>`${k}라운드 우승 ${name} → ${k+1}라운드는 ${name}님을 뺀 ${rest}명으로 자동으로 짰어요. 위쪽 탭에서 볼 수 있어요.`,
+ clearedLater:(k,n)=>`${k}라운드 결과를 지우면서 그 뒤 ${n}개 라운드도 같이 지워졌어요.`, resetDone:'대회 전체를 처음부터 다시 시작했어요.',
+ round:n=>`${n}라운드`, matchNo:n=>`경기 ${n}`, heat:n=>`${n}조`, lane:n=>`${n}레인`, semi:'준결승', bye:'부전승', wait:'대기 중', draw:'추첨 대기', reshuffleBtn:'다시 섞기', repLabel:'패자부활전',
+ rOf:n=>`${n}강`, final:'결승', wbR:n=>`승자조 ${n}R`, wbF:'승자조 결승', lbR:n=>`패자조 ${n}R`, lbF:'패자조 결승', gf:'그랜드 파이널', gf2:'결승 재대결',
+ secW:'승자조', secL:'패자조', secF:'결승', gfHint:'패자조에서 올라온 쪽이 그랜드 파이널에서 이기면, 승자조 쪽도 한 번 졌을 뿐이라 한 번 더 붙습니다.',
+ hint:(n,c)=>`${n}라운드 · 참가 ${c}명. 이긴 사람 이름을 누르면 다음 경기로 올라갑니다. 두 명 이상 눌러도 모두 올라가요. 다시 누르면 취소됩니다. 부전승은 자동으로 올라갑니다.`,
+ hintAdv:' 3명 경기는 1등, 2등 순서로 두 명을 눌러 주세요. (3등은 탈락)',
+ champ:(n,name)=>`🏆 ${n}라운드 우승: ${name}`, rankH:'우승자 게시판', rankRow:n=>`${n}라운드 우승`, inProg:'진행 중',
+ footMax:(m,r)=>`${m}라운드까지 모두 끝났어요.`+(r?` (남은 ${r}명)`:''), footLast:name=>`마지막으로 남은 사람: ${name}`, footDone:'모든 참가자의 순서가 정해졌어요.',
+ trH:'총 몇 라운드까지 할까요?', trD:'정한 라운드 수만큼 모든 라운드가 처음부터 미리 짜여요. 앞 라운드 우승자가 정해지면 그 사람은 뒤 라운드에서 자동으로 빠져요.', trN:n=>`${n}라운드`, pendTab:'참가자가 부족해서 열 수 없어요', champOut:(k,name)=>`${k}라운드 우승 ${name}님은 뒤 라운드에서 빠졌어요.`, champBack:(k,name)=>`${k}라운드 우승이 취소돼서 ${name}님이 뒤 라운드에 다시 들어갔어요.`, viewH:'가로', viewV:'세로', viewTip:'누르면 가로 ↔ 세로로 바뀌어요', pwSetT:'잠금을 풀 때 쓸 비밀번호를 정해 주세요', pwAskT:'잠금을 풀 비밀번호를 입력하세요', pwNewT:'새 비밀번호를 입력하세요', pwOk:'확인', pwNo:'취소', pwWrong:'비밀번호가 맞지 않아요.', pwEmpty:'한 글자 이상 입력해 주세요.', pwChange:'비밀번호 바꾸기', pwChangeD:'잠금을 풀 때 쓰는 비밀번호', lockOn:'🔓 잠그기', lockOff:'🔒 잠김 · 풀기', lockNote:'🔒 잠금 중이에요. 접수(이름 추가)만 할 수 있고, 진행 방식과 승리 표시는 바꿀 수 없어요.', lockNoRemove:'잠금 중에는 이름 추가(접수)만 할 수 있어요. 지우거나 바꾼 이름은 되돌렸어요.', pwSaved:'비밀번호를 저장했어요.', victory:'승리', print:'출력', printSave:'인쇄용 파일 저장', printNow:'바로 인쇄', printClose:'대진표로 돌아가기', printHint:'대진표만 인쇄용으로 보여 드려요. 이 창에서 인쇄가 안 되면 "인쇄용 파일 저장"으로 받은 파일을 열어서 인쇄하세요. (Ctrl+P, 맥은 ⌘P)', printHint2:()=>'인쇄 버튼을 누르거나 Ctrl+P (맥은 ⌘P)를 누르세요. 용지는 A4 '+(vert?'세로':'가로')+'가 가장 잘 맞아요.', printFile:n=>`대진표 ${n}라운드.html`, printSaved:'파일을 저장했어요. 저장한 파일을 열어서 인쇄하세요.', printNoDl:'이 화면에서는 파일 저장을 쓸 수 없어요. "바로 인쇄"를 눌러 보거나 Ctrl+P (맥은 ⌘P)를 눌러 주세요.', printFail:'파일을 저장하지 못했어요.', fit:'한 화면에 맞추기', zoomL:'확대', kmBack:'← 카붐맵으로 돌아가기', share:'공유하기', shareTitle:'대진표 공유', shareCopy:'복사하기', shareClose:'닫기', shareCopied:'복사했어요. 붙여넣어서 보내세요.', shareManual:'자동 복사가 안 돼요. 글자 칸을 길게 눌러 전체 선택한 뒤 복사하세요.', shareHead:n=>`토너먼트 대진표 · ${n}라운드`, shareWin:'승리', shareChamp:'우승',  resetBar:'초기화', resetBarConfirm:'한 번 더 누르면 초기화', resetBarD:'결과를 모두 지우고 처음부터 다시 시작해요 (이름은 그대로)',  finalHeat:'결승전', count:n=>`참가 ${n}명`, rank:i=>`${i}등`,
+ sampleNames:['은평하리보','서울번개호','부산돌격대','대구질풍호','인천총알이','광주번쩍이','대전로켓단','울산미니카','수원날쌘돌','제주바람돌','성남빠른발','고양터보맨','용인질주왕','창원번개손','청주무적호','전주날다람','천안굴러라','안산쌩쌩이','남양주총알','화성슈퍼카','평택빠름이','포항불꽃돌','김해쏜살이','파주번개맨','구미돌진호','원주바람개','아산초록이','제천날렵이','여수파랑새','목포돌풍이']
+},
+ja:{
+ title:'トーナメント表メーカー',
+ intro:'参加者を1行に1人ずつ入力し、方式を選んでください。1ラウンドが終わって優勝者が決まると、その人を除いた残りの人で次のラウンドが自動で作られます（最大6ラウンド）。',
+ playersH:'参加者（1行に1人）', playersPh:'例)\n田中\n佐藤\n鈴木\n...',
+ modeH:'方式', modeSingle:'シングルエリミネーション', modeSingleS:'1回負けたら敗退', modeDouble:'ダブルエリミネーション', modeDoubleS:'2回負けたら敗退',
+ gH:'1試合に何人？', g2:'2人', g2S:'1対1', g3:'3人', g3S:'3人で1試合',
+ advH:'3人の試合で何人が勝ち上がる？', adv1:'1位のみ', adv1S:'残り2人は敗退', adv2:'1位・2位', adv2S:'3位だけ敗退',
+ rsH:'勝者同士の次のラウンド', fixed:'組み合わせのまま', fixedS:'表の順番どおり', shuffle:'毎回シャッフル', shuffleS:'ラウンド終了ごとに抽選',
+ rpH:'敗者復活戦', rpOff:'なし', rpOffS:'負けたら即敗退', rpOn:'あり', rpOnS:'1回戦の敗者同士で再戦し、勝者が2回戦へ',
+ dnote:'ダブルエリミネーションは1対1・組み合わせのままのみです。敗者復活は敗者側ブラケットが兼ねています。',
+ seatH:'1回戦の配置', random:'ランダム', randomS:'シャッフルして配置', order:'入力順', orderS:'入力した順番どおり',
+ make:'対戦表を作成', makeD:'上の名前で最初から作り直します。（入力済みの結果は消えます）',
+ apply:'方式を変えて実行', applyDiff:n=>`変更した方式でラウンド${n}を実行`, applyD:'参加者はそのままで、下の方式だけ変えて、表示中のラウンドを作り直します。',
+ sample:'例の名前を入れる', sampleD:'練習用の名前8人分を名前欄に入れます。',
+ clear:'このラウンドの結果を消す', clearD:'表示中のラウンドで選んだ勝者だけを消して、同じ参加者でやり直します。',
+ resetAll:'大会全体をリセット', resetAllD:'すべてのラウンドと結果を消して、大会を最初からやり直します。', resetAllConfirm:'本当にリセット？もう一度押してください',
+ add:'受付する ↵', addT:'大会受付', undo:'変更を元に戻す', addPh:'名前またはニックネーム', addHint:'名前またはニックネームを入力して「受付する」（またはEnter）を押すと、すぐに対戦表に入ります。',
+ errMin:'参加者を2人以上入力してください。', errMax:'参加者は最大64人までです。', keepMin:'参加者が2人以上必要なため、対戦表はそのままにしました。',
+ pRename:n=>`名前${n}人を修正`, pAdd:n=>`${n}人追加`, pRemove:n=>`${n}人除外`, sep:'、', applied:'を反映しました',
+ reshuffledNote:'（まだ結果がないので、このラウンドをシャッフルし直しました）', dropped:n=>` · 新しい表に合わない結果${n}件を消しました`,
+ undone:'変更を元に戻しました', optsApplied:n=>`ラウンド${n}を変更した方式で作り直しました`,
+ champChanged:(k,n)=>`ラウンド${k}の優勝者が変わったため、以降の${n}ラウンドを削除しました。`,
+ autoNext:(k,name,rest)=>`ラウンド${k}優勝：${name} → ラウンド${k+1}は${name}さんを除いた${rest}人で自動作成しました。上のタブで見られます。`,
+ clearedLater:(k,n)=>`ラウンド${k}の結果を消したため、以降の${n}ラウンドも削除しました。`, resetDone:'大会全体を最初からやり直しました。',
+ round:n=>`ラウンド${n}`, matchNo:n=>`試合${n}`, heat:n=>`${n}組`, lane:n=>`${n}レーン`, semi:'準決勝', bye:'不戦勝', wait:'待機中', draw:'抽選待ち', reshuffleBtn:'再シャッフル', repLabel:'敗者復活戦',
+ rOf:n=>`ベスト${n}`, final:'決勝', wbR:n=>`勝者側 ${n}回戦`, wbF:'勝者側 決勝', lbR:n=>`敗者側 ${n}回戦`, lbF:'敗者側 決勝', gf:'グランドファイナル', gf2:'決勝再戦',
+ secW:'勝者側', secL:'敗者側', secF:'決勝', gfHint:'敗者側から上がってきた方がグランドファイナルに勝った場合、勝者側も1敗しただけなので、もう一度対戦します。',
+ hint:(n,c)=>`ラウンド${n} · 参加${c}人。勝った人の名前を押すと次の試合に進みます。2人以上押しても全員進みます。もう一度押すと取り消せます。不戦勝は自動で進みます。`,
+ hintAdv:' 3人の試合は、1位・2位の順に2人を押してください。（3位は敗退）',
+ champ:(n,name)=>`🏆 ラウンド${n}優勝：${name}`, rankH:'優勝者ボード', rankRow:n=>`ラウンド${n}優勝`, inProg:'進行中',
+ footMax:(m,r)=>`${m}ラウンドまですべて終了しました。`+(r?`（残り${r}人）`:''), footLast:name=>`最後に残った人：${name}`, footDone:'全員の順位が決まりました。',
+ trH:'全部で何ラウンド？', trD:'決めたラウンド数ぶん、全ラウンドを最初から組みます。前のラウンドの優勝者が決まると、その人は後のラウンドから自動で外れます。', trN:n=>`${n}ラウンド`, pendTab:'参加者が足りず開けません', champOut:(k,name)=>`ラウンド${k}の優勝者 ${name} は後のラウンドから外れました。`, champBack:(k,name)=>`ラウンド${k}の優勝が取り消され、${name} が後のラウンドに戻りました。`, viewH:'横', viewV:'縦', viewTip:'押すと横 ↔ 縦に切り替わります', pwSetT:'ロック解除に使うパスワードを決めてください', pwAskT:'解除のパスワードを入力してください', pwNewT:'新しいパスワードを入力してください', pwOk:'OK', pwNo:'キャンセル', pwWrong:'パスワードが違います。', pwEmpty:'1文字以上入力してください。', pwChange:'パスワード変更', pwChangeD:'ロック解除に使うパスワード', lockOn:'🔓 ロック', lockOff:'🔒 ロック中 · 解除', lockNote:'🔒 ロック中です。受付（名前の追加）のみ可能で、進行方法と勝敗は変更できません。', lockNoRemove:'ロック中は名前の追加（受付）のみ可能です。削除・変更した名前は元に戻しました。', pwSaved:'パスワードを保存しました。', victory:'勝利', print:'印刷', printSave:'印刷用ファイルを保存', printNow:'今すぐ印刷', printClose:'対戦表に戻る', printHint:'対戦表だけを印刷用に表示しています。この画面で印刷できない場合は「印刷用ファイルを保存」で保存したファイルを開いて印刷してください。（Ctrl+P、Macは⌘P）', printHint2:()=>'印刷ボタンまたはCtrl+P（Macは⌘P）を押してください。用紙はA4'+(vert?'縦':'横')+'が最適です。', printFile:n=>`対戦表 ラウンド${n}.html`, printSaved:'ファイルを保存しました。保存したファイルを開いて印刷してください。', printNoDl:'この画面ではファイル保存を使えません。「今すぐ印刷」またはCtrl+P（Macは⌘P）をお試しください。', printFail:'ファイルを保存できませんでした。', fit:'画面に合わせる', zoomL:'拡大', kmBack:'← カブームマップに戻る', share:'共有', shareTitle:'対戦表を共有', shareCopy:'コピー', shareClose:'閉じる', shareCopied:'コピーしました。貼り付けて送ってください。', shareManual:'自動コピーできません。文字欄を長押しして全選択し、コピーしてください。', shareHead:n=>`トーナメント対戦表 · ラウンド${n}`, shareWin:'勝利', shareChamp:'優勝',  resetBar:'リセット', resetBarConfirm:'もう一度押すとリセット', resetBarD:'結果をすべて消して最初からやり直します（名前はそのまま）',  finalHeat:'決勝戦', count:n=>`参加 ${n}人`, rank:i=>`${i}位`,
+ sampleNames:['田中 太郎','佐藤 花子','鈴木 一郎','高橋 美咲','伊藤 健太','渡辺 結衣','山本 大輔','中村 彩']
+},
+en:{
+ title:'Tournament Bracket Maker',
+ intro:'Enter one participant per line and pick a format. When a round ends and a winner is decided, the next round is built automatically from everyone except the winners (up to 6 rounds).',
+ playersH:'Participants (one per line)', playersPh:'e.g.\nAlex\nBen\nChris\n...',
+ modeH:'Format', modeSingle:'Single elimination', modeSingleS:'One loss and you are out', modeDouble:'Double elimination', modeDoubleS:'Out after two losses',
+ gH:'Players per match', g2:'2 players', g2S:'1 vs 1', g3:'3 players', g3S:'Three in one match',
+ advH:'How many advance from a 3-player match?', adv1:'1st only', adv1S:'The other two are out', adv2:'1st and 2nd', adv2S:'Only 3rd is out',
+ rsH:'Next round for winners', fixed:'As bracketed', fixedS:'Keep the bracket order', shuffle:'Reshuffle', shuffleS:'Redraw after each round',
+ rpH:'Repechage', rpOff:'Off', rpOffS:'Lose and you are out', rpOn:'On', rpOnS:'First-round losers play again; winners rejoin round 2',
+ dnote:'Double elimination is 1 vs 1 and as-bracketed only. The losers bracket already works as a repechage.',
+ seatH:'First-round seating', random:'Random', randomS:'Shuffled', order:'Input order', orderS:'In the order typed',
+ make:'Create bracket', makeD:'Builds everything from scratch using the names above. (Results already entered are lost.)',
+ apply:'Apply format', applyDiff:n=>`Run Round ${n} with the new format`, applyD:'Keeps the participants and rebuilds the round you are viewing with the format chosen below.',
+ sample:'Fill sample names', sampleD:'Puts 8 practice names into the names box.',
+ clear:'Clear this round\'s results', clearD:'Removes the winners you picked in the round you are viewing and starts it again with the same players.',
+ resetAll:'Reset whole event', resetAllD:'Clears every round and result and restarts the event from the beginning.', resetAllConfirm:'Really start over? Tap again',
+ add:'Register ↵', addT:'Event registration', undo:'Undo change', addPh:'Name or nickname', addHint:'Type a name or nickname and press Register (or Enter): it goes into the bracket right away.',
+ errMin:'Please enter at least two participants.', errMax:'Up to 64 participants are supported.', keepMin:'At least two participants are needed, so the bracket was left as is.',
+ pRename:n=>`${n} renamed`, pAdd:n=>`${n} added`, pRemove:n=>`${n} removed`, sep:', ', applied:' — applied',
+ reshuffledNote:' (No results yet, so this round was reshuffled)', dropped:n=>` · ${n} result(s) no longer fit the new bracket and were removed`,
+ undone:'Change undone', optsApplied:n=>`Round ${n} was rebuilt with the new format`,
+ champChanged:(k,n)=>`The winner of Round ${k} changed, so the ${n} later round(s) were removed.`,
+ autoNext:(k,name,rest)=>`Round ${k} winner: ${name} → Round ${k+1} was built automatically from the other ${rest} players. See the tabs above.`,
+ clearedLater:(k,n)=>`Clearing Round ${k} also removed the ${n} later round(s).`, resetDone:'The whole event was reset.',
+ round:n=>`Round ${n}`, matchNo:n=>`Match ${n}`, heat:n=>`Heat ${n}`, lane:n=>`Lane ${n}`, semi:'Semifinal', bye:'Bye', wait:'Waiting', draw:'Awaiting draw', reshuffleBtn:'Reshuffle', repLabel:'Repechage',
+ rOf:n=>`Round of ${n}`, final:'Final', wbR:n=>`Winners R${n}`, wbF:'Winners final', lbR:n=>`Losers R${n}`, lbF:'Losers final', gf:'Grand final', gf2:'Grand final reset',
+ secW:'Winners bracket', secL:'Losers bracket', secF:'Finals', gfHint:'If the losers-bracket finalist wins the grand final, the other side has lost only once, so they play one more match.',
+ hint:(n,c)=>`Round ${n} · ${c} players. Tap a winner\'s name to advance them; tap more than one and all advance. Tap again to undo. Byes advance automatically.`,
+ hintAdv:' In 3-player matches, tap two players: 1st first, then 2nd. (3rd is out)',
+ champ:(n,name)=>`🏆 Round ${n} winner: ${name}`, rankH:'Winners board', rankRow:n=>`Round ${n} winner`, inProg:'In progress',
+ footMax:(m,r)=>`All ${m} rounds are finished.`+(r?` (${r} left)`:''), footLast:name=>`Last one remaining: ${name}`, footDone:'Everyone\'s placing is decided.',
+ trH:'Total rounds', trD:'All rounds are set up from the start. Once a round has a winner, that person is removed from the later rounds automatically.', trN:n=>`${n} round${n===1?'':'s'}`, pendTab:'Not enough players to open this round', champOut:(k,name)=>`Round ${k} winner ${name} was removed from the later rounds.`, champBack:(k,name)=>`Round ${k} winner was cleared, so ${name} is back in the later rounds.`, viewH:'Horizontal', viewV:'Vertical', viewTip:'Click to switch horizontal ↔ vertical', pwSetT:'Choose a password to unlock with', pwAskT:'Enter the password to unlock', pwNewT:'Enter a new password', pwOk:'OK', pwNo:'Cancel', pwWrong:'Wrong password.', pwEmpty:'Please enter at least one character.', pwChange:'Change password', pwChangeD:'Password used to unlock', lockOn:'🔓 Lock', lockOff:'🔒 Locked · Unlock', lockNote:'🔒 Locked. You can only register new players; the format and winners cannot be changed.', lockNoRemove:'While locked you can only add names. Removed or edited names were restored.', pwSaved:'Password saved.', victory:'Win', print:'Print', printSave:'Save printable file', printNow:'Print now', printClose:'Back to bracket', printHint:'Only the bracket is shown, laid out for printing. If printing does not work in this window, save the printable file and open it to print. (Ctrl+P, ⌘P on Mac)', printHint2:()=>'Press the Print button or Ctrl+P (⌘P on Mac). A4 '+(vert?'portrait':'landscape')+' fits best.', printFile:n=>`Bracket Round ${n}.html`, printSaved:'File saved. Open it to print.', printNoDl:'Saving files is not available in this view. Try Print now, or press Ctrl+P (⌘P on Mac).', printFail:'Could not save the file.', fit:'Fit to screen', zoomL:'Zoom', kmBack:'← Back to Kaboom Map', share:'Share', shareTitle:'Share bracket', shareCopy:'Copy', shareClose:'Close', shareCopied:'Copied. Paste it to send.', shareManual:'Could not copy automatically. Long-press the text, select all, then copy.', shareHead:n=>`Tournament bracket · Round ${n}`, shareWin:'Win', shareChamp:'Champion',  resetBar:'Reset', resetBarConfirm:'Press again to reset', resetBarD:'Clears all results and restarts (names are kept)',  finalHeat:'Final', count:n=>`${n} player${n===1?'':'s'}`, rank:i=>['','1st','2nd','3rd'][i]||`${i}th`,
+ sampleNames:['Alex','Ben','Chris','Dana','Eli','Fay','Gus','Hana']
+}};
+let lang='ko';
+try{lang=localStorage.getItem('bracket-lang')||'';}catch(e){}
+if(!T[lang]){const n=(navigator.language||'ko').slice(0,2);lang=n==='ko'?'ko':n==='ja'?'ja':'en';}
+const t=(k,...a)=>{const v=(T[lang][k]!==undefined?T[lang]:T.ko)[k];return typeof v==='function'?v(...a):v;};
+
+// ---- 화면 ----
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MAXST=6;
+let locked=false;try{locked=localStorage.getItem('bracket-lock')==='1';}catch(e){}
+let S={names:[],gone:[],stages:[],cur:0,total:3}, st=null, notice='', undoData=null, syncedText='', syncT=null, armT=null, armed=false;
+const radio=n=>document.querySelector(`[name=${n}]:checked`).value;
+const cs=()=>S.stages[S.cur];
+const nm=v=>S.names[v];
+const aliveIds=()=>S.names.map((_,i)=>i).filter(i=>!S.gone.includes(i));
+const totalPicks=()=>S.stages.reduce((a,s)=>a+Object.keys(s.picks).length,0);
+const colTitle=ti=>typeof ti==='string'?ti:t(ti.k,ti.n);
+
+function syncOpts(){
+  $('advopts').hidden=true;
+  updateApply();
+}
+function optsNow(){
+  const g=+radio('g');
+  return {mode:'single',g,adv:1,reshuffle:radio('rs')==='shuffle',rep:radio('rp')==='on'};
+}
+function ser(){return {names:S.names,gone:S.gone,cur:S.cur,total:S.total,stages:S.stages.map(x=>({order:x.order,opts:x.opts,seed:x.seed,picks:x.picks,perms:x.perms,champ:x.champ}))};}
+function save(){
+  const data={text:$('names').value,seed:radio('seed'),g:radio('g'),adv:radio('adv'),rs:radio('rs'),rp:radio('rp'),S:ser()};
+  try{localStorage.setItem('bracket-v2',JSON.stringify(data));}catch(e){}
+  try{window.claude?.hot?.snapshot(()=>data);}catch(e){}
+}
+
+// ---- 참가자 칸: 줄 번호와 인원 수 ----
+function updateGutter(){
+  const ta=$('names'),lines=ta.value.split('\n');
+  let last=-1;lines.forEach((l,i)=>{if(l.trim())last=i;});
+  let n=0,html='';
+  lines.forEach((l,i)=>{
+    if(l.trim()){n++;html+=`<div>${n}</div>`;}
+    else if(i===last+1){html+=`<div class="nx">${n+1}</div>`;}
+    else html+='<div>&nbsp;</div>';
+  });
+  const g=$('gut');g.innerHTML=html;g.scrollTop=ta.scrollTop;
+  $('cnt').textContent=t('count',n);
+  $('cnt').classList.toggle('over',n>64);
+}
+function setNames(v){$('names').value=v;updateGutter();}
+
+// ---- 라운드(단계) 계산 ----
+function calcStage(sg){
+  const o=sg.opts,N=sg.order.length;
+  if(o.mode==='single') return buildG(N,o.g,o.reshuffle,sg.picks,sg.perms,o.rep,sg.order,o.adv||1);
+  const s=build(N,'double',sg.order);applyPicks(s,sg.picks);return s;
+}
+function remaining(){
+  const ch=new Set(S.stages.map(x=>x.champ).filter(v=>v!==null&&v!==undefined));
+  return aliveIds().filter(i=>!ch.has(i));
+}
+function recalc(){
+  const msgs=[], R=Math.min(Math.max(S.total||1,1),MAXST);
+  // 미리 정한 라운드 수까지 모든 라운드를 처음부터 만든다 (앞 라운드 우승자는 뒤에서 빠질 예정이라 k명씩 줄어든다고 보고 계산)
+  const mk=()=>{const o=optsNow(),seed=radio('seed'),ids=aliveIds();return {order:seed==='random'?shuffle(ids):ids,opts:o,seed,picks:{},perms:{},champ:null};};
+  while(S.stages.length<R&&aliveIds().length-S.stages.length>=2) S.stages.push(mk());
+  while(S.stages.length>R&&S.stages.length>1&&Object.keys(S.stages[S.stages.length-1].picks).length===0) S.stages.pop();
+  const champs=[];
+  for(let k=0;k<S.stages.length;k++){
+    const sg=S.stages[k];
+    if(sg.champ===undefined) sg.champ=null;
+    const exp=aliveIds().filter(id=>!champs.includes(id));
+    if(k>0&&exp.length<2){S.stages.length=k;break;}
+    const expSet=new Set(exp);
+    const kept=sg.order.filter(id=>expSet.has(id)&&!sg.order.slice(0,sg.order.indexOf(id)).includes(id));
+    const have=new Set(kept);
+    sg.order=kept.concat(exp.filter(id=>!have.has(id)));
+    sg.st=calcStage(sg);
+    const c=sg.st.champ;
+    if(c!==sg.champ){
+      const old=sg.champ;
+      sg.champ=c;
+      if(S.stages.length>k+1){
+        if(c!==null) msgs.push(t('champOut',k+1,nm(c)));
+        else if(old!==null) msgs.push(t('champBack',k+1,nm(old)));
+      }
+    }
+    if(sg.champ!==null) champs.push(sg.champ);
+  }
+  // 우승자가 바뀌어 뒤 라운드 구성이 달라졌으면 한 번 더 맞춘다
+  for(let k=1;k<S.stages.length;k++){
+    const sg=S.stages[k], before=sg.st&&sg.st.N;
+    const prior=S.stages.slice(0,k).map(x=>x.champ).filter(v=>v!==null);
+    const exp=aliveIds().filter(id=>!prior.includes(id));
+    if(before!==exp.length||sg.order.length!==exp.length){
+      const expSet=new Set(exp),kept=sg.order.filter(id=>expSet.has(id)),have=new Set(kept);
+      sg.order=kept.concat(exp.filter(id=>!have.has(id)));
+      sg.st=calcStage(sg);
+      if(sg.st.champ!==sg.champ) sg.champ=sg.st.champ;
+    }
+  }
+  if(S.cur>=S.stages.length) S.cur=S.stages.length-1;
+  st=S.stages[S.cur].st;
+  return msgs.join(' ');
+}
+function rebuild(){notice=recalc();render();save();}
+
+// ---- 그리기 ----
+function matchHTML(id){
+  const m=st.m[id], n=st.num[id];
+  const bye=m.s.includes(BYE);
+  if(bye&&m.s[0]===BYE&&m.s[1]===BYE) return `<div class="m hid"><div class="p">&nbsp;</div></div>`;
+  const row=slot=>{
+    const v=m.s[slot];
+    if(v===null) return `<div class="p empty">${t('wait')}</div>`;
+    if(v===BYE) return `<div class="p empty">${t('bye')}</div>`;
+    const cls=m.done?(m.ws===slot?'win':'lose'):'';
+    return `<div class="p ${cls}" data-id="${id}" data-slot="${slot}" role="button" tabindex="0"><span>${esc(nm(v))}</span></div>`;
+  };
+  return `<div class="m ${bye?'bye':''}"><div class="no">${t('matchNo',n)}</div>${row(0)}${row(1)}</div>`;
+}
+function colsHTML(cols){
+  return `<div class="board">`+cols.map(c=>`<div class="col"><div class="ct">${colTitle(c.title)}</div><div class="cm">${c.ids.map(matchHTML).join('')}</div></div>`).join('')+`</div>`;
+}
+function groupHTML(gr,r,num){
+  if(gr.auto){
+    return `<div class="m bye"><div class="no">${t('bye')}</div><div class="p win"><span>${esc(nm(gr.w[0]))}</span></div></div>`;
+  }
+  const wait=cs().opts.reshuffle&&r>0?t('draw'):t('wait');
+  const rows=gr.slots.map((v,i)=>{
+    let lane=`<em class="ln">${t('lane',i+1)}</em>`;
+    if(v===null) return `<div class="p gr empty">${lane}<span>${wait}</span><i></i></div>`;
+    const idx=gr.sel.indexOf(v);
+    const cls=idx>=0?((gr.final&&idx>0)?'sec':'win'):(gr.done?'lose':'');
+    if(idx>=0) lane=`<em class="ln">${gr.need>1?t('rank',idx+1):t('victory')}</em>`;
+    const badge='<i></i>';
+    return `<div class="p gr ${cls}" data-id="${gr.id}" data-player="${v}" role="button" tabindex="0">${lane}<span>${esc(nm(v))}</span>${badge}</div>`;
+  }).join('');
+  return `<div class="m ${gr.rep?'rep':''} ${gr.final?'finalm':''}"><div class="no">${gr.rep?t('repLabel')+' ':''}${gr.final?t('finalHeat'):t('heat',num)}</div>${rows}</div>`;
+}
+let vert=false;try{vert=localStorage.getItem('bracket-orient')==='v';}catch(e){}
+let fitMode=true;
+try{fitMode=localStorage.getItem('bracket-fit')!=='0';}catch(e){}
+let zm=100;
+try{const z=+localStorage.getItem('bracket-zoom');if(z>=25&&z<=300)zm=Math.round(z);}catch(e){}
+const fitOn=()=>fitMode&&zm===100;
+function renderG(){
+  const rsf=cs().opts.reshuffle, gsz=cs().opts.g;
+  const mainIdx=st.plan.map((p,i)=>p.rep?-1:i).filter(i=>i>=0);
+  const finalIdx=mainIdx[mainIdx.length-1], semiIdx=mainIdx.length>=2?mainIdx[mainIdx.length-2]:-1;
+  const Hs=Math.max(420,window.innerHeight-170)*1.1;
+  const normalH=18+47*gsz+10;
+  const maxHeats=Math.max(...st.rounds.map(r=>r.length));
+  const dense=!vert&&fitOn()&&maxHeats*normalH>Hs;
+  const hH=dense?(13+31*gsz+8):normalH;
+  let h=`<div class="scroll ${zm!==100?'zx':''}"><div class="board ${dense?'dense':''} ${vert?'vert':''}">`;
+  st.rounds.forEach((groups,r)=>{
+    let num=0;
+    const total=st.plan[r].sizes.reduce((a,b)=>a+b,0);
+    const title=st.plan[r].rep?t('repLabel'):r===finalIdx?t('final'):r===semiIdx?t('semi'):t('rOf',total);
+    const rs=rsf&&r>0&&st.drawn(r)?` <button type="button" data-reshuffle="${r}" style="padding:1px 7px;font-size:11px">${t('reshuffleBtn')}</button>`:'';
+    const k=groups.length, c=(fitOn()&&!vert)?Math.min(4,Math.max(1,Math.ceil(k*hH/Hs))):1;
+    h+=`<div class="col ${c>1?'multi':''}"><div class="ct">${title}${rs}</div><div class="cm ${c>1?'multi':''}"${c>1?` style="grid-template-rows:repeat(${Math.ceil(k/c)},auto)"`:''}>`;
+    groups.forEach(gr=>{h+=groupHTML(gr,r,gr.auto?0:++num);});
+    h+=`</div></div>`;
+  });
+  return h+`</div></div>`;
+}
+function fitBoard(){
+  const sc=document.querySelector('#out .scroll'); if(!sc) return;
+  const board=sc.querySelector('.board'); board.style.zoom='';
+  if(zm!==100){board.style.zoom=zm/100;return;}
+  if(!fitMode||vert) return;
+  const avail=sc.clientWidth, need=board.scrollWidth;
+  if(avail>0&&need>avail) board.style.zoom=Math.max(0.6,avail/need);
+}
+function totalNow(){return Math.min(MAXST,Math.max(S.total||1,S.stages.length));}
+function pendTabs(){
+  let s='';
+  for(let k=S.stages.length;k<totalNow();k++) s+=`<button type="button" class="tab pend" disabled title="${esc(t('pendTab'))}">${t('round',k+1)}</button>`;
+  return s;
+}
+function rankHTML(){
+  const rows=S.stages.map((sg,k)=>`<li><b>${t('rankRow',k+1)}</b>${sg.champ!==null?`<span class="nmv">${esc(nm(sg.champ))}</span>`:`<span style="color:var(--mute)">${t('inProg')}</span>`}</li>`).join('')+Array.from({length:Math.max(0,totalNow()-S.stages.length)},(_,i)=>`<li><b>${t('rankRow',S.stages.length+i+1)}</b><span style="color:var(--mute)">${t('inProg')}</span></li>`).join('');
+  const last=S.stages[S.stages.length-1],rest=remaining();
+  let foot='';
+  if(last.champ!==null){
+    if(S.stages.length>=totalNow()) foot=t('footMax',S.stages.length,rest.length);
+    else if(rest.length===1) foot=t('footLast',nm(rest[0]));
+    else if(rest.length===0) foot=t('footDone');
+  }
+  return `<div class="rank"><h3>${t('rankH')}</h3><ol>${rows}</ol>${foot?`<div class="foot">${esc(foot)}</div>`:''}</div>`;
+}
+function updateApply(){
+  const b=$('apply'),c=$('clear'),r=$('resetall'); if(!b) return;
+  const has=S.stages.length>0;
+  b.disabled=!has;c.disabled=!has;r.disabled=!has;
+  if(!has){b.classList.remove('primary');b.textContent=t('apply');applyLockUI();return;}
+  const o=optsNow(),sg=cs();
+  const diff=o.mode!==sg.opts.mode||radio('seed')!==sg.seed||o.g!==sg.opts.g||o.adv!==(sg.opts.adv||1)||o.reshuffle!==sg.opts.reshuffle||o.rep!==sg.opts.rep;
+  b.classList.toggle('primary',diff);
+  b.textContent=diff?t('applyDiff',S.cur+1):t('apply');
+  applyLockUI();
+}
+function render(){
+  const out=$('out');
+  $('addbar').hidden=!S.stages.length;
+  updateApply();
+  if(!S.stages.length){out.innerHTML='';return;}
+  let h='';
+  if(notice) h+=`<div class="notice">${esc(notice)}</div>`;
+  h+=`<div class="tabs">`+S.stages.map((sg,k)=>`<button type="button" class="tab ${k===S.cur?'on':''}" data-stage="${k}">${t('round',k+1)}${sg.champ!==null?' ✓':''}</button>`).join('')+pendTabs()+`<div class="tools"><button type="button" class="lockbtn ${locked?'on':''}" data-lock>${t(locked?'lockOff':'lockOn')}</button><button type="button" class="viewbtn" data-orient="toggle" title="${esc(t('viewTip'))}">${vert?'↕':'↔'} ${t(vert?'viewV':'viewH')}</button><span class="zoomctl"><span class="zl">${t('zoomL')}</span>${[25,50,100,150,200].map(p=>`<button type="button" class="${p===zm?'on':''}" data-zoom="${p}">${p}%</button>`).join('')}</span><button type="button" class="fitbtn ${fitOn()?'on':''}" data-fit aria-pressed="${fitMode}">${t('fit')}</button><button type="button" class="fitbtn sharebtn" data-share>${t('share')}</button><button type="button" class="fitbtn printbtn" data-print>🖨 ${t('print')}</button></div></div>`;
+  if(locked) h+=`<div class="notice lockn">${esc(t('lockNote'))}</div>`;
+  if(st.champ!==null) h+=`<div class="champ">${esc(t('champ',S.cur+1,nm(st.champ)))}</div>`;
+  const adv2=false;
+  h+=`<div class="hint">${esc(t('hint',S.cur+1,cs().order.length)+(adv2?t('hintAdv'):''))}</div>`;
+  if(st.kind==='g'){
+    h+=renderG();
+  }else{
+    h+=`<div class="sec"><h3>${t('secW')}</h3><div class="scroll">${colsHTML(st.cols.wb)}</div></div>`;
+    h+=`<div class="sec"><h3>${t('secL')}</h3><div class="scroll">${colsHTML(st.cols.lb)}</div></div>`;
+    const f1=st.m.F1, showF2=f1.done&&f1.ws===1;
+    const gf=[st.cols.gf[0]]; if(showF2) gf.push(st.cols.gf[1]);
+    h+=`<div class="sec"><h3>${t('secF')}</h3><div class="scroll">${colsHTML(gf)}</div>`;
+    h+=`<div class="hint">${t('gfHint')}</div></div>`;
+  }
+  h+=rankHTML();
+  out.innerHTML=h;
+  fitBoard();
+}
+function applyLang(){
+  document.documentElement.lang=lang; document.title=t('title');
+  document.querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=t(e.dataset.i18n);});
+  document.querySelectorAll('[data-trn]').forEach(e=>{e.textContent=t('trN',+e.dataset.trn);});
+  $('names').placeholder=t('playersPh'); $('addname').placeholder=t('addPh');
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+  disarm(); notice=''; render(); updateGutter();
+}
+
+// ---- 동작 ----
+function applyOpts(){
+  if(!S.stages.length) return;
+  clearTimeout(syncT); syncFromText();
+  const o=optsNow(),seed=radio('seed'),sg=cs(),msg=$('msg');
+  const before=totalPicks();
+  if(S.stages.length>S.cur+1){S.stages.length=S.cur+1;}
+  if(seed!==sg.seed){
+    sg.order=seed==='random'?shuffle(sg.order):sg.order.slice().sort((a,b)=>a-b);
+    sg.picks={};
+  }
+  if(o.mode!==sg.opts.mode||o.g!==sg.opts.g||o.adv!==(sg.opts.adv||1)) sg.picks={};
+  sg.perms={};sg.opts=o;sg.seed=seed;
+  rebuild();
+  const dropped=before-totalPicks();
+  msg.textContent=t('optsApplied',S.cur+1)+(dropped>0?t('dropped',dropped):'');
+  syncedText=$('names').value;
+}
+function make(){
+  const names=parseNames($('names').value), msg=$('msg');
+  if(names.length<2){msg.textContent=t('errMin');return false;}
+  if(names.length>64){msg.textContent=t('errMax');return false;}
+  msg.textContent='';
+  const seed=radio('seed'),ids=names.map((_,i)=>i);
+  S={names,gone:[],cur:0,total:+radio('tr'),stages:[{order:seed==='random'?shuffle(ids):ids,opts:optsNow(),seed,picks:{},perms:{},champ:null}]};
+  undoData=null;syncedText=$('names').value;$('addmsg').textContent=t('addHint');$('undoadd').hidden=true;
+  rebuild();
+  return true;
+}
+function syncFromText(){
+  if(!S.stages.length) return;
+  const names=parseNames($('names').value), msg=$('addmsg');
+  if(names.length<2){msg.textContent=t('keepMin');return;}
+  if(names.length>64){msg.textContent=t('errMax');return;}
+  const pool=names.slice(), goneNow=[];
+  aliveIds().forEach(id=>{const k=pool.indexOf(S.names[id]);if(k>=0)pool.splice(k,1);else goneNow.push(id);});
+  const added=pool;
+  if(locked&&goneNow.length){setNames(syncedText);$('addmsg').textContent=t('lockNoRemove');return;}
+  if(!goneNow.length&&!added.length) return;
+  undoData=JSON.stringify({S:ser(),text:syncedText});
+  const before=totalPicks(), pairs=Math.min(goneNow.length,added.length);
+  for(let i=0;i<pairs;i++) S.names[goneNow[i]]=added[i];
+  const removed=goneNow.slice(pairs), extra=added.slice(pairs);
+  removed.forEach(id=>S.gone.push(id));
+  const newIds=extra.map(n=>{S.names.push(n);return S.names.length-1;});
+  let reshuffled=false;
+  S.stages.forEach(sg=>{
+    if(sg.champ!==null) return;
+    sg.order=sg.order.filter(id=>!S.gone.includes(id)).concat(newIds);
+    if((removed.length||extra.length)&&Object.keys(sg.picks).length===0&&sg.seed==='random'){sg.order=shuffle(sg.order);sg.perms={};reshuffled=true;}
+  });
+  rebuild();
+  syncedText=$('names').value;
+  const parts=[];
+  if(pairs) parts.push(t('pRename',pairs));
+  if(extra.length) parts.push(t('pAdd',extra.length));
+  if(removed.length) parts.push(t('pRemove',removed.length));
+  const dropped=before-totalPicks();
+  msg.textContent=parts.join(t('sep'))+t('applied')+(reshuffled?t('reshuffledNote'):'')+(dropped>0?t('dropped',dropped):'');
+  $('undoadd').hidden=false;
+}
+function queueSync(){clearTimeout(syncT);syncT=setTimeout(syncFromText,600);}
+function addPlayer(){
+  const name=$('addname').value.trim();
+  if(!name||!S.stages.length) return;
+  const tx=$('names').value.replace(/\s+$/,'');
+  setNames((tx?tx+'\n':'')+name);
+  $('addname').value='';
+  clearTimeout(syncT);
+  syncFromText();
+  save();
+}
+function pick(el){
+  if(locked) return;
+  const id=el.dataset.id, pk=cs().picks;
+  let v,next;
+  if(el.dataset.player!==undefined){
+    v=+el.dataset.player;
+    let grp=null;st.rounds.forEach(rd=>rd.forEach(x=>{if(x.id===id)grp=x;}));
+    const cur=(Array.isArray(pk[id])?pk[id]:(pk[id]===undefined?[]:[pk[id]])).filter(x=>grp.slots.includes(x));
+    if(cur.includes(v)) next=cur.filter(x=>x!==v);
+    else if(grp.final&&grp.need>1) next=cur.length>=grp.need?[...cur.slice(0,grp.need-1),v]:[...cur,v];
+    else next=[...cur,v];
+  }else{
+    v=st.m[id].s[+el.dataset.slot];
+    next=pk[id]===v?[]:[v];
+  }
+  if(next.length) pk[id]=(el.dataset.player!==undefined)?next:next[0]; else delete pk[id];
+  rebuild();
+}
+let rbArmed=false,rbT=null;
+function rbDisarm(){rbArmed=false;clearTimeout(rbT);const b=$('resetbar');if(b){b.classList.remove('warn');b.textContent=t('resetBar');}}
+function resetBarClick(){
+  if(locked||!S.stages.length) return;
+  if(!rbArmed){rbArmed=true;const b=$('resetbar');b.classList.add('warn');b.textContent=t('resetBarConfirm');rbT=setTimeout(rbDisarm,4000);return;}
+  rbDisarm();
+  if(make()){notice=t('resetDone');render();}
+}
+function disarm(){rbDisarm();armed=false;clearTimeout(armT);const b=$('resetall');b.classList.remove('warn');b.textContent=t('resetAll');}
+// ---- 비밀번호 (실수 방지용 잠금: 이 기기 브라우저에만 저장돼요) ----
+let pwCb=null,pwMode='';
+function hashPw(s){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0;}return String(h);}
+function getPw(){try{return localStorage.getItem('bracket-pw');}catch(e){return null;}}
+function pwOpen(mode,cb){
+  pwMode=mode;pwCb=cb;
+  $('pwTitle').textContent=t(mode==='set'?'pwSetT':mode==='new'?'pwNewT':'pwAskT');
+  $('pwIn').value='';$('pwMsg').textContent='';$('pwmodal').hidden=false;
+  setTimeout(()=>{try{$('pwIn').focus();}catch(e){}},30);
+}
+function pwClose(){$('pwmodal').hidden=true;pwCb=null;}
+function pwSubmit(){
+  const v=$('pwIn').value;
+  if(!v){$('pwMsg').textContent=t('pwEmpty');return;}
+  if(pwMode==='ask'){
+    if(hashPw(v)!==getPw()){$('pwMsg').textContent=t('pwWrong');$('pwIn').value='';return;}
+    const cb=pwCb;pwClose();if(cb)cb();return;
+  }
+  try{localStorage.setItem('bracket-pw',hashPw(v));}catch(e){}
+  const cb=pwCb;pwClose();
+  if(cb) cb(); else {notice=t('pwSaved');render();}
+}
+function setLock(v){locked=v;try{localStorage.setItem('bracket-lock',v?'1':'0');}catch(e){}if(v)disarm();notice='';render();}
+function toggleLock(){
+  if(locked){pwOpen('ask',()=>setLock(false));return;}
+  if(getPw()) setLock(true); else pwOpen('set',()=>setLock(true));
+}
+function applyLockUI(){
+  document.querySelectorAll('[name=seed],[name=g],[name=adv],[name=rs],[name=rp],[name=tr]').forEach(e=>{e.disabled=locked;});
+  $('make').disabled=locked;
+  $('resetbar').disabled=locked;
+  if(locked){$('clear').disabled=true;$('resetall').disabled=true;}
+  document.body.classList.toggle('locked',locked);
+}
+function changePw(){if(getPw()) pwOpen('ask',()=>pwOpen('new',null)); else pwOpen('set',null);}
+function resetAll(){
+  if(!S.stages.length) return;
+  if(!armed){armed=true;const b=$('resetall');b.classList.add('warn');b.textContent=t('resetAllConfirm');armT=setTimeout(disarm,4000);return;}
+  if(locked) return;
+  disarm();
+  if(make()){notice=t('resetDone');render();}
+}
+
+$('make').addEventListener('click',make);
+$('apply').addEventListener('click',applyOpts);
+$('resetall').addEventListener('click',resetAll);
+$('resetbar').addEventListener('click',resetBarClick);
+$('sample').addEventListener('click',()=>{setNames(T[lang].sampleNames.join('\n'));save();});
+$('clear').addEventListener('click',()=>{
+  if(!S.stages.length) return;
+  if(locked) return;
+  const sg=cs();sg.picks={};sg.perms={};
+  const later=S.stages.length-S.cur-1;S.stages.length=S.cur+1;
+  rebuild();
+  if(later>0){notice=t('clearedLater',S.cur+1,later);render();}
+});
+$('pwchg').addEventListener('click',changePw);
+$('pwOk').addEventListener('click',pwSubmit);
+$('pwNo').addEventListener('click',pwClose);
+$('pwIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();pwSubmit();}else if(e.key==='Escape'){pwClose();}});
+$('names').addEventListener('input',()=>{updateGutter();save();if(S.stages.length)queueSync();});
+$('names').addEventListener('scroll',()=>{$('gut').scrollTop=$('names').scrollTop;});
+document.querySelectorAll('[name=seed],[name=g],[name=adv],[name=rs],[name=rp]').forEach(e=>e.addEventListener('change',()=>{syncOpts();if(S.stages.length)applyOpts();else save();}));
+document.querySelectorAll('[name=tr]').forEach(e=>e.addEventListener('change',()=>{S.total=+radio('tr');if(S.stages.length)rebuild();else save();}));
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{
+  lang=b.dataset.lang;
+  try{localStorage.setItem('bracket-lang',lang);}catch(e){}
+  applyLang();
+}));
+$('add').addEventListener('click',addPlayer);
+$('addname').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addPlayer();}});
+$('undoadd').addEventListener('click',()=>{
+  if(!undoData) return;
+  clearTimeout(syncT);
+  const d=JSON.parse(undoData);
+  S=d.S;setNames(d.text);syncedText=d.text;
+  undoData=null;$('undoadd').hidden=true;$('addmsg').textContent=t('undone');
+  rebuild();
+});
+$('out').addEventListener('click',e=>{
+  if(e.target.closest('[data-share]')){openShare();return;}
+  if(e.target.closest('[data-print]')){openPrint();return;}
+  if(e.target.closest('[data-lock]')){toggleLock();return;}
+  {const ob=e.target.closest('[data-orient]');if(ob){vert=!vert;try{localStorage.setItem('bracket-orient',vert?'v':'h');}catch(_){}render();return;}}
+  const zb=e.target.closest('[data-zoom]');
+  if(zb){zm=+zb.dataset.zoom;try{localStorage.setItem('bracket-zoom',String(zm));}catch(_){}render();return;}
+  if(e.target.closest('[data-fit]')){if(zm!==100){zm=100;fitMode=true;}else fitMode=!fitMode;try{localStorage.setItem('bracket-zoom','100');}catch(_){}try{localStorage.setItem('bracket-fit',fitMode?'1':'0');}catch(_){}render();return;}
+  const tb=e.target.closest('[data-stage]');
+  if(tb){S.cur=+tb.dataset.stage;st=cs().st;notice='';render();save();return;}
+  if(locked&&e.target.closest('[data-reshuffle]')) return;
+  const rb=e.target.closest('[data-reshuffle]');
+  if(rb){delete cs().perms[+rb.dataset.reshuffle];rebuild();return;}
+  const el=e.target.closest('.p[data-id]');if(el)pick(el);
+});
+$('out').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.p[data-id]')){e.preventDefault();pick(e.target);}});
+
+function start(d){
+  if(!d||!d.S){try{d=JSON.parse(localStorage.getItem('bracket-v2')||'null');}catch(e){d=null;}}
+  if(!d||!d.S||!d.S.stages||!d.S.stages.length){if(!$('names').value.trim()) setNames(T[lang].sampleNames.join('\n'));return;}
+  setNames(d.text||'');
+  for(const [n,v] of [['seed',d.seed],['g',d.g],['adv',d.adv],['rs',d.rs],['rp',d.rp]]){
+    const r=document.querySelector(`[name=${n}][value="${v}"]`); if(r) r.checked=true;
+  }
+  S=d.S;S.gone=S.gone||[];S.cur=S.cur||0;S.total=S.total||Math.max(3,S.stages.length);
+  {const r=document.querySelector(`[name=tr][value="${S.total}"]`);if(r)r.checked=true;}
+  S.stages.forEach(x=>{x.opts=Object.assign({},x.opts,{mode:'single',adv:1});x.picks=x.picks||{};x.perms=x.perms||{};if(x.champ===undefined)x.champ=null;});
+  syncOpts();
+  rebuild();
+  syncedText=$('names').value;
+  // 예전 예시 이름이 그대로 저장돼 있으면 새 예시 이름(다섯 글자)으로 바꿔 준다 (결과는 유지)
+  const OLD=['김민수','이서준','박지호','최하윤','정도현','강유진','윤재원','한서아'].join('\n'), OLD10=['은평하리보','서울번개호','부산돌격대','대구질풍호','인천총알이','광주번쩍이','대전로켓단','울산미니카','수원날쌘돌','제주바람돌'].join('\n');
+  if([OLD,OLD10].includes($('names').value.trim())&&lang==='ko'){setNames(T.ko.sampleNames.join('\n'));clearTimeout(syncT);syncFromText();}
+}
+const hot=window.claude?.hot;
+applyLang();
+syncOpts();
+if(hot&&hot.ready) hot.ready(d=>start(d&&d.S?d:null)); else start(null);
+
+// ---- 빈 곳을 잡고 끌면 화면이 움직임 (마우스) ----
+(function(){
+  let pan=null;
+  const SKIP='button,input,textarea,select,label,a,summary,[role=button],.p[data-id]';
+  document.addEventListener('pointerdown',e=>{
+    if(e.pointerType!=='mouse'||e.button!==0||e.target.closest(SKIP)) return;
+    const se=document.scrollingElement||document.documentElement, sc=e.target.closest('.scroll');
+    const boxed=sc&&sc.scrollHeight>sc.clientHeight+2&&getComputedStyle(sc).overflowY!=='visible';
+    pan={x:e.clientX,y:e.clientY,top:boxed?sc.scrollTop:se.scrollTop,left:sc?sc.scrollLeft:0,sc,se,boxed,moved:false};
+  });
+  document.addEventListener('pointermove',e=>{
+    if(!pan) return;
+    const dx=e.clientX-pan.x, dy=e.clientY-pan.y;
+    if(!pan.moved){if(Math.abs(dx)+Math.abs(dy)<4) return;pan.moved=true;document.body.classList.add('panning');try{getSelection().removeAllRanges();}catch(_){}}
+    if(pan.boxed) pan.sc.scrollTop=pan.top-dy; else pan.se.scrollTop=pan.top-dy;
+    if(pan.sc) pan.sc.scrollLeft=pan.left-dx;
+  });
+  const end=()=>{if(pan){pan=null;document.body.classList.remove('panning');}};
+  document.addEventListener('pointerup',end);
+  document.addEventListener('pointercancel',end);
+  window.addEventListener('blur',end);
+})();
+
+// ---- 마우스 휠로 확대/축소 (대진표 위에서) ----
+function setZoom(p,cx,cy){
+  p=Math.max(25,Math.min(300,Math.round(p)));
+  if(p===zm) return;
+  const old=zm; zm=p;
+  try{localStorage.setItem('bracket-zoom',String(zm));}catch(_){}
+  const sc=document.querySelector('#out .scroll'), board=sc&&sc.querySelector('.board');
+  if(!board||(old===100)!==(zm===100)){render();return;}
+  const ratio=zm/old, bx=board.getBoundingClientRect(), sr=sc.getBoundingClientRect();
+  board.style.zoom=zm/100;
+  sc.scrollLeft=(sc.scrollLeft+cx-sr.left)*ratio-(cx-sr.left);
+  if(sc.scrollHeight>sc.clientHeight+2) sc.scrollTop=(sc.scrollTop+cy-sr.top)*ratio-(cy-sr.top); else window.scrollBy(0,(cy-bx.top)*(ratio-1));
+  document.querySelectorAll('[data-zoom]').forEach(b=>b.classList.toggle('on',+b.dataset.zoom===zm));
+}
+document.addEventListener('wheel',e=>{
+  if(!e.target.closest||!e.target.closest('#out .scroll')) return;
+  e.preventDefault();
+  setZoom(zm*(e.deltaY<0?1.1:1/1.1),e.clientX,e.clientY);
+},{passive:false});
+
+// ---- 폰: 두 손가락으로 벌리고 오므려 확대/축소 ----
+(function(){
+  let pz=null;
+  const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+  document.addEventListener('touchstart',e=>{
+    if(e.touches.length===2&&e.target.closest&&e.target.closest('#out .scroll')) pz={d:dist(e.touches),z:zm};
+  },{passive:true});
+  document.addEventListener('touchmove',e=>{
+    if(!pz||e.touches.length!==2) return;
+    e.preventDefault();
+    setZoom(pz.z*dist(e.touches)/pz.d,(e.touches[0].clientX+e.touches[1].clientX)/2,(e.touches[0].clientY+e.touches[1].clientY)/2);
+  },{passive:false});
+  const end=e=>{if(e.touches.length<2) pz=null;};
+  document.addEventListener('touchend',end);document.addEventListener('touchcancel',end);
+})();
+
+let rzT=null;
+window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(S.stages.length)render();},250);});
+
+// ---- 출력: 대진표만 인쇄용으로 보여 주고, 열어서 인쇄할 파일로 저장 ----
+const printCss=()=>`@page{size:A4 ${vert?'portrait':'landscape'};margin:8mm}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Hiragino Sans",sans-serif;color:#000;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.psheet{width:1040px;margin:0 auto;padding:6px}
+.ptitle{font-size:20px;margin:0 0 10px}
+.ptitle small{font-weight:400;font-size:13px;color:#444;margin-left:8px}
+.pboard{display:flex;gap:14px;align-items:stretch}
+.pcol{flex:0 0 auto;display:flex;flex-direction:column}
+.pct{text-align:center;font-weight:700;font-size:12px;margin-bottom:6px;border-bottom:2px solid #000;padding-bottom:2px}
+.pcm{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:6px;width:168px}
+.pcm.grid{display:grid;grid-auto-flow:column;grid-auto-columns:168px;align-content:space-around;gap:6px 8px;width:auto}
+.ph{border:1.5px solid #000;font-size:13px;break-inside:avoid;background:#fff}
+.phn{font-size:10px;padding:1px 6px;border-bottom:1px solid #000;background:#eee}
+.pp{display:grid;grid-template-columns:44px 1fr 28px;align-items:center;min-height:24px;padding:2px 6px;border-top:1px solid #999}
+.phn+.pp{border-top:0}
+.pl{font-size:10px;color:#444}
+.pn{text-align:center;font-weight:600;overflow-wrap:anywhere}
+.pr{font-size:10px;text-align:right}
+.pp.w{background:#d9d9d9}
+.pp.w .pn{font-weight:800}
+.ptools{padding:10px 14px;background:#f1f1ee;border-bottom:1px solid #ccc;font-size:14px}
+.ptools button{font:inherit;padding:8px 14px;border:1px solid #888;border-radius:8px;background:#fff;cursor:pointer}
+@media print{.ptools{display:none}}
+.psheet.pv{width:720px}
+.pboard.v{flex-direction:column-reverse;gap:12px}
+.pboard.v .pcol{width:100%}
+.pboard.v .pcm{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:8px;width:auto}
+.pboard.v .ph{width:168px}
+.pboard.v .pct{text-align:left;font-size:14px}`;
+function pHeat(gr,num){
+  if(gr.auto) return `<div class="ph"><div class="phn">${esc(t('bye'))}</div><div class="pp w"><span class="pl"></span><span class="pn">${esc(nm(gr.w[0]))}</span><span class="pr"></span></div></div>`;
+  const rows=gr.slots.map((v,i)=>{
+    const idx=v===null?-1:gr.sel.indexOf(v);
+    const rank=(gr.need>1&&idx>=0)?t('rank',idx+1):'';
+    return `<div class="pp ${(idx===0||(idx>0&&!gr.final))?'w':''}"><span class="pl">${esc(t('lane',i+1))}</span><span class="pn">${v===null?'':esc(nm(v))}</span><span class="pr">${esc(rank)}</span></div>`;
+  }).join('');
+  return `<div class="ph"><div class="phn">${gr.rep?esc(t('repLabel'))+' ':''}${esc(gr.final?t('finalHeat'):t('heat',num))}</div>${rows}</div>`;
+}
+function printSheet(){
+  const gsz=cs().opts.g, Hs=620, hH=12+24*gsz+16;
+  const mainIdx=st.plan.map((p,i)=>p.rep?-1:i).filter(i=>i>=0);
+  const finalIdx=mainIdx[mainIdx.length-1], semiIdx=mainIdx.length>=2?mainIdx[mainIdx.length-2]:-1;
+  let h=`<h1 class="ptitle">${esc(t('title'))} · ${esc(t('round',S.cur+1))}<small>${esc(t('count',cs().order.length))}</small></h1><div class="pboard ${vert?'v':''}">`;
+  st.rounds.forEach((groups,r)=>{
+    let num=0;
+    const total=st.plan[r].sizes.reduce((a,b)=>a+b,0);
+    const title=st.plan[r].rep?t('repLabel'):r===finalIdx?t('final'):r===semiIdx?t('semi'):t('rOf',total);
+    const k=groups.length, c=vert?1:Math.min(4,Math.max(1,Math.ceil(k*hH/Hs)));
+    h+=`<div class="pcol"><div class="pct">${esc(title)}</div><div class="pcm ${c>1?'grid':''}"${c>1?` style="grid-template-rows:repeat(${Math.ceil(k/c)},auto)"`:''}>`;
+    groups.forEach(gr=>{h+=pHeat(gr,gr.auto?0:++num);});
+    h+=`</div></div>`;
+  });
+  return h+`</div>`;
+}
+const FIT_JS="(function(){var s=document.querySelector('.psheet'),b=s&&s.querySelector('.pboard');if(!b)return;var W=s.clientWidth-12,n=b.scrollWidth;if(n>W)b.style.zoom=W/n;})();";
+function standaloneHTML(){
+  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(t('title'))} · ${esc(t('round',S.cur+1))}</title><style>${printCss()}</style></head><body><div class="ptools"><button onclick="window.print()">🖨 ${esc(t('print'))}</button> <span>${esc(t('printHint2'))}</span></div><div class="psheet ${vert?'pv':''}">${printSheet()}</div><script>${FIT_JS}<\/script></body></html>`;
+}
+let dlp=null;
+function getDl(){
+  if(!dlp) dlp=(window.claude&&window.claude.use)?Promise.resolve(window.claude.use('downloads')).catch(()=>null):Promise.resolve(null);
+  return dlp;
+}
+function shareText(){
+  const mainIdx=st.plan.map((p,i)=>p.rep?-1:i).filter(i=>i>=0);
+  const finalIdx=mainIdx[mainIdx.length-1], semiIdx=mainIdx.length>=2?mainIdx[mainIdx.length-2]:-1;
+  const L=[t('shareHead',S.cur+1),''];
+  st.rounds.forEach((groups,r)=>{
+    const total=st.plan[r].sizes.reduce((a,b)=>a+b,0);
+    L.push('■ '+(st.plan[r].rep?t('repLabel'):r===finalIdx?t('final'):r===semiIdx?t('semi'):t('rOf',total)));
+    let num=0;
+    groups.forEach(gr=>{
+      if(gr.auto){L.push(`${t('bye')}: ${nm(gr.w[0])}`);return;}
+      num++;
+      const names=gr.slots.map(v=>v===null?'?':nm(v)+(gr.sel.includes(v)?(gr.need>1?` (${t('rank',gr.sel.indexOf(v)+1)})`:` ✓`):''));
+      L.push(`${gr.final?t('finalHeat'):t('heat',num)}: ${names.join(' vs ')}`);
+    });
+    L.push('');
+  });
+  if(st.champ!==null) L.push('🏆 '+t('champ',S.cur+1,nm(st.champ)));
+  return L.join('\n').trim();
+}
+function openShare(){
+  if(!S.stages.length||!st||st.kind!=='g') return;
+  $('shTitle').textContent=t('shareTitle');$('shCopy').textContent=t('shareCopy');$('shClose').textContent=t('shareClose');
+  $('shMsg').textContent='';$('shText').value=shareText();
+  const sb=$('shSend');sb.hidden=!navigator.share;sb.textContent=t('share');
+  $('sharemodal').hidden=false;
+}
+async function shCopy(){
+  const ta=$('shText');ta.focus();ta.select();
+  let ok=false;
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(ta.value);ok=true;}}catch(_){}
+  if(!ok){try{ok=document.execCommand('copy');}catch(_){}}
+  $('shMsg').textContent=t(ok?'shareCopied':'shareManual');
+}
+$('shCopy').addEventListener('click',shCopy);
+$('shSend').addEventListener('click',async()=>{try{await navigator.share({title:t('shareTitle'),text:$('shText').value});}catch(_){}});
+$('shClose').addEventListener('click',()=>{$('sharemodal').hidden=true;});
+$('sharemodal').addEventListener('click',e=>{if(e.target.id==='sharemodal')$('sharemodal').hidden=true;});
+function openPrint(){
+  if(!S.stages.length||!st||st.kind!=='g') return;
+  $('pcss').textContent=printCss();
+  $('pvSave').textContent=t('printSave');$('pvNow').textContent='🖨 '+t('printNow');$('pvClose').textContent=t('printClose');
+  $('pvHint').textContent=t('printHint');$('pvMsg').textContent='';
+  $('pvSheet').innerHTML=`<div class="psheet ${vert?'pv':''}">${printSheet()}</div>`;
+  $('printview').hidden=false;
+  const s=$('pvSheet').querySelector('.psheet'),b=s.querySelector('.pboard');
+  const W=s.clientWidth-12,n=b.scrollWidth;b.style.zoom='';if(n>W&&W>0)b.style.zoom=W/n;
+}
+function closePrint(){$('printview').hidden=true;}
+$('pvClose').addEventListener('click',closePrint);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('printview').hidden)closePrint();});
+$('pvNow').addEventListener('click',()=>{try{window.print();}catch(e){}$('pvMsg').textContent=t('printNoDl');});
+$('pvSave').addEventListener('click',async()=>{
+  const msg=$('pvMsg');msg.textContent='';
+  const dl=await getDl();
+  if(!dl){msg.textContent=t('printNoDl');return;}
+  try{await dl.save({filename:t('printFile',S.cur+1),data:standaloneHTML()});msg.textContent=t('printSaved');}
+  catch(err){const c=err&&err.code;msg.textContent=(c==='declined')?'':(c==='host_unavailable'||c==='unavailable')?t('printNoDl'):t('printFail');}
+});
+
+</script>
+</body>
+</html>
