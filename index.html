@@ -214,16 +214,17 @@ header .share-site{min-height:34px;padding:4px 12px;font-size:14px}
 #lmap .lm-base{background:var(--yel);border:2px solid #000;border-radius:50%;box-sizing:border-box}
 #lmap .lm-me{pointer-events:none}
 #lmap .lm-me span{display:block;width:16px;height:16px;margin:0;border:2.5px solid #000;border-radius:50%;background:var(--yel);box-shadow:0 0 0 8px rgba(255,210,0,.4)}
-.lm-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.lm-tools{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-top:8px}
+.lm-tools .btn{min-height:40px;padding:8px 4px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #lmNote{margin:6px 0 0}
 #lmWrap{--coast:light-dark(#7f8bbb,#4d5fae)}
 #lmap .lm-cl{display:grid;place-items:center;border-radius:50%;background:var(--blue);color:#fff;border:2px solid #fff;font-weight:800;font-size:14px;box-shadow:0 1px 4px rgba(0,0,0,.4)}
 #lmap .lm-focus svg{transform:scale(1.35);transform-origin:50% 100%}
 .lm-list{display:grid;gap:4px}
 .lm-list button{min-height:40px;text-align:start;border:1px solid #ccd;border-radius:8px;background:#fff;color:#0d1430;padding:6px 8px;font:inherit}
-.lm-legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:6px 0 0}
-.lm-legend span{display:inline-flex;align-items:center;gap:4px}
-.lm-legend i{width:10px;height:10px;border-radius:50%}
+.lm-legend{display:flex;flex-wrap:nowrap;gap:8px;margin:6px 0 0;font-size:12px;white-space:nowrap;overflow:hidden}
+.lm-legend span{display:inline-flex;align-items:center;gap:3px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.lm-legend i{width:9px;height:9px;border-radius:50%;flex:none}
 .lm-legend b{color:#e8a200}
 
 /* 지도 숫자 선택 → 목록 연동 */
@@ -799,9 +800,9 @@ const KR=[[126.1,37.73],[126.7,37.95],[127.2,38.3],[128.35,38.62],[128.62,38.15]
 var LM={map:null,pins:null,land:null,tile:null,fitted:false,cc:null,sel:null};
 const TILE_URL='https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const CC_VIEW={KR:[36,127.8,6],JP:[37,138,5],TW:[23.7,121,7],CN:[35,104,3],HK:[22.35,114.15,10],TH:[15,101,5],ID:[-2.5,118,4],VN:[16,107,5],PH:[12.5,122,5],MY:[4,109,5],SG:[1.35,103.82,10],KH:[12.5,105,6],AE:[24.2,54.3,6],US:[39,-98,3]};
-/* 순서: 상세 버튼|접속 안내|기본 지도|장소 없음|로딩 실패|지도 움직이기|확대|축소|방침 링크 */
-const MAPT={ko:'상세 지도 보기|누르면 OpenStreetMap 서버에 IP 주소와 보는 지도 영역이 전달됩니다|기본 지도|등록된 장소가 없어요|지도를 불러오지 못했어요|지도 움직이기|확대|축소|개인정보 처리방침|상세 지도를 불러오지 못해 기본 지도로 돌아갔어요',
-en:'Show detailed map|Your IP address and the viewed map area will be sent to OpenStreetMap servers|Basic map|No places registered|Could not load the map|Move map|Zoom in|Zoom out|Privacy Policy|Could not load the detailed map, so the basic map is shown',
+/* 순서: 상세 버튼|접속 안내|기본 지도|장소 없음|로딩 실패|지도 이동|확대|축소|방침 링크 */
+const MAPT={ko:'상세 지도|누르면 OpenStreetMap 서버에 IP 주소와 보는 지도 영역이 전달됩니다|기본 지도|등록된 장소가 없어요|지도를 불러오지 못했어요|지도 이동|확대|축소|개인정보 처리방침|상세 지도를 불러오지 못해 기본 지도로 돌아갔어요',
+en:'Detail map|Your IP address and the viewed map area will be sent to OpenStreetMap servers|Basic map|No places registered|Could not load the map|Move|Zoom in|Zoom out|Privacy Policy|Could not load the detailed map, so the basic map is shown',
 ja:'詳細地図を表示|IPアドレスと表示中の地図範囲がOpenStreetMapのサーバーに送られます|基本地図|登録された場所はありません|地図を読み込めませんでした|地図を動かす|拡大|縮小|プライバシーポリシー|詳細地図を読み込めないため、基本地図に戻しました',
 zh:'查看详细地图|您的IP地址和所查看的地图区域将发送到OpenStreetMap服务器|基本地图|暂无登记地点|地图加载失败|移动地图|放大|缩小|隐私政策|详细地图加载失败，已返回基本地图',
 'zh-TW':'查看詳細地圖|您的IP位址和所查看的地圖區域將傳送到OpenStreetMap伺服器|基本地圖|尚無登錄地點|地圖載入失敗|移動地圖|放大|縮小|隱私權政策|詳細地圖載入失敗，已返回基本地圖',
@@ -819,7 +820,7 @@ function lmTexts(){
 $('country').setAttribute('aria-label',t('ctry'));
 $('country').innerHTML=COUNTRIES.filter(c=>c[0]!=='XX').map(c=>`<option value="${c[0]}">${c[1]} ${esc(ccName(c))}</option>`).join('');$('country').value=st.cc;
 $('lmDetail').textContent=LM.tile?mt(2):mt(0);$('lmNote').textContent=mt(1);$('lmLoc').textContent='◎ '+lx(0);$('lmAll').textContent=lx(1);
-$('lmLegend').innerHTML=['c','s'].map(k=>`<span><i style="background:${COL[k]}"></i>${esc(t(k))}</span>`).join('')+`<span><b>★</b>${esc(t('tamiyaChip'))}</span>`+['k','f'].map(k=>`<span><i style="background:${COL[k]}"></i>${esc(t(k))}</span>`).join('');$('lmMove').textContent=mt(5);$('ppLink').textContent=mt(8);
+const lg=v=>esc(v.split('·')[0].trim().split(' ')[0]);$('lmLegend').innerHTML=['c','s'].map(k=>`<span><i style="background:${COL[k]}"></i>${lg(t(k))}</span>`).join('')+`<span><b>★</b>${lg(t('tamiyaChip'))}</span>`+['k','f'].map(k=>`<span><i style="background:${COL[k]}"></i>${lg(t(k))}</span>`).join('');$('lmMove').textContent=mt(5);['lmMove','lmDetail','lmLoc','lmAll'].forEach(id=>{$(id).title=$(id).textContent});$('ppLink').textContent=mt(8);
 const zi=document.querySelector('#lmap .leaflet-control-zoom-in'),zo=document.querySelector('#lmap .leaflet-control-zoom-out');
 [[zi,6],[zo,7]].forEach(([e,i])=>{if(e){e.title=mt(i);e.setAttribute('aria-label',mt(i))}})}
 function lmColor(v){const e=$('lmWrap');e.style.color=`var(${v})`;const c=getComputedStyle(e).color;e.style.color='';return c}

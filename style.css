@@ -163,16 +163,17 @@ header .share-site{min-height:34px;padding:4px 12px;font-size:14px}
 #lmap .lm-base{background:var(--yel);border:2px solid #000;border-radius:50%;box-sizing:border-box}
 #lmap .lm-me{pointer-events:none}
 #lmap .lm-me span{display:block;width:16px;height:16px;margin:0;border:2.5px solid #000;border-radius:50%;background:var(--yel);box-shadow:0 0 0 8px rgba(255,210,0,.4)}
-.lm-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.lm-tools{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-top:8px}
+.lm-tools .btn{min-height:40px;padding:8px 4px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #lmNote{margin:6px 0 0}
 #lmWrap{--coast:light-dark(#7f8bbb,#4d5fae)}
 #lmap .lm-cl{display:grid;place-items:center;border-radius:50%;background:var(--blue);color:#fff;border:2px solid #fff;font-weight:800;font-size:14px;box-shadow:0 1px 4px rgba(0,0,0,.4)}
 #lmap .lm-focus svg{transform:scale(1.35);transform-origin:50% 100%}
 .lm-list{display:grid;gap:4px}
 .lm-list button{min-height:40px;text-align:start;border:1px solid #ccd;border-radius:8px;background:#fff;color:#0d1430;padding:6px 8px;font:inherit}
-.lm-legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:6px 0 0}
-.lm-legend span{display:inline-flex;align-items:center;gap:4px}
-.lm-legend i{width:10px;height:10px;border-radius:50%}
+.lm-legend{display:flex;flex-wrap:nowrap;gap:8px;margin:6px 0 0;font-size:12px;white-space:nowrap;overflow:hidden}
+.lm-legend span{display:inline-flex;align-items:center;gap:3px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.lm-legend i{width:9px;height:9px;border-radius:50%;flex:none}
 .lm-legend b{color:#e8a200}
 
 /* 지도 숫자 선택 → 목록 연동 */
