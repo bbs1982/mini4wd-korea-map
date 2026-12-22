@@ -846,7 +846,7 @@ const [a,g]=baseLL(),gps=!!st.base.gps;/* 좌표로 지도를 움직이지 않�
 L_.marker([a,g],{interactive:false,keyboard:false,zIndexOffset:1000,icon:L_.divIcon({className:gps?'lm-me':'lm-base',iconSize:gps?[32,32]:[16,16],html:gps?`<span id="meMark" role="img" aria-label="${esc(t('myLoc'))}"></span>`:''})}).addTo(LM.pins)}
 function lmFit(){const el=$('lmap');if(!LM.map||!el.clientWidth)return;LM.map.invalidateSize();if(LM.fitted)return;LM.fitted=true;lmGo()}
 function lmGo(){LM.focus=null;lmClearSel();LM.atMe=false;const v=CC_VIEW[st.cc];if(st.cc==='KR')LM.map.fitBounds([[33.1,125.6],[38.7,129.7]],{animate:false});else if(v)LM.map.setView([v[0],v[1]],v[2],{animate:false})}
-function lmDrag(on){['dragging','touchZoom'].forEach(k=>LM.map[k][on?'enable':'disable']());$('lmMove').setAttribute('aria-pressed',on)}
+function lmDrag(on){LM.map.dragging[on?'enable':'disable']();LM.map.touchZoom.enable();$('lmMove').setAttribute('aria-pressed',on)}
 function lmToggle(){
 if(LM.tile){LM.map.removeLayer(LM.tile);LM.tile=null;LM.map.setMaxZoom(8);LM.land.addTo(LM.map)}
 else{if(LM.atMe&&!lmConsent())return;LM.map.removeLayer(LM.land);LM.map.setMaxZoom(19);LM.tile=L_.tileLayer(TILE_URL,{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'});lmWatch(LM.tile);LM.tile.addTo(LM.map)}
@@ -862,7 +862,7 @@ const r=await fetch('vendor/geo/world.json');if(!r.ok)throw new Error(r.status);
 L_=window.L.noConflict?window.L.noConflict():window.L;
 $('lmWrap').hidden=false;$('map').style.display='none';
 const touch=matchMedia('(pointer:coarse)').matches;
-const map=L_.map('lmap',{center:[36,127.8],zoom:6,minZoom:2,maxZoom:8,scrollWheelZoom:false,dragging:!touch,touchZoom:!touch,worldCopyJump:true});
+const map=L_.map('lmap',{center:[36,127.8],zoom:6,minZoom:2,maxZoom:8,scrollWheelZoom:false,dragging:!touch,touchZoom:true,worldCopyJump:true});
 map.attributionControl.setPrefix('Leaflet');
 LM.land=L_.geoJSON(geo,{interactive:false,renderer:L_.canvas({padding:.5}),style:lmLandStyle}).addTo(map);
 LM.pins=L_.layerGroup().addTo(map);LM.map=map;
