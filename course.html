@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini 4WD Course Maker</title>
+<meta name="claude:search" content="A free, ad-free Mini 4WD (Tamiya Japan Cup Junior Circuit) course layout maker for 3-lane and 5-lane tracks. Tap parts such as straights, 45 degree corners, lane changers, waves, slopes, banks, jumps and rainbow changers to chain them on a cutting-mat grid where one square is exactly 1 meter, with a parts tally and total track length. Korean, Japanese and English. Similar to online Mini 4WD track editors.">
+<style>
+:root{--ink:#17302b;--paper:#e8eceb;--panel:#f6f8f7;--line:#c5cfcc;--mat:#2d5a4c;--accent:#ef6a1a;--muted:#5d716c}
+@media (prefers-color-scheme:dark){:root{--ink:#e4efec;--paper:#14201e;--panel:#1b2b28;--line:#2f4540;--muted:#97aca6}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Hiragino Sans","Yu Gothic","Malgun Gothic","Noto Sans JP",sans-serif}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+.top h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em}.top h1 .ver{font-size:12px;font-weight:600;color:var(--muted);margin-left:2px}
+.top p{margin:0;color:var(--muted);font-size:13px;flex:1 1 260px}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{border:0;background:transparent;padding:6px 12px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--panel);font-weight:700}
+</style>
+<header class="top">
+  <a id="back" class="back" href="https://bbs1982.github.io/mini4wd-korea-map/"></a>
+  <h1 id="ttl"></h1>
+  <p id="sub"></p>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-lang="ko" aria-pressed="false">한국어</button>
+    <button data-lang="ja" aria-pressed="false">日本語</button>
+    <button data-lang="en" aria-pressed="false">English</button>
+  </div>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 70px)}
+.pal{padding:14px;border-right:1px solid var(--line);background:var(--panel);overflow:auto}
+.pal h2{margin:14px 0 6px;font-size:13px;font-weight:700;color:var(--muted)}
+.pal h2:first-child{margin-top:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:8px 4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--paper);cursor:pointer;font-size:12px;line-height:1.3;text-align:center}
+.pc:hover{border-color:var(--accent)}
+.pc:focus-visible,.bar button:focus-visible,.lang button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pc svg{width:100%;height:38px}
+@media (pointer:coarse){.bar button,.stats input,.sizebar input,.sizebar button{min-height:44px}.bar button{padding:8px 14px}.bar .mv button{min-width:44px}.lang button{padding:11px 14px}.pc{min-height:76px}.pc svg{height:44px}}
+</style>
+<main class="wrap">
+  <aside class="pal" id="pal"></aside>
+
+<style>
+.stage{display:flex;flex-direction:column;min-width:0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.bar button{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:5px 11px;cursor:pointer}
+.bar button:disabled{opacity:.4;cursor:default}
+.bar button:not(:disabled):hover{border-color:var(--accent)}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.bar .sp{flex:1}
+.bar .sp1{width:10px}
+.bar .mv{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-size:13px;color:var(--muted)}
+.bar .mv button{min-width:32px;padding:5px 8px}
+.map{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:relative;flex:1;overflow:auto;padding:28px 28px 40px;min-height:340px;max-height:72vh;max-height:72dvh;touch-action:none;overscroll-behavior:contain}
+.fl{animation:flsh .4s ease-out}@keyframes flsh{0%{filter:brightness(2.2) drop-shadow(0 0 8px #fff)}100%{filter:none}}@media (prefers-reduced-motion:reduce){.fl{animation:none}}
+.map svg{display:block;overflow:visible;touch-action:none;margin:var(--py,0px) var(--px,0px)}
+.map [data-i]{cursor:grab}
+.map[data-tool=delete] [data-i]{cursor:crosshair}
+.empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:8px 14px;border-radius:6px;background:rgba(23,48,43,.82);color:#fff;font-size:14px;pointer-events:none;text-align:center;max-width:80%}
+.stats{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px 14px;border-top:1px solid var(--line);background:var(--panel);font-size:14px}
+.tally{position:sticky;bottom:0;z-index:5;padding:3px 10px;border-top:1px solid var(--line);background:var(--panel);font-size:11px;line-height:1.35;opacity:.96}.tally .tt{display:flex;justify-content:space-between;font-weight:800}.tally .tr{display:flex;justify-content:space-between}.tally .tr b{font-weight:700}@media print{.tally{display:none}}.tally .tr b{font-weight:800}
+.sizebar{padding:8px 14px;border-top:1px solid var(--line);background:var(--panel);font-size:14px}.sizebar label{display:inline-flex;align-items:center;gap:6px}.sizebar input{width:56px;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:inherit;font:inherit}
+.stats b{font-weight:800}
+.stats label{display:inline-flex;align-items:center;gap:6px}
+.stats input{width:56px;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:inherit;font:inherit}
+.ok{color:#2a8a4a}.bad{color:#d2452f;font-weight:700}
+.note{padding:8px 14px 14px;color:var(--muted);font-size:12px;margin:0}
+</style>
+  <section class="stage">
+    <div class="bar" id="bar">
+      <button id="bTMove" aria-pressed="true"></button><button id="bTDel" aria-pressed="false"></button><span class="sp1"></span>
+      <button id="bLane"></button><span class="sp1"></span>
+      <button id="bUndo"></button><button id="bRedo"></button><button id="bDel"></button><button id="bFlipH"></button><button id="bFlipV"></button><button id="bRandom"></button><button id="bReset"></button>
+      <span class="sp"></span>
+      <button id="bSave"></button><button id="bPrint"></button><button id="bZout"></button><button id="bZin"></button><button id="bFit"></button>
+    </div>
+    <div class="sizebar" id="sizebar">
+      <label><span id="lBoard"></span><input id="bw" type="number" min="1" max="10" step="0.5"> × <input id="bh" type="number" min="1" max="10" step="0.5"> m <button id="bApply" type="button"></button></label><span class="mv" role="group" id="mvG"><span id="lMove"></span><button id="bML" data-mv="-10,0">←</button><button id="bMU" data-mv="0,-10">↑</button><button id="bMD" data-mv="0,10">↓</button><button id="bMR" data-mv="10,0">→</button></span>
+    </div>
+    <div class="map" id="map"><svg id="svg"></svg><p class="empty" id="empty"></p></div>
+    <div class="tally" id="tally" hidden></div>
+    <div class="stats" id="stats">
+      <span><span id="lPieces"></span> <b id="vPieces"></b></span>
+      <span><span id="lLen"></span> <b id="vLen"></b> <small id="vLap"></small></span>
+      <span><span id="lSize"></span> <b id="vSize"></b></span>
+      <span id="vFit"></span>
+    </div>
+    <p class="note" id="note"></p>
+  </section>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px;z-index:10}
+.ov[hidden]{display:none}
+.ov .box{background:var(--panel);border-radius:10px;padding:16px;max-width:min(96vw,1100px);max-height:92vh;overflow:auto}
+.ov img{max-width:100%;display:block;margin:10px 0;border:1px solid var(--line)}
+@media print{body>*:not(#ov){display:none!important}#ov{position:static!important;background:none!important;padding:0!important;display:block}#ov .box{max-width:none;max-height:none;overflow:visible;background:none;padding:0}#ovT,#ovH,#ovX{display:none!important}#ov img{border:0;margin:0;max-width:100%}}
+.ov button{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:5px 14px;cursor:pointer}
+@media (max-width:760px){.stage{display:contents}.bar{order:1}.sizebar{order:2}.map{order:3}.tally{order:4}.pal{order:5}.stats{order:6}.note{order:7}
+.map{min-height:0;max-height:64vh;max-height:64dvh;padding:12px 12px 24px}.bar{padding:8px 10px}.wrap{grid-template-columns:1fr}.pal{border-right:0;border-top:1px solid var(--line)}.grid{grid-template-columns:repeat(4,1fr)}}
+/* clear edges: the area around the board, the board itself, and the parts list */
+.map{background:#a7b4b0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);box-shadow:inset 0 8px 10px -8px rgba(0,0,0,.45),inset 0 -8px 10px -8px rgba(0,0,0,.45)}
+.map svg{box-shadow:0 0 0 2px var(--ink),0 6px 16px rgba(0,0,0,.4)}
+.sizebar{border-top:0}
+.tally{border-top:2px solid var(--ink)}
+.pal{border-right:2px solid var(--ink)}
+@media (prefers-color-scheme:dark){.map{background:#0b1211}}
+@media (max-width:760px){.pal{border-right:0;border-top:0;border-bottom:2px solid var(--ink)}}
+/* parts list: one short row across the bottom */
+.tally{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 14px;padding:4px 12px;font-size:11px;line-height:1.4}
+.tally .tt,.tally .tr{display:inline-flex;justify-content:flex-start;gap:4px;padding:0;margin:0;border:0;white-space:nowrap}
+.tally .tt{font-weight:800;margin-right:4px}
+.tally .tt span+span::before{content:''}
+/* smaller part buttons */
+.pc{padding:4px 2px 3px;gap:1px;font-size:10px;line-height:1.2;min-height:0}
+.pc svg{height:24px}
+.grid{gap:4px}
+.wrap{grid-template-columns:180px 1fr}
+@media (pointer:coarse){.pc{min-height:0}.pc svg{height:26px}}
+@media (max-width:760px){.wrap{grid-template-columns:1fr}.grid{grid-template-columns:repeat(5,1fr)}.pal{padding:10px}}
+/* move-track arrows sit in the row right above the board */
+.sizebar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.sizebar .mv{display:inline-flex;align-items:center;gap:4px;margin-left:0;font-size:13px;color:var(--muted)}
+.sizebar .mv button{min-width:32px;padding:3px 8px;border:1px solid var(--line);background:var(--panel);border-radius:6px;cursor:pointer}
+.sizebar .mv button:not(:disabled):hover{border-color:var(--accent)}
+.sizebar .mv button:disabled{opacity:.4;cursor:default}
+@media (pointer:coarse){.sizebar .mv button{min-width:44px;min-height:44px}}
+/* phones: same compact sizing as the desktop layout, so the board gets the room */
+@media (max-width:760px){
+  .top{padding:6px 10px;gap:4px 10px;flex-wrap:nowrap;justify-content:space-between}
+  .top h1{font-size:15px;white-space:nowrap}.top p{display:none}
+  .lang button{padding:4px 8px;min-height:0;font-size:12px;white-space:nowrap}
+  .bar{padding:5px 8px;gap:4px}
+  .bar button{min-height:0;padding:4px 9px;font-size:13px}
+  .sizebar{padding:4px 8px;gap:4px 10px;font-size:13px}
+  .sizebar input{min-height:0;padding:2px 5px;width:46px;font-size:13px}
+  .sizebar button{min-height:0;padding:2px 8px;font-size:13px}
+  .sizebar .mv{font-size:12px;gap:3px}.sizebar .mv button{min-width:30px;min-height:0;padding:2px 6px}
+  .tally{font-size:11px}
+}
+.top .back{order:-1;flex:0 0 auto;font-size:13px;color:inherit;text-decoration:none;border:1px solid #8a847f;border-radius:6px;padding:4px 9px;white-space:nowrap}
+.top .back:hover{background:rgba(0,0,0,.06)}
+@media (max-width:760px){.top{flex-wrap:wrap}.top .back{font-size:12px;padding:3px 7px}.top h1{flex:1 1 auto;min-width:0}}
+</style>
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovT"><div class="box"><b id="ovT"></b><p class="note" id="ovH" style="padding:4px 0 0"></p><img id="ovImg" alt=""><button id="ovX"></button></div></div>
+
+<script>
+/* Piece dimensions (cm, 1 px = 1 cm on the reference grid) follow the sizes used by the open-source
+   Mini4WD Online Track Editor by Michele Ferri (MIT license). All drawing and code here are new. */
+(()=>{
+const rad=d=>d*Math.PI/180, LW=12;           // lane width 12 cm: 3 lanes = 36 cm, 5 lanes = 60 cm
+const VE='vector-effect="non-scaling-stroke"';
+
+// seg: ['s',length] straight | ['a',radius,angle,sign] arc (+1 = right turn) | ['w',length,amplitude] wave
+// l = the piece length (m) that the reference adds to "Track length" (sum over all lanes)
+const A=(id,o)=>o;
+const DEFS={
+ Str1:{n:3,lab:'straight',l:1.62,seg:[['s',54]]},
+ Cor1R:{n:3,lab:'corner45',l:1.27,seg:[['a',54,45,1]],dir:'R'},Cor1L:{n:3,lab:'corner45',l:1.27,seg:[['a',54,45,-1]],dir:'L'},
+ Lan1:{n:3,lab:'lane',l:4.86,seg:[['s',162]],deco:'lc',cross:[[54,108]]},
+ Chi1:{n:3,lab:'wave',l:1.62,seg:[['w',54,3]],deco:'wv'},
+ Str2:{n:3,lab:'start',l:1.62,seg:[['s',54]],deco:'st'},
+ Bri1:{n:3,lab:'slope',l:1.62,seg:[['s',54]],deco:'sl'},
+ Ban1:{n:3,lab:'bank',l:0.66,seg:[['s',28]],deco:'bk'},
+ Bri2:{n:3,lab:'jump',l:1.62,seg:[['s',54]],deco:'jp'},
+ Lan2R:{n:3,lab:'rainbow',l:9.81,seg:[['s',108],['a',54,180,1],['s',108]],deco:'rc',dir:'R'},
+ Lan2L:{n:3,lab:'rainbow',l:9.81,seg:[['s',108],['a',54,180,-1],['s',108]],deco:'rc',dir:'L'},
+
+ Str3:{n:5,lab:'str14',l:1.5,seg:[['s',30]]},Str4:{n:5,lab:'str12',l:3,seg:[['s',60]]},
+ Str5:{n:5,lab:'str34',l:4.5,seg:[['s',90]]},Str6:{n:5,lab:'straight',l:6,seg:[['s',120]]},
+ Cor2R:{n:5,lab:'corner45',l:2.46,seg:[['a',60,45,1]],dir:'R'},Cor2L:{n:5,lab:'corner45',l:2.46,seg:[['a',60,45,-1]],dir:'L'},
+ Cor3R:{n:5,lab:'corner90',l:4.92,seg:[['a',60,90,1]],dir:'R'},Cor3L:{n:5,lab:'corner90',l:4.92,seg:[['a',60,90,-1]],dir:'L'},
+ Cor4R:{n:5,lab:'digital',l:4.92,seg:[['a',60,90,1,15]],deco:'dg',dir:'R'},Cor4L:{n:5,lab:'digital',l:4.92,seg:[['a',60,90,-1,15]],deco:'dg',dir:'L'},
+ Cor5R:{n:5,lab:'r2100',l:14.33,seg:[['a',180,90,1]],dir:'R'},Cor5L:{n:5,lab:'r2100',l:14.33,seg:[['a',180,90,-1]],dir:'L'},
+ Lan4:{n:5,lab:'lane',l:12,seg:[['s',240]],deco:'lc',cross:[[80,160]]},
+ Lan3R:{n:5,lab:'burning',l:9.84,seg:[['a',60,180,1]],dir:'R'},Lan3L:{n:5,lab:'burning',l:9.84,seg:[['a',60,180,-1]],dir:'L'},
+ Chi2:{n:5,lab:'wave',l:6,seg:[['w',120,6]],deco:'wv'},
+ Bri3:{n:5,lab:'slope12',l:3,seg:[['s',60]],deco:'sl'},Bri4:{n:5,lab:'slope',l:6,seg:[['s',120]],deco:'sl'},
+ Ban2:{n:5,lab:'bank',l:2.7,seg:[['s',54]],deco:'bk'}
+};
+// rainbow changer: lane crossings on the two straight legs
+DEFS.Lan2R.cross=DEFS.Lan2L.cross=[[54,108],[277.65,331.65]];
+const COL={straight:'#f1eee4',str14:'#f1eee4',str12:'#f1eee4',str34:'#f1eee4',corner45:'#f1eee4',corner90:'#f1eee4',digital:'#f1eee4',r2100:'#f1eee4',
+ lane:'#f1eee4',rainbow:'#f1eee4',burning:'#f1eee4',wave:'#f1eee4',start:'#f1eee4',slope:'#cfe9dc',slope12:'#cfe9dc',bank:'#cfe9dc',jump:'#f1eee4'};
+const GROUPS={
+ 3:[['g_s',['Str1']],['g_c',['Cor1R','Cor1L']],['g_x',['Lan1','Chi1','Str2','Bri1','Ban1','Bri2','Lan2L']]],
+ 5:[['g_s',['Str3','Str4','Str5','Str6']],['g_c',['Cor2R','Cor2L','Cor3R','Cor3L','Cor4R','Cor4L','Cor5R','Cor5L']],['g_x',['Lan4','Lan3R','Lan3L','Chi2','Bri3','Bri4','Ban2']]]
+};
+const MIR={};Object.keys(DEFS).forEach(k=>{if(DEFS[k].dir){MIR[k]=k.slice(0,-1)+(DEFS[k].dir==='R'?'L':'R')}});
+// clicking a piece turns it 180 degrees: curves swap hand, one-way parts are laid the other way round (same part, same length)
+const ROT={...MIR};
+['Str2','Bri2','Bri1','Bri3','Bri4','Chi1','Chi2','Ban1','Ban2','Lan1','Lan4'].forEach(k=>{DEFS[k+'~']={...DEFS[k],rev:true,base:k};ROT[k]=k+'~';ROT[k+'~']=k});
+// corners can be turned in 45 degree steps: 'Cor1R@45' is the same part with its entry heading turned by 45
+const CORNERS=Object.keys(DEFS).filter(k=>/^Cor/.test(k));
+CORNERS.forEach(k=>{for(let a=45;a<360;a+=45){DEFS[k+'@'+a]={...DEFS[k],rot:a,base0:k};if(MIR[k])MIR[k+'@'+a]=MIR[k]+'@'+((360-a)%360)}});
+const nextRot=id=>{const [b,a]=id.split('@'),n=((+a||0)+45)%360;return n?b+'@'+n:b};
+// a deleted piece leaves an invisible placeholder of the same shape, so the parts after it stay exactly where they were
+const GH={};Object.keys(DEFS).forEach(k=>{DEFS['x'+k]={...DEFS[k],ghost:true,real:k,l:0,lab:''};GH[k]='x'+k;if(MIR[k])MIR['x'+k]='x'+MIR[k]});
+
+const I18N={
+ko:{back:'← 카붐맵',title:'미니4WD 코스 메이커',sub:'부품을 눌러 코스를 이어 붙이세요. 광고 없이 브라우저에서만 동작합니다.',
+ g_s:'직선',g_c:'코너',g_x:'특수 구간',dirR:'우',dirL:'좌',
+ L_straight:'직선',L_start:'스타트',L_corner45:'45° 코너',L_corner90:'90° 코너',L_lane:'레인 체인저',L_rainbow:'레인보우 체인저',L_wave:'웨이브',L_slope:'슬로프',L_jump:'메롱',L_bank:'뱅크',
+ L_str14:'직선 ¼',L_str12:'직선 ½',L_str34:'직선 ¾',L_digital:'디지털 커브',L_r2100:'R2100 커브',L_burning:'버닝 체인저',L_slope12:'슬로프 ½',
+ undo:'되돌리기',redo:'다시 실행',del:'삭제',rot:'시작 방향 회전',flipH:'좌우 반전',flipV:'상하 반전',move:'트랙 이동 (10 cm)',tMove:'만들기 (Q)',save:'저장',buzz:'진동 테스트',buzzOk:'햅틱 신호 보냄 (안 느껴지면 폰 설정 확인)',buzzNo:'이 폰/브라우저는 진동 불가',apply:'적용',print:'출력',printH:'인쇄 창이 뜨지 않으면 이미지를 길게 눌러 저장한 뒤, 사진 앱에서 인쇄하세요.',imgT:'코스 이미지',imgH:'이미지를 길게 누르거나 오른쪽 클릭해서 저장하세요.',imgErr:'이미지를 만들지 못했습니다. 화면 캡처를 이용해 주세요.',close:'닫기',tDel:'지우기 (W)',lane3:'3레인',lane5:'5레인',
+ clear:'모두 지우기',reset:'초기화',random:'랜덤 생성',zin:'확대',zout:'축소',fit:'화면에 맞추기',
+ pieces:'부품',len:'트랙 길이',lap:'레인 1개 평균 {v} m',size:'차지하는 크기',board:'보드',inside:'보드 안에 들어갑니다',outside:'보드 밖으로 나갑니다',
+ empty:'부품을 눌러 코스를 시작하세요. 초록 화살표를 끌면 시작 위치를 옮길 수 있습니다.',
+ boardLen:'트랙 길이',
+ note:'격자 한 칸은 1 m입니다. 트랙 길이는 부품마다 정해진 길이를 모든 레인 기준으로 합한 값입니다(3레인이면 3바퀴 분). 3레인 폭 36 cm, 5레인 폭 60 cm입니다.'},
+ja:{back:'← カブームマップ',title:'ミニ四駆 コースメーカー',sub:'パーツをタップしてコースをつなげます。広告なし、ブラウザだけで動きます。',
+ g_s:'ストレート',g_c:'コーナー',g_x:'セクション',dirR:'右',dirL:'左',
+ L_straight:'ストレート',L_start:'スタート',L_corner45:'45°コーナー',L_corner90:'90°コーナー',L_lane:'レーンチェンジャー',L_rainbow:'レインボーチェンジャー',L_wave:'ウェーブ',L_slope:'スロープ',L_jump:'ジャンプ',L_bank:'バンク',
+ L_str14:'ストレート ¼',L_str12:'ストレート ½',L_str34:'ストレート ¾',L_digital:'デジタルカーブ',L_r2100:'R2100カーブ',L_burning:'バーニングチェンジャー',L_slope12:'スロープ ½',
+ undo:'元に戻す',redo:'やり直す',del:'削除',rot:'スタート向き',flipH:'左右反転',flipV:'上下反転',move:'コース移動 (10 cm)',tMove:'作成 (Q)',save:'保存',buzz:'振動テスト',buzzOk:'信号を送信（感じない場合は端末設定を確認）',buzzNo:'この端末では振動不可',apply:'適用',print:'印刷',printH:'印刷画面が出ない場合は、画像を長押しして保存し、写真アプリから印刷してください。',imgT:'コース画像',imgH:'画像を長押し、または右クリックして保存してください。',imgErr:'画像を作成できませんでした。スクリーンショットをご利用ください。',close:'閉じる',tDel:'削除ツール (W)',lane3:'3レーン',lane5:'5レーン',
+ clear:'すべて消す',reset:'初期化',random:'ランダム作成',zin:'拡大',zout:'縮小',fit:'画面に合わせる',
+ pieces:'パーツ',len:'トラック長',lap:'1レーン平均 {v} m',size:'必要な広さ',board:'ボード',inside:'ボードに収まります',outside:'ボードからはみ出します',
+ empty:'パーツをタップしてコースを始めましょう。緑の矢印をドラッグするとスタート位置を動かせます。',
+ boardLen:'トラック長',
+ note:'マス目1つが1 mです。トラック長は各パーツに決まった長さを全レーン分で合計した値です(3レーンなら3周分)。幅は3レーン36 cm、5レーン60 cmです。'},
+en:{back:'← Kaboom Map',title:'Mini 4WD Course Maker',sub:'Tap a piece to extend the course. No ads, and it runs entirely in your browser.',
+ g_s:'Straights',g_c:'Corners',g_x:'Special sections',dirR:'right',dirL:'left',
+ L_straight:'Straight',L_start:'Start',L_corner45:'45° corner',L_corner90:'90° corner',L_lane:'Lane changer',L_rainbow:'Rainbow changer',L_wave:'Wave',L_slope:'Slope',L_jump:'Jump',L_bank:'Bank',
+ L_str14:'Straight ¼',L_str12:'Straight ½',L_str34:'Straight ¾',L_digital:'Digital curve',L_r2100:'R2100 curve',L_burning:'Burning changer',L_slope12:'Slope ½',
+ undo:'Undo',redo:'Redo',del:'Delete',rot:'Rotate start',flipH:'Flip left-right',flipV:'Flip up-down',move:'Move track (10 cm)',tMove:'Build (Q)',save:'Save',buzz:'Vibration test',buzzOk:'Haptic sent (if you feel nothing, check phone settings)',buzzNo:'Vibration not available here',apply:'Apply',print:'Print',printH:'If no print dialog opens, press and hold the image to save it, then print it from your photos app.',imgT:'Course image',imgH:'Press and hold the image, or right-click it, to save.',imgErr:'Could not create the image. Please use a screenshot.',close:'Close',tDel:'Delete tool (W)',lane3:'3-lane',lane5:'5-lane',
+ clear:'Clear all',reset:'Reset',random:'Random',zin:'Zoom in',zout:'Zoom out',fit:'Fit to screen',
+ pieces:'Pieces',len:'Track length',lap:'average per lane {v} m',size:'Footprint',board:'Board',inside:'Fits on the board',outside:'Runs off the board',
+ empty:'Tap a piece to start the course. Drag the green arrow to move the start.',
+ boardLen:'Track length',
+ note:'One grid square is 1 m. Track length adds each piece\'s set length across all lanes (3 laps on a 3-lane track). Width is 36 cm for 3 lanes and 60 cm for 5 lanes.'}
+};
+
+let lang='ko',zoomV=2;const ZMIN=.4,ZMAX=6;
+let state={lanes:3,pieces:[],free:[],savedFree:{3:[],5:[]},saved:{3:[],5:[]},start:{x:100,y:100,a:0},bw:6,bh:4},sel=-1,undoS=[],redoS=[];
+const $=id=>document.getElementById(id);
+const t=k=>(I18N[lang][k]??I18N.en[k]??k);
+const pname=id=>{const d=DEFS[id];return t('L_'+d.lab)+(d.dir&&d.lab!=='rainbow'?' '+t(d.dir==='R'?'dirR':'dirL'):'')};
+
+// ---------- geometry ----------
+function pathD(p,close){return 'M'+p.map(q=>q.x.toFixed(2)+' '+q.y.toFixed(2)).join('L')+(close?'Z':'')}
+const CL={};
+function centerline(id){
+  if(CL[id])return CL[id];
+  const d=DEFS[id],S=[{x:0,y:0,a:0,s:0}];
+  let c={x:0,y:0,a:0,s:0};
+  for(const g of d.seg){
+    if(g[0]==='s'){
+      const L=g[1],n=Math.max(1,Math.ceil(L/6)),dl=L/n;
+      for(let i=0;i<n;i++){c={x:c.x+dl*Math.cos(rad(c.a)),y:c.y+dl*Math.sin(rad(c.a)),a:c.a,s:c.s+dl};S.push(c)}
+    }else if(g[0]==='a'){
+      const R=g[1],ang=g[2],sg=g[3],n=Math.ceil(ang/(g[4]||5)),da=sg*ang/n,chord=2*R*Math.sin(rad(Math.abs(da))/2);
+      for(let i=0;i<n;i++){const dir=rad(c.a+da/2);c={x:c.x+chord*Math.cos(dir),y:c.y+chord*Math.sin(dir),a:c.a+da,s:c.s+chord};S.push(c)}
+    }else{
+      const L=g[1],Am=g[2],n=Math.ceil(L/3),x0=c.x,y0=c.y;let px=x0,py=y0,s=c.s;
+      for(let i=1;i<=n;i++){
+        const u=i/n,x=x0+L*u,y=y0+Am*(Math.cos(2*Math.PI*u)-1);
+        const du=1e-3,dy=Am*(Math.cos(2*Math.PI*(u+du))-Math.cos(2*Math.PI*(u-du)))/(2*du),a=Math.atan2(dy,L)*180/Math.PI;
+        s+=Math.hypot(x-px,y-py);px=x;py=y;c={x,y,a,s};S.push(c);
+      }
+      c={...c,a:0};S[S.length-1]=c;
+    }
+  }
+  return CL[id]=S;
+}
+
+// ---- looks (colors sampled from the reference pieces; shapes drawn here) ----
+let UID=0;
+const CREAM={fill:'#efeae5',edge:'#8f8b87',hi:'#f6f1ec',div:'#aeaaa6'};
+const BLUE={fill:'#3f7cc8',edge:'#264f94',hi:'#6a9be0',div:'#2f66b0'};
+const GREEN={edge:'#2f9b73',hi:'#3dcf9f',div:'rgba(0,50,30,.2)'};
+const STY={
+ slope3:{edge:'#a83030',hi:'#f58a82',div:'rgba(70,0,0,.22)',stops:[[0,'#e8605a'],[.37,'#c43a3a'],[.63,'#c43a3a'],[1,'#e8605a']]},
+ bank3:{...GREEN,stops:[[0,'#36c394'],[.18,'#34b78a'],[.36,'#32ab80'],[.5,'#30a078'],[.64,'#2e9871'],[.79,'#2e966f'],[1,'#2e9770']]},
+ Bri3:{edge:'#b04540',hi:'#f5a39d',div:'#c97c77',stops:[[0,'#e0524c'],[.08,'#e25c56'],[.17,'#e4706a'],[.33,'#e8888a'],[.5,'#eba39e'],[.67,'#efbcb7'],[.83,'#f3d3cf'],[1,'#f7ebe9']]},
+ Bri4:{edge:'#b04540',hi:'#f5a39d',div:'#c97c77',stops:[[0,'#e0524c'],[.08,'#e25c56'],[.25,'#e67c76'],[.5,'#eba39e'],[.75,'#f1c6c2'],[.92,'#f5e1de'],[1,'#f7ebe9']]},
+ Ban2:{edge:'#a98f68',hi:'#f0c887',div:'#b9a58a',stops:[[0,'#deab5b'],[.2,'#dbaf6b'],[.37,'#dfb981'],[.56,'#e3c69a'],[.74,'#e7d2b3'],[.93,'#ebddcb'],[1,'#f2e6d6']]}
+};
+const styleOf=id=>{const d=DEFS[id];if(STY[id])return STY[id];if(/^Cor/.test(id))return BLUE;if(d.n===3&&d.deco==='sl')return STY.slope3;if(d.n===3&&d.deco==='bk')return STY.bank3;return CREAM};
+const smooth=u=>u*u*(3-2*u);
+
+function build(id,pose){
+  if(DEFS[id].rot&&!DEFS[id].ghost){const b=build(DEFS[id].base0,{x:pose.x,y:pose.y,a:pose.a+DEFS[id].rot});return{...b,id}}
+  if(DEFS[id].ghost){const b=build(DEFS[id].real,pose);return{svg:'',defs:'',outline:'',pts:[],end:b.end,id}}
+  // a left-hand piece is the same physical part as the right-hand one, driven the other way round (turned 180 degrees)
+  const rev=DEFS[id].dir==='L'||!!DEFS[id].rev,rid=DEFS[id].base||(rev?id.slice(0,-1)+'R':id),d=DEFS[rid],N=d.n,W=N*LW,h=W/2,loc=centerline(rid),E0=loc[loc.length-1];
+  const rho=rev?pose.a-E0.a-180:pose.a,bx=rev?E0.x:0,by=rev?E0.y:0,cs=Math.cos(rad(rho)),sn=Math.sin(rad(rho));
+  const G=(lx,ly,la=0)=>{const px=lx-bx,py=ly-by;return{x:pose.x+px*cs-py*sn,y:pose.y+px*sn+py*cs,a:rho+la}};
+  const Gm=G;
+  const pts=loc.map(p=>G(p.x,p.y,p.a)),total=loc[loc.length-1].s;
+  const offPt=(p,o)=>{const r=rad(p.a);return{x:p.x-Math.sin(r)*o,y:p.y+Math.cos(r)*o}};
+  const off=o=>pts.map(p=>offPt(p,o));
+  const P=(s,o)=>{
+    s=Math.max(0,Math.min(total,s));let i=1;while(i<loc.length-1&&loc[i].s<s)i++;
+    const a=loc[i-1],b=loc[i],f=b.s>a.s?(s-a.s)/(b.s-a.s):0;
+    return offPt(G(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f,a.a+(b.a-a.a)*f),o);
+  };
+  const sub=(s0,s1,o)=>{const out=[],n=Math.max(2,Math.ceil((s1-s0)/4));for(let i=0;i<=n;i++)out.push(P(s0+(s1-s0)*i/n,o));return out};
+  const sty=styleOf(rid);
+  let svg='',defs='',allPts=[],outline='';
+  const S=(dd,o={})=>`<path d="${dd}" fill="${o.fill||'none'}" stroke="${o.stroke||'none'}" stroke-width="${o.w||0}" stroke-linejoin="round"/>`;
+  const gradient=(stops,pa,pb)=>{const gid='gd'+(++UID);defs+=`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${pa.x.toFixed(2)}" y1="${pa.y.toFixed(2)}" x2="${pb.x.toFixed(2)}" y2="${pb.y.toFixed(2)}">`+stops.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')+'</linearGradient>';return `url(#${gid})`};
+  const bodyFill=()=>sty.stops?gradient(sty.stops,P(0,0),P(total,0)):sty.fill;
+  const line=(a,b,stroke,w)=>S(pathD([a,b]),{stroke,w});
+  const polyline=(pp,stroke,w)=>S(pathD(pp),{stroke,w});
+  const offs=[];for(let k=1;k<N;k++)offs.push((k/N-.5)*W);
+  const shape=(poly,fill,edge,hi)=>{
+    const dd=pathD(poly,true);allPts=allPts.concat(poly);outline+=dd;
+    svg+=S(dd,{fill,stroke:edge,w:1.1});
+  };
+  const stdBody=()=>{
+    const poly=off(h).concat(off(-h).reverse());shape(poly,bodyFill(),sty.edge);
+    svg+=S(pathD(off(h-1.2).concat(off(-(h-1.2)).reverse()),true),{stroke:sty.hi,w:.9});
+  };
+  const dividers=(skip)=>offs.forEach((o,i)=>{
+    if(skip&&skip(i)){return}
+    svg+=polyline(off(o),sty.div,2);
+  });
+
+  if(d.deco==='rc'){
+    // local frame: x along the entry straight, y across; entry centre line at y=0
+    const L=(x,y)=>Gm(x,y),polyL=(arr)=>arr.map(q=>L(q[0],q[1]));
+    // upper leg: 3 lanes up to x=54, then a 2-lane band that slides one lane width (12) toward the centre over x=54..108
+    const sh=x=>12*smooth(Math.max(0,Math.min(1,(x-54)/54)));
+    const top=[],bot=[];for(let x=0;x<=108;x+=4){top.push([x,x<54?-18:-18+sh(x)]);bot.push([x,x<=39?18:6+sh(x)])}
+    shape(polyL(top.concat(bot.reverse())),CREAM.fill,CREAM.edge);
+    const semi=[];for(let a=-90;a<=90;a+=6){const r=rad(a);semi.push([108+72*Math.cos(r),54+72*Math.sin(r)])}
+    for(let a=90;a>=-90;a-=6){const r=rad(a);semi.push([108+36*Math.cos(r),54+36*Math.sin(r)])}
+    shape(polyL(semi),CREAM.fill,CREAM.edge);
+    shape(polyL([[0,90],[108,90],[108,126],[0,126]]),CREAM.fill,CREAM.edge);
+    const dl=(pp,c=CREAM.div,w=2)=>{svg+=polyline(polyL(pp),c,w)};
+    dl([[0,-6],[54,-6]]);dl([[0,6],[39,6]]);{const mid=[];for(let x=54;x<=108;x+=4)mid.push([x,-6+sh(x)]);dl(mid)}{const o2=[];for(let x=54;x<=108;x+=4)o2.push([x,-18+sh(x)]),0;}dl([[0,102],[108,102]]);dl([[0,114],[108,114]]);
+    [48,60].forEach(r=>{const arc=[];for(let a=-90;a<=90;a+=6){const t=rad(a);arc.push([108+r*Math.cos(t),54+r*Math.sin(t)])}dl(arc)});
+    [-45,0,45].forEach(a=>{const t=rad(a);dl([[108+36*Math.cos(t),54+36*Math.sin(t)],[108+72*Math.cos(t),54+72*Math.sin(t)]],'#8a8581',1.6)});
+    dl([[54,-18],[54,6]],'#9a9591',1.8);dl([[108,-18],[108,18]],'#9a9591',1.8);[54,108].forEach(x=>dl([[x,90],[x,126]],'#9a9591',1.8));
+    // grey changing lane: bottom lane of the entry leg, tight half circle, bottom lane of the return leg
+    const cen=[[39,12]];for(let a=-90;a<=90;a+=6){const t=rad(a);cen.push([39+54*Math.cos(t),66+54*Math.sin(t)])}cen.push([39,120]);
+    const lo=[],up=[];for(let i=0;i<cen.length;i++){
+      const p0=cen[Math.max(0,i-1)],p1=cen[Math.min(cen.length-1,i+1)],dx=p1[0]-p0[0],dy=p1[1]-p0[1],n=Math.hypot(dx,dy)||1,nx=-dy/n*6,ny=dx/n*6;
+      up.push([cen[i][0]+nx,cen[i][1]+ny]);lo.push([cen[i][0]-nx,cen[i][1]-ny]);
+    }
+    const gray=polyL(up.concat(lo.reverse()));
+    const gg=gradient([[0,'#f0ebe6'],[1,'#cecac6']],L(0,0),L(39,0));
+    svg+=S(pathD(polyL([[0,6],[39,6],[39,18],[0,18]]),true),{fill:gg});
+    svg+=S(pathD(polyL([[0,114],[39,114],[39,126],[0,126]]),true),{fill:gg});
+    svg+=S(pathD(gray,true),{fill:'#c0bcb8',stroke:'#9f9b98',w:1.1});
+    dl([[39,6],[39,18]],'#8f8b87',2.2);dl([[39,114],[39,126]],'#8f8b87',2.2);
+    [-45,0,45].forEach(a=>{const t=rad(a),c=[39+54*Math.cos(t),66+54*Math.sin(t)],nx=Math.cos(t),ny=Math.sin(t);dl([[c[0]-nx*6,c[1]-ny*6],[c[0]+nx*6,c[1]+ny*6]],'#8f8b87',1.4)});
+    dl([[0,6],[39,6]],CREAM.div);dl([[0,114],[39,114]],CREAM.div);
+  }else if(d.deco==='jp'){
+    const e=.7*total;
+    const poly=[P(0,-h),P(total,-h),P(total,h-LW),P(e,h-LW),P(e,h),P(0,h)];
+    shape(poly,CREAM.fill,CREAM.edge);
+    svg+=S(pathD([P(1,-h+1.2),P(total-1.2,-h+1.2),P(total-1.2,h-LW-1),P(1,h-LW-1)].map(q=>q),true),{stroke:CREAM.hi,w:.9});
+    const gg=gradient([[0,'#f5efea'],[.19,'#d7d2cd'],[.37,'#c0bcb8'],[.8,'#c0bcb8'],[1,'#c9c5c1']],P(0,0),P(e,0));
+    svg+=S(pathD([P(0,h-LW),P(e,h-LW),P(e,h),P(0,h)],true),{fill:gg,stroke:CREAM.edge,w:1.4});
+    svg+=polyline(sub(0,total,-LW/2),CREAM.div,2);svg+=polyline(sub(0,e,LW/2),CREAM.div,2);
+    svg+=line(P(e,h-LW),P(e,h),'#7f7b78',2);
+  }else{
+    if(rid==='Lan1'){
+      // 3-lane lane changer: flat legs at both ends, the middle is only the two crossing lanes (small gaps show the board)
+      const Q=pp=>pp.map(q=>P(q[0],q[1]-18));
+      shape(Q([[0,0],[162,0],[162,36],[0,36]]),CREAM.fill,CREAM.edge); // one block, not three cells
+    }else if(rid!=='Lan4')stdBody();
+    if(rid==='Lan4'){
+      // 5-lane lane changer: lanes 1-4 slide down one lane while the bottom lane rises across to the top
+      const u=x=>smooth(Math.max(0,Math.min(1,(x-30)/175))),v=x=>smooth(Math.max(0,Math.min(1,(x-25)/190)));
+      const cup=x=>47-47*v(x),clo=x=>60-48*v(x),xs=[];for(let x=0;x<=240;x+=4)xs.push(x);
+      const Q=(f)=>xs.map(x=>P(x,f(x)-30));
+      const topE=Q(x=>Math.min(12*u(x),cup(x))),botE=Q(x=>Math.max(clo(x),48+12*u(x)));
+      shape(topE.concat(botE.slice().reverse()),CREAM.fill,CREAM.edge);
+      [1,2,3].forEach(k=>{svg+=polyline(Q(x=>12*k+12*u(x)),CREAM.div,2)});
+      const bu=Q(cup),bl=Q(clo);
+      svg+=S(pathD(bu.concat(bl.slice().reverse()),true),{fill:CREAM.fill});
+      svg+=polyline(bu,CREAM.div,2)+polyline(bl,CREAM.div,2);
+    }else if(d.deco==='lc'){
+      const gray=rid==='Lan1',half=LW/2;
+      const [s0,s1]=gray?[54,108]:[75,175];
+      const band=(sa,sb,fa,fb,fn)=>{const up=[],lo=[],n=Math.max(8,Math.ceil((sb-sa)/4));for(let i=0;i<=n;i++){const s=sa+(sb-sa)*i/n;const o=fn(s);up.push(P(s,o-half));lo.push(P(s,o+half))}return{up,lo}};
+      // straight dividers outside the crossing
+      offs.forEach((o,i)=>{const outer=(i===0||i===N-2);if(!outer){svg+=polyline(off(o),sty.div,2);return}svg+=polyline(sub(0,s0,o),sty.div,2);svg+=polyline(sub(s1,total,o),sty.div,2)});
+      // the crossing lane, top lane to bottom lane
+      const aa=gray?12:2*LW,cr=band(s0,s1,0,0,s=>-aa+2*aa*smooth((s-s0)/(s1-s0)));
+      svg+=S(pathD(cr.up.concat(cr.lo.reverse()),true),{fill:CREAM.fill});
+      svg+=polyline(cr.up,'#9f9b98',1.2)+polyline(cr.lo.slice().reverse(),'#9f9b98',1.2);
+      if(gray){
+        const a0=39,a1=124,gf=s=>s<=a0?12:s>=a1?-12:12-24*smooth((s-a0)/(a1-a0));
+        const gb=band(0,total,0,0,gf);
+        const gg=gradient([[0,'#f0ebe6'],[a0/total*.99,'#cecac6'],[a0/total,'#c0bcb8'],[a1/total,'#c0bcb8'],[a1/total+.01,'#d7d1ce'],[1,'#f6f1ec']],P(0,0),P(total,0));
+        svg+=S(pathD(gb.up.concat(gb.lo.reverse()),true),{fill:gg});
+        const mid=band(a0,a1,0,0,gf);svg+=polyline(mid.up,'#9f9b98',1.4)+polyline(mid.lo,'#9f9b98',1.4);
+        svg+=line(P(a0,gf(a0)-6),P(a0,gf(a0)+6),'#8f8b87',2.2)+line(P(a1,gf(a1)-6),P(a1,gf(a1)+6),'#8f8b87',2.2);
+      }
+    }else{
+      dividers();
+      if(d.deco==='dg'){for(let i=1;i<loc.length-1;i++)svg+=line(P(loc[i].s,-h),P(loc[i].s,h),'#d4cfca',1.4)}
+      if(d.deco==='sl'){
+        let ang=((pose.a%360)+360)%360;if(ang>90&&ang<=270)ang+=180;
+        const m=P(total/2,0),fs=N===3?11:15;
+        svg+=`<text transform="translate(${m.x.toFixed(2)} ${m.y.toFixed(2)}) rotate(${ang})" text-anchor="middle" dominant-baseline="central" font-size="${fs}" font-weight="900" font-family="Arial Black,Arial,sans-serif" fill="#ffffff" stroke="#7a2d2a" stroke-width="1" paint-order="stroke" stroke-linejoin="round">${rev?'DOWN':'UP'}</text>`;
+      }
+      if(d.deco==='st'){
+        svg+=S(pathD([P(1,-h+1),P(4.5,-h+1),P(4.5,-h+LW),P(1,-h+LW)],true),{fill:'#dc1b20'})+S(pathD([P(1,h-LW),P(4.5,h-LW),P(4.5,h-1),P(1,h-1)],true),{fill:'#dc1b20'});
+        svg+=S(pathD([P(1,-6),P(4,-6),P(4,6),P(1,6)],true),{fill:'#ffffff'});
+        [-12,12].forEach(o=>{svg+=line(P(8,o),P(27,o),'#dc1b20',1.6)+polyline([P(24,o-3.5),P(28,o),P(24,o+3.5)],'#dc1b20',1.6)});
+        const tp=P(26,2.2);let ta=((rho%360)+360)%360;if(ta>90&&ta<=270)ta+=180;svg+=`<text transform="translate(${tp.x.toFixed(2)} ${tp.y.toFixed(2)}) rotate(${ta})" text-anchor="middle" dominant-baseline="central" textLength="34" lengthAdjust="spacingAndGlyphs" font-size="12" font-weight="900" font-style="italic" font-family="Arial Black,Arial,sans-serif" fill="#868482">START</text>`;
+      }
+    }
+  }
+  const end=rev?{...G(0,0),a:rho+180}:(l=>({x:l.x,y:l.y,a:l.a}))(pts[pts.length-1]);
+  return{svg,defs,outline,pts:allPts,end,id};
+}
+function pieceSvg(b,extra){return `<g ${extra||''}><defs>${b.defs}</defs>${b.svg}<path data-o="1" d="${b.outline}" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="round" pointer-events="none" ${VE}/></g>`}
+// a slope up lifts the track off the board until the next slope down: those pieces are in the air, so other track may pass underneath
+function elevOf(ids,cyc){
+  const n=ids.length,E=new Set(),kind=i=>{const d=DEFS[ids[i]];return d&&d.deco==='sl'?(d.rev?'D':'U'):0};
+  let up=-1;
+  for(let q=0;q<(cyc?2*n:n);q++){const i=q%n,k=kind(i);
+    if(k==='U')up=q;else if(k==='D'&&up>=0){for(let r=up+1;r<q;r++)E.add(r%n);up=-1}}
+  return E;
+}
+function compute(){
+  let pose={...state.start};const chain=[];
+  for(const k of state.pieces){const b=build(k,pose);chain.push(b);pose=b.end}
+  const free=state.free.map(f=>build(f.id,{x:f.x,y:f.y,a:f.a}));
+  return{chain,end:pose,free};
+}
+
+// ---------- palette ----------
+function buildPalette(){
+  const pal=$('pal');pal.innerHTML='';
+  { // one plain list: straights, corners and special parts together, no section headings
+    const keys=GROUPS[state.lanes].flatMap(g=>g[1]);
+    const box=document.createElement('div');box.className='grid';
+    keys.forEach(id=>{
+      const b=build(id,{x:0,y:0,a:0});
+      let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;b.pts.forEach(p=>{x0=Math.min(x0,p.x);y0=Math.min(y0,p.y);x1=Math.max(x1,p.x);y1=Math.max(y1,p.y)});
+      const btn=document.createElement('button');btn.className='pc';btn.dataset.add=id;
+      btn.innerHTML=`<svg viewBox="${x0-3} ${y0-3} ${x1-x0+6} ${y1-y0+6}" aria-hidden="true">${pieceSvg(b)}</svg><span data-name="${id}"></span>`;
+      box.appendChild(btn);
+    });
+    pal.appendChild(box);
+  }
+  pal.querySelectorAll('[data-name]').forEach(e=>e.textContent=pname(e.dataset.name));
+  pal.querySelectorAll('h2').forEach(e=>e.textContent=t(e.dataset.k));
+}
+
+// ---------- render ----------
+function render(){
+  const z=zoomV,Wc=state.bw*100,Hc=state.bh*100,{chain,end,free}=compute();
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" id="svg" width="${Wc*z}" height="${Hc*z}" viewBox="0 0 ${Wc} ${Hc}" role="img" aria-label="${t('title')}">`;
+  s+=`<defs><pattern id="g1" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#4a5552" stroke-opacity=".2" stroke-width="1" ${VE}/></pattern>
+  <filter id="gry" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".25"/><feComponentTransfer><feFuncR type="linear" slope=".86"/><feFuncG type="linear" slope=".86"/><feFuncB type="linear" slope=".86"/></feComponentTransfer></filter><filter id="drk" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1.3"/><feComponentTransfer><feFuncR type="linear" slope=".5"/><feFuncG type="linear" slope=".55"/><feFuncB type="linear" slope=".75"/></feComponentTransfer></filter><pattern id="g2" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#4a5552" stroke-opacity=".5" stroke-width="1.5" ${VE}/></pattern></defs>`;
+  s+=`<rect width="${Wc}" height="${Hc}" fill="#cdd2d0"/><rect width="${Wc}" height="${Hc}" fill="url(#g2)"/>`;
+  const fs=11/z;
+  for(let m=1;m<state.bw;m++)s+=`<text x="${m*100+3}" y="${fs+2}" font-size="${fs}" fill="#3a4643" fill-opacity=".9">${m} m</text>`;
+  for(let m=1;m<state.bh;m++)s+=`<text x="3" y="${m*100-3}" font-size="${fs}" fill="#3a4643" fill-opacity=".9">${m} m</text>`;
+  s+=`<rect width="${Wc}" height="${Hc}" fill="none" stroke="#7d8a86" stroke-width="2" ${VE}/>`;
+  const dA=((end.a-state.start.a)%360+360)%360,closed=chain.length>3&&Math.hypot(end.x-state.start.x,end.y-state.start.y)<1.5&&(dA<1||dA>359),EL=elevOf(state.pieces,closed);
+  chain.forEach((b,i)=>{if(!EL.has(i))s+=pieceSvg(b,`data-i="${i}"`)});
+  chain.forEach((b,i)=>{if(EL.has(i))s+=`<g filter="url(#${/^Cor/.test(state.pieces[i])?'drk':'gry'})">`+pieceSvg(b,`data-i="${i}"`)+`</g>`});
+  free.forEach((b,k)=>{s+=pieceSvg(b,`data-f="${k}"`)});
+  if(sel>=0&&chain[sel])s+=`<path d="${chain[sel].outline}" fill="none" stroke="#ef6a1a" stroke-width="3" pointer-events="none" data-ui="1" ${VE}/>`;
+  const ip=sel>=0&&chain[sel]?chain[sel].end:end,sc=state.start,tri=(p,pts,fill)=>{const c=Math.cos(rad(p.a)),n=Math.sin(rad(p.a));return `<polygon points="${pts.map(q=>(p.x+q[0]*c-q[1]*n).toFixed(1)+','+(p.y+q[0]*n+q[1]*c).toFixed(1)).join(' ')}" fill="${fill}" stroke="#17302b" stroke-width="1" ${VE} pointer-events="none" data-ui="1"/>`};
+  if(chain.length)s+=tri(ip,[[0,-6],[10,0],[0,6]],'#ef6a1a'); // no arrow on an empty board
+  { // the orange arrow belongs to its piece: pressing near it presses that piece (long press picks it up)
+    let ai=sel>=0&&chain[sel]?sel:-1;if(ai<0)for(let q=chain.length-1;q>=0;q--)if(!DEFS[chain[q].id].ghost){ai=q;break}
+    if(ai>=0&&chain.length){const c=Math.cos(rad(ip.a)),n=Math.sin(rad(ip.a));s+=`<circle cx="${(ip.x+5*c).toFixed(1)}" cy="${(ip.y+5*n).toFixed(1)}" r="13" fill="rgba(0,0,0,0)" data-ar="${ai}" data-ui="1"/>`}
+  }
+
+  // totals: same bookkeeping as the reference editor (sum of per-piece lengths, count per part type)
+  let total=0;const tally=new Map();
+  [...state.pieces,...state.free.map(f=>f.id)].forEach(id=>{const d=DEFS[id];if(d.ghost)return;total+=d.l;tally.set(d.lab,(tally.get(d.lab)||0)+1)});
+  const any=chain.length>0||free.length>0;
+  if(any){
+    let off=5/z;const f1=14/z,f2=12/z,sp=16/z;
+    s+=`<g data-ex="1" style="display:none" font-family="Verdana,system-ui,sans-serif" fill="#1b2b28" pointer-events="none">`;
+    off+=sp;s+=`<text x="${5/z}" y="${Hc-off}" font-size="${f1}" font-weight="700">${t('boardLen')} ${total.toFixed(2)} m</text>`;
+    off+=2/z;
+    tally.forEach((n,lab)=>{off+=sp;s+=`<text x="${5/z}" y="${Hc-off}" font-size="${f2}">${t('L_'+lab)} ×${n}</text>`});
+    s+='</g>';
+  }
+  s+='</svg>';
+  $('svg').outerHTML=s;
+  const tl=$('tally');tl.hidden=!any;
+  if(any){let h=`<div class="tt"><span>${t('boardLen')}</span><span>${total.toFixed(2)} m</span></div>`;tally.forEach((n,lab)=>{h+=`<div class="tr"><span>${t('L_'+lab)}</span><b>×${n}</b></div>`});tl.innerHTML=h}
+
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  chain.concat(free).forEach(b=>{b.pts.forEach(p=>{x0=Math.min(x0,p.x);y0=Math.min(y0,p.y);x1=Math.max(x1,p.x);y1=Math.max(y1,p.y)})});
+  $('vPieces').textContent=chain.filter(b=>!DEFS[b.id].ghost).length+free.length;
+  $('vLen').textContent=total.toFixed(2)+' m';
+  if(flashT){const g=document.querySelector('#svg '+flashT);flashT=null;if(g){g.classList.remove('fl');void g.getBoundingClientRect();g.classList.add('fl')}}
+  $('vLap').textContent=any?'('+t('lap').replace('{v}',(total/state.lanes).toFixed(2))+')':'';
+  $('empty').hidden=true;
+  if(any){
+    $('vSize').textContent=((x1-x0)/100).toFixed(2)+' × '+((y1-y0)/100).toFixed(2)+' m';
+    const inside=x0>=0&&y0>=0&&x1<=Wc&&y1<=Hc;
+    $('vFit').textContent=inside?'✓ '+t('inside'):'! '+t('outside');$('vFit').className=inside?'ok':'bad';
+  }else{$('vSize').textContent='–';$('vFit').textContent='';$('vFit').className=''}
+  const has=any;
+  $('bUndo').disabled=!undoS.length;$('bRedo').disabled=!redoS.length;$('bDel').disabled=!has;$('bFlipH').disabled=!has;$('bFlipV').disabled=!has;
+  $('bZout').disabled=zoomV<=ZMIN+1e-6;$('bZin').disabled=zoomV>=ZMAX-1e-6;
+  $('bLane').textContent=t('lane'+state.lanes)+' ⇄ '+t('lane'+(state.lanes===3?5:3));
+  $('bw').value=state.bw;$('bh').value=state.bh;
+  try{localStorage.setItem('m4wd.layout2',JSON.stringify(state))}catch(e){}
+  window.claude?.hot?.snapshot(()=>JSON.parse(JSON.stringify(state)));
+}
+
+// ---------- language ----------
+function applyLang(){
+  document.documentElement.lang=lang;document.title=t('title');
+  $('ttl').innerHTML='';$('ttl').append(t('title')+' ');{const v=document.createElement('small');v.className='ver';v.textContent='v1.0';$('ttl').appendChild(v)}$('sub').textContent=t('sub');$('back').textContent=t('back');
+  $('bTMove').textContent=t('tMove');$('bTDel').textContent=t('tDel');
+  $('bApply').textContent=t('apply');$('bReset').textContent=t('reset');$('bRandom').textContent=t('random');$('bUndo').textContent=t('undo');$('bRedo').textContent=t('redo');$('bDel').textContent=t('del');$('bFlipH').textContent=t('flipH');$('bFlipV').textContent=t('flipV');$('lMove').textContent=t('move');$('mvG').setAttribute('aria-label',t('move'));$('bSave').textContent=t('save');$('bPrint').textContent=t('print');$('ovX').textContent=t('close');
+  $('bZin').textContent='+ '+t('zin');$('bZout').textContent='− '+t('zout');$('bFit').textContent=t('fit');
+  $('lPieces').textContent=t('pieces');$('lLen').textContent=t('len');$('lSize').textContent=t('size');$('lBoard').textContent=t('board');$('note').textContent=t('note');
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  try{localStorage.setItem('m4wd.lang',lang)}catch(e){}
+  buildPalette();render();
+}
+
+// ---------- actions ----------
+const snap=()=>JSON.stringify({lanes:state.lanes,pieces:state.pieces,free:state.free,savedFree:state.savedFree,saved:state.saved,start:state.start,bw:state.bw,bh:state.bh});
+function push(){undoS.push(snap());redoS=[]}
+function restore(j){const o=JSON.parse(j),lanesChanged=o.lanes!==state.lanes;state={lanes:o.lanes,pieces:o.pieces,free:o.free||[],savedFree:o.savedFree||{3:[],5:[]},saved:o.saved,start:o.start,bw:o.bw,bh:o.bh};sel=Math.min(sel,state.pieces.length-1);if(lanesChanged)buildPalette()}
+// short haptic tick: Vibration API where it exists (Android); iPhone Safari has none, so a hidden switch toggle gives its light tap
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(_){}};
+let flashT=null; // what to flash after the next render: a short glow shows that a piece attached
+function add(id){push();buzz(14);const i=sel>=0?sel+1:state.pieces.length;state.pieces.splice(i,0,id);sel=i;flashT='[data-i="'+i+'"]';render()}
+// drop a loose piece: it jumps to the nearest open end of another piece and joins it
+// a hand reaches in from above and holds the picked-up piece
+const HAND='<g stroke="#a8744d" stroke-width=".8" stroke-linejoin="round" stroke-linecap="round" fill="#f3cfa8"><path d="M3.5 13.5C3.5 10.5 5 9 8 9H19C22 9 23.5 11 23.5 14V18C23.5 23 20 26.5 14.5 26.5H12C7 26.5 3.5 23 3.5 18Z"/><path d="M4.5 15C2 14.2 1 11.6 2.6 10.2C4 9 6.2 10.2 7.6 12.6Z"/><rect x="6.2" y="2.4" width="3.8" height="10.5" rx="1.9"/><rect x="10" y="0.6" width="3.8" height="12.4" rx="1.9"/><rect x="13.8" y="1.2" width="3.8" height="11.8" rx="1.9"/><rect x="17.5" y="3.4" width="3.6" height="9.6" rx="1.8"/><path d="M10 7.5V12M13.8 7.5V12M17.5 8V12" fill="none" stroke="#c99a74" stroke-width=".6"/></g>';
+function addHands(g){
+  let b;try{b=g.getBBox()}catch(e){return}
+  if(!b||!(b.width>0))return;
+  const sc=Math.max(.7,Math.min(1.3,Math.min(b.width,b.height)/32)),x=b.x+b.width*.7,y=b.y;
+  g.insertAdjacentHTML('beforeend',`<g data-ui="1" pointer-events="none" style="opacity:0;transform:translateY(-8px);transition:opacity .12s ease-out,transform .12s ease-out"><g transform="translate(${x} ${y}) rotate(160) scale(${sc*.9}) translate(-13 -14)">${HAND}</g></g>`);
+  void g.getBoundingClientRect();
+  g.querySelectorAll('[data-ui]').forEach(h=>{h.style.opacity='1';h.style.transform='none'});
+}
+// turn one chain piece (change its direction): its entry stays joined, and when its exit moves (corners always do) the pieces after it stay where they were, as loose pieces
+function flipInPlace(i,nid){
+  const before=compute().chain.map(b=>b.end);
+  state.pieces[i]=nid;
+  const after=compute().chain,a=before[i],b=after[i].end;
+  if(Math.hypot(a.x-b.x,a.y-b.y)<.5&&Math.abs(norm(a.a-b.a+180)-180)<.5)return;
+  for(let j=i+1;j<state.pieces.length;j++){const id=state.pieces[j];if(DEFS[id].ghost)continue;const p=before[j-1];state.free.push({id,x:p.x,y:p.y,a:norm(p.a)})}
+  state.pieces.length=i+1;
+}
+// a loose corner that touches another piece: the touching end stays, the bend turns the other way.
+// returns false when it touches nothing (then it just turns 45 degrees)
+function flipFreeCorner(k){
+  const f=state.free[k],base=f.id.split('@')[0],nid=MIR[base];if(!nid)return false;
+  const T=3,near=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y)<T;
+  const own={x:f.x,y:f.y,a:f.a},ownEnd=build(f.id,own).end;
+  const ends=[],ins=[];let pose={...state.start};
+  state.pieces.forEach(id=>{const b=build(id,pose);if(!DEFS[id].ghost){ins.push(pose);ends.push(b.end)}pose=b.end});
+  state.free.forEach((g,j)=>{if(j===k)return;const b=build(g.id,{x:g.x,y:g.y,a:g.a});ins.push({x:g.x,y:g.y,a:g.a});ends.push(b.end)});
+  if(!state.pieces.length)ends.push({...state.start});
+  const entryJoined=ends.some(q=>near(q,own)),exitJoined=ins.some(q=>near(q,ownEnd));
+  if(entryJoined){f.id=nid;return true}
+  if(exitJoined){const rel=build(nid,{x:0,y:0,a:0}).end,Xa=ownEnd.a-rel.a,c=Math.cos(rad(Xa)),n=Math.sin(rad(Xa));
+    f.id=nid;f.x=ownEnd.x-(rel.x*c-rel.y*n);f.y=ownEnd.y-(rel.x*n+rel.y*c);f.a=norm(Xa);return true}
+  return false;
+}
+function snapFree(k){
+  const f=state.free[k];if(!f)return;
+  const rel=build(f.id,{x:0,y:0,a:0}).end,own=build(f.id,{x:f.x,y:f.y,a:f.a}).end;
+  let pose={...state.start};const conn=[];
+  state.pieces.forEach((id,i)=>{const b=build(id,pose);conn.push({inn:pose,out:b.end,i,id});pose=b.end});
+  state.free.forEach((g,j)=>{if(j!==k)conn.push({inn:{x:g.x,y:g.y,a:g.a},out:build(g.id,{x:g.x,y:g.y,a:g.a}).end,free:true})});
+  if(!state.pieces.length)conn.push({out:{...state.start}});
+  let best=null;const MAXD=60;
+  const consider=(d,fn)=>{if(d<=MAXD&&(!best||d<best.d))best={d,fn}};
+  conn.forEach(c=>{
+    if(c.out){const Q=c.out;consider(Math.hypot(f.x-Q.x,f.y-Q.y),()=>{
+      f.x=Q.x;f.y=Q.y;f.a=norm(Q.a);
+      if(!c.free&&c.i===state.pieces.length-1){state.pieces.push(f.id);state.free.splice(k,1);sel=state.pieces.length-1} // joins the end of the course
+    })}
+    if(c.inn){const Q=c.inn,Xa=Q.a-rel.a,ca=Math.cos(rad(Xa)),sa=Math.sin(rad(Xa));
+      consider(Math.hypot(own.x-Q.x,own.y-Q.y),()=>{f.x=Q.x-(rel.x*ca-rel.y*sa);f.y=Q.y-(rel.x*sa+rel.y*ca);f.a=norm(Xa)});
+      if(c.id&&DEFS[c.id].ghost&&DEFS[c.id].real===f.id)consider(Math.hypot(f.x-Q.x,f.y-Q.y),()=>{state.pieces[c.i]=f.id;state.free.splice(k,1);sel=c.i}); // back into its own empty place
+    }
+  });
+  if(best){best.fn();buzz(18);flashT=state.free.includes(f)?'[data-f="'+k+'"]':'[data-i="'+sel+'"]'}
+  else{f.x=Math.round(f.x/5)*5;f.y=Math.round(f.y/5)*5}
+}
+function removeAt(i){
+  const P=state.pieces,id=P[i];
+  if(!DEFS[id].ghost&&i<P.length-1&&P.slice(i+1).some(k=>!DEFS[k].ghost))P[i]=GH[id];else P.splice(i,1);
+  while(P.length&&DEFS[P[P.length-1]].ghost)P.pop();
+}
+function del(){if(!state.pieces.length){if(state.free.length){push();state.free.pop();render()}return}push();const i=sel>=0&&sel<state.pieces.length?sel:state.pieces.length-1;removeAt(i);sel=Math.min(i-1,state.pieces.length-1);if(sel<0)sel=-1;render()}
+function undo(){if(!undoS.length)return;redoS.push(snap());restore(undoS.pop());render()}
+function redo(){if(!redoS.length)return;undoS.push(snap());restore(redoS.pop());render()}
+function setLanes(n){
+  if(state.lanes===n)return;push();
+  state.saved[state.lanes]=state.pieces;state.savedFree[state.lanes]=state.free;state.lanes=n;state.pieces=state.saved[n]||[];state.free=state.savedFree[n]||[];sel=-1;buildPalette();render();
+}
+
+$('pal').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)add(b.dataset.add)});
+$('bLane').onclick=()=>setLanes(state.lanes===3?5:3);
+$('bUndo').onclick=undo;$('bRedo').onclick=redo;$('bDel').onclick=del;
+
+const norm=a=>((a%360)+360)%360;
+function flip(h){
+  push();
+  const Wc=state.bw*100,Hc=state.bh*100,s0=state.start;
+  state.start=h?{x:Wc-s0.x,y:s0.y,a:norm(180-s0.a)}:{x:s0.x,y:Hc-s0.y,a:norm(-s0.a)};
+  state.pieces=state.pieces.map(k=>MIR[k]||k);
+  state.free=state.free.map(f=>({id:MIR[f.id]||f.id,x:h?Wc-f.x:f.x,y:h?f.y:Hc-f.y,a:norm(h?180-f.a:-f.a)}));
+  render();
+}
+document.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{
+  const [dx,dy]=b.dataset.mv.split(',').map(Number);push();
+  state.start={...state.start,x:state.start.x+dx,y:state.start.y+dy};state.free=state.free.map(f=>({...f,x:f.x+dx,y:f.y+dy}));render();
+});
+$('bFlipH').onclick=()=>flip(true);$('bFlipV').onclick=()=>flip(false);
+
+// ---------- random course: a closed loop that winds through the whole board, built from as many corners as possible ----------
+// The loop is first drawn on a coarse grid whose spacing is two corner radii, so every grid turn is a 90-degree corner and every
+// edge is exactly a straight run plus the two half-corners at its ends. The loop starts as a small square and keeps growing
+// into free space until nothing more fits. Then the parts are filled in. The end always meets the start.
+const LOOP={
+  3:{R:54,hw:18,str:[['Str1',54,6],['Chi1',54,.5],['Bri2',54,.4]],plain:'Str1',lan:['Lan1',162],start:['Str2',54],bank:['Ban1',28,'Str1',54],slopes:[['Bri1',54,'Str1']],turn:h=>[['Cor1'+h,'Cor1'+h]],u:['Lan2',108]},
+  5:{R:60,hw:30,str:[['Str3',30,2],['Str4',60,3],['Str5',90,2],['Str6',120,3],['Chi2',120,.5]],plain:null,lan:['Lan4',240],start:null,bank:['Ban2',54,'Str4',60],slopes:[['Bri3',60,'Str4'],['Bri4',120,'Str6']],turn:h=>[['Cor3'+h],['Cor4'+h],['Cor2'+h,'Cor2'+h]],u:['Lan3',0]}
+};
+function randomCourse(){
+  const C=LOOP[state.lanes],W=state.bw*100,H=state.bh*100,R=C.R,D=2*R,rnd=n=>Math.floor(Math.random()*n),cache={};
+  const pick=list=>{let t=list.reduce((x,e)=>x+e[2],0),r=Math.random()*t;for(const e of list){r-=e[2];if(r<=0)return e}return list[0]};
+  const base=id=>cache[id]||(cache[id]=(()=>{const b=build(id,{x:0,y:0,a:0}),d=[];
+    for(let i=0;i<b.pts.length;i++){const p=b.pts[i],q=b.pts[i+1]||p,n=Math.max(1,Math.ceil(Math.hypot(q.x-p.x,q.y-p.y)/6));if(n>40){d.push(p);continue}
+      for(let k=0;k<n;k++)d.push({x:p.x+(q.x-p.x)*k/n,y:p.y+(q.y-p.y)*k/n})}
+    return{pts:d,end:b.end}})());
+  const place=(id,P)=>{const b=base(id),c=Math.cos(P.a*Math.PI/180),n=Math.sin(P.a*Math.PI/180);
+    return{pts:b.pts.map(p=>({x:P.x+p.x*c-p.y*n,y:P.y+p.x*n+p.y*c})),end:{x:P.x+b.end.x*c-b.end.y*n,y:P.y+b.end.x*n+b.end.y*c,a:P.a+b.end.a}}};
+  const fillRun=len=>{const out=[];let r=len;while(r>.01){const ok=C.str.filter(e=>e[1]<=r+.01);if(!ok.length)return null;out.push(pick(ok)[0]);r-=DEFS[out[out.length-1]].seg[0][1]}return out};
+  const plen=id=>DEFS[id].seg.reduce((x,g)=>x+(g[0]==='s'||g[0]==='w'?g[1]:0),0);
+  // ---- 1. the loop on the grid ----
+  const M=Math.floor((W-2*(C.hw+4))/D)+1,N=Math.floor((H-2*(C.hw+4))/D)+1;
+  if(M<2||N<2)return null;
+  const key=q=>q[0]*64+q[1];
+  // a node may be visited twice only when both passes go straight and cross each other at right angles
+  const okNodes=(c,nodes)=>{
+    for(const nd of nodes){const k=key(nd),ix=[];c.forEach((q,i)=>{if(key(q)===k)ix.push(i)});
+      if(ix.length>2)return false;
+      if(ix.length===2){const ax=[];
+        for(const i of ix){const pv=c[(i+c.length-1)%c.length],nx=c[(i+1)%c.length],cu=c[i],d1=[cu[0]-pv[0],cu[1]-pv[1]],d2=[nx[0]-cu[0],nx[1]-cu[1]];
+          if(d1[0]!==d2[0]||d1[1]!==d2[1])return false;ax.push(d1[0]!==0?'H':'V')}
+        if(ax[0]===ax[1])return false}}
+    return true};
+  const edgesOk=c=>{const st=new Set();for(let k=0;k<c.length;k++){const a=key(c[k]),b=key(c[(k+1)%c.length]),e=a<b?a+'-'+b:b+'-'+a;if(st.has(e))return false;st.add(e)}return true};
+  const crossCount=c=>{const m=new Map();c.forEach(q=>m.set(key(q),(m.get(key(q))||0)+1));return [...m.values()].filter(v=>v>1).length};
+  const grow=allowX=>{
+    const i0=rnd(M-1),j0=rnd(N-1);let cyc=[[i0,j0],[i0+1,j0],[i0+1,j0+1],[i0,j0+1]];
+    for(;;){
+      const cnt=new Set(cyc.map(key)),nx=crossCount(cyc),nrm=[],crs=[];
+      for(let k=0;k<cyc.length;k++){const u=cyc[k],v=cyc[(k+1)%cyc.length],dx=v[0]-u[0],dy=v[1]-u[1];
+        for(const sg of [1,-1]){const sx=-dy*sg,sy=dx*sg;
+          for(let L=1;L<=(allowX?3:1);L++){
+            const ins=[];for(let j=1;j<=L;j++)ins.push([u[0]+sx*j,u[1]+sy*j]);for(let j=L;j>=1;j--)ins.push([v[0]+sx*j,v[1]+sy*j]);
+            if(ins.some(q=>q[0]<0||q[1]<0||q[0]>=M||q[1]>=N))break;
+            const hit=ins.some(q=>cnt.has(key(q)));
+            if(!hit){nrm.push([k,ins]);continue}
+            if(!allowX||nx>=1)continue;
+            const c2=cyc.slice();c2.splice(k+1,0,...ins);
+            if(okNodes(c2,[u,v,...ins])&&edgesOk(c2))crs.push([k,ins]);
+          }}}
+      if(!nrm.length&&!crs.length)break;
+      const pool=crs.length&&(!nrm.length||Math.random()<.5)?crs:nrm,[k,ins]=pool[rnd(pool.length)];
+      cyc.splice(k+1,0,...ins);
+    }
+    return cyc;
+  };
+  // ---- 2. loop -> corners and straight runs ----
+  const parts=cyc=>{
+    const m=cyc.length,hd=[];
+    for(let k=0;k<m;k++){const u=cyc[k],v=cyc[(k+1)%m],dx=v[0]-u[0],dy=v[1]-u[1];hd.push(dx>0?0:dy>0?1:dx<0?2:3)}
+    const tn=[];for(let k=0;k<m;k++){const d=(hd[k]-hd[(k+m-1)%m]+4)%4;if(d)tn.push({k,hand:d===1?'R':'L'})}
+    const runs=[];
+    for(let i=0;i<tn.length;i++){const a=tn[i],b=tn[(i+1)%tn.length],c=((b.k-a.k)+m)%m||m;
+      runs.push({len:D*(c-1),head:hd[a.k],pieces:null,turnAfter:b.hand})}
+    return {runs,tn}; // run i comes after turn i and before turn i+1
+  };
+  // ---- a loop that crosses itself: one stretch goes up a slope, stays in the air, comes down; the other track passes underneath ----
+  const placeAll=ids=>{let P={x:0,y:0,a:0};const pl=[];for(const id of ids){const f=place(id,P);pl.push(f);P=f.end}return pl};
+  const closePairs=pl=>{
+    const occ=new Map(),pairs=[];
+    pl.forEach((f,i)=>{const mine=new Set();
+      for(const q of f.pts){const kx=Math.floor(q.x/6),ky=Math.floor(q.y/6);
+        for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const o=occ.get((kx+dx)*4096+ky+dy+2048);
+          if(o)for(const j of o)if(j!==i&&Math.abs(j-i)>1&&!(i===pl.length-1&&j===0))pairs.push([j,i])}
+        mine.add(kx*4096+ky+2048)}
+      mine.forEach(k=>{let a=occ.get(k);if(!a){a=[];occ.set(k,a)}if(a[a.length-1]!==i)a.push(i)})});
+    return pairs;
+  };
+  const okAir=id=>/^(Str[13456]|Cor\d)/.test(id);
+  // on 5 lanes the slope is 60 or 120 long: cut some longer plain straights into pieces of those sizes so a slope can take their place
+  const expandIds=ids=>{if(C.plain)return ids;const o=[];let run=0;
+    const flush=()=>{let n=Math.floor(run/60+1e-6);const odd=Math.round(run-n*60)>=30,ps=[];for(let i=0;i<n;i++)ps.push('Str4');if(odd)ps.splice(rnd(ps.length+1),0,'Str3');o.push(...ps);run=0};
+    for(const id of ids){if(/^Str[3456]$/.test(id))run+=DEFS[id].seg[0][1];else{flush();o.push(id)}}
+    flush();return o};
+  const bridgeify=ids0=>{
+    const ids=expandIds(ids0),pl=placeAll(ids),pairs=closePairs(pl),out=[];
+    if(!pairs.length)return out;
+    const [j0,i0]=pairs[rnd(pairs.length)];
+    const SA=new Set(),SB=new Set();
+    pairs.forEach(([a,b])=>{if(Math.abs(a-j0)<=3&&Math.abs(b-i0)<=3){SA.add(a);SB.add(b)}});
+    const groups=Math.random()<.5?[[SA,SB],[SB,SA]]:[[SB,SA],[SA,SB]];
+    for(const [air,ground] of groups){
+      const ai=[...air],e0=Math.min(...ai),e1=Math.max(...ai);
+      if(e1-e0>4)continue;
+      const cand=[];
+      for(let ku=1;ku<=9;ku++)for(let kd=1;kd<=9;kd++){
+        const u=e0-ku,d=e1+kd;if(u<0||d>=ids.length)continue;
+        for(const sp of C.slopes){
+          if(ids[u]!==sp[2]||ids[d]!==sp[2])continue;
+          let fine=true;for(let q=u+1;q<d;q++)if(!okAir(ids[q])){fine=false;break}
+          for(const g of ground)if(g>=u-1&&g<=d+1)fine=false; // the track underneath must not be part of the raised stretch
+          if(!fine)continue;
+          // the slopes themselves stay on the board, so they must keep clear of the track that passes under the bridge
+          let dmin=1e9;for(let g=0;g<pl.length;g++){if(g>u-2&&g<d+2)continue;for(const w of [u,d])for(const a of pl[w].pts)for(const b of pl[g].pts){const dd=Math.hypot(a.x-b.x,a.y-b.y);if(dd<dmin)dmin=dd}}
+          if(dmin<C.hw+3)continue;
+          cand.push([u,d,sp])}}
+      cand.sort(()=>Math.random()-.5);
+      for(const [u,d,sp] of cand.slice(0,4)){const c=ids.slice();c[u]=sp[0];c[d]=sp[0]+'~';out.push(c)}
+    }
+    return out;
+  };
+  const tries=[];const t0=performance.now();
+  while(performance.now()-t0<1000||!tries.length){
+    if(performance.now()-t0>4000)break;
+    const wantBridge=Math.random()<.5,cyc=grow(wantBridge);if(cyc.length<4)continue;const hasX=crossCount(cyc)>0;
+    const {runs,tn}=parts(cyc),n=runs.length;
+    // fill the runs
+    let ok=true;for(const r of runs){r.pieces=fillRun(r.len);if(!r.pieces){ok=false;break}}
+    if(!ok)continue;
+    const turnHand=i=>tn[i].hand; // turn i sits just before run i
+    const mode=Math.random()<.75?'lan':'u';
+    const items=new Array(n); // run i, with the turn that precedes it
+    // lane changer in a long run
+    if(mode==='lan'){
+      const c=[];runs.forEach((r,i)=>{if(r.len>=C.lan[1]-.01)c.push(i)});if(!c.length)continue;
+      const r=runs[c[rnd(c.length)]];const rest=fillRun(r.len-C.lan[1]);if(!rest)continue;
+      r.pieces=rest.concat([C.lan[0]]).sort(()=>Math.random()-.5);
+    }
+    // start piece: first piece of a run that begins with a plain piece
+    let si=-1;
+    if(C.start){const c=[];runs.forEach((r,i)=>{if(r.pieces.length&&r.pieces[0]===C.plain)c.push(i)});
+      if(!c.length)continue;si=c[rnd(c.length)];runs[si].pieces[0]=C.start[0]}
+    else{const c=[];runs.forEach((r,i)=>{if(r.pieces.length)c.push(i)});if(!c.length)continue;si=c[rnd(c.length)]}
+    // helper: take a plain piece of the wanted id out of a run (splitting a bigger plain piece if needed)
+    const takePlain=(r,id,len,from)=>{
+      let k=r.pieces.findIndex((x,ix)=>x===id&&!(r===runs[si]&&ix===0&&C.start));
+      if(k<0&&C.plain===null){ // 5 lanes: split a longer plain straight
+        const alts={Str4:['Str5','Str6'],Str6:[]}[id]||[];
+        for(const a of alts){const q=r.pieces.findIndex(x=>x===a);if(q>=0){const rem=DEFS[a].seg[0][1]-len;const add=rem?fillRunExact(rem):[];if(add){r.pieces.splice(q,1,id,...add);k=q;break}}}
+      }
+      return k;
+    };
+    const fillRunExact=len=>{const o=[];let r=len;while(r>.01){const f=[30,60,90,120].filter(x=>x<=r+.01);const x=f[rnd(f.length)];o.push(x===30?'Str3':x===60?'Str4':x===90?'Str5':'Str6');r-=x}return o};
+    // slopes: one up, one down, same piece
+    const snap=()=>runs.map(r=>r.pieces.slice()),back=sv=>runs.forEach((r,i)=>r.pieces=sv[i]);
+    if(!(wantBridge&&hasX)&&Math.random()<.6){ // no slopes is fine; if there are slopes there is one up and one down
+      const sv=snap(),sp=C.slopes[rnd(C.slopes.length)],ne=runs.map((r,i)=>r.pieces.length?i:-1).filter(i=>i>=0),a=ne[rnd(ne.length)],b=ne[rnd(ne.length)];
+      const ka=takePlain(runs[a],sp[2],sp[1],0);let good=false;
+      if(ka>=0){runs[a].pieces[ka]=sp[0];const kb=takePlain(runs[b],sp[2],sp[1],0);if(kb>=0){runs[b].pieces[kb]=sp[0]+'~';good=true}}
+      if(!good)back(sv);
+    }
+    // banks: two of them, on runs that point in opposite directions, so the loop still closes
+    if(Math.random()<.6){
+      const sv=snap(),opp=[];let good=false;
+      for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(runs[i].pieces.length&&runs[j].pieces.length&&(runs[i].head+2)%4===runs[j].head)opp.push([i,j]);
+      if(opp.length){const [a,b]=opp[rnd(opp.length)],ka=takePlain(runs[a],C.bank[2],C.bank[3],0);
+        if(ka>=0){runs[a].pieces[ka]=C.bank[0];const kb=takePlain(runs[b],C.bank[2],C.bank[3],0);if(kb>=0){runs[b].pieces[kb]=C.bank[0];good=true}}}
+      if(!good)back(sv);
+    }
+    // build the part list: starting at run si
+    let seq=[],gotU=false;
+    const turnIds=h=>{const o=C.turn(h);return o[rnd(o.length)]};
+    for(let q=0;q<n;q++){const i=(si+q)%n,r=runs[i];
+      r.pieces.sort?0:0;
+      // the turn that ends this run is turn (i+1); with an empty run before it the pair may become a half-turn changer
+      seq.push({run:r.pieces.slice()});
+      seq.push({turn:runs[i].turnAfter,idx:i});
+    }
+    if(mode==='u'){
+      // find two same-hand turns with nothing between them; a rainbow also needs 2 plain straights on each side
+      const c=[];
+      for(let q=0;q<seq.length;q+=2){const A=seq[q+1],B=seq[(q+3)%seq.length],mid=seq[(q+2)%seq.length];
+        if(q+3>=seq.length)continue;
+        if(A.turn!==B.turn||mid.run.length)continue;
+        if(C.u[1]===0){c.push(q)}
+        else{const before=seq[q].run,after=seq[q+4]&&seq[q+4].run;
+          if(q===0&&si>=0&&C.start)continue;
+          if(after&&before.length>=2&&after.length>=2&&before.slice(-2).every(x=>x===C.plain)&&after.slice(0,2).every(x=>x===C.plain))c.push(q)}}
+      if(!c.length)continue;
+      const q=c[rnd(c.length)],h=seq[q+1].turn;
+      seq[q+1]={uturn:C.u[0]+h};seq[q+2]={run:[]};seq[q+3]={skip:true};
+      if(C.u[1]){seq[q].run=seq[q].run.slice(0,-2);seq[q+4].run=seq[q+4].run.slice(2)}
+    }
+    const ids=[];
+    for(const e of seq){if(e.skip)continue;if(e.run)ids.push(...e.run);else if(e.uturn)ids.push(e.uturn);else if(e.turn)ids.push(...turnIds(e.turn))}
+    if(wantBridge&&hasX){bridgeify(ids).forEach(c=>tries.push(c));if(tries.length>=160)break;continue}
+    tries.push(ids);
+    if(tries.length>=160)break;
+  }
+  // ---- 3. check each candidate on the board: closes, fits, no overlap ----
+  const check=ids=>{
+    let P={x:0,y:0,a:0},x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const placed=[];
+    for(const id of ids){const f=place(id,P);placed.push(f);for(const q of f.pts){if(q.x<x0)x0=q.x;if(q.x>x1)x1=q.x;if(q.y<y0)y0=q.y;if(q.y>y1)y1=q.y}P=f.end}
+    const ang=((P.a%360)+360)%360;
+    if(Math.hypot(P.x,P.y)>.6||(ang>.5&&ang<359.5))return null;
+    for(let i=0;i<ids.length;i++){if(DEFS[ids[i]].deco==='sl'&&(/^Cor/.test(ids[(i+1)%ids.length])||/^Cor/.test(ids[(i+ids.length-1)%ids.length])))return null} // no corner may touch a slope, before or after it
+    for(let i=0;i<ids.length;i++){if(DEFS[ids[i]].deco==='jp'&&/^Cor/.test(ids[(i+1)%ids.length]))return null} // nor come straight after a jump
+    const E=elevOf(ids,true),sl=i=>DEFS[ids[i]].deco==='sl';let cross=false;
+    const occ=new Map();
+    for(let i=0;i<placed.length;i++){const mine=new Set();
+      for(const q of placed[i].pts){const kx=Math.floor(q.x/6),ky=Math.floor(q.y/6);
+        for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const os=occ.get((kx+dx)*4096+ky+dy+2048);
+          if(os)for(const o of os){
+            if(o===i||o===i-1||(i===placed.length-1&&o===0))continue;
+            // track that passes under a bridge is fine: one of the two is in the air, the other is a flat piece (not a slope)
+            if((E.has(i)&&!E.has(o)&&!sl(o)&&!/^(Lan|Str2$)/.test(ids[o]))||(E.has(o)&&!E.has(i)&&!sl(i)&&!/^(Lan|Str2$)/.test(ids[i]))){cross=true;continue} // lane changers, rainbow changers and the start piece may not sit under a raised stretch
+            return null}}
+        mine.add(kx*4096+ky+2048)}
+      mine.forEach(k=>{let a=occ.get(k);if(!a){a=[];occ.set(k,a)}if(a[a.length-1]!==i)a.push(i)})}
+    return{x0,y0,x1,y1,cross};
+  };
+  let best=null;
+  for(const ids of tries){const bb=check(ids);if(!bb)continue;const w=bb.x1-bb.x0,h=bb.y1-bb.y0,len=ids.reduce((x,id)=>x+DEFS[id].l,0);
+    for(const th of [0,90,180,270]){const sw=th%180!==0,ww=sw?h:w,hh=sw?w:h;if(ww>W-8||hh>H-8)continue;
+      const sc=ww*hh+len*10+(bb.cross?7000:0)+Math.random()*3000;if(!best||sc>best.sc)best={sc,ids,bb,th,ww,hh}}}
+  if(!best)return null;
+  // put the loop in the middle of the board, rotated so that it fits
+  const {bb,th,ww,hh}=best,c=Math.cos(th*Math.PI/180),n=Math.sin(th*Math.PI/180);
+  const cx=[[bb.x0,bb.y0],[bb.x1,bb.y0],[bb.x0,bb.y1],[bb.x1,bb.y1]].map(([x,y])=>[x*c-y*n,x*n+y*c]);
+  const rx=Math.min(...cx.map(v=>v[0])),ry=Math.min(...cx.map(v=>v[1]));
+  return{ids:best.ids,start:{x:(W-ww)/2-rx,y:(H-hh)/2-ry,a:th}};
+}
+$('bRandom').onclick=()=>{
+  const r=randomCourse();if(!r)return;
+  push();state.pieces=r.ids;state.free=[];state.start={x:Math.round(r.start.x*10)/10,y:Math.round(r.start.y*10)/10,a:r.start.a};sel=-1;render();buzz(20);
+};
+// reset: both lane layouts, the loose pieces, the start spot and the board size go back to how the page first opens (undo brings it all back)
+$('bReset').onclick=()=>{push();state.lanes=3;state.pieces=[];state.free=[];state.saved={3:[],5:[]};state.savedFree={3:[],5:[]};state.start={x:100,y:100,a:0};state.bw=6;state.bh=4;sel=-1;buildPalette();render();
+  const m=$('map');m.scrollLeft=Math.round(m.clientWidth*.3);m.scrollTop=Math.round(m.clientHeight*(innerWidth<=760?0:.2))};
+const zoomBy=f=>{const m=$('map'),r=m.getBoundingClientRect(),svg=$('svg').getBoundingClientRect(),cx=(r.left+r.width/2-svg.left)/zoomV,cy=(r.top+r.height/2-svg.top)/zoomV;
+  zoomV=Math.max(ZMIN,Math.min(ZMAX,zoomV*f));render();
+  const n=$('svg').getBoundingClientRect();m.scrollLeft+=n.left+cx*zoomV-(r.left+r.width/2);m.scrollTop+=n.top+cy*zoomV-(r.top+r.height/2)};
+$('bZin').onclick=()=>zoomBy(1.25);$('bZout').onclick=()=>zoomBy(.8);
+// fit: the whole board in view, centred
+$('bFit').onclick=()=>{const m=$('map'),cs=getComputedStyle(m),tl=$('tally'),mr0=m.getBoundingClientRect(),
+    // the part of the map you can actually see: not below the window edge, not under the stuck list at the bottom
+    vis=innerWidth<=760?m.clientHeight:Math.max(120,Math.min(m.clientHeight,innerHeight-Math.max(0,mr0.top)-(tl.hidden?0:tl.offsetHeight))), // on a phone the page itself scrolls, so use the whole map box
+    aw=m.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=vis-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  zoomV=Math.max(ZMIN,Math.min(ZMAX,.88*Math.min(aw/(state.bw*100),(ah-30)/(state.bh*100))));render(); // a little smaller than a tight fit, so there is room above and below
+  const r=$('svg').getBoundingClientRect(),mr=m.getBoundingClientRect();
+  m.scrollLeft+=r.left+r.width/2-(mr.left+mr.width/2);m.scrollTop+=r.top+r.height/2-(mr.top+vis/2);if(innerWidth<=760)m.scrollIntoView({block:'center',behavior:'smooth'})};
+const applySize=()=>{
+  const g=id=>{let v=parseFloat($(id).value);if(!(v>=1))v=1;if(v>10)v=10;return Math.round(v*2)/2};
+  const w=g('bw'),h=g('bh');
+  if(w!==state.bw||h!==state.bh){push();state.bw=w;state.bh=h}
+  render()};
+$('bApply').onclick=applySize;
+['bw','bh'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();applySize()}}));
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;applyLang()});
+
+// image export: board, parts and the tally, without the editing markers
+function exportSvg(){
+  const c=$('svg').cloneNode(true),k=zoomV*2;
+  c.querySelectorAll('[data-ui]').forEach(e=>e.remove());c.querySelectorAll('[data-ex]').forEach(e=>e.removeAttribute('style'));
+  c.removeAttribute('id');c.removeAttribute('style');
+  c.setAttribute('width',state.bw*100*k);c.setAttribute('height',state.bh*100*k);
+  return{xml:new XMLSerializer().serializeToString(c),w:state.bw*100*k,h:state.bh*100*k};
+}
+function closeOv(){$('ov').hidden=true;$('ovImg').removeAttribute('src')}
+$('ovX').onclick=closeOv;$('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeOv()});
+function showImage(mode){
+  let {xml,w,h}=exportSvg();
+  if(mode==='print'){
+    // paper version: white board, dark grid and labels, so it does not drain the ink
+    xml=xml.replace('fill="#cdd2d0"','fill="#ffffff"').replace('stroke-opacity=".2"','stroke-opacity=".28"');
+  }
+  const url=URL.createObjectURL(new Blob([xml],{type:'image/svg+xml'}));
+  $('ovT').textContent=t(mode);$('ovH').textContent=t(mode==='print'?'printH':'imgH');
+  const show=src=>{$('ovImg').src=src;$('ov').hidden=false;$('ovX').focus();
+    if(mode==='print')setTimeout(()=>{try{window.print()}catch(e){}},300)};
+  const im=new Image();
+  im.onload=()=>{
+    try{const cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d');
+      if(mode==='print'){cx.fillStyle='#fff';cx.fillRect(0,0,w,h)}
+      cx.drawImage(im,0,0,w,h);show(cv.toDataURL('image/png'))}
+    catch(e){show(url)}
+  };
+  im.onerror=()=>{$('ovH').textContent=t('imgErr');$('ov').hidden=false};
+  im.src=url;
+}
+$('bSave').onclick=()=>showImage('save');$('bPrint').onclick=()=>showImage('print');
+
+// tools and dragging
+let tool='move',drag=null,rafP=false;
+// parts that lie outside the board are drawn but the browser does not report them under the finger, so find them by their outline
+function pieceAt(cx,cy){
+  const svg=$('svg'),r=svg.getBoundingClientRect(),x=(cx-r.left)/zoomV,y=(cy-r.top)/zoomV;
+  if(x>=0&&y>=0&&x<=state.bw*100&&y<=state.bh*100)return null; // inside the board the normal hit test works
+  for(const c of svg.querySelectorAll('circle[data-ar]')){if(Math.hypot(x-+c.getAttribute('cx'),y-+c.getAttribute('cy'))<=+c.getAttribute('r'))return svg.querySelector('g[data-i="'+c.dataset.ar+'"]')}
+  const gs=[...svg.querySelectorAll('g[data-f],g[data-i]')].reverse(),pt=new DOMPoint(x,y);
+  for(const g of gs){const o=g.querySelector('path[data-o]');try{if(o&&o.isPointInFill(pt))return g}catch(_){}}
+  return null;
+}
+const HOLD=150; // ms of holding before a piece is picked up
+const POP='transform-box:fill-box;transform-origin:center;';
+const unpress=d=>{if(d&&d.pg&&d.pg.isConnected){d.pg.style.transition='transform .12s ease-out';d.pg.style.transform=''}};
+function setTool(x){tool=x;$('bTMove').setAttribute('aria-pressed',x==='move');$('bTDel').setAttribute('aria-pressed',x==='delete');$('map').dataset.tool=x}
+$('bTMove').onclick=()=>setTool('move');$('bTDel').onclick=()=>setTool('delete');
+// two fingers: pinch to zoom (1 grid square stays 1 m, only the screen scale changes) and slide to pan
+const ptrs=new Map();let gest=null;
+function gestStart(){
+  const [a,b]=[...ptrs.values()],mx=(a.x+b.x)/2,my=(a.y+b.y)/2,sv=$('svg').getBoundingClientRect();
+  gest={d0:Math.max(10,Math.hypot(a.x-b.x,a.y-b.y)),z0:zoomV,cx:(mx-sv.left)/zoomV,cy:(my-sv.top)/zoomV};
+}
+function gestMove(){
+  const [a,b]=[...ptrs.values()],mx=(a.x+b.x)/2,my=(a.y+b.y)/2,m=$('map'),svg=$('svg');
+  zoomV=Math.max(ZMIN,Math.min(ZMAX,gest.z0*Math.hypot(a.x-b.x,a.y-b.y)/gest.d0));
+  svg.setAttribute('width',state.bw*100*zoomV);svg.setAttribute('height',state.bh*100*zoomV);
+  const r=svg.getBoundingClientRect();m.scrollLeft+=r.left+gest.cx*zoomV-mx;m.scrollTop+=r.top+gest.cy*zoomV-my;
+}
+$('map').addEventListener('contextmenu',e=>e.preventDefault());
+$('map').addEventListener('pointerdown',e=>{
+  // the board is redrawn on every move, so a touch must stay bound to the board itself, not to the piece that was pressed
+  try{$('map').setPointerCapture(e.pointerId)}catch(_){}
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===2){if(drag){clearTimeout(drag.timer);unpress(drag)}drag=null;gestStart();e.preventDefault();return}
+  if(ptrs.size>2||gest)return;
+  if(e.target.closest('[data-start]')){push();drag={k:'start'};e.preventDefault();return}
+  const arw=e.target.closest('[data-ar]'),ph=(arw||e.target.closest('[data-i],[data-f]'))?null:pieceAt(e.clientX,e.clientY);
+  const g=arw?document.querySelector('#svg g[data-i="'+arw.dataset.ar+'"]'):(e.target.closest('[data-i]')||(ph&&ph.dataset.i!==undefined?ph:null)),i=g?+g.dataset.i:-1,gf=e.target.closest('[data-f]')||(ph&&ph.dataset.f!==undefined?ph:null),fi=gf?+gf.dataset.f:-1;
+  if(tool==='delete'){if(fi>=0){push();state.free.splice(fi,1);render()}else if(i>=0){push();removeAt(i);sel=-1;render()}return}
+  const m=$('map'),dr=drag={k:'track',sx:e.clientX,sy:e.clientY,sl:m.scrollLeft,st:m.scrollTop,moved:false,i,fi,done:false};
+  // press and hold a piece to pick it up: from then on only that piece follows the finger
+  const pg=gf||g;if(pg&&(i>=0||fi>=0)){pg.style.cssText=POP+'transition:transform .15s ease-out;transform:scale(1.2)';dr.pg=pg}
+  if(i>=0||fi>=0)dr.timer=setTimeout(()=>{
+    if(drag!==dr||dr.moved)return;
+    push();
+    let k=fi;
+    if(k<0){ // take it out of the chain (it leaves an empty place, the rest stays put)
+      let pose={...state.start};const ch=compute().chain;for(let q=0;q<i;q++)pose=ch[q].end;
+      const id=state.pieces[i];state.free.push({id,x:pose.x,y:pose.y,a:pose.a});removeAt(i);sel=-1;k=state.free.length-1;
+    }
+    const r=$('svg').getBoundingClientRect(),f=state.free[k];
+    drag={k:'carry',fi:k,gx:(dr.sx-r.left)/zoomV-f.x,gy:(dr.sy-r.top)/zoomV-f.y,x0:f.x,y0:f.y};
+    try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}
+    render();
+    drag.g=document.querySelector('[data-f="'+k+'"]');drag.r=$('svg').getBoundingClientRect();
+    // the picked-up piece looks lifted: slightly larger, with a soft shadow
+    if(drag.g){const lg=drag.g;
+      lg.style.cssText=POP+'transform:scale(1.12);filter:drop-shadow(0 1px 1px rgba(0,0,0,.2))';
+      void lg.getBoundingClientRect();
+      // lifted up with both hands: swells a touch past full size, settles, and the shadow drops away from the board
+      lg.style.transition='transform .12s cubic-bezier(.2,1.7,.4,1),filter .12s ease-out';
+      lg.style.transform='scale(1.2)';lg.style.filter='drop-shadow(0 6px 8px rgba(0,0,0,.4))';
+      setTimeout(()=>{lg.style.transition='none'},140);
+      addHands(lg);
+    }
+  },HOLD);
+});
+window.addEventListener('pointermove',e=>{
+  if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(gest){if(ptrs.size>=2)gestMove();return}
+  if(!drag)return;
+  const z=zoomV;
+  if(drag.k==='carry'){
+    const f=state.free[drag.fi];if(!f)return;
+    // only the carried piece is shifted (a cheap transform), so it follows the finger at full frame rate
+    const r=drag.r;f.x=(e.clientX-r.left)/z-drag.gx;f.y=(e.clientY-r.top)/z-drag.gy;
+    if(drag.g)drag.g.style.transform='translate('+(f.x-drag.x0).toFixed(2)+'px,'+(f.y-drag.y0).toFixed(2)+'px) scale(1.2)';else render();
+  }else if(drag.k==='start'){
+    const r=$('svg').getBoundingClientRect();
+    const x=Math.round((e.clientX-r.left)/z/5)*5,y=Math.round((e.clientY-r.top)/z/5)*5;
+    state.start.x=Math.max(0,Math.min(state.bw*100,x));state.start.y=Math.max(0,Math.min(state.bh*100,y));if(!rafP){rafP=true;requestAnimationFrame(()=>{rafP=false;render()})}
+  }else{
+    const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+    if(!drag.moved){if(Math.hypot(dx,dy)<8)return;drag.moved=true;clearTimeout(drag.timer);unpress(drag)}
+    // dragging slides the floor under the track (the view pans); the track itself keeps its place on the board
+    const m=$('map');m.scrollLeft=drag.sl-dx;m.scrollTop=drag.st-dy;
+  }
+});
+const ptrEnd=e=>{
+  ptrs.delete(e.pointerId);
+  if(gest){if(ptrs.size<2){gest=null;drag=null;render()}return}
+  if(drag)clearTimeout(drag.timer);
+  unpress(drag);
+  if(drag&&drag.k==='carry'){snapFree(drag.fi);render()}
+  if(e.type==='pointerup'&&drag&&drag.k==='track'&&!drag.moved&&!drag.done&&drag.fi>=0){push();const f=state.free[drag.fi];if(/^Cor/.test(f.id)){if(!flipFreeCorner(drag.fi))f.a=norm(f.a+45)}else if(DEFS[f.id].deco==='sl'&&ROT[f.id]){f.id=ROT[f.id]}else{ // a loose slope switches UP/DOWN where it lies; other parts: 180 turn in place: spin about the middle of the piece, not about its entry
+          const bb=build(f.id,{x:f.x,y:f.y,a:f.a}),q=bb.pts&&bb.pts.length?bb.pts:[{x:f.x,y:f.y},bb.end];
+          const cx=(Math.min(...q.map(v=>v.x))+Math.max(...q.map(v=>v.x)))/2,cy=(Math.min(...q.map(v=>v.y))+Math.max(...q.map(v=>v.y)))/2;
+          f.x=Math.round((2*cx-f.x)*10)/10;f.y=Math.round((2*cy-f.y)*10)/10;f.a=norm(f.a+180)};render()}
+  else if(e.type==='pointerup'&&drag&&drag.k==='track'&&!drag.moved&&!drag.done){if(drag.i>=0){const i=drag.i,id0=state.pieces[i],nid=/^Cor/.test(id0)?(MIR[id0.split('@')[0]]||id0.split('@')[0]):ROT[id0];if(nid){push();flipInPlace(i,nid)}}sel=drag.i;render()}drag=null;
+};
+window.addEventListener('pointerup',ptrEnd);window.addEventListener('pointercancel',ptrEnd);
+window.addEventListener('keydown',e=>{
+  if(/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  const mod=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
+  if(mod&&k==='z'){e.preventDefault();e.shiftKey?redo():undo()}
+  else if(mod&&k==='y'){e.preventDefault();redo()}
+  else if(k==='delete'||k==='backspace'){e.preventDefault();del()}
+  else if(k==='q'){setTool('move')}
+  else if(k==='w'){setTool('delete')}
+  else if(k==='escape'){if(!$('ov').hidden)closeOv();else{sel=-1;render()}}
+  else if(k==='arrowleft'&&state.pieces.length){sel=sel<=0?state.pieces.length-1:sel-1;render()}
+  else if(k==='arrowright'&&state.pieces.length){sel=sel<0||sel>=state.pieces.length-1?0:sel+1;render()}
+});
+
+// ---------- boot ----------
+function start(d){
+  try{const l=localStorage.getItem('m4wd.lang');if(l&&I18N[l])lang=l;else{const n=(navigator.language||'ko').slice(0,2);lang=I18N[n]?n:'en'}}catch(e){}
+  let saved=d&&d.pieces?d:null;
+  if(!saved){try{const j=JSON.parse(localStorage.getItem('m4wd.layout2')||'null');if(j&&Array.isArray(j.pieces))saved=j}catch(e){}}
+  if(saved){
+    const lanes=saved.lanes===5?5:3,ok=a=>(Array.isArray(a)?a:[]).filter(k=>DEFS[k]&&DEFS[k].n===lanes);
+    const sv=saved.saved||{};
+    const okF=a=>(Array.isArray(a)?a:[]).filter(f=>f&&DEFS[f.id]&&DEFS[f.id].n===lanes&&isFinite(f.x)&&isFinite(f.y)&&isFinite(f.a));
+    const sf=saved.savedFree||{};
+    state={lanes,pieces:ok(saved.pieces),free:okF(saved.free),savedFree:{3:(sf[3]||[]).filter(f=>f&&DEFS[f.id]&&DEFS[f.id].n===3),5:(sf[5]||[]).filter(f=>f&&DEFS[f.id]&&DEFS[f.id].n===5)},saved:{3:(sv[3]||[]).filter(k=>DEFS[k]&&DEFS[k].n===3),5:(sv[5]||[]).filter(k=>DEFS[k]&&DEFS[k].n===5)},
+      start:saved.start&&isFinite(saved.start.x)?saved.start:{x:100,y:100,a:0},bw:saved.bw>=1?saved.bw:6,bh:saved.bh>=1?saved.bh:4};
+  }
+  if(innerWidth<=760)zoomV=Math.max(ZMIN,Math.min(2,(innerWidth-40)/(state.bw*100)));
+  applyLang();
+  // free panning: extra room around the board so it can be dragged in any direction, not only to its own edges
+  const mp=$('map'),setPad=()=>{mp.style.setProperty('--px',Math.round(mp.clientWidth*.3)+'px');mp.style.setProperty('--py',innerWidth<=760?'8px':Math.round(mp.clientHeight*.2)+'px')};
+  setPad();mp.scrollLeft=Math.round(mp.clientWidth*.3);mp.scrollTop=Math.round(mp.clientHeight*(innerWidth<=760?0:.2));
+  addEventListener('resize',setPad);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+})();
+</script>
+<script>/* 카붐맵 탭 안(iframe)에서는 '← 카붐맵' 링크를 숨깁니다 */try{if(window.self!==window.top){var b=document.getElementById('back');if(b)b.style.display='none'}}catch(e){var b2=document.getElementById('back');if(b2)b2.style.display='none'}</script>
+</body>
+</html>
