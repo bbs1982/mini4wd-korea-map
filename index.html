@@ -403,7 +403,7 @@ header .share-site{min-height:34px;padding:4px 12px;font-size:14px}
 <div><h3 style="font-size:22px;margin-bottom:8px">팀 게시판 관리</h3>
 <p style="margin-top:0">팀 게시판 글입니다. 지우기는 메인 관리자만 할 수 있어요.</p>
 <div class="news" id="postAdmin"></div></div>
-<div><h3 style="font-size:22px;margin-bottom:8px">자동 확인 · 숨긴 장소</h3>
+<div><h3 style="font-size:22px;margin-bottom:8px">장소 상태 확인 · 숨긴 장소</h3>
 <div class="news" id="auto"></div></div>
 </div>
 </section>
@@ -1116,7 +1116,7 @@ $('reports').innerHTML=reports.length?reports.slice().reverse().map(r=>{const p=
 $('postAdmin').innerHTML=posts.length?posts.slice().reverse().map(p=>`<div class="claim"><div class="row sp"><b>${esc(p.title)}</b><span class="src">${esc(t('pc')[catOf(p)])}</span></div><div class="src">${esc(p.team)} · ${esc(p.at)}</div><div class="row"><button class="btn red" data-pdel="${p.id}">글 지우기</button></div></div>`).join(''):'<p class="empty">글이 없어요.</p>';
 $('revAdmin').innerHTML=reviews.length?reviews.slice().reverse().map(x=>`<div class="claim"><div class="row sp"><b>${esc(place(x.pid).n)}</b><span style="color:#f5a000">${stars(x.s)}</span></div><div>${esc(x.txt)}</div><div class="src">${esc(x.nick)}  · ${esc(x.at)}</div><div class="row"><button class="btn red" data-rvdel="${x.id}">후기 지우기</button><button class="btn ghost" data-p="${x.pid}">장소 보기</button></div></div>`).join(''):'<p class="empty">후기가 없어요.</p>';
 const sus=P.filter(p=>p.src.includes('naver')&&p.nv&&p.nv!=='AVAILABLE'&&!hidden.includes(p.id));
-$('auto').innerHTML=`<div class="claim"><b>네이버 지도 상태 확인</b><div>${sus.length?`네이버 지도에서 정상 영업으로 표시되지 않은 곳 ${sus.length}곳`:`네이버 목록 ${NN}곳 모두 정상으로 표시돼요.`}</div>${DATA.gone.length?`<div style="margin-top:6px"><b>지난 확인 뒤 목록에서 빠진 곳</b> ${DATA.gone.map(esc).join(', ')}</div>`:''}<div class="src">마지막 확인 ${SRC.chk} · 매일 새벽 자동 업데이트로 확인해요.</div></div>`+
+$('auto').innerHTML=`<div class="claim"><b>네이버 지도 상태 확인</b><div>${sus.length?`네이버 지도에서 정상 영업으로 표시되지 않은 곳 ${sus.length}곳`:`네이버 목록 ${NN}곳 모두 정상으로 표시돼요.`}</div>${DATA.gone.length?`<div style="margin-top:6px"><b>지난 확인 뒤 목록에서 빠진 곳</b> ${DATA.gone.map(esc).join(', ')}</div>`:''}<div class="src">마지막 확인 ${SRC.chk}</div></div>`+
 sus.map(p=>`<div class="claim"><div class="row sp"><b>${esc(p.n)}</b><span class="st" style="color:#b07a00">폐업 의심</span></div><div class="row"><button class="btn red" data-hide="${p.id}">지도에서 숨기기</button><button class="btn ghost" data-p="${p.id}">장소 보기</button></div></div>`).join('')+
 (hidden.length?`<div class="claim"><b>숨긴 장소 ${hidden.length}곳</b>${hidden.map(id=>`<div class="row sp"><span>${esc(place(id).n)}</span><button class="btn ghost" data-unhide="${id}">다시 보이기</button></div>`).join('')}</div>`:'');
 $('adminLbl').textContent=t('tAdmin')+(w?` (${w})`:'');
