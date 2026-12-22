@@ -593,7 +593,7 @@ const c=COL[p.t],bg=['#0b1a52','#13235f','#1d1d1d'][k%3];
 const lanes=[0,1,2,3].map(i=>`<rect x="${40+i*9}" y="${40+i*9}" width="${Math.max(0,w-80-i*18)}" height="${Math.max(0,h-80-i*18)}" rx="${50-i*9}" fill="none" stroke="${i%2?'#fff':c}" stroke-width="7" opacity=".9"/>`).join('');
 const car=`<g transform="translate(${90+k*50},${h-52})"><rect width="44" height="18" rx="5" fill="${c}"/><rect x="10" y="-8" width="20" height="10" rx="3" fill="#fff"/><circle cx="9" cy="19" r="6" fill="#111"/><circle cx="35" cy="19" r="6" fill="#111"/></g>`;
 return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label=""><rect width="${w}" height="${h}" fill="${bg}"/>${lanes}${car}</svg>`}
-const thumb=p=>(p.ph&&p.ph[0])?`<img src="${esc(p.ph[0])}" alt="" style="width:72px;height:56px;object-fit:cover;border-radius:10px;display:block">`:art(p,0,144,112);
+const thumb=p=>(p.ph&&p.ph[0])?`<img src="${esc(p.ph[0])}" alt="" style="width:72px;height:42px;object-fit:cover;border-radius:10px;display:block">`:art(p,0,144,84);
 
 /* filters + map + list */
 function visible(){const rt=racingToday(),rw=st.f==='weekend'?racingWeekend():null,q=st.q.replace(/\s+/g,'').toLowerCase();
@@ -604,7 +604,7 @@ return P.filter(p=>!hidden.includes(p.id)).map(p=>place(p.id)).filter(p=>
 (!st.tamiyaOnly||(p.off||[]).some(o=>o.k==='factory'||o.k==='dealer'))&&
 (st.f==='all'||(st.f==='today'?rt.has(p.id):st.f==='weekend'?rw.has(p.id):st.f==='fav'?favs.includes(p.id):st.f==='tamiya'?(p.off||[]).some(o=>o.k==='factory'||o.k==='dealer'):st.f==='s'?((p.ts||[p.t]).includes('s')&&!(p.off||[]).some(o=>o.k==='factory'||o.k==='dealer')):(p.ts||[p.t]).includes(st.f))))}
 function drawFilters(){
-const o=[['all',t('all')],['c',t('c'),COL.c],['s',t('s'),COL.s],['k',t('k'),COL.k],['f',t('f'),COL.f],['today',t('today'),'#ffd200'],['weekend',t('weekend'),'#1f8a4c'],['fav','★ '+t('fav')],['tamiya',t('tamiyaChip'),'#e8a200']];
+const o=[['all',t('all')],['c',t('c'),COL.c],['s',t('s'),COL.s],['tamiya',t('tamiyaChip'),'#e8a200'],['k',t('k'),COL.k],['f',t('f'),COL.f],['today',t('today'),'#ffd200'],['weekend',t('weekend'),'#1f8a4c'],['fav','★ '+t('fav')]];
 $('filters').innerHTML=o.map(([k,l,c])=>`<button class="chip" data-f="${k}" aria-pressed="${st.f===k}">${c?`<span class="dot" style="background:${c}"></span>`:''}${esc(l)}</button>`).join('');
 }
 const X=g=>(g-125.6)*95,Y=l=>(38.75-l)*118;
@@ -636,7 +636,7 @@ function lmTexts(){
 $('country').setAttribute('aria-label',t('ctry'));
 $('country').innerHTML=COUNTRIES.filter(c=>c[0]!=='XX').map(c=>`<option value="${c[0]}">${c[1]} ${esc(ccName(c))}</option>`).join('');$('country').value=st.cc;
 $('lmDetail').textContent=LM.tile?mt(2):mt(0);$('lmNote').textContent=mt(1);$('lmLoc').textContent='◎ '+lx(0);$('lmAll').textContent=lx(1);
-$('lmLegend').innerHTML=['c','s','k','f'].map(k=>`<span><i style="background:${COL[k]}"></i>${esc(t(k))}</span>`).join('')+`<span><b>★</b>${esc(t('tamiyaChip'))}</span>`;$('lmMove').textContent=mt(5);$('ppLink').textContent=mt(8);
+$('lmLegend').innerHTML=['c','s'].map(k=>`<span><i style="background:${COL[k]}"></i>${esc(t(k))}</span>`).join('')+`<span><b>★</b>${esc(t('tamiyaChip'))}</span>`+['k','f'].map(k=>`<span><i style="background:${COL[k]}"></i>${esc(t(k))}</span>`).join('');$('lmMove').textContent=mt(5);$('ppLink').textContent=mt(8);
 const zi=document.querySelector('#lmap .leaflet-control-zoom-in'),zo=document.querySelector('#lmap .leaflet-control-zoom-out');
 [[zi,6],[zo,7]].forEach(([e,i])=>{if(e){e.title=mt(i);e.setAttribute('aria-label',mt(i))}})}
 function lmColor(v){const e=$('lmWrap');e.style.color=`var(${v})`;const c=getComputedStyle(e).color;e.style.color='';return c}
