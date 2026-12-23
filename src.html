@@ -97,7 +97,7 @@
 <div style="display:flex;justify-content:flex-end;padding:14px 12px 0"><select id="langSel" aria-label="Language" style="min-height:40px;border-radius:99px;padding:6px 12px;font-weight:700"><option value="ko">🇰🇷 한국어</option><option value="en">🇺🇸 English</option><option value="ja">🇯🇵 日本語</option><option value="zh-TW">🇹🇼 繁體中文</option><option value="zh-HK">🇭🇰 繁體中文</option><option value="zh">🇨🇳 简体中文</option><option value="th">🇹🇭 ไทย</option><option value="id">🇮🇩 Indonesia</option><option value="tl">🇵🇭 Filipino</option><option value="ms">🇲🇾 Bahasa Melayu</option><option value="vi">🇻🇳 Tiếng Việt</option><option value="km">🇰🇭 ខ្មែរ</option><option value="ar">🇦🇪 العربية</option></select></div>
 <header id="siteHeader"><div class="in">
 
-<p style="margin:0 0 6px;font-weight:800;letter-spacing:.14em;font-size:15px;text-transform:uppercase;opacity:.95">Kaboom Map <span style="letter-spacing:0;text-transform:none;opacity:.85">카붐맵</span></p>
+<p style="margin:0 0 6px;font-weight:800;letter-spacing:.14em;font-size:20px;text-align:center;text-transform:uppercase;opacity:.95">Kaboom Map <span style="letter-spacing:0;text-transform:none;opacity:.85">카붐맵</span></p>
 <h1 id="hTitle"><b>전국</b> 타미야 미니카 경기장/매장</h1>
 <p id="hSub"></p>
 <div class="hdr-tiles" role="group" aria-label="바로가기 메뉴"><button class="hdr-tile" id="aboutBtn" type="button"><span class="ic" aria-hidden="true">📖</span><span id="aboutLbl">이야기</span></button><button class="hdr-tile" id="installApp" type="button"><span class="ic" aria-hidden="true">📱</span><span id="installLbl">바로가기</span></button><button class="hdr-tile" id="shareSite" type="button"><span class="ic" aria-hidden="true">🔗</span><span id="shareLbl">공유</span></button><a class="hdr-tile" id="cafeLink" href="https://cafe.naver.com/mn4wd" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">☕</span><span id="cafeLbl">네이버 미니카붐 카페 ↗</span></a></div>
@@ -840,19 +840,19 @@ $('eWk').innerHTML=draft.wk.length?draft.wk.map((r,i)=>`<div class="claim row sp
 
 
 /* place calendar print (operator + cafe events) */
-const PC_T={ko:{t:'경기장 달력',pr:'인쇄/PDF 저장',png:'PNG 저장',note:'운영자 등록 일정과 카페 공지 일정을 표시해요. 인쇄/PNG에도 포함돼요. 일정은 변동될 수 있어요.',pend:'승인 대기',more:'+{n}건',none:'이 달 일정이 없어요.',cl:'닫기',sv:'이미지를 길게 눌러 저장하세요. 공유 메뉴에서 저장·인쇄도 할 수 있어요.'},
-en:{t:'Track calendar',pr:'Print / Save PDF',png:'Save PNG',note:'Operator and cafe-announced events. Included in print/PNG. Dates may change.',pend:'Pending approval',more:'+{n} more',none:'No events this month.',cl:'Close',sv:'Long-press the image to save it. You can also save or print from the share menu.'},
-ja:{t:'サーキットカレンダー',pr:'印刷/PDF保存',png:'PNG保存',note:'運営者登録とカフェ告知の日程。印刷/PNGにも含まれます。変更の場合があります。',pend:'承認待ち',more:'他{n}件',none:'今月の予定はありません。',cl:'閉じる',sv:'画像を長押しして保存してください。共有メニューから保存・印刷もできます。'},
-'zh-TW':{t:'賽場行事曆',pr:'列印/儲存PDF',png:'儲存PNG',note:'顯示營運者登記與咖啡廳公告行程，列印/PNG亦包含，可能變更。',pend:'待核准',more:'另有{n}項',none:'本月沒有活動。',cl:'關閉',sv:'長按圖片即可儲存。也可從分享選單儲存或列印。'},
-'zh-HK':{t:'賽場行事曆',pr:'列印/儲存PDF',png:'儲存PNG',note:'顯示營運者登記與咖啡廳公告行程，列印/PNG亦包含，可能變更。',pend:'待核准',more:'另有{n}項',none:'本月沒有活動。',cl:'關閉',sv:'長按圖片即可儲存。也可從分享選單儲存或列印。'},
-zh:{t:'赛场日历',pr:'打印/保存PDF',png:'保存PNG',note:'显示运营者登记与咖啡馆公告日程，打印/PNG亦包含，可能变更。',pend:'待批准',more:'另有{n}项',none:'本月没有活动。',cl:'关闭',sv:'长按图片即可保存。也可以从分享菜单保存或打印。'},
-th:{t:'ปฏิทินสนาม',pr:'พิมพ์/บันทึก PDF',png:'บันทึก PNG',note:'ตารางผู้ดำเนินการและประกาศคาเฟ่ รวมในพิมพ์/PNG อาจเปลี่ยนแปลง',pend:'รออนุมัติ',more:'อีก {n} รายการ',none:'ไม่มีกิจกรรมเดือนนี้',cl:'ปิด',sv:'กดรูปค้างไว้เพื่อบันทึก หรือบันทึก/พิมพ์จากเมนูแชร์'},
-id:{t:'Kalender trek',pr:'Cetak / Simpan PDF',png:'Simpan PNG',note:'Jadwal operator dan pengumuman kafe. Termasuk cetak/PNG. Dapat berubah.',pend:'Menunggu persetujuan',more:'+{n} lagi',none:'Tidak ada acara bulan ini.',cl:'Tutup',sv:'Tekan lama gambar untuk menyimpan. Bisa juga simpan/cetak dari menu bagikan.'},
-vi:{t:'Lịch đường đua',pr:'In / Lưu PDF',png:'Lưu PNG',note:'Lịch chủ sân và thông báo cafe. Gồm trong in/PNG. Có thể thay đổi.',pend:'Chờ duyệt',more:'+{n} nữa',none:'Tháng này không có sự kiện.',cl:'Đóng',sv:'Nhấn giữ ảnh để lưu. Cũng có thể lưu/in từ menu chia sẻ.'},
-km:{t:'ប្រតិទិនទីលាន',pr:'បោះពុម្ព/រក្សា PDF',png:'រក្សា PNG',note:'កាលវិភាគប្រតិបត្តិករ និងប្រកាសកាហ្វេ រួមក្នុងបោះពុម្ព/PNG អាចផ្លាស់ប្តូរ',pend:'រង់ចាំអនុម័ត',more:'+{n} ទៀត',none:'គ្មានព្រឹត្តិការណ៍ខែនេះ',cl:'បិទ',sv:'ចុចរូបភាពឱ្យយូរដើម្បីរក្សាទុក ឬរក្សា/បោះពុម្ពពីម៉ឺនុយចែករំលែក'},
-ar:{t:'تقويم الحلبة',pr:'طباعة / حفظ PDF',png:'حفظ PNG',note:'جدول المشغّل وإعلانات المقهى. يشمل الطباعة/PNG. قد يتغير.',pend:'بانتظار الموافقة',more:'+{n} أخرى',none:'لا فعاليات هذا الشهر.',cl:'إغلاق',sv:'اضغط مطولاً على الصورة لحفظها. يمكنك أيضًا الحفظ أو الطباعة من قائمة المشاركة.'},
-tl:{t:'Kalendaryo ng track',pr:'I-print / I-save PDF',png:'I-save PNG',note:'Iskedyul ng operator at anunsyo sa cafe. Kasama sa print/PNG. Maaaring magbago.',pend:'Naghihintay ng approval',more:'+{n} pa',none:'Walang event ngayong buwan.',cl:'Isara',sv:'I-long press ang larawan para i-save. Pwede ring i-save/i-print sa share menu.'},
-ms:{t:'Kalendar trek',pr:'Cetak / Simpan PDF',png:'Simpan PNG',note:'Jadual operator dan pengumuman kafe. Termasuk cetak/PNG. Boleh berubah.',pend:'Menunggu kelulusan',more:'+{n} lagi',none:'Tiada acara bulan ini.',cl:'Tutup',sv:'Tekan lama gambar untuk simpan. Boleh juga simpan/cetak dari menu kongsi.'}};
+const PC_T={ko:{t:'경기장 달력',pr:'사진 저장·인쇄',note:'운영자 등록 일정과 카페 공지 일정을 표시해요. 사진·인쇄에도 포함돼요. 일정은 변동될 수 있어요.',pend:'승인 대기',more:'+{n}건',none:'이 달 일정이 없어요.',cl:'닫기',sv:'이미지를 길게 눌러 저장하세요. 공유 메뉴에서 저장·인쇄도 할 수 있어요.'},
+en:{t:'Track calendar',pr:'Save photo / Print',note:'Operator and cafe-announced events. Included in photo/print. Dates may change.',pend:'Pending approval',more:'+{n} more',none:'No events this month.',cl:'Close',sv:'Long-press the image to save it. You can also save or print from the share menu.'},
+ja:{t:'サーキットカレンダー',pr:'写真保存・印刷',note:'運営者登録とカフェ告知の日程。写真・印刷にも含まれます。変更の場合があります。',pend:'承認待ち',more:'他{n}件',none:'今月の予定はありません。',cl:'閉じる',sv:'画像を長押しして保存してください。共有メニューから保存・印刷もできます。'},
+'zh-TW':{t:'賽場行事曆',pr:'儲存照片・列印',note:'顯示營運者登記與咖啡廳公告行程，照片・列印亦包含，可能變更。',pend:'待核准',more:'另有{n}項',none:'本月沒有活動。',cl:'關閉',sv:'長按圖片即可儲存。也可從分享選單儲存或列印。'},
+'zh-HK':{t:'賽場行事曆',pr:'儲存照片・列印',note:'顯示營運者登記與咖啡廳公告行程，照片・列印亦包含，可能變更。',pend:'待核准',more:'另有{n}項',none:'本月沒有活動。',cl:'關閉',sv:'長按圖片即可儲存。也可從分享選單儲存或列印。'},
+zh:{t:'赛场日历',pr:'保存照片·打印',note:'显示运营者登记与咖啡馆公告日程，照片·打印亦包含，可能变更。',pend:'待批准',more:'另有{n}项',none:'本月没有活动。',cl:'关闭',sv:'长按图片即可保存。也可以从分享菜单保存或打印。'},
+th:{t:'ปฏิทินสนาม',pr:'บันทึกรูป/พิมพ์',note:'ตารางผู้ดำเนินการและประกาศคาเฟ่ รวมในรูป/พิมพ์ อาจเปลี่ยนแปลง',pend:'รออนุมัติ',more:'อีก {n} รายการ',none:'ไม่มีกิจกรรมเดือนนี้',cl:'ปิด',sv:'กดรูปค้างไว้เพื่อบันทึก หรือบันทึก/พิมพ์จากเมนูแชร์'},
+id:{t:'Kalender trek',pr:'Simpan foto / Cetak',note:'Jadwal operator dan pengumuman kafe. Termasuk foto/cetak. Dapat berubah.',pend:'Menunggu persetujuan',more:'+{n} lagi',none:'Tidak ada acara bulan ini.',cl:'Tutup',sv:'Tekan lama gambar untuk menyimpan. Bisa juga simpan/cetak dari menu bagikan.'},
+vi:{t:'Lịch đường đua',pr:'Lưu ảnh / In',note:'Lịch chủ sân và thông báo cafe. Gồm trong ảnh/in. Có thể thay đổi.',pend:'Chờ duyệt',more:'+{n} nữa',none:'Tháng này không có sự kiện.',cl:'Đóng',sv:'Nhấn giữ ảnh để lưu. Cũng có thể lưu/in từ menu chia sẻ.'},
+km:{t:'ប្រតិទិនទីលាន',pr:'រក្សារូបភាព/បោះពុម្ព',note:'កាលវិភាគប្រតិបត្តិករ និងប្រកាសកាហ្វេ រួមក្នុងរូបភាព/បោះពុម្ព អាចផ្លាស់ប្តូរ',pend:'រង់ចាំអនុម័ត',more:'+{n} ទៀត',none:'គ្មានព្រឹត្តិការណ៍ខែនេះ',cl:'បិទ',sv:'ចុចរូបភាពឱ្យយូរដើម្បីរក្សាទុក ឬរក្សា/បោះពុម្ពពីម៉ឺនុយចែករំលែក'},
+ar:{t:'تقويم الحلبة',pr:'حفظ الصورة / طباعة',note:'جدول المشغّل وإعلانات المقهى. يشمل الصورة/الطباعة. قد يتغير.',pend:'بانتظار الموافقة',more:'+{n} أخرى',none:'لا فعاليات هذا الشهر.',cl:'إغلاق',sv:'اضغط مطولاً على الصورة لحفظها. يمكنك أيضًا الحفظ أو الطباعة من قائمة المشاركة.'},
+tl:{t:'Kalendaryo ng track',pr:'I-save ang larawan / I-print',note:'Iskedyul ng operator at anunsyo sa cafe. Kasama sa larawan/print. Maaaring magbago.',pend:'Naghihintay ng approval',more:'+{n} pa',none:'Walang event ngayong buwan.',cl:'Isara',sv:'I-long press ang larawan para i-save. Pwede ring i-save/i-print sa share menu.'},
+ms:{t:'Kalendar trek',pr:'Simpan gambar / Cetak',note:'Jadual operator dan pengumuman kafe. Termasuk foto/cetak. Boleh berubah.',pend:'Menunggu kelulusan',more:'+{n} lagi',none:'Tiada acara bulan ini.',cl:'Tutup',sv:'Tekan lama gambar untuk simpan. Boleh juga simpan/cetak dari menu kongsi.'}};
 const pcT=k=>(PC_T[st.lang]||PC_T.en)[k]||PC_T.en[k];
 let pcYm=null,pcId=null;
 function pcEvents(id,y,m,pend,appr){if(hidden.includes(id))return[];const out=[],pre=`${y}-${String(m+1).padStart(2,'0')}`,last=new Date(y,m+1,0).getDate();
@@ -875,28 +875,21 @@ cells+=`<div class="pcc ${d.getMonth()!==m?'out':''} ${k===td?'today':''}"><b cl
 return `<div id="pcCal"><div class="row sp"><h3>${esc(pcT('t'))} · ${esc(t('monN')(y,m+1))}</h3><div class="row"><button class="btn ghost" type="button" data-pcnav="-1" aria-label="prev">‹</button><button class="btn ghost" type="button" data-pcnav="1" aria-label="next">›</button></div></div>
 <div class="pcgrid">${cells}</div>${evs.length?'':`<p class="empty">${esc(pcT('none'))}</p>`}
 <p class="src">${esc(pcT('note'))} ${ymd(now)}</p>
-<div class="row"><button class="btn" type="button" data-pcprint="1">${esc(pcT('pr'))}</button><button class="btn ghost" type="button" data-pcpng="1">${esc(pcT('png'))}</button></div></div>`}
+<div class="row"><button class="btn" type="button" data-pcprint="1">${esc(pcT('pr'))}</button></div></div>`}
 function pcPrint(){if(!pcId||hidden.includes(pcId))return;let pa=document.getElementById('pcPrint');
 if(!pa){pa=document.createElement('div');pa.id='pcPrint';document.body.appendChild(pa)}
 const[y,m]=pcYm,evs=pcEvents(pcId,y,m,0,1);
 const list=evs.length?`<ul class="pcList">${evs.map(e=>`<li><b>${esc(e.d)}</b>${e.tm?' '+esc(e.tm):''} ${esc(e.ti)}</li>`).join('')}</ul>`:`<p>${esc(pcT('none'))}</p>`;
-pa.innerHTML=`<div class="pcBar"><button class="btn" type="button" data-pcdo="1">${esc(pcT('pr'))}</button><button class="btn ghost" type="button" data-pcpng="1">${esc(pcT('png'))}</button><button class="btn ghost" type="button" data-pcclose="1">${esc(pcT('cl'))}</button></div><h1>${esc(nm(place(pcId)))}</h1>`+pcCalBlock(pcId,1).replace('id="pcCal"','id="pcCalPrint"')+list;
+pa.innerHTML=`<div class="pcBar"><button class="btn" type="button" data-pcdo="1">${esc(pcT('pr'))}</button><button class="btn ghost" type="button" data-pcclose="1">${esc(pcT('cl'))}</button></div><h1>${esc(nm(place(pcId)))}</h1>`+pcCalBlock(pcId,1).replace('id="pcCal"','id="pcCalPrint"')+list;
 pa.classList.add('pc-show');pa.scrollTop=0}
 function pcClose(){const pa=document.getElementById('pcPrint');if(pa){pa.classList.remove('pc-show');pa.innerHTML=''}document.body.classList.remove('pc-printing')}
 function pcMobile(){return matchMedia('(pointer:coarse)').matches||/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)}
 function pcBlob(dataUrl){const[head,b64]=dataUrl.split(','),mime=(head.match(/data:([^;]+)/)||[])[1]||'application/octet-stream',bin=atob(b64),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return new Blob([arr],{type:mime})}
-function pcPdf(c){const jpg=pcBlob(c.toDataURL('image/jpeg',.92));return jpg.arrayBuffer().then(buf=>{const jb=new Uint8Array(buf),pw=595,ph=842,mg=20;let w=pw-mg*2,h=w*c.height/c.width;if(h>ph-mg*2){h=ph-mg*2;w=h*c.width/c.height}const x=(pw-w)/2,y=(ph-h)/2,content=`q ${w.toFixed(1)} 0 0 ${h.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)} cm /Im0 Do Q`;
-const objs=[`<< /Type /Catalog /Pages 2 0 R >>`,`<< /Type /Pages /Kids [3 0 R] /Count 1 >>`,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>`,`<< /Length ${content.length} >>\nstream\n${content}\nendstream`,null];
-const enc=new TextEncoder(),parts=[];let len=0;const push=b=>{parts.push(b);len+=b.length};
-push(enc.encode('%PDF-1.4\n'));const offs=[];
-objs.forEach((o,i)=>{offs.push(len);push(enc.encode(`${i+1} 0 obj\n`));if(i===4){push(enc.encode(`<< /Type /XObject /Subtype /Image /Width ${c.width} /Height ${c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jb.length} >>\nstream\n`));push(jb);push(enc.encode('\nendstream'))}else push(enc.encode(o));push(enc.encode('\nendobj\n'))});
-const xref=len;push(enc.encode(`xref\n0 6\n0000000000 65535 f \n`+offs.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`));
-return new Blob(parts,{type:'application/pdf'})})}
 function pcShowImg(c){let pa=document.getElementById('pcImg');if(!pa){pa=document.createElement('div');pa.id='pcImg';document.body.appendChild(pa)}
 pa.innerHTML=`<div class="pcBar"><span class="pcNote">${esc(pcT('sv'))}</span><button class="btn ghost" type="button" data-pcimgclose="1">${esc(pcT('cl'))}</button></div><img alt="" src="${c.toDataURL('image/png')}">`;pa.classList.add('pc-show');pa.scrollTop=0}
 function pcImgClose(){const pa=document.getElementById('pcImg');if(pa){pa.classList.remove('pc-show');pa.innerHTML=''}}
 async function pcShareFile(file,c){if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:file.name});return 1}catch(e){if(e&&e.name==='AbortError')return 1}}pcShowImg(c);return 0}
-async function pcDoPrint(){if(pcMobile()){const c=pcCanvas();if(!c)return;const[y,m]=pcYm;try{const pdf=await pcPdf(c);await pcShareFile(new File([pdf],`calendar-${pcId}-${y}-${String(m+1).padStart(2,'0')}.pdf`,{type:'application/pdf'}),c)}catch(e){pcShowImg(c)}return}
+async function pcDoPrint(){if(pcMobile())return pcPng();
 document.body.classList.add('pc-printing');const done=()=>{document.body.classList.remove('pc-printing');removeEventListener('afterprint',done)};addEventListener('afterprint',done);window.print();setTimeout(done,60000)}
 function pcFit(x,txt,maxW){txt=String(txt||'');if(x.measureText(txt).width<=maxW)return txt;let lo=0,hi=txt.length;while(lo<hi){const mid=(lo+hi+1)>>1;if(x.measureText(txt.slice(0,mid)+'…').width<=maxW)lo=mid;else hi=mid-1}return txt.slice(0,lo)+'…'}
 function pcCanvas(){if(!pcId||hidden.includes(pcId))return null;const[y,m]=pcYm,evs=pcEvents(pcId,y,m,0,1),D=t('days'),c=document.createElement('canvas');c.width=1240;c.height=1754+Math.max(0,evs.length*38+40);const x=c.getContext('2d');
@@ -1070,7 +1063,6 @@ else if(d.pcprint)pcPrint();
 else if(d.pcdo)pcDoPrint();
 else if(d.pcclose)pcClose();
 else if(d.pcimgclose)pcImgClose();
-else if(d.pcpng)pcPng();
 else if(d.inqgo){const f=$('inqForm');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});const n=$('iqNick');if(n)n.focus()}return}
 else if(d.repcard){openPlace(d.repcard);const box=$('repBox');if(box){box.open=true;const g=document.querySelector('[data-repgo]');if(g)g.setAttribute('aria-expanded','true');box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});const w=$('rWhy');if(w)w.focus({preventScroll:true})}return}
 else if(d.repgo){const box=$('repBox');if(box){box.open=true;b.setAttribute('aria-expanded','true');box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});const w=$('rWhy');if(w)w.focus({preventScroll:true})}return}
