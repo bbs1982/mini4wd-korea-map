@@ -17,6 +17,9 @@ header::after{content:"";position:absolute;inset:auto -10% -14px -10%;height:36p
 .demo{background:var(--yel);color:#1a1400;font-size:13px;padding:6px 16px;text-align:center;position:relative;z-index:2}
 main{max-width:1240px;margin:auto;padding:16px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#filters{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin-bottom:10px;padding-bottom:2px;scrollbar-width:none}
+#filters::-webkit-scrollbar{display:none}
+#filters .chip{flex:none;min-height:36px;padding:5px 11px;font-size:13px;border-width:1.5px}
 .chip{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:700;font-size:15px}
 .chip[aria-pressed=true]{background:var(--blue2);border-color:var(--blue2);color:#fff}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
@@ -148,7 +151,7 @@ a.tag{color:#fff;text-decoration:underline}
 @media(min-width:900px){
 div:has(>#langSel){height:0;padding:0 12px!important;position:relative;z-index:2;transform:translateY(10px)}
 header{padding:10px 16px 22px}
-header .in>p:first-child{margin:0 0 2px!important;font-size:12px!important}
+header .in>p:first-child{margin:0 0 2px!important;font-size:18px!important;text-align:center}
 header h1{font-size:28px}
 header #hSub,header #hWhy{display:none}
 header #hSlo{font-size:16px!important;margin:0 0 4px!important}
