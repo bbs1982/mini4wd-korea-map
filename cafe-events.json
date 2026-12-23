@@ -1,33 +1,54 @@
 {
- "events": [
-  {
-   "date": "2026-12-25",
-   "place": "타미야 마리오점",
-   "time": "",
-   "title": "모두가하는 산타레이스",
-   "url": "https://cafe.naver.com/f-e/cafes/14154176/articles/272451"
-  },
-  {
-   "date": "2026-12-25",
-   "place": "수원VXR경기장",
-   "time": "",
-   "title": "크리스마스이벤트 라이트레이스(M3스피드)",
-   "url": "https://cafe.naver.com/f-e/cafes/14154176/articles/272506"
-  },
-  {
-   "date": "2026-12-25",
-   "place": "인천SN경기장",
-   "time": "16:00",
-   "title": "크리스마스 레이스 M3",
-   "url": "https://cafe.naver.com/f-e/cafes/14154176/articles/272328"
-  },
-  {
-   "date": "2026-12-25",
-   "place": "인천SN경기장",
-   "time": "17:30",
-   "title": "크리스마스 레이스 M2",
-   "url": "https://cafe.naver.com/f-e/cafes/14154176/articles/272328"
-  }
- ],
- "updated": "2026-12-21"
+  "events": [
+    {
+      "date": "2026-12-25",
+      "place": "인천SN경기장",
+      "time": "16:00",
+      "title": "크리스마스 레이스 M3",
+      "url": "https://cafe.naver.com/f-e/cafes/14154176/articles/272438"
+    },
+    {
+      "date": "2026-12-25",
+      "place": "강릉 MAKE",
+      "time": "16:00",
+      "title": "크리스마스 대회 M3 (MAKE가 산타다)",
+      "url": "https://cafe.naver.com/f-e/cafes/14154176/articles/272518"
+    },
+    {
+      "date": "2026-12-25",
+      "place": "수원VXR경기장",
+      "time": "16:00",
+      "title": "크리스마스이벤트 라이트레이스(M3스피드)",
+      "url": "https://cafe.naver.com/f-e/cafes/14154176/articles/272506"
+    },
+    {
+      "date": "2026-12-25",
+      "place": "인천SN경기장",
+      "time": "17:30",
+      "title": "크리스마스 레이스 M2",
+      "url": "https://cafe.naver.com/f-e/cafes/14154176/articles/272438"
+    },
+    {
+      "date": "2026-12-25",
+      "place": "타미야 마리오점",
+      "time": "",
+      "title": "모두가하는 산타레이스",
+      "url": "https://cafe.naver.com/f-e/cafes/14154176/articles/272451"
+    },
+    {
+      "date": "2026-12-27",
+      "place": "인천SN경기장",
+      "time": "16:30",
+      "title": "신세계상품권 레이스 M2B·M2",
+      "url": "https://cafe.naver.com/f-e/cafes/14154176/articles/272561"
+    },
+    {
+      "date": "2026-12-27",
+      "place": "수원VXR경기장",
+      "time": "",
+      "title": "VXR 2026 감사제이벤트 레이스",
+      "url": "https://cafe.naver.com/f-e/cafes/14154176/articles/272506"
+    }
+  ],
+  "updated": "2026-12-22"
 }
