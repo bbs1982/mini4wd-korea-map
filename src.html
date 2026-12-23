@@ -762,7 +762,7 @@ ${p.u?`<div><h3>${t('links')}</h3><a href="${esc(safeUrl(p.u))}" target="_blank"
 <div><h3>${t('up')}</h3>${ev.length?ev.slice(0,6).map(evRow).join(''):`<p class="empty">${t('noEv')}</p>`}</div>
 ${pcCalBlock(id)}
 ${revBlock(id)}
-<p class="src">${p.by?t('ownEd')+' '+esc(p.upd)+' · ':''}${t('chk')} ${SRC.chk}${p.nv?' · '+(p.nv==='AVAILABLE'?t('stOk'):t('stWarn')):''}</p>
+<p class="src">${p.by?t('ownEd')+' '+esc(p.upd)+' · ':''}${t('chk')} ${esc(p.chk||SRC.chk)}${p.nv?' · '+(p.nv==='AVAILABLE'?t('stOk'):t('stWarn')):''}</p>
 <details class="panel" id="repBox"><summary style="font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center">${t('repB')}</summary>
 <p class="src" style="margin:10px 0 0">${t('repGo')}: ${esc(nm(p))}</p><form class="form" id="repForm" data-id="${id}" style="margin-top:10px"><label>${t('repWhy')}<select id="rWhy">${Object.entries(t('rs')).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label>
 <label>${t('repMemo')}<textarea id="rMemo" maxlength="1000"></textarea></label><button class="btn red" type="submit" id="repSendBtn">${t('repSend')}</button></form></details>
@@ -1027,7 +1027,7 @@ $('base').innerHTML=(st.base.gps?`<option value="gps">${t('myLoc')}</option>`:''
 $('base').value=st.base.gps?'gps':String(st.base.i||0);
 $('q').placeholder=t('searchPh');$('q').value=st.q;
 const REG_EN={'서울':'Seoul','경기':'Gyeonggi','인천':'Incheon','부산':'Busan','대구':'Daegu','대전':'Daejeon','광주':'Gwangju','울산':'Ulsan','세종':'Sejong','강원':'Gangwon','충북':'Chungbuk','충남':'Chungnam','전북':'Jeonbuk','전남':'Jeonnam','경북':'Gyeongbuk','경남':'Gyeongnam','제주':'Jeju'};
-const regs=[...new Set(P.map(p=>p.r).filter(Boolean))].sort((a,b)=>P.filter(p=>p.r===b).length-P.filter(p=>p.r===a).length);
+const regs=[...new Set(P.filter(p=>(p.cc||'KR')===st.cc).map(p=>p.r).filter(Boolean))].sort((a,b)=>P.filter(p=>p.r===b).length-P.filter(p=>p.r===a).length);
 $('region').innerHTML=`<option value="all">${t('allRegion')}</option>`+regs.map(r=>`<option value="${esc(r)}">${esc(regName(r))} (${P.filter(p=>p.r===r).length})</option>`).join('');
 $('region').value=regs.includes(st.region)?st.region:'all';st.region=$('region').value;
 }
@@ -1040,7 +1040,7 @@ function show(v){if(v==='course'||v==='bracket'){const f=document.getElementById
 $('base').onchange=e=>{lmClearSel();const v=e.target.value;st.base=v==='gps'?st.base:{i:+v};save('mc-base2',st.base);texts();drawMap();drawList()};
 $('q').addEventListener('input',e=>{lmClearSel();st.q=e.target.value.trim();drawMap();drawList()});
 $('region').onchange=e=>{lmClearSel();st.region=e.target.value;drawMap();drawList()};
-$('country').onchange=e=>{lmClearSel();st.cc=e.target.value;st.region='all';$('region').value='all';drawMap();drawList();if(LM.map)lmGo()};
+$('country').onchange=e=>{lmClearSel();st.cc=e.target.value;st.region='all';texts();drawMap();drawList();if(LM.map)lmGo()};
 function locate(done){
 if(!navigator.geolocation){toast(t('gpsNo'));done&&done(false);return}
 toast(t('gpsWait'));

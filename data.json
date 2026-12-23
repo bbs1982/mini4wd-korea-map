@@ -3543,6 +3543,90 @@
 "ts": [
 "s"
 ]
+},
+{
+"id": "jp-tamiya-plamodel-factory-tokyo",
+"n": "TAMIYA PLAMODEL FACTORY TOKYO",
+"d": "타미야 직영점, 미니사구 코스 있음",
+"t": "c",
+"r": "東京",
+"a": "東京都港区新橋4-3-1 新虎安田ビル1階",
+"lat": 35.6651472,
+"lng": 139.7544603,
+"m": "공식 사이트에서 미니사구 코스 이용 가능 여부와 주소를 직접 확인 (2026-12-24). 행사일에 따라 코스 이용이 제한될 수 있어 방문 전 공식 캘린더 확인 필요.",
+"u": "https://www.tamiya-plamodelfactory.co.jp/",
+"c": 1798038000000,
+"up": 1798038000000,
+"src": [
+"official"
+],
+"ne": "Tamiya Plamodel Factory Tokyo",
+"ae": "1F Shintora Yasuda Building, 4-3-1 Shimbashi, Minato-ku, Tokyo, Japan",
+"g": [
+"pt"
+],
+"cc": "JP",
+"chk": "2026-12-24",
+"ts": [
+"c",
+"s"
+]
+},
+{
+"id": "jp-hd-base-sayama",
+"n": "HD-BASE",
+"d": "미니사구 상설 코스 있음",
+"t": "c",
+"r": "埼玉",
+"a": "埼玉県狭山市富士見1-15-38 小沢ビル2F",
+"lat": 35.8529561,
+"lng": 139.4162411,
+"m": "공식 유튜브 채널에서 상설 코스와 주소를 직접 확인 (2026-12-24).",
+"u": "https://www.youtube.com/watch?v=i9p-G8QmWKM",
+"c": 1798038000000,
+"up": 1798038000000,
+"src": [
+"official"
+],
+"ne": "HD-BASE",
+"ae": "2F Ozawa Building, 1-15-38 Fujimi, Sayama, Saitama, Japan",
+"g": [
+"pt"
+],
+"cc": "JP",
+"chk": "2026-12-24",
+"ts": [
+"c",
+"s"
+]
+},
+{
+"id": "jp-joshin-koriyama",
+"n": "ジョーシン郡山店",
+"d": "미니사구 상설 코스 있음",
+"t": "c",
+"r": "奈良",
+"a": "奈良県大和郡山市横田町693-1",
+"lat": 34.6186778,
+"lng": 135.8000267,
+"m": "조신 공식 점포 공지에서 상설 미니사구 코스와 주소를 직접 확인 (2026-12-24).",
+"u": "https://store.joshin.co.jp/detail/1550/news/2028772/",
+"c": 1798038000000,
+"up": 1798038000000,
+"src": [
+"official"
+],
+"ne": "Joshin Koriyama Store",
+"ae": "693-1 Yokotacho, Yamatokoriyama, Nara, Japan",
+"g": [
+"pt"
+],
+"cc": "JP",
+"chk": "2026-12-24",
+"ts": [
+"c",
+"s"
+]
 }
 ],
 "races": [
