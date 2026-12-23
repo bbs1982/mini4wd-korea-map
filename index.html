@@ -187,8 +187,13 @@ a.tag{color:#fff;text-decoration:underline}
 .pcc.out{opacity:.38}.pcc.today{outline:2px solid var(--red,#e8112d)}
 .pch.sun,.pcc b.sun{color:#e8112d}.pch.sat,.pcc b.sat{color:#2456d6}
 #pcPrint{display:none}
+#pcPrint.pc-show{display:block;position:fixed;inset:0;z-index:9999;overflow:auto;background:#fff;color:#111;padding:16px}
+#pcPrint .pcBar{position:sticky;top:0;display:flex;gap:8px;justify-content:flex-end;background:#fff;padding:8px 0}
+#pcPrint h1{font-size:26px;margin:8px 0}
+#pcCalPrint .btn{display:none!important}
+#pcPrint .pcList{font-size:16px;line-height:1.7;padding-left:20px}
 @media print{@page{size:A4 landscape;margin:12mm}body.pc-printing>*{display:none!important}body.pc-printing>#pcPrint{display:block!important;color:#000;background:#fff}
-#pcPrint h1{font-size:26px;margin:0 0 8px}#pcPrint .btn{display:none!important}#pcPrint .pcc{min-height:96px;font-size:12px;border-color:#999}#pcPrint .pcList{font-size:14px;line-height:1.7;margin:12px 0;padding-left:20px}}
+#pcPrint h1{font-size:26px;margin:0 0 8px}#pcPrint .btn,#pcPrint .pcBar{display:none!important}#pcPrint .pcc{min-height:96px;font-size:12px;border-color:#999}#pcPrint .pcList{font-size:14px;line-height:1.7;margin:12px 0;padding-left:20px}}
 
 /* PC map visibility */
 @media(min-width:900px){
@@ -1025,19 +1030,19 @@ $('eWk').innerHTML=draft.wk.length?draft.wk.map((r,i)=>`<div class="claim row sp
 
 
 /* place calendar print (operator + cafe events) */
-const PC_T={ko:{t:'경기장 달력',pr:'인쇄/PDF 저장',png:'PNG 저장',note:'운영자 등록 일정과 카페 공지 일정을 표시해요. 인쇄/PNG에도 포함돼요. 일정은 변동될 수 있어요.',pend:'승인 대기',more:'+{n}건',none:'이 달 일정이 없어요.'},
-en:{t:'Track calendar',pr:'Print / Save PDF',png:'Save PNG',note:'Operator and cafe-announced events. Included in print/PNG. Dates may change.',pend:'Pending approval',more:'+{n} more',none:'No events this month.'},
-ja:{t:'サーキットカレンダー',pr:'印刷/PDF保存',png:'PNG保存',note:'運営者登録とカフェ告知の日程。印刷/PNGにも含まれます。変更の場合があります。',pend:'承認待ち',more:'他{n}件',none:'今月の予定はありません。'},
-'zh-TW':{t:'賽場行事曆',pr:'列印/儲存PDF',png:'儲存PNG',note:'顯示營運者登記與咖啡廳公告行程，列印/PNG亦包含，可能變更。',pend:'待核准',more:'另有{n}項',none:'本月沒有活動。'},
-'zh-HK':{t:'賽場行事曆',pr:'列印/儲存PDF',png:'儲存PNG',note:'顯示營運者登記與咖啡廳公告行程，列印/PNG亦包含，可能變更。',pend:'待核准',more:'另有{n}項',none:'本月沒有活動。'},
-zh:{t:'赛场日历',pr:'打印/保存PDF',png:'保存PNG',note:'显示运营者登记与咖啡馆公告日程，打印/PNG亦包含，可能变更。',pend:'待批准',more:'另有{n}项',none:'本月没有活动。'},
-th:{t:'ปฏิทินสนาม',pr:'พิมพ์/บันทึก PDF',png:'บันทึก PNG',note:'ตารางผู้ดำเนินการและประกาศคาเฟ่ รวมในพิมพ์/PNG อาจเปลี่ยนแปลง',pend:'รออนุมัติ',more:'อีก {n} รายการ',none:'ไม่มีกิจกรรมเดือนนี้'},
-id:{t:'Kalender trek',pr:'Cetak / Simpan PDF',png:'Simpan PNG',note:'Jadwal operator dan pengumuman kafe. Termasuk cetak/PNG. Dapat berubah.',pend:'Menunggu persetujuan',more:'+{n} lagi',none:'Tidak ada acara bulan ini.'},
-vi:{t:'Lịch đường đua',pr:'In / Lưu PDF',png:'Lưu PNG',note:'Lịch chủ sân và thông báo cafe. Gồm trong in/PNG. Có thể thay đổi.',pend:'Chờ duyệt',more:'+{n} nữa',none:'Tháng này không có sự kiện.'},
-km:{t:'ប្រតិទិនទីលាន',pr:'បោះពុម្ព/រក្សា PDF',png:'រក្សា PNG',note:'កាលវិភាគប្រតិបត្តិករ និងប្រកាសកាហ្វេ រួមក្នុងបោះពុម្ព/PNG អាចផ្លាស់ប្តូរ',pend:'រង់ចាំអនុម័ត',more:'+{n} ទៀត',none:'គ្មានព្រឹត្តិការណ៍ខែនេះ'},
-ar:{t:'تقويم الحلبة',pr:'طباعة / حفظ PDF',png:'حفظ PNG',note:'جدول المشغّل وإعلانات المقهى. يشمل الطباعة/PNG. قد يتغير.',pend:'بانتظار الموافقة',more:'+{n} أخرى',none:'لا فعاليات هذا الشهر.'},
-tl:{t:'Kalendaryo ng track',pr:'I-print / I-save PDF',png:'I-save PNG',note:'Iskedyul ng operator at anunsyo sa cafe. Kasama sa print/PNG. Maaaring magbago.',pend:'Naghihintay ng approval',more:'+{n} pa',none:'Walang event ngayong buwan.'},
-ms:{t:'Kalendar trek',pr:'Cetak / Simpan PDF',png:'Simpan PNG',note:'Jadual operator dan pengumuman kafe. Termasuk cetak/PNG. Boleh berubah.',pend:'Menunggu kelulusan',more:'+{n} lagi',none:'Tiada acara bulan ini.'}};
+const PC_T={ko:{t:'경기장 달력',pr:'인쇄/PDF 저장',png:'PNG 저장',note:'운영자 등록 일정과 카페 공지 일정을 표시해요. 인쇄/PNG에도 포함돼요. 일정은 변동될 수 있어요.',pend:'승인 대기',more:'+{n}건',none:'이 달 일정이 없어요.',cl:'닫기'},
+en:{t:'Track calendar',pr:'Print / Save PDF',png:'Save PNG',note:'Operator and cafe-announced events. Included in print/PNG. Dates may change.',pend:'Pending approval',more:'+{n} more',none:'No events this month.',cl:'Close'},
+ja:{t:'サーキットカレンダー',pr:'印刷/PDF保存',png:'PNG保存',note:'運営者登録とカフェ告知の日程。印刷/PNGにも含まれます。変更の場合があります。',pend:'承認待ち',more:'他{n}件',none:'今月の予定はありません。',cl:'閉じる'},
+'zh-TW':{t:'賽場行事曆',pr:'列印/儲存PDF',png:'儲存PNG',note:'顯示營運者登記與咖啡廳公告行程，列印/PNG亦包含，可能變更。',pend:'待核准',more:'另有{n}項',none:'本月沒有活動。',cl:'關閉'},
+'zh-HK':{t:'賽場行事曆',pr:'列印/儲存PDF',png:'儲存PNG',note:'顯示營運者登記與咖啡廳公告行程，列印/PNG亦包含，可能變更。',pend:'待核准',more:'另有{n}項',none:'本月沒有活動。',cl:'關閉'},
+zh:{t:'赛场日历',pr:'打印/保存PDF',png:'保存PNG',note:'显示运营者登记与咖啡馆公告日程，打印/PNG亦包含，可能变更。',pend:'待批准',more:'另有{n}项',none:'本月没有活动。',cl:'关闭'},
+th:{t:'ปฏิทินสนาม',pr:'พิมพ์/บันทึก PDF',png:'บันทึก PNG',note:'ตารางผู้ดำเนินการและประกาศคาเฟ่ รวมในพิมพ์/PNG อาจเปลี่ยนแปลง',pend:'รออนุมัติ',more:'อีก {n} รายการ',none:'ไม่มีกิจกรรมเดือนนี้',cl:'ปิด'},
+id:{t:'Kalender trek',pr:'Cetak / Simpan PDF',png:'Simpan PNG',note:'Jadwal operator dan pengumuman kafe. Termasuk cetak/PNG. Dapat berubah.',pend:'Menunggu persetujuan',more:'+{n} lagi',none:'Tidak ada acara bulan ini.',cl:'Tutup'},
+vi:{t:'Lịch đường đua',pr:'In / Lưu PDF',png:'Lưu PNG',note:'Lịch chủ sân và thông báo cafe. Gồm trong in/PNG. Có thể thay đổi.',pend:'Chờ duyệt',more:'+{n} nữa',none:'Tháng này không có sự kiện.',cl:'Đóng'},
+km:{t:'ប្រតិទិនទីលាន',pr:'បោះពុម្ព/រក្សា PDF',png:'រក្សា PNG',note:'កាលវិភាគប្រតិបត្តិករ និងប្រកាសកាហ្វេ រួមក្នុងបោះពុម្ព/PNG អាចផ្លាស់ប្តូរ',pend:'រង់ចាំអនុម័ត',more:'+{n} ទៀត',none:'គ្មានព្រឹត្តិការណ៍ខែនេះ',cl:'បិទ'},
+ar:{t:'تقويم الحلبة',pr:'طباعة / حفظ PDF',png:'حفظ PNG',note:'جدول المشغّل وإعلانات المقهى. يشمل الطباعة/PNG. قد يتغير.',pend:'بانتظار الموافقة',more:'+{n} أخرى',none:'لا فعاليات هذا الشهر.',cl:'إغلاق'},
+tl:{t:'Kalendaryo ng track',pr:'I-print / I-save PDF',png:'I-save PNG',note:'Iskedyul ng operator at anunsyo sa cafe. Kasama sa print/PNG. Maaaring magbago.',pend:'Naghihintay ng approval',more:'+{n} pa',none:'Walang event ngayong buwan.',cl:'Isara'},
+ms:{t:'Kalendar trek',pr:'Cetak / Simpan PDF',png:'Simpan PNG',note:'Jadual operator dan pengumuman kafe. Termasuk cetak/PNG. Boleh berubah.',pend:'Menunggu kelulusan',more:'+{n} lagi',none:'Tiada acara bulan ini.',cl:'Tutup'}};
 const pcT=k=>(PC_T[st.lang]||PC_T.en)[k]||PC_T.en[k];
 let pcYm=null,pcId=null;
 function pcEvents(id,y,m,pend,appr){if(hidden.includes(id))return[];const out=[],pre=`${y}-${String(m+1).padStart(2,'0')}`,last=new Date(y,m+1,0).getDate();
@@ -1065,10 +1070,10 @@ function pcPrint(){if(!pcId||hidden.includes(pcId))return;let pa=document.getEle
 if(!pa){pa=document.createElement('div');pa.id='pcPrint';document.body.appendChild(pa)}
 const[y,m]=pcYm,evs=pcEvents(pcId,y,m,0,1);
 const list=evs.length?`<ul class="pcList">${evs.map(e=>`<li><b>${esc(e.d)}</b>${e.tm?' '+esc(e.tm):''} ${esc(e.ti)}</li>`).join('')}</ul>`:`<p>${esc(pcT('none'))}</p>`;
-pa.innerHTML=`<h1>${esc(nm(place(pcId)))}</h1>`+pcCalBlock(pcId,1).replace('id="pcCal"','id="pcCalPrint"')+list;
-document.body.classList.add('pc-printing');
-const done=()=>{document.body.classList.remove('pc-printing');pa.innerHTML='';removeEventListener('afterprint',done)};
-addEventListener('afterprint',done);window.print();setTimeout(done,60000)}
+pa.innerHTML=`<div class="pcBar"><button class="btn" type="button" data-pcdo="1">${esc(pcT('pr'))}</button><button class="btn ghost" type="button" data-pcclose="1">${esc(pcT('cl'))}</button></div><h1>${esc(nm(place(pcId)))}</h1>`+pcCalBlock(pcId,1).replace('id="pcCal"','id="pcCalPrint"')+list;
+pa.classList.add('pc-show');pa.scrollTop=0}
+function pcClose(){const pa=document.getElementById('pcPrint');if(pa){pa.classList.remove('pc-show');pa.innerHTML=''}document.body.classList.remove('pc-printing')}
+function pcDoPrint(){document.body.classList.add('pc-printing');const done=()=>{document.body.classList.remove('pc-printing');removeEventListener('afterprint',done)};addEventListener('afterprint',done);window.print();setTimeout(done,60000)}
 function pcFit(x,txt,maxW){txt=String(txt||'');if(x.measureText(txt).width<=maxW)return txt;let lo=0,hi=txt.length;while(lo<hi){const mid=(lo+hi+1)>>1;if(x.measureText(txt.slice(0,mid)+'…').width<=maxW)lo=mid;else hi=mid-1}return txt.slice(0,lo)+'…'}
 function pcPng(){if(!pcId||hidden.includes(pcId))return;const[y,m]=pcYm,evs=pcEvents(pcId,y,m,0,1),D=t('days'),c=document.createElement('canvas');c.width=1240;c.height=1754+Math.max(0,evs.length*38+40);const x=c.getContext('2d');
 x.fillStyle='#fff';x.fillRect(0,0,1240,c.height);x.fillStyle='#111';x.font='bold 54px sans-serif';x.fillText(pcFit(x,nm(place(pcId)),1120),60,90);
@@ -1235,6 +1240,8 @@ if(e.target.closest('[data-apply]'))return;
 const b=e.target.closest('button,g.pin');if(!b)return;const d=b.dataset;
 if(d.pcnav){const n=+d.pcnav;pcYm=pcYm[1]+n<0?[pcYm[0]-1,11]:pcYm[1]+n>11?[pcYm[0]+1,0]:[pcYm[0],pcYm[1]+n];const el=document.getElementById('pcCal');if(el){el.outerHTML=pcCalBlock(pcId);const nb=document.querySelector(`[data-pcnav="${n}"]`);if(nb)nb.focus()}else openPlace(pcId)}
 else if(d.pcprint)pcPrint();
+else if(d.pcdo)pcDoPrint();
+else if(d.pcclose)pcClose();
 else if(d.pcpng)pcPng();
 else if(d.inqgo){const f=$('inqForm');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});const n=$('iqNick');if(n)n.focus()}return}
 else if(d.repcard){openPlace(d.repcard);const box=$('repBox');if(box){box.open=true;const g=document.querySelector('[data-repgo]');if(g)g.setAttribute('aria-expanded','true');box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});const w=$('rWhy');if(w)w.focus({preventScroll:true})}return}
