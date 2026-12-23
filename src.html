@@ -594,10 +594,10 @@ return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label=""><rect width="${w}"
 const thumb=p=>(p.ph&&p.ph[0])?`<img src="${esc(p.ph[0])}" alt="" style="width:72px;height:42px;object-fit:cover;border-radius:10px;display:block">`:art(p,0,144,84);
 
 /* filters + map + list */
-function visible(){const rt=racingToday(),rw=st.f==='weekend'?racingWeekend():null,q=st.q.replace(/\s+/g,'').toLowerCase();
+function visible(all){const rt=racingToday(),rw=st.f==='weekend'?racingWeekend():null,q=st.q.replace(/\s+/g,'').toLowerCase();
 return P.filter(p=>!hidden.includes(p.id)).map(p=>place(p.id)).filter(p=>
-(p.cc||'KR')===st.cc&&
-(st.region==='all'||p.r===st.region)&&
+(all||(p.cc||'KR')===st.cc)&&
+(all||st.region==='all'||p.r===st.region)&&
 (!q||[p.n,p.ne,p.a,p.ae,p.r,p.d,p.m].join(' ').replace(/\s+/g,'').toLowerCase().includes(q))&&
 (!st.tamiyaOnly||(p.off||[]).some(o=>o.k==='factory'||o.k==='dealer'))&&
 (st.f==='all'||(st.f==='today'?rt.has(p.id):st.f==='weekend'?rw.has(p.id):st.f==='fav'?favs.includes(p.id):st.f==='tamiya'?(p.off||[]).some(o=>o.k==='factory'||o.k==='dealer'):st.f==='s'?((p.ts||[p.t]).includes('s')&&!(p.off||[]).some(o=>o.k==='factory'||o.k==='dealer')):(p.ts||[p.t]).includes(st.f))))}
@@ -632,7 +632,7 @@ const mt=i=>(MAPT[st.lang]||MAPT.en).split('|')[i];
 function ccName(c){try{return new Intl.DisplayNames([st.lang],{type:'region'}).of(c[0])}catch(e){return c[2]}}
 function lmTexts(){
 $('country').setAttribute('aria-label',t('ctry'));
-$('country').innerHTML=COUNTRIES.filter(c=>c[0]!=='XX').map(c=>`<option value="${c[0]}">${c[1]} ${esc(ccName(c))}</option>`).join('');$('country').value=st.cc;
+$('country').innerHTML=COUNTRIES.filter(c=>c[0]!=='XX').map(c=>`<option value="${c[0]}">${c[1]} ${esc(ccName(c))} (${P.filter(x=>!hidden.includes(x.id)&&(x.cc||'KR')===c[0]).length})</option>`).join('');$('country').value=st.cc;
 $('lmDetail').textContent=LM.tile?mt(2):mt(0);$('lmNote').textContent=mt(1);$('lmLoc').textContent='◎ '+lx(0);$('lmAll').textContent=lx(1);
 const lg=v=>esc(v.split('·')[0].trim().split(' ')[0]);$('lmLegend').innerHTML=['c','s'].map(k=>`<span><i style="background:${COL[k]}"></i>${lg(t(k))}</span>`).join('')+`<span><b>★</b>${lg(t('tamiyaChip'))}</span>`+['k','f'].map(k=>`<span><i style="background:${COL[k]}"></i>${lg(t(k))}</span>`).join('');$('lmMove').textContent=mt(5);['lmMove','lmDetail','lmLoc','lmAll'].forEach(id=>{$(id).title=$(id).textContent});$('ppLink').textContent=mt(8);
 const zi=document.querySelector('#lmap .leaflet-control-zoom-in'),zo=document.querySelector('#lmap .leaflet-control-zoom-out');
@@ -678,7 +678,7 @@ m.on('click',open);m.on('keypress',e=>{const k=e.originalEvent.key;if(k==='Enter
 function lmDraw(){
 if(!LM.map)return;LM.map.closePopup();LM.pins.clearLayers();
 const z=LM.map.getZoom(),groups=[];/* 화면에서 40px 안의 핀은 묶음 */
-visible().forEach(p=>{const pt=LM.map.project([p.lat,p.lng],z),solo=p.id===LM.focus,g=!solo&&groups.find(g=>!g.solo&&g.pt.distanceTo(pt)<40);if(g)g.list.push(p);else groups.push({pt,solo,list:[p]})});
+visible(true).forEach(p=>{const pt=LM.map.project([p.lat,p.lng],z),solo=p.id===LM.focus,g=!solo&&groups.find(g=>!g.solo&&(g.list[0].cc||'KR')===(p.cc||'KR')&&g.pt.distanceTo(pt)<40);if(g)g.list.push(p);else groups.push({pt,solo,list:[p]})});
 groups.forEach(g=>g.list.length>1?lmCluster(g.list):lmPin(g.list[0]));
 const [a,g]=baseLL(),gps=!!st.base.gps;/* 좌표로 지도를 움직이지 않고 점만 표시 */
 L_.marker([a,g],{interactive:false,keyboard:false,zIndexOffset:1000,icon:L_.divIcon({className:gps?'lm-me':'lm-base',iconSize:gps?[32,32]:[16,16],html:gps?`<span id="meMark" role="img" aria-label="${esc(t('myLoc'))}"></span>`:''})}).addTo(LM.pins)}
@@ -699,15 +699,14 @@ await new Promise((ok,no)=>{const s=document.createElement('script');s.src='vend
 const r=await fetch('vendor/geo/world.json');if(!r.ok)throw new Error(r.status);const geo=await r.json();
 L_=window.L.noConflict?window.L.noConflict():window.L;
 $('lmWrap').hidden=false;$('map').style.display='none';
-const touch=matchMedia('(pointer:coarse)').matches;
-const map=L_.map('lmap',{center:[36,127.8],zoom:6,minZoom:2,maxZoom:8,scrollWheelZoom:false,dragging:!touch,touchZoom:true,worldCopyJump:true});
+const map=L_.map('lmap',{center:[36,127.8],zoom:6,minZoom:2,maxZoom:8,scrollWheelZoom:false,dragging:true,touchZoom:true,worldCopyJump:true});
 map.attributionControl.setPrefix('Leaflet');
 LM.land=L_.geoJSON(geo,{interactive:false,renderer:L_.canvas({padding:.5}),style:lmLandStyle}).addTo(map);
 LM.pins=L_.layerGroup().addTo(map);LM.map=map;
 map.on('zoomend',lmDraw);map.on('dragend',()=>{LM.atMe=false});
 $('lmAll').onclick=()=>{lmGo();lmDraw()};
 $('lmLoc').onclick=()=>locate(ok=>{if(!ok){if(!st.base.gps)return;toast(lx(5))}lmToMe()});
-$('lmMove').hidden=!touch;$('lmMove').onclick=()=>lmDrag(!map.dragging.enabled());
+$('lmMove').hidden=true;$('lmMove').setAttribute('aria-pressed','true');$('lmMove').onclick=()=>lmDrag(!map.dragging.enabled());
 $('lmDetail').onclick=lmToggle;
 map.on('click',()=>map.scrollWheelZoom.enable());map.on('mouseout',()=>map.scrollWheelZoom.disable());
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>LM.land.setStyle(lmLandStyle()));
@@ -726,8 +725,8 @@ ${ps.map(p=>{const x=X(p.lng),y=pinY(p.lat);return `<g class="pin" tabindex="0" 
 }
 function drawList(){
 const [bl,bg]=baseLL(),rt=racingToday();
-let ps=visible().map(p=>({...p,km:dist(bl,bg,p.lat,p.lng)})).sort((a,c)=>a.km-c.km);
-if(LM.sel){const picked=ps.filter(p=>LM.sel.includes(p.id));if(picked.length)ps=picked;else lmClearSel()}/* 선택은 목록에만 적용, 지도 핀은 그대로 */
+let ps=(LM.sel?visible(true).filter(p=>LM.sel.includes(p.id)):visible()).map(p=>({...p,km:dist(bl,bg,p.lat,p.lng)})).sort((a,c)=>a.km-c.km);
+if(LM.sel&&!ps.length)lmClearSel()/* 선택은 목록에만 적용, 지도 핀은 그대로 */
 const bn=$('selBanner');if(LM.sel){bn.hidden=false;bn.innerHTML=`<span>${esc(lx(6).replace('{n}',ps.length))}</span><button type="button" class="btn ghost" data-selclear="1">${esc(lx(7))}</button>`}else{bn.hidden=true;bn.innerHTML=''}
 $('baseNote').textContent=`${t('from')}: ${st.base.gps?t('myLoc'):BASES[st.base.i||0][st.lang==='ko'?0:1]} · ${ps.length}`;
 $('list').innerHTML=ps.length?ps.map(p=>{const o=openNow(p),fv=favs.includes(p.id);return `<div class="item"><button class="main" data-p="${p.id}">${thumb(p)}<div><h3>${esc(nm(p))}</h3>${tags(p)}${qualTags(p)}${rt.has(p.id)?`<span class="tag" style="background:#ffd200;color:#1a1400">${t('today')}</span>`:''}${isNew(p)?`<span class="tag k-open">${t('newT')}</span>`:''}${verified(p.id)?`<span class="tag ok">${t('ver')}</span>`:''}${avg(p.id)?`<small style="color:#f5a000;font-weight:700">★ ${avg(p.id)} · ${t('revCnt')(revOf(p.id).length)}</small>`:''}${(()=>{const th=todayHours(p);return th?`<small>${th.open===null?'':`<span class="${th.open?'open':'closed'}">${th.open?t('open'):t('closed')}</span> · `}${esc(th.text)}</small>`:''})()}${st.lang==='ko'&&p.d?`<small>${esc(p.d)}</small>`:''}<small>${esc(st.lang==='ko'?p.a:(p.ae||p.a))}</small></div></button>
