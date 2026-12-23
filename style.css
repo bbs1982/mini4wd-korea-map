@@ -137,7 +137,7 @@ a.tag{color:#fff;text-decoration:underline}
 .pch.sun,.pcc b.sun{color:#e8112d}.pch.sat,.pcc b.sat{color:#2456d6}
 #pcPrint{display:none}
 @media print{@page{size:A4 landscape;margin:12mm}body.pc-printing>*{display:none!important}body.pc-printing>#pcPrint{display:block!important;color:#000;background:#fff}
-#pcPrint h1{font-size:26px;margin:0 0 8px}#pcPrint .btn{display:none!important}#pcPrint .pcc{min-height:96px;font-size:12px;border-color:#999}}
+#pcPrint h1{font-size:26px;margin:0 0 8px}#pcPrint .btn{display:none!important}#pcPrint .pcc{min-height:96px;font-size:12px;border-color:#999}#pcPrint .pcList{font-size:14px;line-height:1.7;margin:12px 0;padding-left:20px}}
 
 /* PC map visibility */
 @media(min-width:900px){
