@@ -4999,6 +4999,118 @@
 "c",
 "s"
 ]
+},
+{
+"id": "ph-brickyard-glorietta",
+"n": "The Brickyard Glorietta",
+"d": "미니사구 상설 코스 있음",
+"t": "c",
+"r": "Makati",
+"a": "3017, 3rd Floor, Glorietta 2, Ayala Center, Makati City, Philippines 1226",
+"lat": 14.551846,
+"lng": 121.024329,
+"m": "공식 사이트에서 지점 주소를, 최근 기사에서 매장 내 서킷을 직접 확인 (2026-12-24).",
+"u": "https://www.lilshobbycenter.com.ph/pages/about-us",
+"c": 1798038000000,
+"up": 1798038000000,
+"src": [
+"official"
+],
+"ne": "The Brickyard Glorietta",
+"ae": "3017, 3rd Floor, Glorietta 2, Ayala Center, Makati City, Philippines 1226",
+"g": [
+"pt"
+],
+"cc": "PH",
+"chk": "2026-12-24",
+"ts": [
+"c",
+"s"
+]
+},
+{
+"id": "ph-brickyard-vertis-north",
+"n": "The Brickyard Vertis North",
+"d": "미니사구 상설 코스 있음",
+"t": "c",
+"r": "Quezon City",
+"a": "2nd Floor, Building 4, Ayala Malls Vertis North, Quezon City, Philippines",
+"lat": 14.6519,
+"lng": 121.0389,
+"m": "공식 사이트에서 지점 주소를, 지점 기사에서 매장 내 트랙을 직접 확인 (2026-12-24). 좌표는 몰 위치 근사값.",
+"u": "https://www.lilshobbycenter.com.ph/pages/about-us",
+"c": 1798038000000,
+"up": 1798038000000,
+"src": [
+"official"
+],
+"ne": "The Brickyard Vertis North",
+"ae": "2nd Floor, Building 4, Ayala Malls Vertis North, Quezon City, Philippines",
+"g": [
+"pt"
+],
+"cc": "PH",
+"chk": "2026-12-24",
+"ts": [
+"c",
+"s"
+]
+},
+{
+"id": "ph-brickyard-manila-bay",
+"n": "The Brickyard Ayala Malls Manila Bay",
+"d": "미니사구 상설 코스 있음",
+"t": "c",
+"r": "Parañaque",
+"a": "4/F Building B, Ayala Malls Manila Bay, Macapagal Boulevard cor. Asean Avenue, Parañaque, Philippines",
+"lat": 14.522232,
+"lng": 120.988122,
+"m": "모든 지점에 트랙이 있다는 기사와 지점 위치를 직접 확인 (2026-12-24).",
+"u": "https://autocar.com.ph/tamiya-launches-special-philippine-cup-mini-4wd-kit/",
+"c": 1798038000000,
+"up": 1798038000000,
+"src": [
+"official"
+],
+"ne": "The Brickyard Ayala Malls Manila Bay",
+"ae": "4/F Building B, Ayala Malls Manila Bay, Macapagal Boulevard cor. Asean Avenue, Parañaque, Philippines",
+"g": [
+"pt"
+],
+"cc": "PH",
+"chk": "2026-12-24",
+"ts": [
+"c",
+"s"
+]
+},
+{
+"id": "ph-rookie-racing-garage-manila",
+"n": "ROOKIE Racing Garage Manila",
+"d": "타미야 미니사구 트랙 있음",
+"t": "c",
+"r": "Pasay",
+"a": "MET Park, Macapagal Avenue, Pasay City, Philippines",
+"lat": 14.535,
+"lng": 120.987,
+"m": "2026-12-19 개장 기사에서 타미야 미니사구 트랙과 위치를 직접 확인 (2026-12-24). 좌표는 위치 근사값.",
+"u": "https://tribune.net.ph/2026/12/20/toyotas-racing-playground",
+"c": 1798038000000,
+"up": 1798038000000,
+"src": [
+"official"
+],
+"ne": "ROOKIE Racing Garage Manila",
+"ae": "MET Park, Macapagal Avenue, Pasay City, Philippines",
+"g": [
+"pt"
+],
+"cc": "PH",
+"chk": "2026-12-24",
+"ts": [
+"c",
+"s"
+]
 }
 ],
 "races": [
