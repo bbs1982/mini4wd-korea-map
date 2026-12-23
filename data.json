@@ -5003,7 +5003,7 @@
 {
 "id": "ph-brickyard-glorietta",
 "n": "The Brickyard Glorietta",
-"d": "미니사구 상설 코스 있음",
+"d": "미니사구 코스 있음",
 "t": "c",
 "r": "Makati",
 "a": "3017, 3rd Floor, Glorietta 2, Ayala Center, Makati City, Philippines 1226",
@@ -5031,7 +5031,7 @@
 {
 "id": "ph-brickyard-vertis-north",
 "n": "The Brickyard Vertis North",
-"d": "미니사구 상설 코스 있음",
+"d": "미니사구 코스 있음",
 "t": "c",
 "r": "Quezon City",
 "a": "2nd Floor, Building 4, Ayala Malls Vertis North, Quezon City, Philippines",
@@ -5059,7 +5059,7 @@
 {
 "id": "ph-brickyard-manila-bay",
 "n": "The Brickyard Ayala Malls Manila Bay",
-"d": "미니사구 상설 코스 있음",
+"d": "미니사구 코스 있음",
 "t": "c",
 "r": "Parañaque",
 "a": "4/F Building B, Ayala Malls Manila Bay, Macapagal Boulevard cor. Asean Avenue, Parañaque, Philippines",
@@ -5069,9 +5069,7 @@
 "u": "https://autocar.com.ph/tamiya-launches-special-philippine-cup-mini-4wd-kit/",
 "c": 1798038000000,
 "up": 1798038000000,
-"src": [
-"official"
-],
+"src": [],
 "ne": "The Brickyard Ayala Malls Manila Bay",
 "ae": "4/F Building B, Ayala Malls Manila Bay, Macapagal Boulevard cor. Asean Avenue, Parañaque, Philippines",
 "g": [
@@ -5097,9 +5095,7 @@
 "u": "https://tribune.net.ph/2026/12/20/toyotas-racing-playground",
 "c": 1798038000000,
 "up": 1798038000000,
-"src": [
-"official"
-],
+"src": [],
 "ne": "ROOKIE Racing Garage Manila",
 "ae": "MET Park, Macapagal Avenue, Pasay City, Philippines",
 "g": [
@@ -5108,8 +5104,7 @@
 "cc": "PH",
 "chk": "2026-12-24",
 "ts": [
-"c",
-"s"
+"c"
 ]
 }
 ],

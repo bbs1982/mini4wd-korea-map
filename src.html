@@ -632,7 +632,7 @@ const mt=i=>(MAPT[st.lang]||MAPT.en).split('|')[i];
 function ccName(c){try{return new Intl.DisplayNames([st.lang],{type:'region'}).of(c[0])}catch(e){return c[2]}}
 function lmTexts(){
 $('country').setAttribute('aria-label',t('ctry'));
-$('country').innerHTML=COUNTRIES.filter(c=>c[0]!=='XX').map(c=>`<option value="${c[0]}">${c[1]} ${esc(ccName(c))} (${P.filter(x=>(x.cc||'KR')===c[0]).length})</option>`).join('');$('country').value=st.cc;
+$('country').innerHTML=COUNTRIES.filter(c=>c[0]!=='XX').map(c=>`<option value="${c[0]}">${c[1]} ${esc(ccName(c))} (${P.filter(x=>!hidden.includes(x.id)&&(x.cc||'KR')===c[0]).length})</option>`).join('');$('country').value=st.cc;
 $('lmDetail').textContent=LM.tile?mt(2):mt(0);$('lmNote').textContent=mt(1);$('lmLoc').textContent='◎ '+lx(0);$('lmAll').textContent=lx(1);
 const lg=v=>esc(v.split('·')[0].trim().split(' ')[0]);$('lmLegend').innerHTML=['c','s'].map(k=>`<span><i style="background:${COL[k]}"></i>${lg(t(k))}</span>`).join('')+`<span><b>★</b>${lg(t('tamiyaChip'))}</span>`+['k','f'].map(k=>`<span><i style="background:${COL[k]}"></i>${lg(t(k))}</span>`).join('');$('lmMove').textContent=mt(5);['lmMove','lmDetail','lmLoc','lmAll'].forEach(id=>{$(id).title=$(id).textContent});$('ppLink').textContent=mt(8);
 const zi=document.querySelector('#lmap .leaflet-control-zoom-in'),zo=document.querySelector('#lmap .leaflet-control-zoom-out');
@@ -678,7 +678,7 @@ m.on('click',open);m.on('keypress',e=>{const k=e.originalEvent.key;if(k==='Enter
 function lmDraw(){
 if(!LM.map)return;LM.map.closePopup();LM.pins.clearLayers();
 const z=LM.map.getZoom(),groups=[];/* 화면에서 40px 안의 핀은 묶음 */
-visible(true).forEach(p=>{const pt=LM.map.project([p.lat,p.lng],z),solo=p.id===LM.focus,g=!solo&&groups.find(g=>!g.solo&&g.pt.distanceTo(pt)<40);if(g)g.list.push(p);else groups.push({pt,solo,list:[p]})});
+visible(true).forEach(p=>{const pt=LM.map.project([p.lat,p.lng],z),solo=p.id===LM.focus,g=!solo&&groups.find(g=>!g.solo&&(g.list[0].cc||'KR')===(p.cc||'KR')&&g.pt.distanceTo(pt)<40);if(g)g.list.push(p);else groups.push({pt,solo,list:[p]})});
 groups.forEach(g=>g.list.length>1?lmCluster(g.list):lmPin(g.list[0]));
 const [a,g]=baseLL(),gps=!!st.base.gps;/* 좌표로 지도를 움직이지 않고 점만 표시 */
 L_.marker([a,g],{interactive:false,keyboard:false,zIndexOffset:1000,icon:L_.divIcon({className:gps?'lm-me':'lm-base',iconSize:gps?[32,32]:[16,16],html:gps?`<span id="meMark" role="img" aria-label="${esc(t('myLoc'))}"></span>`:''})}).addTo(LM.pins)}
@@ -699,7 +699,6 @@ await new Promise((ok,no)=>{const s=document.createElement('script');s.src='vend
 const r=await fetch('vendor/geo/world.json');if(!r.ok)throw new Error(r.status);const geo=await r.json();
 L_=window.L.noConflict?window.L.noConflict():window.L;
 $('lmWrap').hidden=false;$('map').style.display='none';
-const touch=matchMedia('(pointer:coarse)').matches;
 const map=L_.map('lmap',{center:[36,127.8],zoom:6,minZoom:2,maxZoom:8,scrollWheelZoom:false,dragging:true,touchZoom:true,worldCopyJump:true});
 map.attributionControl.setPrefix('Leaflet');
 LM.land=L_.geoJSON(geo,{interactive:false,renderer:L_.canvas({padding:.5}),style:lmLandStyle}).addTo(map);
