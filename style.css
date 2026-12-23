@@ -188,3 +188,9 @@ header #hSlo{font-size:16px!important;margin:0 0 4px!important}
 
 /* 코스 메이커 탭: 화면 가득 채우는 iframe */
 #courseFrame,#bracketFrame{display:block;width:100%;height:calc(100dvh - 66px);min-height:480px;border:0;background:#f7f6f3}
+#pcImg{display:none}
+#pcImg.pc-show{display:block;position:fixed;inset:0;z-index:10000;overflow:auto;background:#fff;color:#111;padding:16px}
+#pcImg .pcBar{position:sticky;top:0;display:flex;gap:8px;align-items:center;justify-content:space-between;background:#fff;padding:8px 0}
+#pcImg .pcNote{font-size:15px;font-weight:700}
+#pcImg img{width:100%;height:auto;display:block}
+@media print{#pcImg{display:none!important}}
