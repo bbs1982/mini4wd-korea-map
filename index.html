@@ -263,8 +263,8 @@ header #hSlo{font-size:16px!important;margin:0 0 4px!important}
 .notice{background:light-dark(#fff8d6,#2a2410);border-inline-start:4px solid var(--yel);padding:8px 12px;border-radius:8px;font-size:14px;margin:0 0 12px}
 .wk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);gap:8px}
 .hdr-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px;margin-top:12px;max-width:520px}
-.hdr-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;border-radius:14px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;font-size:12px;font-weight:800;padding:7px 2px;cursor:pointer}
-.hdr-tile .ic{font-size:22px;line-height:1.1}
+.hdr-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:82px;border-radius:16px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;font-size:13px;font-weight:800;padding:9px 4px;cursor:pointer;text-align:center;word-break:keep-all}
+.hdr-tile .ic{font-size:36px;line-height:1.1}
 .share-site{display:inline-flex;text-decoration:none;align-items:center;gap:8px;background:#FEE500;color:#191600;border:0;border-radius:99px;padding:10px 18px;min-height:48px;font-weight:800;font-size:16px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 </style>
 </head>
@@ -285,7 +285,7 @@ header #hSlo{font-size:16px!important;margin:0 0 4px!important}
 <p style="margin:0 0 6px;font-weight:800;letter-spacing:.14em;font-size:15px;text-transform:uppercase;opacity:.95">Kaboom Map <span style="letter-spacing:0;text-transform:none;opacity:.85">카붐맵</span></p>
 <h1 id="hTitle"><b>전국</b> 타미야 미니카 경기장/매장</h1>
 <p id="hSub"></p>
-<div class="hdr-tiles" role="group" aria-label="바로가기 메뉴"><button class="hdr-tile" id="aboutBtn" type="button"><span class="ic" aria-hidden="true">📖</span><span id="aboutLbl">이야기</span></button><button class="hdr-tile" id="installApp" type="button"><span class="ic" aria-hidden="true">📱</span><span id="installLbl">바로가기</span></button><button class="hdr-tile" id="shareSite" type="button"><span class="ic" aria-hidden="true">🔗</span><span id="shareLbl">공유</span></button><a class="hdr-tile" id="cafeLink" href="https://cafe.naver.com/mn4wd" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">☕</span><span id="cafeLbl">카페 ↗</span></a></div>
+<div class="hdr-tiles" role="group" aria-label="바로가기 메뉴"><button class="hdr-tile" id="aboutBtn" type="button"><span class="ic" aria-hidden="true">📖</span><span id="aboutLbl">이야기</span></button><button class="hdr-tile" id="installApp" type="button"><span class="ic" aria-hidden="true">📱</span><span id="installLbl">바로가기</span></button><button class="hdr-tile" id="shareSite" type="button"><span class="ic" aria-hidden="true">🔗</span><span id="shareLbl">공유</span></button><a class="hdr-tile" id="cafeLink" href="https://cafe.naver.com/mn4wd" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">☕</span><span id="cafeLbl">네이버 미니카붐 카페 ↗</span></a></div>
 </div></header>
 <dialog id="aboutDlg" aria-labelledby="aboutSlo" style="border:0;border-radius:18px;padding:0;max-width:min(92vw,520px);max-height:80vh">
 <div style="padding:26px 24px;background:linear-gradient(160deg,#123a8f,#0a1f4d);color:#fff">
@@ -575,7 +575,7 @@ ms:{inqT:'Bertanya',inqSub:'Tinggalkan soalan tentang waktu, perlumbaan, sewaan;
 AUTH['zh-HK']=Object.assign({},AUTH['zh-TW']);
 Object.keys(AUTH).forEach(k=>{if(T[k])Object.assign(T[k],AUTH[k])});
 
-const HDR={ko:{appBtn:'📱 바로가기',cafeBtn:'네이버 카붐카페 가기',statNation:'전국 등록',statPlaces:'곳',statWeek:'이번 주 대회',statNew:'신규 등록',installIos:'공유(⬆) → 홈 화면에 추가',installOther:'메뉴(⋮) → 앱 설치'},
+const HDR={ko:{appBtn:'📱 바로가기',cafeBtn:'네이버 미니카붐 카페',statNation:'전국 등록',statPlaces:'곳',statWeek:'이번 주 대회',statNew:'신규 등록',installIos:'공유(⬆) → 홈 화면에 추가',installOther:'메뉴(⋮) → 앱 설치'},
 en:{appBtn:'📱 Add app shortcut',cafeBtn:'Naver Mini4WD Boom cafe',statNation:'Nationwide',statPlaces:' places',statWeek:'Races this week',statNew:'Newest',installIos:'Share (⬆) → Add to Home Screen',installOther:'Menu (⋮) → Install app'},
 ja:{appBtn:'📱 アプリ風ショートカット',cafeBtn:'NAVERミニ四駆ブームカフェ',statNation:'全国登録',statPlaces:'か所',statWeek:'今週の大会',statNew:'新規登録',installIos:'iPhoneは下の共有ボタン(⬆)から「ホーム画面に追加」を選んでください。',installOther:'ブラウザメニュー(⋮)から「アプリをインストール」または「ホーム画面に追加」を選んでください。'},
 zh:{appBtn:'📱 添加应用快捷方式',cafeBtn:'Naver 迷你四驱 Boom 社区',statNation:'全国登记',statPlaces:'处',statWeek:'本周比赛',statNew:'最新登记',installIos:'iPhone 请点下方分享按钮(⬆)，选择“添加到主屏幕”。',installOther:'请在浏览器菜单(⋮)中选择“安装应用”或“添加到主屏幕”。'},
@@ -1194,7 +1194,7 @@ document.documentElement.lang=st.lang;
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
 $('hTitle').innerHTML=st.lang==='ko'?'<b>전국</b> 타미야 미니카 경기장/매장':st.lang==='ja'?'タミヤ ミニ四駆 <b>韓国</b> サーキット＆ショップ':st.lang==='zh'?'田宫迷你四驱 <b>韩国</b> 赛场与商店':'Tamiya Mini 4WD <b>Korea</b> Tracks &amp; Shops';
 $('hSub').textContent=t('sub');$('aboutSlo').textContent=t('slo');$('aboutWhy').textContent=t('why');$('aboutLbl').textContent=st.lang==='ko'?'이야기':'About';$('aboutBtn').setAttribute('aria-label',st.lang==='ko'?'카붐맵 이야기':'About Kaboom Map');$('aboutGo').textContent=st.lang==='ko'?'지도 보러 가기':'Go to the map';
-const ls=document.getElementById('langSel');if(ls)ls.value=st.lang;$('shareLbl').textContent=t('share');$('shareSite').setAttribute('aria-label',t('siteShare'));$('installLbl').textContent=t('appBtn').replace('📱 ','');$('installApp').setAttribute('aria-label',t('appBtn'));const cl=document.getElementById('cafeLink');if(cl){$('cafeLbl').textContent=(st.lang==='ko'?'카페':'Cafe')+' ↗';cl.setAttribute('aria-label',t('cafeBtn'))}
+const ls=document.getElementById('langSel');if(ls)ls.value=st.lang;$('shareLbl').textContent=t('share');$('shareSite').setAttribute('aria-label',t('siteShare'));$('installLbl').textContent=t('appBtn').replace('📱 ','');$('installApp').setAttribute('aria-label',t('appBtn'));const cl=document.getElementById('cafeLink');if(cl){$('cafeLbl').textContent=t('cafeBtn')+' ↗';cl.setAttribute('aria-label',t('cafeBtn'))}
 $('base').innerHTML=(st.base.gps?`<option value="gps">${t('myLoc')}</option>`:'')+BASES.map((b,i)=>`<option value="${i}">${b[st.lang==='ko'?0:1]}</option>`).join('');
 $('base').value=st.base.gps?'gps':String(st.base.i||0);
 $('q').placeholder=t('searchPh');$('q').value=st.q;
