@@ -214,7 +214,9 @@ header #hSlo{font-size:16px!important;margin:0 0 4px!important}
 }
 
 /* 세계 지도 */
-#country{width:100%;margin-bottom:8px}
+.country-row{display:flex;gap:6px;margin-bottom:8px}
+.country-row #country{flex:1;min-width:0;width:auto}
+#lmAll{flex:none;padding:8px 12px;font-size:13px;white-space:nowrap}
 #lmWrap{position:relative;z-index:0;isolation:isolate}
 #lmap{height:min(58vh,560px);min-height:320px;background:var(--sea);border-radius:12px}
 #lmap .lm-pin{background:none;border:0}
@@ -316,7 +318,7 @@ header #hSlo{font-size:16px!important;margin:0 0 4px!important}
 <div class="searchbar"><input id="q" type="search" autocomplete="off"><select id="region" aria-label="지역"></select></div>
 <div class="chips" id="filters"></div>
 <div class="grid two">
-<div class="panel"><select id="country"></select><div id="lmWrap" hidden><div id="lmap"></div><div class="lm-tools"><button class="btn ghost" type="button" id="lmMove" aria-pressed="false" hidden></button><button class="btn ghost" type="button" id="lmLoc"></button><button class="btn ghost" type="button" id="lmAll"></button></div><p class="src lm-legend" id="lmLegend"></p><p class="src" id="lmNote"></p></div><svg id="map" viewBox="0 0 400 620" role="img"></svg></div>
+<div class="panel"><div class="country-row"><select id="country"></select><button class="btn ghost" type="button" id="lmAll"></button></div><div id="lmWrap" hidden><div id="lmap"></div><div class="lm-tools"><button class="btn ghost" type="button" id="lmMove" aria-pressed="false" hidden></button><button class="btn ghost" type="button" id="lmLoc"></button></div><p class="src lm-legend" id="lmLegend"></p><p class="src" id="lmNote"></p></div><svg id="map" viewBox="0 0 400 620" role="img"></svg></div>
 <div>
 <div class="row sp" style="margin-bottom:10px">
 <h2 class="sec" style="margin:0" data-t="near"></h2>
@@ -906,7 +908,7 @@ map.attributionControl.setPrefix('Leaflet');
 LM.land=L_.geoJSON(geo,{interactive:false,renderer:L_.canvas({padding:.5}),style:lmLandStyle}).addTo(map);
 LM.pins=L_.layerGroup().addTo(map);LM.map=map;
 map.on('zoomend',lmDraw);map.on('dragend',()=>{LM.atMe=false});
-$('lmAll').onclick=()=>{lmGo();lmDraw()};
+$('lmAll').onclick=()=>{if(!LM.map)return;lmGo();lmDraw()};
 $('lmLoc').onclick=()=>locate(ok=>{if(!ok){if(!st.base.gps)return;toast(lx(5))}lmToMe()});
 $('lmMove').hidden=true;$('lmMove').setAttribute('aria-pressed','true');$('lmMove').onclick=()=>lmDrag(!map.dragging.enabled());
 map.on('click',()=>map.scrollWheelZoom.enable());map.on('mouseout',()=>map.scrollWheelZoom.disable());
