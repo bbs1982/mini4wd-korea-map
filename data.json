@@ -1,5 +1,5 @@
 {
-"checked": "2026-12-22",
+"checked": "2026-12-24",
 "folder": {
 "name": "타미야 미동여지도",
 "by": "레이어스79"
@@ -5573,9 +5573,7 @@
 "src": [],
 "ne": "Tamiya Plamodel Factory HK",
 "ae": "G/F, 7-8 Tung Fong Street, Yau Ma Tei, Kowloon, Hong Kong",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "HK",
 "chk": "2026-12-24",
 "ts": [
@@ -5601,9 +5599,7 @@
 ],
 "ne": "Tamiya 田宮模型 (啟德 SNDO)",
 "ae": "6/F 601-602, SNDO, 3 Muk Chui Street, Kai Tak, Kowloon, Hong Kong",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "HK",
 "chk": "2026-12-24",
 "ts": [
@@ -5614,7 +5610,7 @@
 {
 "id": "hk-pmq-cup",
 "n": "PMQ 元創方 (Tamiya Hong Kong Cup)",
-"d": "미니사구 코스 있음",
+"d": "미니사구 대회 개최 장소 (상설 코스 아님·확인 필요)",
 "t": "c",
 "r": "Hong Kong Island",
 "a": "35 Aberdeen Street, Central, Hong Kong",
@@ -5632,9 +5628,7 @@
 "g": [],
 "cc": "HK",
 "chk": "2026-12-24",
-"ts": [
-"c"
-]
+"ts": []
 },
 {
 "id": "hk-fook-le-sham-shui-po",
@@ -5654,9 +5648,7 @@
 ],
 "ne": "福利模型 Fook Le Model (深水埗)",
 "ae": "G/F, 66A Un Chau Street, Sham Shui Po, Kowloon, Hong Kong",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "HK",
 "chk": "2026-12-24",
 "ts": [
@@ -5681,9 +5673,7 @@
 ],
 "ne": "福利模型 Fook Le Model (荔枝角)",
 "ae": "Room G, 1/F, Tsat Fat Factory Building, 483 Castle Peak Road, Lai Chi Kok, Kowloon, Hong Kong",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "HK",
 "chk": "2026-12-24",
 "ts": [
@@ -5708,9 +5698,7 @@
 ],
 "ne": "智高模型 Chico Hobby",
 "ae": "Unit B, 6/F, Selwyn Factory Building, 404 Kwun Tong Road, Kwun Tong, Kowloon, Hong Kong",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "HK",
 "chk": "2026-12-24",
 "ts": [
@@ -5735,9 +5723,7 @@
 ],
 "ne": "千里達模型 TwinnerModel",
 "ae": "G/F, 125 Sai Yee Street, Mong Kok, Kowloon, Hong Kong",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "HK",
 "chk": "2026-12-24",
 "ts": [
@@ -5762,9 +5748,7 @@
 ],
 "ne": "RCJAZ Hobby Shop",
 "ae": "Room B, 4/F, 1145-1153 Canton Road, Kowloon, Hong Kong",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "HK",
 "chk": "2026-12-24",
 "ts": [
@@ -5789,9 +5773,7 @@
 ],
 "ne": "TOYZONE 玩具地帶",
 "ae": "Shop 2002, 2/F, Smiling Shau Kei Wan Plaza, 17 Nam Hong Street, Shau Kei Wan, Hong Kong",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "HK",
 "chk": "2026-12-24",
 "ts": [
@@ -5802,7 +5784,7 @@
 {
 "id": "hk-modojo",
 "n": "魔道場 Modojo Mini4WD Speedway",
-"d": "미니사구 코스 있음",
+"d": "미니사구 판매 확인 필요",
 "t": "c",
 "r": "Kowloon",
 "a": "Room 1902, 1155 Canton Road, Kowloon, Hong Kong",
@@ -5812,17 +5794,13 @@
 "u": "https://www.facebook.com/MODOJOmini4wd",
 "c": 1798038000000,
 "up": 1798038000000,
-"src": [
-"official"
-],
+"src": [],
 "ne": "魔道場 Modojo Mini4WD Speedway",
 "ae": "Room 1902, 1155 Canton Road, Kowloon, Hong Kong",
 "g": [],
 "cc": "HK",
 "chk": "2026-12-24",
-"ts": [
-"c"
-]
+"ts": []
 },
 {
 "id": "cn-beijing-wenyuhe",
@@ -5863,9 +5841,7 @@
 "src": [],
 "ne": "上海嘉北郊野公园四驱车赛道",
 "ae": "5051 Huyi Highway, Jiading District, Shanghai, China",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "CN",
 "chk": "2026-12-24",
 "ts": [
@@ -5935,9 +5911,7 @@
 "src": [],
 "ne": "常州朝露城市自然营四驱车乐园",
 "ae": "Chaolu City Nature Camp, Chaoyang area, Chashan Street, Tianning District, Changzhou, China",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "CN",
 "chk": "2026-12-24",
 "ts": [
@@ -5948,7 +5922,7 @@
 {
 "id": "cn-wuhan-17mu",
 "n": "武汉十七亩营地公园四驱车赛道",
-"d": "미니사구 코스·대회 장소",
+"d": "미니사구 클럽·대회 장소 (상세 주소 확인 필요)",
 "t": "c",
 "r": "Hubei",
 "a": "17mu Camp Park, Gutian 2nd Road, Qiaokou District, Wuhan, China",
@@ -5964,14 +5938,12 @@
 "g": [],
 "cc": "CN",
 "chk": "2026-12-24",
-"ts": [
-"c"
-]
+"ts": []
 },
 {
 "id": "cn-guangzhou-mingyang",
 "n": "Mingyang Mini 4WD Club (广州新塘)",
-"d": "미니사구 코스·대회 장소",
+"d": "미니사구 클럽·대회 장소 (상세 주소 확인 필요)",
 "t": "c",
 "r": "Guangdong",
 "a": "Xintang, Guangzhou, Guangdong, China",
@@ -5987,14 +5959,12 @@
 "g": [],
 "cc": "CN",
 "chk": "2026-12-24",
-"ts": [
-"c"
-]
+"ts": []
 },
 {
 "id": "cn-guangzhou-racing-studio",
 "n": "Racing Studio Club (广州花都)",
-"d": "미니사구 코스·대회 장소",
+"d": "미니사구 클럽·대회 장소 (상세 주소 확인 필요)",
 "t": "c",
 "r": "Guangdong",
 "a": "Huadu District, Guangzhou, Guangdong, China",
@@ -6010,14 +5980,12 @@
 "g": [],
 "cc": "CN",
 "chk": "2026-12-24",
-"ts": [
-"c"
-]
+"ts": []
 },
 {
 "id": "cn-guangzhou-liefeng",
 "n": "Liefeng Mini 4WD Racing Club (广州越秀)",
-"d": "미니사구 코스·대회 장소",
+"d": "미니사구 클럽·대회 장소 (상세 주소 확인 필요)",
 "t": "c",
 "r": "Guangdong",
 "a": "Yuexiu District, Guangzhou, Guangdong, China",
@@ -6033,14 +6001,12 @@
 "g": [],
 "cc": "CN",
 "chk": "2026-12-24",
-"ts": [
-"c"
-]
+"ts": []
 },
 {
 "id": "cn-dongguan-zsoon",
 "n": "ZSOON Mini 4WD Club (东莞麻涌)",
-"d": "미니사구 코스·대회 장소",
+"d": "미니사구 클럽·대회 장소 (상세 주소 확인 필요)",
 "t": "c",
 "r": "Guangdong",
 "a": "Machong, Dongguan, Guangdong, China",
@@ -6056,9 +6022,7 @@
 "g": [],
 "cc": "CN",
 "chk": "2026-12-24",
-"ts": [
-"c"
-]
+"ts": []
 },
 {
 "id": "th-tamiya-premium-club",
@@ -6073,14 +6037,10 @@
 "u": "https://www.facebook.com/TamiyaPremiumClub",
 "c": 1798038000000,
 "up": 1798038000000,
-"src": [
-"official"
-],
+"src": [],
 "ne": "Tamiya Premium Club",
 "ae": "B1, Midtown Asoke Plaza, Sukhumvit 21, Asok Alley, Bangkok 10110, Thailand",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "TH",
 "chk": "2026-12-24",
 "ts": [
@@ -6101,14 +6061,10 @@
 "u": "https://www.facebook.com/TamiyaZeerRangsit/",
 "c": 1798038000000,
 "up": 1798038000000,
-"src": [
-"official"
-],
+"src": [],
 "ne": "Tamiya Plamodel Factory Zeer Rangsit",
 "ae": "99 Moo 8, Room SN006, 2F, Zeer Rangsit, Lam Luk Ka, Pathum Thani 12130, Thailand",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "TH",
 "chk": "2026-12-24",
 "ts": [
@@ -6134,9 +6090,7 @@
 ],
 "ne": "Shop TAMIYA RCA",
 "ae": "21/23 Block B, Soi Soonvichai, Rama IX Road, Huai Khwang, Bangkok 10310, Thailand",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "TH",
 "chk": "2026-12-24",
 "ts": [
@@ -6156,14 +6110,10 @@
 "u": "https://www.facebook.com/share/1A9Hk7mtdA/?mibextid=wwXIfr",
 "c": 1798038000000,
 "up": 1798038000000,
-"src": [
-"official"
-],
+"src": [],
 "ne": "Tamiya PlaModel Factory The Mall Bang Kapi",
 "ae": "The Mall Bangkapi, 3522 Lat Phrao Road, Bang Kapi, Bangkok, Thailand",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "TH",
 "chk": "2026-12-24",
 "ts": [
@@ -6188,9 +6138,7 @@
 ],
 "ne": "Sanampinthong Mini4WD",
 "ae": "106/1 Ratchamanka Road, Chiang Mai 50200, Thailand",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "TH",
 "chk": "2026-12-24",
 "ts": [
@@ -6207,12 +6155,10 @@
 "lat": 16.38,
 "lng": 101.92,
 "m": "무료 경기장 표기 확인, 좌표 근사 (2026-12-24).",
-"u": "http://www.facebook.com/virusmini4wd/",
+"u": "https://www.facebook.com/virusmini4wd/",
 "c": 1798038000000,
 "up": 1798038000000,
-"src": [
-"official"
-],
+"src": [],
 "ne": "VirusMini4WD",
 "ae": "238/31 Moo 8, Khon San, Chaiyaphum 36180, Thailand",
 "g": [],
@@ -6235,9 +6181,7 @@
 "u": "https://www.instagram.com/kbmini4wd",
 "c": 1798038000000,
 "up": 1798038000000,
-"src": [
-"official"
-],
+"src": [],
 "ne": "KB mini4wd",
 "ae": "3/5 Soi Chaturachokchai 3, Bang Phli, Samut Prakan 10540, Thailand",
 "g": [
@@ -6262,14 +6206,10 @@
 "u": "https://shopee.co.th/suwonnakorn_model",
 "c": 1798038000000,
 "up": 1798038000000,
-"src": [
-"official"
-],
+"src": [],
 "ne": "Suwonnakorn Model The Mall Bangkae",
 "ae": "2F Room MS206, The Mall Bangkae, Bangkok, Thailand",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "TH",
 "chk": "2026-12-24",
 "ts": [
@@ -6306,7 +6246,7 @@
 {
 "id": "th-overdrive-riverside",
 "n": "Overdrive Riverside mini4wd",
-"d": "미니사구 코스·대회 장소",
+"d": "미니사구 대회 개최 장소 (상설 코스 아님·확인 필요)",
 "t": "c",
 "r": "Bangkok",
 "a": "1F Event Hall, Riverside Plaza, 257/6 Charoen Nakorn Road, Samrae, Thonburi, Bangkok 10600, Thailand",
@@ -6316,17 +6256,13 @@
 "u": "https://www.riverside-plaza.com/event/overdrive-riverside-mini4wd/",
 "c": 1798038000000,
 "up": 1798038000000,
-"src": [
-"official"
-],
+"src": [],
 "ne": "Overdrive Riverside mini4wd",
 "ae": "1F Event Hall, Riverside Plaza, 257/6 Charoen Nakorn Road, Samrae, Thonburi, Bangkok 10600, Thailand",
 "g": [],
 "cc": "TH",
 "chk": "2026-12-24",
-"ts": [
-"c"
-]
+"ts": []
 },
 {
 "id": "id-dolphin-tamiya",
@@ -6341,14 +6277,10 @@
 "u": "https://www.facebook.com/276536352753504",
 "c": 1798038000000,
 "up": 1798038000000,
-"src": [
-"official"
-],
+"src": [],
 "ne": "Dolphin Tamiya Hobby",
 "ae": "1F Blok C No.15, Mall Mangga Dua Square, Jl. Gunung Sahari Raya No.1, Pademangan, Jakarta Utara 14420, Indonesia",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "ID",
 "chk": "2026-12-24",
 "ts": [
@@ -6369,14 +6301,10 @@
 "u": "https://www.tokopedia.com/jordantoys",
 "c": 1798038000000,
 "up": 1798038000000,
-"src": [
-"official"
-],
+"src": [],
 "ne": "JT Jordan Toys QBIG BSD",
 "ae": "QBIG, Jl. BSD Raya Utama, Pagedangan, Tangerang, Banten, Indonesia",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "ID",
 "chk": "2026-12-24",
 "ts": [
@@ -6397,14 +6325,10 @@
 "u": "https://www.tokopedia.com/abcdcell85/home",
 "c": 1798038000000,
 "up": 1798038000000,
-"src": [
-"official"
-],
+"src": [],
 "ne": "ABCDcell Tamiya Mini 4WD Sukabumi",
 "ae": "Gg. Semiaji No.4, Tipar, Citamiang, Kota Sukabumi, Jawa Barat 43141, Indonesia",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "ID",
 "chk": "2026-12-24",
 "ts": [
@@ -6430,9 +6354,7 @@
 ],
 "ne": "Pit Box Tamiya",
 "ae": "3F Ruko Meatshop, Jl. Boulevard Raya No.25, Kelapa Gading Timur, Jakarta Utara 14240, Indonesia",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "ID",
 "chk": "2026-12-24",
 "ts": [
@@ -6452,14 +6374,10 @@
 "u": "https://www.tokopedia.com/mini4wdeman",
 "c": 1798038000000,
 "up": 1798038000000,
-"src": [
-"official"
-],
+"src": [],
 "ne": "Tamiya Asemka Mandiri",
 "ae": "Jl. Asemka-Petongkangan, Pasar Pagi No.24, Jakarta Barat 11110, Indonesia",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "ID",
 "chk": "2026-12-24",
 "ts": [
@@ -6479,14 +6397,10 @@
 "u": "https://www.tokopedia.com/akctamiya4wd",
 "c": 1798038000000,
 "up": 1798038000000,
-"src": [
-"official"
-],
+"src": [],
 "ne": "AKC Tamiya 4WD",
 "ae": "Jl. Pecah Kulit No.18, Jakarta Barat 11110, Indonesia",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "ID",
 "chk": "2026-12-24",
 "ts": [
@@ -6506,14 +6420,10 @@
 "u": "https://www.tokopedia.com/ccmini4wd",
 "c": 1798038000000,
 "up": 1798038000000,
-"src": [
-"official"
-],
+"src": [],
 "ne": "CC Mini4WD Tamiya Store",
 "ae": "Wates St No.40, Bantul, DI Yogyakarta 55182, Indonesia",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "ID",
 "chk": "2026-12-24",
 "ts": [
@@ -6530,17 +6440,13 @@
 "lat": -8.65,
 "lng": 115.22,
 "m": "판매 확인, 서킷 확인 필요. 좌표 근사 (2026-12-24).",
-"u": "http://www.instagram.com/cmtamiya",
+"u": "https://www.instagram.com/cmtamiya",
 "c": 1798038000000,
 "up": 1798038000000,
-"src": [
-"official"
-],
+"src": [],
 "ne": "CM Tamiya Hobby Shop",
 "ae": "Jl. Gunung Rinjani No.11, Denpasar, Bali 80112, Indonesia",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "ID",
 "chk": "2026-12-24",
 "ts": [
@@ -6565,9 +6471,7 @@
 ],
 "ne": "Adul Toys Tamiya Store",
 "ae": "Ruko Jl. Benteng Betawi No.6b, Tanah Tinggi, Kota Tangerang, Banten 15111, Indonesia",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "ID",
 "chk": "2026-12-24",
 "ts": [
@@ -6592,9 +6496,7 @@
 ],
 "ne": "MomenBahagia",
 "ae": "Jl. Kebon Mangga III No.10, Cipulir, Kebayoran Lama, Jakarta Selatan 12230, Indonesia",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "ID",
 "chk": "2026-12-24",
 "ts": [
@@ -6619,9 +6521,7 @@
 ],
 "ne": "Monkee Mods",
 "ae": "A-1-27 Eve Suite, Jalan PJU 1A/41, Ara Damansara, 47301 Petaling Jaya, Selangor, Malaysia",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "MY",
 "chk": "2026-12-24",
 "ts": [
@@ -6642,14 +6542,10 @@
 "u": "https://www.facebook.com/847164978651737/",
 "c": 1798038000000,
 "up": 1798038000000,
-"src": [
-"official"
-],
+"src": [],
 "ne": "360 ProHobby Tamiya Mini4wd Malaysia",
 "ae": "23-3, Jalan PJU 8/5D, Damansara Perdana, Petaling Jaya 47820, Malaysia",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "MY",
 "chk": "2026-12-24",
 "ts": [
@@ -6660,7 +6556,7 @@
 {
 "id": "my-lalaport-bbcc",
 "n": "LaLaport Bukit Bintang City Centre",
-"d": "미니사구 코스 있음",
+"d": "미니사구 대회 개최 장소 (상설 코스 아님·확인 필요)",
 "t": "c",
 "r": "Kuala Lumpur",
 "a": "No. 2, Jalan Hang Tuah, 55100 Kuala Lumpur, Malaysia",
@@ -6670,22 +6566,18 @@
 "u": "https://lalaportbbcc.com/news/tamiya-mini-4wd-world-challenge-lalaport-bbcc",
 "c": 1798038000000,
 "up": 1798038000000,
-"src": [
-"official"
-],
+"src": [],
 "ne": "LaLaport Bukit Bintang City Centre",
 "ae": "No. 2, Jalan Hang Tuah, 55100 Kuala Lumpur, Malaysia",
 "g": [],
 "cc": "MY",
 "chk": "2026-12-24",
-"ts": [
-"c"
-]
+"ts": []
 },
 {
 "id": "my-ioi-mall-damansara",
 "n": "IOI Mall Damansara",
-"d": "미니사구 코스·대회 장소",
+"d": "미니사구 대회 개최 장소 (상설 코스 아님·확인 필요)",
 "t": "c",
 "r": "Selangor",
 "a": "2A, Persiaran Surian, Tropicana Indah, Kota Damansara, 47810 Petaling Jaya, Selangor, Malaysia",
@@ -6701,14 +6593,12 @@
 "g": [],
 "cc": "MY",
 "chk": "2026-12-24",
-"ts": [
-"c"
-]
+"ts": []
 },
 {
 "id": "my-tamiya-official-kl",
 "n": "Tamiya Official Malaysia Store",
-"d": "미니사구 판매점",
+"d": "미니사구 판매 확인 필요",
 "t": "s",
 "r": "Kuala Lumpur",
 "a": "82, Jalan Raja Laut, 50350 Kuala Lumpur, Malaysia",
@@ -6723,19 +6613,15 @@
 ],
 "ne": "Tamiya Official Malaysia Store",
 "ae": "82, Jalan Raja Laut, 50350 Kuala Lumpur, Malaysia",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "MY",
 "chk": "2026-12-24",
-"ts": [
-"s"
-]
+"ts": []
 },
 {
 "id": "my-superfast-ampang",
 "n": "SuperFast Hobby Ampang",
-"d": "미니사구 판매점",
+"d": "미니사구 판매 확인 필요",
 "t": "s",
 "r": "Selangor",
 "a": "18, Persiaran Cahaya 2, Ampang, Selangor, Malaysia",
@@ -6748,14 +6634,10 @@
 "src": [],
 "ne": "SuperFast Hobby Ampang",
 "ae": "18, Persiaran Cahaya 2, Ampang, Selangor, Malaysia",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "MY",
 "chk": "2026-12-24",
-"ts": [
-"s"
-]
+"ts": []
 },
 {
 "id": "my-hpk-kuantan",
@@ -6773,9 +6655,7 @@
 "src": [],
 "ne": "HPK Hobby Park Kuantan",
 "ae": "8, Lorong Industri Tanah Putih Baru 5, Kuantan, Pahang, Malaysia",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "MY",
 "chk": "2026-12-24",
 "ts": [
@@ -6786,7 +6666,7 @@
 {
 "id": "my-mancave-melaka",
 "n": "Mancave Hobby",
-"d": "미니사구 판매점",
+"d": "미니사구 판매 확인 필요",
 "t": "s",
 "r": "Melaka",
 "a": "17-1 Jalan Siakap, 2A, Jalan Taman Permatang Pasir Perdana, Telok Mas, Melaka, Malaysia",
@@ -6799,19 +6679,15 @@
 "src": [],
 "ne": "Mancave Hobby",
 "ae": "17-1 Jalan Siakap, 2A, Jalan Taman Permatang Pasir Perdana, Telok Mas, Melaka, Malaysia",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "MY",
 "chk": "2026-12-24",
-"ts": [
-"s"
-]
+"ts": []
 },
 {
 "id": "my-4m4l-kuching",
 "n": "4m4L Mini4wd Hobbyshop",
-"d": "미니사구 판매점",
+"d": "미니사구 판매 확인 필요",
 "t": "s",
 "r": "Sarawak",
 "a": "Sublot 6, 1st Floor, Block F, Jalan Bako, Kuching, Sarawak, Malaysia",
@@ -6824,14 +6700,10 @@
 "src": [],
 "ne": "4m4L Mini4wd Hobbyshop",
 "ae": "Sublot 6, 1st Floor, Block F, Jalan Bako, Kuching, Sarawak, Malaysia",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "MY",
 "chk": "2026-12-24",
-"ts": [
-"s"
-]
+"ts": []
 },
 {
 "id": "my-dys-hobby-sunway",
@@ -6843,12 +6715,10 @@
 "lat": 3.079458,
 "lng": 101.61036,
 "m": "부품 판매와 레이스·시주행 단서 확인, 본문 재확인 필요 (2026-12-24).",
-"u": "http://www.facebook.com/dyshobbysunway",
+"u": "https://www.facebook.com/dyshobbysunway",
 "c": 1798038000000,
 "up": 1798038000000,
-"src": [
-"official"
-],
+"src": [],
 "ne": "Tamiya Dys Hobby Sunway",
 "ae": "First Floor, 1, Jalan PJS 8/12, Petaling Jaya, Selangor, Malaysia",
 "g": [
@@ -6879,9 +6749,7 @@
 ],
 "ne": "The Playground",
 "ae": "219 Henderson Road, #06-02, Singapore 159556",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "SG",
 "chk": "2026-12-24",
 "ts": [
@@ -6905,9 +6773,7 @@
 "src": [],
 "ne": "MF11 Mini 4WD",
 "ae": "71 Woodlands Industrial Park E9, Wave 9, #01-01, Singapore 757048",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "SG",
 "chk": "2026-12-24",
 "ts": [
@@ -6918,13 +6784,13 @@
 {
 "id": "sg-scape",
 "n": "*SCAPE",
-"d": "미니사구 코스·대회 장소",
+"d": "미니사구 대회 개최 장소 (상설 코스 아님·확인 필요)",
 "t": "c",
 "r": "Singapore",
 "a": "2 Orchard Link, Singapore 237978",
 "lat": 1.3,
 "lng": 103.84,
-"m": "대회 개최 장소, 상설 확인 필요. 좌표 근사 (2026-12-24).",
+"m": "대회 행사 트랙 개최 장소, 상설 코스 아님. 현재 행사 확인 필요 (2026-12-24).",
 "u": "https://www.findglocal.com/SG/Singapore/104240411374534/The-Playground",
 "c": 1798038000000,
 "up": 1798038000000,
@@ -6934,21 +6800,19 @@
 "g": [],
 "cc": "SG",
 "chk": "2026-12-24",
-"ts": [
-"c"
-]
+"ts": []
 },
 {
 "id": "sg-jurong-point",
 "n": "Jurong Point",
-"d": "미니사구 코스·대회 장소",
+"d": "미니사구 대회 개최 장소 (상설 코스 아님·확인 필요)",
 "t": "c",
 "r": "Singapore",
 "a": "1 Jurong West Central 2, Singapore 648886",
 "lat": 1.34,
 "lng": 103.71,
-"m": "과거 대회 개최 단서, 현재 행사·상설 확인 필요. 좌표 근사 (2026-12-24).",
-"u": "https://www.jurongpoint.com.sg/",
+"m": "2023년 한시 대회 행사 개최 장소, 상설 코스 아님. 현재 행사 확인 필요 (2026-12-24).",
+"u": "https://thenewageparents.com/jurong-point-amkhub-thomson-plaza-june-holiday/",
 "c": 1798038000000,
 "up": 1798038000000,
 "src": [],
@@ -6957,21 +6821,19 @@
 "g": [],
 "cc": "SG",
 "chk": "2026-12-24",
-"ts": [
-"c"
-]
+"ts": []
 },
 {
 "id": "sg-amk-hub",
 "n": "AMK Hub",
-"d": "미니사구 코스·대회 장소",
+"d": "미니사구 대회 개최 장소 (상설 코스 아님·확인 필요)",
 "t": "c",
 "r": "Singapore",
 "a": "53 Ang Mo Kio Ave 3, Singapore 569933",
 "lat": 1.37,
 "lng": 103.85,
-"m": "과거 대회 개최 단서, 현재 행사·상설 확인 필요. 좌표 근사 (2026-12-24).",
-"u": "https://www.amkhub.com.sg/",
+"m": "2023년 한시 대회 행사 개최 장소, 상설 코스 아님. 현재 행사 확인 필요 (2026-12-24).",
+"u": "https://thenewageparents.com/jurong-point-amkhub-thomson-plaza-june-holiday/",
 "c": 1798038000000,
 "up": 1798038000000,
 "src": [],
@@ -6980,21 +6842,19 @@
 "g": [],
 "cc": "SG",
 "chk": "2026-12-24",
-"ts": [
-"c"
-]
+"ts": []
 },
 {
 "id": "sg-thomson-plaza",
 "n": "Thomson Plaza",
-"d": "미니사구 코스·대회 장소",
+"d": "미니사구 대회 개최 장소 (상설 코스 아님·확인 필요)",
 "t": "c",
 "r": "Singapore",
 "a": "301 Upper Thomson Road, Singapore 574408",
 "lat": 1.35,
 "lng": 103.83,
-"m": "과거 대회 개최 단서, 현재 행사·상설 확인 필요. 좌표 근사 (2026-12-24).",
-"u": "https://www.thomsonplaza.com.sg/",
+"m": "2023년 한시 대회 행사 개최 장소, 상설 코스 아님. 현재 행사 확인 필요 (2026-12-24).",
+"u": "https://thenewageparents.com/jurong-point-amkhub-thomson-plaza-june-holiday/",
 "c": 1798038000000,
 "up": 1798038000000,
 "src": [],
@@ -7003,14 +6863,12 @@
 "g": [],
 "cc": "SG",
 "chk": "2026-12-24",
-"ts": [
-"c"
-]
+"ts": []
 },
 {
 "id": "sg-hobby-point",
 "n": "Hobby Point Bras Basah",
-"d": "미니사구 판매점",
+"d": "미니사구 판매 확인 필요",
 "t": "s",
 "r": "Singapore",
 "a": "231 Bain Street, #03-37B, Bras Basah Complex, Singapore 180231",
@@ -7025,19 +6883,15 @@
 ],
 "ne": "Hobby Point Bras Basah",
 "ae": "231 Bain Street, #03-37B, Bras Basah Complex, Singapore 180231",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "SG",
 "chk": "2026-12-24",
-"ts": [
-"s"
-]
+"ts": []
 },
 {
 "id": "sg-falcons-hangar",
 "n": "The Falcon's Hangar",
-"d": "미니사구 판매점",
+"d": "미니사구 판매 확인 필요",
 "t": "s",
 "r": "Singapore",
 "a": "261 Waterloo Street, #01-27 Waterloo Centre, Singapore",
@@ -7050,19 +6904,15 @@
 "src": [],
 "ne": "The Falcon's Hangar",
 "ae": "261 Waterloo Street, #01-27 Waterloo Centre, Singapore",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "SG",
 "chk": "2026-12-24",
-"ts": [
-"s"
-]
+"ts": []
 },
 {
 "id": "sg-m-workshop",
 "n": "M Workshop",
-"d": "미니사구 판매점",
+"d": "미니사구 판매 확인 필요",
 "t": "s",
 "r": "Singapore",
 "a": "261 Waterloo Street, #02-05 Waterloo Centre, Singapore",
@@ -7075,19 +6925,15 @@
 "src": [],
 "ne": "M Workshop",
 "ae": "261 Waterloo Street, #02-05 Waterloo Centre, Singapore",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "SG",
 "chk": "2026-12-24",
-"ts": [
-"s"
-]
+"ts": []
 },
 {
 "id": "sg-orbe-station",
 "n": "Orbe Station",
-"d": "미니사구 판매점",
+"d": "미니사구 판매 확인 필요",
 "t": "s",
 "r": "Singapore",
 "a": "Blk 130 Jurong Gateway Road, #04-227, Singapore",
@@ -7100,14 +6946,10 @@
 "src": [],
 "ne": "Orbe Station",
 "ae": "Blk 130 Jurong Gateway Road, #04-227, Singapore",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "SG",
 "chk": "2026-12-24",
-"ts": [
-"s"
-]
+"ts": []
 },
 {
 "id": "vn-tamiya-hcm-club",
@@ -7135,7 +6977,7 @@
 {
 "id": "vn-complex-01",
 "n": "COMPLEX 01",
-"d": "미니사구 코스 있음",
+"d": "미니사구 대회 개최 장소 (상설 코스 아님·확인 필요)",
 "t": "c",
 "r": "Hanoi",
 "a": "29 ngach 31 ngo 167 Tay Son, Kim Lien, Hanoi, Vietnam",
@@ -7151,9 +6993,7 @@
 "g": [],
 "cc": "VN",
 "chk": "2026-12-24",
-"ts": [
-"c"
-]
+"ts": []
 },
 {
 "id": "vn-babyfun",
@@ -7173,9 +7013,7 @@
 ],
 "ne": "BabyFun",
 "ae": "Kiot 02, khu bach hoa cho Phu, Quoc Oai, Hanoi, Vietnam",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "VN",
 "chk": "2026-12-24",
 "ts": [
@@ -7185,13 +7023,13 @@
 {
 "id": "vn-nshop-kim-ma",
 "n": "nShop Kim Ma",
-"d": "미니사구 판매점",
+"d": "미니사구 판매 확인 필요",
 "t": "s",
 "r": "Hanoi",
 "a": "190 Kim Ma, Ba Dinh, Hanoi, Vietnam",
 "lat": 21.03,
 "lng": 105.82,
-"m": "공식 주소 확인, Tamiya Mini 4WD 판매 확인 필요. 좌표 근사 (2026-12-24).",
+"m": "Mini 4WD 판매 확인 필요 (출처는 Mini GT 다이캐스트 판매 글). 좌표 근사 (2026-12-24).",
 "u": "https://www.nshop.com.vn/blogs/go-hobby-news/mua-xe-mini-gt-o-dau-tai-ha-noi",
 "c": 1798038000000,
 "up": 1798038000000,
@@ -7200,25 +7038,21 @@
 ],
 "ne": "nShop Kim Ma",
 "ae": "190 Kim Ma, Ba Dinh, Hanoi, Vietnam",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "VN",
 "chk": "2026-12-24",
-"ts": [
-"s"
-]
+"ts": []
 },
 {
 "id": "vn-nshop-lotte-tay-ho",
 "n": "nShop Lotte Mall Tay Ho",
-"d": "미니사구 판매점",
+"d": "미니사구 판매 확인 필요",
 "t": "s",
 "r": "Hanoi",
 "a": "Tang 4 Lot 421, 272 Vo Chi Cong, Tay Ho, Hanoi, Vietnam",
 "lat": 21.07,
 "lng": 105.81,
-"m": "공식 주소 확인, Tamiya Mini 4WD 판매 확인 필요. 좌표 근사 (2026-12-24).",
+"m": "Mini 4WD 판매 확인 필요 (출처는 Mini GT 다이캐스트 판매 글). 좌표 근사 (2026-12-24).",
 "u": "https://www.nshop.com.vn/blogs/go-hobby-news/mua-xe-mini-gt-o-dau-tai-ha-noi",
 "c": 1798038000000,
 "up": 1798038000000,
@@ -7227,25 +7061,21 @@
 ],
 "ne": "nShop Lotte Mall Tay Ho",
 "ae": "Tang 4 Lot 421, 272 Vo Chi Cong, Tay Ho, Hanoi, Vietnam",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "VN",
 "chk": "2026-12-24",
-"ts": [
-"s"
-]
+"ts": []
 },
 {
 "id": "vn-nshop-lotte-center",
 "n": "nShop Lotte Center Hanoi",
-"d": "미니사구 판매점",
+"d": "미니사구 판매 확인 필요",
 "t": "s",
 "r": "Hanoi",
 "a": "C03 Tang 5, Lotte Center Hanoi, 54 Lieu Giai, Ba Dinh, Hanoi, Vietnam",
 "lat": 21.03,
 "lng": 105.81,
-"m": "공식 주소 확인, Tamiya Mini 4WD 판매 확인 필요. 좌표 근사 (2026-12-24).",
+"m": "Mini 4WD 판매 확인 필요 (출처는 Mini GT 다이캐스트 판매 글). 좌표 근사 (2026-12-24).",
 "u": "https://www.nshop.com.vn/blogs/go-hobby-news/mua-xe-mini-gt-o-dau-tai-ha-noi",
 "c": 1798038000000,
 "up": 1798038000000,
@@ -7254,25 +7084,21 @@
 ],
 "ne": "nShop Lotte Center Hanoi",
 "ae": "C03 Tang 5, Lotte Center Hanoi, 54 Lieu Giai, Ba Dinh, Hanoi, Vietnam",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "VN",
 "chk": "2026-12-24",
-"ts": [
-"s"
-]
+"ts": []
 },
 {
 "id": "vn-saigontoys-phu-nhuan",
 "n": "Saigontoys Phu Nhuan",
-"d": "미니사구 판매점",
+"d": "미니사구 판매 확인 필요",
 "t": "s",
 "r": "Ho Chi Minh City",
 "a": "1120 Truong Sa, Phu Nhuan District, Ho Chi Minh City, Vietnam",
 "lat": 10.79,
 "lng": 106.68,
-"m": "공식 매장 주소 단서, Mini 4WD 판매 확인 필요. 좌표 근사 (2026-12-24).",
+"m": "공식 매장 주소 확인, Tamiya Mini 4WD 판매 확인 필요. 좌표 근사 (2026-12-24).",
 "u": "https://saigontoys.com.vn/",
 "c": 1798038000000,
 "up": 1798038000000,
@@ -7281,25 +7107,21 @@
 ],
 "ne": "Saigontoys Phu Nhuan",
 "ae": "1120 Truong Sa, Phu Nhuan District, Ho Chi Minh City, Vietnam",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "VN",
 "chk": "2026-12-24",
-"ts": [
-"s"
-]
+"ts": []
 },
 {
 "id": "vn-saigontoys-tan-binh",
 "n": "Saigontoys Tan Binh",
-"d": "미니사구 판매점",
+"d": "미니사구 판매 확인 필요",
 "t": "s",
 "r": "Ho Chi Minh City",
 "a": "147 Ni Su Huynh Lien, Bay Hien, Ho Chi Minh City, Vietnam",
 "lat": 10.78,
 "lng": 106.65,
-"m": "공식 매장 주소 단서, Mini 4WD 판매 확인 필요. 좌표 근사 (2026-12-24).",
+"m": "공식 매장 주소 확인, Tamiya Mini 4WD 판매 확인 필요. 좌표 근사 (2026-12-24).",
 "u": "https://saigontoys.com.vn/",
 "c": 1798038000000,
 "up": 1798038000000,
@@ -7308,25 +7130,21 @@
 ],
 "ne": "Saigontoys Tan Binh",
 "ae": "147 Ni Su Huynh Lien, Bay Hien, Ho Chi Minh City, Vietnam",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "VN",
 "chk": "2026-12-24",
-"ts": [
-"s"
-]
+"ts": []
 },
 {
 "id": "vn-saigontoys-tan-hung",
 "n": "Saigontoys Tan Hung",
-"d": "미니사구 판매점",
+"d": "미니사구 판매 확인 필요",
 "t": "s",
 "r": "Ho Chi Minh City",
 "a": "121 Phan Huy Thuc, Tan Hung, Ho Chi Minh City, Vietnam",
 "lat": 10.74,
 "lng": 106.7,
-"m": "공식 매장 주소 단서, Mini 4WD 판매 확인 필요. 좌표 근사 (2026-12-24).",
+"m": "공식 매장 주소 확인, Tamiya Mini 4WD 판매 확인 필요. 좌표 근사 (2026-12-24).",
 "u": "https://saigontoys.com.vn/",
 "c": 1798038000000,
 "up": 1798038000000,
@@ -7335,39 +7153,33 @@
 ],
 "ne": "Saigontoys Tan Hung",
 "ae": "121 Phan Huy Thuc, Tan Hung, Ho Chi Minh City, Vietnam",
-"g": [
-"pt"
-],
+"g": [],
 "cc": "VN",
 "chk": "2026-12-24",
-"ts": [
-"s"
-]
+"ts": []
 },
 {
-"id": "vn-toyzone-hoa-su",
-"n": "Toyzone Hoa Su",
-"d": "미니사구 판매점",
+"id": "vn-tamiya-vietnam",
+"n": "Tamiya Vietnam",
+"d": "타미야 베트남 공식 (대회 주최, 상설 코스 확인 필요)",
 "t": "s",
-"r": "Ho Chi Minh City",
-"a": "17 Hoa Su Street, Ho Chi Minh City 700000, Vietnam",
-"lat": 10.8,
-"lng": 106.68,
-"m": "완구·모형 매장 주소 확인, Mini 4WD 판매 확인 필요. 좌표 근사 (2026-12-24).",
-"u": "https://www.tripadvisor.co.nz/Attraction_Review-g293925-d27730319-Reviews-Toyzone_Hoa_Su-Ho_Chi_Minh_City.html",
+"r": "Hanoi",
+"a": "239 Ho Tung Mau, Nam Tu Liem, Hanoi, Vietnam",
+"lat": 21.040903,
+"lng": 105.762963,
+"m": "공식 사이트에서 Japan Cup 베트남 예선 주최 확인, 주소·상설 트랙 재확인 필요 (2026-12-24).",
+"u": "https://tamiyavietnam.vn/stock-class-go-to-japan/",
 "c": 1798038000000,
 "up": 1798038000000,
-"src": [],
-"ne": "Toyzone Hoa Su",
-"ae": "17 Hoa Su Street, Ho Chi Minh City 700000, Vietnam",
-"g": [
-"pt"
+"src": [
+"official"
 ],
+"ne": "Tamiya Vietnam",
+"ae": "239 Ho Tung Mau, Nam Tu Liem, Hanoi, Vietnam",
+"g": [],
 "cc": "VN",
 "chk": "2026-12-24",
-"ts": [
-"s"
-]
+"ts": []
 }
 ],
 "races": [
