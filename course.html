@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
+<!-- (c) 2026 Mini Boss. Free for Mini 4WD event use. No selling or redistribution without permission. Keep this notice. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -28,11 +29,21 @@ button{font:inherit;color:inherit}
   <h1 id="ttl"></h1>
   <p id="sub"></p>
   <div class="lang" role="group" aria-label="Language">
+    <button id="langBtn" type="button" aria-haspopup="true" aria-expanded="false">🌐 <span id="langCur"></span> ▾</button>
+    <div class="langlist" id="langList">
     <button data-lang="ko" aria-pressed="false">한국어</button>
     <button data-lang="ja" aria-pressed="false">日本語</button>
     <button data-lang="en" aria-pressed="false">English</button>
+    </div>
   </div>
+  <div class="hdract" id="hdrAct" role="group"></div>
 </header>
+<style>
+.hdract{display:none}
+.lang{display:block;position:relative;overflow:visible}.lang #langBtn{border:0;background:transparent;padding:6px 12px;cursor:pointer;white-space:nowrap;font-weight:700}.langlist{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:60;flex-direction:column;min-width:160px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.28)}.lang.open .langlist{display:flex}.top .lang .langlist button{padding:11px 14px;font-size:15px;text-align:left;border-radius:8px;white-space:nowrap;width:100%}@media (max-width:760px){.top .lang #langBtn{padding:9px 12px;font-size:14px}}
+#bDel[aria-pressed=true]{background:#b3261e!important;border-color:#b3261e!important;color:#fff!important;font-weight:700}
+@media (max-width:760px){.hdract{display:inline-flex;gap:6px;align-items:center}.hdract button{border:1px solid var(--line);background:var(--paper);border-radius:8px;width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.hdract button span{display:none}.top{gap:6px 10px}.top .lang{flex:0 0 auto}.top .lang button{padding:9px 8px;font-size:13px}.hdract{margin-left:auto;gap:7px}.hdract button{width:40px;height:40px;border-radius:14px;border-width:2px}.hdract button .bi{width:28px;height:28px}#bSave{background:#e3f0ff!important;border-color:#8ec1ff!important}#bShare{background:#e2f8ea!important;border-color:#8fdcab!important}#bPrint{background:#fff0e0!important;border-color:#ffc08a!important}.bar .sp{display:none}.bar .sp1:last-of-type{display:none}.hdract button .bi{margin:0;width:22px;height:22px;vertical-align:0}}
+</style>
 
 <style>
 .wrap{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 70px)}
@@ -65,6 +76,9 @@ button{font:inherit;color:inherit}
 .map svg{display:block;overflow:visible;touch-action:none;margin:var(--py,0px) var(--px,0px)}
 .map [data-i]{cursor:grab}
 .map[data-tool=delete] [data-i]{cursor:crosshair}
+#bFx{min-width:0;padding:4px 9px;font-size:12px;line-height:1.3}#bFx[aria-pressed=false]{color:var(--muted);background:transparent;border-style:dashed}#bTMove{min-width:9.5em}.bar #bTMove[data-mode=delete]{background:#b3261e;color:#fff;border-color:#b3261e;font-weight:700}
+.map[data-tool=delete]{outline:3px solid #b3261e;outline-offset:-3px}
+#toast{position:fixed;left:50%;top:76px;transform:translateX(-50%) translateY(-12px);max-width:min(92vw,420px);padding:9px 14px;border-radius:8px;background:var(--ink);color:var(--panel);font-size:13px;line-height:1.4;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}#toast.on{opacity:1;transform:translateX(-50%)}
 .empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:8px 14px;border-radius:6px;background:rgba(23,48,43,.82);color:#fff;font-size:14px;pointer-events:none;text-align:center;max-width:80%}
 .stats{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px 14px;border-top:1px solid var(--line);background:var(--panel);font-size:14px}
 .tally{position:sticky;bottom:0;z-index:5;padding:3px 10px;border-top:1px solid var(--line);background:var(--panel);font-size:11px;line-height:1.35;opacity:.96}.tally .tt{display:flex;justify-content:space-between;font-weight:800}.tally .tr{display:flex;justify-content:space-between}.tally .tr b{font-weight:700}@media print{.tally{display:none}}.tally .tr b{font-weight:800}
@@ -77,11 +91,11 @@ button{font:inherit;color:inherit}
 </style>
   <section class="stage">
     <div class="bar" id="bar">
-      <button id="bTMove" aria-pressed="true"></button><button id="bTDel" aria-pressed="false"></button><span class="sp1"></span>
+      
       <button id="bLane"></button><span class="sp1"></span>
-      <button id="bUndo"></button><button id="bRedo"></button><button id="bDel"></button><button id="bFlipH"></button><button id="bFlipV"></button><button id="bRandom"></button><button id="bReset"></button>
+      <button id="bUndo"></button><button id="bRedo"></button><button id="bDel"></button><button id="bFlipH"></button><button id="bFlipV"></button><button id="bRandom"></button><button id="bReset"></button><button id="bFx" aria-pressed="true"></button>
       <span class="sp"></span>
-      <button id="bSave"></button><button id="bPrint"></button><button id="bZout"></button><button id="bZin"></button><button id="bFit"></button>
+      <button id="bSave"></button><button id="bShare"></button><button id="bPrint"></button><button id="bFit"></button>
     </div>
     <div class="sizebar" id="sizebar">
       <label><span id="lBoard"></span><input id="bw" type="number" min="1" max="10" step="0.5"> × <input id="bh" type="number" min="1" max="10" step="0.5"> m <button id="bApply" type="button"></button></label><span class="mv" role="group" id="mvG"><span id="lMove"></span><button id="bML" data-mv="-10,0">←</button><button id="bMU" data-mv="0,-10">↑</button><button id="bMD" data-mv="0,10">↓</button><button id="bMR" data-mv="10,0">→</button></span>
@@ -97,6 +111,52 @@ button{font:inherit;color:inherit}
     <p class="note" id="note"></p>
   </section>
 </main>
+<style>
+.lic{padding:10px 16px 18px;text-align:center;font-size:12px;line-height:1.6;color:var(--muted);border-top:1px solid var(--line)}
+.lic span{display:none}
+.lic .en{display:inline}
+body:has(.lang [data-lang=ko][aria-pressed=true]) .lic span{display:none}
+body:has(.lang [data-lang=ja][aria-pressed=true]) .lic span{display:none}
+body:has(.lang [data-lang=ko][aria-pressed=true]) .lic .ko,body:has(.lang [data-lang=ja][aria-pressed=true]) .lic .ja,body:has(.lang [data-lang=en][aria-pressed=true]) .lic .en{display:inline}
+@media print{.lic{display:none}}
+</style>
+<script>
+/* phone: the save / share / print buttons live in the header, right of the language buttons; desktop: back in the toolbar */
+(function(){
+  var mq=window.matchMedia('(max-width:760px)');
+  function place(){
+    var hd=document.getElementById('hdrAct'),bar=document.getElementById('bar'),z=document.getElementById('bZout');
+    if(!hd||!bar)return;
+    ['bSave','bShare','bPrint'].forEach(function(id){
+      var b=document.getElementById(id);if(!b)return;
+      if(mq.matches){hd.appendChild(b);var s=b.querySelector('span');if(s&&s.textContent){b.title=s.textContent;b.setAttribute('aria-label',s.textContent)}}
+      else if(b.parentNode!==bar){bar.insertBefore(b,z)}
+    });
+  }
+  function run(){place();setTimeout(place,200)}
+  if(mq.addEventListener)mq.addEventListener('change',run);else mq.addListener(run);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  window.addEventListener('load',run);
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-lang]'))setTimeout(place,50)});
+  /* language: one button that opens a list; pick a language from the list (more languages can be added to the list) */
+  var lg=document.querySelector('.lang'),lb=document.getElementById('langBtn'),lc=document.getElementById('langCur');
+  if(lg&&lb&&lc){
+    var cur=function(){var p=lg.querySelector('[data-lang][aria-pressed=true]');lc.textContent=p?p.textContent:''};
+    lb.addEventListener('click',function(e){e.stopPropagation();var o=lg.classList.toggle('open');lb.setAttribute('aria-expanded',o?'true':'false')});
+    document.addEventListener('click',function(e){if(lg.classList.contains('open')&&!(e.target.closest&&e.target.closest('#langList'))){lg.classList.remove('open');lb.setAttribute('aria-expanded','false')}});
+    lg.querySelectorAll('[data-lang]').forEach(function(b){new MutationObserver(cur).observe(b,{attributes:true,attributeFilter:['aria-pressed']});b.addEventListener('click',function(){lg.classList.remove('open');lb.setAttribute('aria-expanded','false');setTimeout(cur,0)})});
+    cur();setTimeout(cur,300);
+  }
+  /* the Delete button is a switch: while it is on, every part you tap disappears (same mode as the build/delete button) */
+  var del=document.getElementById('bDel'),tm=document.getElementById('bTMove'),mp=document.getElementById('map');
+  if(del&&tm&&mp){
+    del.addEventListener('click',function(e){e.stopImmediatePropagation();e.preventDefault();tm.click()},true);
+    var sync=function(){var on=mp.dataset.tool==='delete';del.setAttribute('aria-pressed',on?'true':'false')};
+    new MutationObserver(sync).observe(mp,{attributes:true,attributeFilter:['data-tool']});sync();
+  }
+})();
+</script>
+<footer class="lic" id="lic"><span class="ko">© 2026 Mini Boss · 미니4WD 대회 운영에는 자유롭게 사용할 수 있습니다. 허락 없이 판매하거나 다시 배포할 수 없고, 이 표시는 지우지 마세요.</span><span class="ja">© 2026 Mini Boss · ミニ四駆の大会運営には自由にご利用いただけます。無断での販売・再配布はできません。この表示は削除しないでください。</span><span class="en">© 2026 Mini Boss · Free to use for running Mini 4WD events. No selling or redistributing without permission. Please keep this notice.</span></footer>
 
 <style>
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px;z-index:10}
@@ -111,6 +171,9 @@ button{font:inherit;color:inherit}
 .map{background:#a7b4b0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);box-shadow:inset 0 8px 10px -8px rgba(0,0,0,.45),inset 0 -8px 10px -8px rgba(0,0,0,.45)}
 .map svg{box-shadow:0 0 0 2px var(--ink),0 6px 16px rgba(0,0,0,.4)}
 .sizebar{border-top:0}
+.top h1 .logo{width:34px;height:34px;vertical-align:-11px;margin-left:10px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}@media (max-width:760px){.top h1 .logo{width:28px;height:28px;vertical-align:-8px;margin-left:7px}}
+.map.lock{overflow:hidden;padding:0;display:flex;align-items:center;justify-content:center;flex:none;max-height:none;min-height:0}.map.lock svg{margin:0}
+.bar button .bi{width:17px;height:17px;vertical-align:-3.5px;margin-right:5px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:inline-block;box-shadow:none}.bar button[aria-pressed=true] .bi{filter:brightness(1.6)}
 .tally{border-top:2px solid var(--ink)}
 .pal{border-right:2px solid var(--ink)}
 @media (prefers-color-scheme:dark){.map{background:#0b1211}}
@@ -150,7 +213,31 @@ button{font:inherit;color:inherit}
 .top .back{order:-1;flex:0 0 auto;font-size:13px;color:inherit;text-decoration:none;border:1px solid #8a847f;border-radius:6px;padding:4px 9px;white-space:nowrap}
 .top .back:hover{background:rgba(0,0,0,.06)}
 @media (max-width:760px){.top{flex-wrap:wrap}.top .back{font-size:12px;padding:3px 7px}.top h1{flex:1 1 auto;min-width:0}}
+.cutcell{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}
+.cutcell .cutb{flex:0 0 auto;width:92px;border-color:#000}
+.cutcell .cutin{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;flex:1 1 96px}
+.cutcell input{width:100%;max-width:150px;box-sizing:border-box;min-height:30px;padding:2px 6px;font-size:14px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:inherit}
+.cutcell small{font-size:10px;line-height:1.2;color:var(--muted)}
+.shbox{width:min(92vw,400px)}.shhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.shhead b{font-size:16px}
+.ov .shx{border:0;background:none;font-size:26px;line-height:1;padding:0 4px;color:var(--muted)}.ov .shx:hover{color:var(--ink)}
+.shgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 10px}
+.ov .shopt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);text-align:left;color:var(--ink)}
+.ov .shopt:hover,.ov .shopt:focus-visible{border-color:var(--accent)}
+.shopt svg{width:24px;height:24px;stroke:var(--mat);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:2px}
+.shopt b{font-size:14px}.shopt small{font-size:12px;color:var(--muted);line-height:1.35}
+.shrow2{display:flex;gap:6px;align-items:center}.shrow2 input{flex:1;min-width:0;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:inherit;font:inherit;font-size:13px}
+.ov .shgo{background:var(--ink);color:var(--panel);border-color:var(--ink);font-weight:600;white-space:nowrap}.ov .shgo:hover{border-color:var(--accent)}
+.shsep{border-top:1px solid var(--line);margin:14px 0 10px}.shlab{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
+.shm{min-height:18px;margin:8px 0 0;font-size:13px;color:var(--mat)}
+@media (pointer:coarse){.ov .shgo,.shrow2 input{min-height:44px}.ov .shx{min-width:44px;min-height:44px}}
 </style>
+<div class="ov" id="shOv" hidden role="dialog" aria-modal="true" aria-labelledby="shT"><div class="box shbox"><div class="shhead"><b id="shT"></b><button id="shX" class="shx" aria-label="close">&times;</button></div>
+<div class="shgrid"><button id="shImg" class="shopt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10.5" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 17"/></svg><b id="shImgT"></b><small id="shImgH"></small></button>
+<button id="shLink" class="shopt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><b id="shLinkT"></b><small id="shLinkH"></small></button></div>
+<div class="shrow2"><input id="shCode" readonly aria-label="link"><button id="shCopy" class="shgo"></button></div>
+<div class="shsep"></div><label class="shlab" id="shO" for="shIn"></label>
+<div class="shrow2"><input id="shIn" autocomplete="off" spellcheck="false"><button id="shOpen" class="shgo"></button></div>
+<p class="shm" id="shM" role="status"></p></div></div>
 <div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovT"><div class="box"><b id="ovT"></b><p class="note" id="ovH" style="padding:4px 0 0"></p><img id="ovImg" alt=""><button id="ovX"></button></div></div>
 
 <script>
@@ -167,7 +254,7 @@ const DEFS={
  Str1:{n:3,lab:'straight',l:1.62,seg:[['s',54]]},
  Cor1R:{n:3,lab:'corner45',l:1.27,seg:[['a',54,45,1]],dir:'R'},Cor1L:{n:3,lab:'corner45',l:1.27,seg:[['a',54,45,-1]],dir:'L'},
  Lan1:{n:3,lab:'lane',l:4.86,seg:[['s',162]],deco:'lc',cross:[[54,108]]},
- Chi1:{n:3,lab:'wave',l:1.62,seg:[['w',54,3]],deco:'wv'},
+ Chi1:{n:3,lab:'wave',l:1.62,seg:[['w',54,2.2]],deco:'wv'},
  Str2:{n:3,lab:'start',l:1.62,seg:[['s',54]],deco:'st'},
  Bri1:{n:3,lab:'slope',l:1.62,seg:[['s',54]],deco:'sl'},
  Ban1:{n:3,lab:'bank',l:0.66,seg:[['s',28]],deco:'bk'},
@@ -183,14 +270,12 @@ const DEFS={
  Cor5R:{n:5,lab:'r2100',l:14.33,seg:[['a',180,90,1]],dir:'R'},Cor5L:{n:5,lab:'r2100',l:14.33,seg:[['a',180,90,-1]],dir:'L'},
  Lan4:{n:5,lab:'lane',l:12,seg:[['s',240]],deco:'lc',cross:[[80,160]]},
  Lan3R:{n:5,lab:'burning',l:9.84,seg:[['a',60,180,1]],dir:'R'},Lan3L:{n:5,lab:'burning',l:9.84,seg:[['a',60,180,-1]],dir:'L'},
- Chi2:{n:5,lab:'wave',l:6,seg:[['w',120,6]],deco:'wv'},
+ Chi2:{n:5,lab:'wave',l:6,seg:[['w',120,5.9]],deco:'wv'},
  Bri3:{n:5,lab:'slope12',l:3,seg:[['s',60]],deco:'sl'},Bri4:{n:5,lab:'slope',l:6,seg:[['s',120]],deco:'sl'},
  Ban2:{n:5,lab:'bank',l:2.7,seg:[['s',54]],deco:'bk'}
 };
 // rainbow changer: lane crossings on the two straight legs
 DEFS.Lan2R.cross=DEFS.Lan2L.cross=[[54,108],[277.65,331.65]];
-const COL={straight:'#f1eee4',str14:'#f1eee4',str12:'#f1eee4',str34:'#f1eee4',corner45:'#f1eee4',corner90:'#f1eee4',digital:'#f1eee4',r2100:'#f1eee4',
- lane:'#f1eee4',rainbow:'#f1eee4',burning:'#f1eee4',wave:'#f1eee4',start:'#f1eee4',slope:'#cfe9dc',slope12:'#cfe9dc',bank:'#cfe9dc',jump:'#f1eee4'};
 const GROUPS={
  3:[['g_s',['Str1']],['g_c',['Cor1R','Cor1L']],['g_x',['Lan1','Chi1','Str2','Bri1','Ban1','Bri2','Lan2L']]],
  5:[['g_s',['Str3','Str4','Str5','Str6']],['g_c',['Cor2R','Cor2L','Cor3R','Cor3L','Cor4R','Cor4L','Cor5R','Cor5L']],['g_x',['Lan4','Lan3R','Lan3L','Chi2','Bri3','Bri4','Ban2']]]
@@ -202,44 +287,50 @@ const ROT={...MIR};
 // corners can be turned in 45 degree steps: 'Cor1R@45' is the same part with its entry heading turned by 45
 const CORNERS=Object.keys(DEFS).filter(k=>/^Cor/.test(k));
 CORNERS.forEach(k=>{for(let a=45;a<360;a+=45){DEFS[k+'@'+a]={...DEFS[k],rot:a,base0:k};if(MIR[k])MIR[k+'@'+a]=MIR[k]+'@'+((360-a)%360)}});
-const nextRot=id=>{const [b,a]=id.split('@'),n=((+a||0)+45)%360;return n?b+'@'+n:b};
 // a deleted piece leaves an invisible placeholder of the same shape, so the parts after it stay exactly where they were
 const GH={};Object.keys(DEFS).forEach(k=>{DEFS['x'+k]={...DEFS[k],ghost:true,real:k,l:0,lab:''};GH[k]='x'+k;if(MIR[k])MIR['x'+k]='x'+MIR[k]});
+// a straight cut to length: id 'Cut3_123' = 3 lanes, 123 mm long. It is made when first needed, so any length from 1 cm up to just under one straight works.
+const CUTMIN=10,CUTUNIT={3:54,5:60},CUTMAX={3:539,5:599}; // mm; one straight is 54 cm (3 lanes) or 60 cm (5 lanes)
+function cutId(n,mm){const id='Cut'+n+'_'+mm;
+  if(!DEFS[id]){DEFS[id]={n,lab:'cut',l:+(mm/1000*n).toFixed(4),seg:[['s',mm/10]],deco:'ct',cutmm:mm};DEFS['x'+id]={...DEFS[id],ghost:true,real:id,l:0,lab:''};GH[id]='x'+id}
+  return id}
+DEFS.CutP3={n:3,lab:'cut',l:0,seg:[['s',34]],deco:'ct',cutmm:0};DEFS.CutP5={n:5,lab:'cut',l:0,seg:[['s',40]],deco:'ct',cutmm:0}; // palette previews
 
 const I18N={
 ko:{back:'← 카붐맵',title:'미니4WD 코스 메이커',sub:'부품을 눌러 코스를 이어 붙이세요. 광고 없이 브라우저에서만 동작합니다.',
- g_s:'직선',g_c:'코너',g_x:'특수 구간',dirR:'우',dirL:'좌',
+ L_cut:'자른 직선',cutName:'자른 직선',cutHint:'직선 1칸({n} cm)보다 짧게 · mm',cutBad:'{a}~{b} mm 사이로 입력하세요',g_s:'직선',g_c:'코너',g_x:'특수 구간',dirR:'우',dirL:'좌',
  L_straight:'직선',L_start:'스타트',L_corner45:'45° 코너',L_corner90:'90° 코너',L_lane:'레인 체인저',L_rainbow:'레인보우 체인저',L_wave:'웨이브',L_slope:'슬로프',L_jump:'메롱',L_bank:'뱅크',
  L_str14:'직선 ¼',L_str12:'직선 ½',L_str34:'직선 ¾',L_digital:'디지털 커브',L_r2100:'R2100 커브',L_burning:'버닝 체인저',L_slope12:'슬로프 ½',
- undo:'되돌리기',redo:'다시 실행',del:'삭제',rot:'시작 방향 회전',flipH:'좌우 반전',flipV:'상하 반전',move:'트랙 이동 (10 cm)',tMove:'만들기 (Q)',save:'저장',buzz:'진동 테스트',buzzOk:'햅틱 신호 보냄 (안 느껴지면 폰 설정 확인)',buzzNo:'이 폰/브라우저는 진동 불가',apply:'적용',print:'출력',printH:'인쇄 창이 뜨지 않으면 이미지를 길게 눌러 저장한 뒤, 사진 앱에서 인쇄하세요.',imgT:'코스 이미지',imgH:'이미지를 길게 누르거나 오른쪽 클릭해서 저장하세요.',imgErr:'이미지를 만들지 못했습니다. 화면 캡처를 이용해 주세요.',close:'닫기',tDel:'지우기 (W)',lane3:'3레인',lane5:'5레인',
- clear:'모두 지우기',reset:'초기화',random:'랜덤 생성',zin:'확대',zout:'축소',fit:'화면에 맞추기',
+ undo:'되돌리기',redo:'다시 실행',del:'삭제',rot:'시작 방향 회전',flipH:'좌우 반전',flipV:'상하 반전',move:'트랙 이동 (10 cm)',tMove:'만들기 모드 (Q)',save:'저장',buzz:'진동 테스트',apply:'적용',print:'출력',printH:'인쇄 창이 뜨지 않으면 이미지를 길게 눌러 저장한 뒤, 사진 앱에서 인쇄하세요.',imgH:'이미지를 길게 누르거나 오른쪽 클릭해서 저장하세요.',imgErr:'이미지를 만들지 못했습니다. 화면 캡처를 이용해 주세요.',close:'닫기',tDel:'지우기 모드 (W)',tSwitch:'누르면 만들기 ⇄ 지우기가 바뀌어요',lane3:'3레인',lane5:'5레인',
+ share:'공유하기',shareT:'코스 공유',shImgH:'보드 그림 그대로 보내요',shLinkH:'받은 사람이 같은 코스를 열어 고쳐요',shImg:'이미지 공유',shLink:'링크 공유',shCopy:'복사',shCopied:'복사했어요',shOpenT:'받은 코스 열기',shPh:'링크나 코드를 붙여넣기',shOpen:'열기',shBad:'열 수 없는 링크나 코드예요',shShared:'공유했어요',clear:'모두 지우기',reset:'초기화',random:'랜덤 생성',zin:'확대',zout:'축소',fit:'화면에 맞추기',
  pieces:'부품',len:'트랙 길이',lap:'레인 1개 평균 {v} m',size:'차지하는 크기',board:'보드',inside:'보드 안에 들어갑니다',outside:'보드 밖으로 나갑니다',
  empty:'부품을 눌러 코스를 시작하세요. 초록 화살표를 끌면 시작 위치를 옮길 수 있습니다.',
- boardLen:'트랙 길이',
+ boardLen:'트랙 길이',fxOn:'효과 ON',fxOff:'효과 OFF',fxTip:'조각을 들어 올릴 때의 효과, 불꽃, 딱 소리를 켜거나 끕니다',noFit:'이 스타트 자리에서는 코스를 만들 수 없어요. 스타트 위치를 바꿔 주세요.',pillar:'받침대',
  note:'격자 한 칸은 1 m입니다. 트랙 길이는 부품마다 정해진 길이를 모든 레인 기준으로 합한 값입니다(3레인이면 3바퀴 분). 3레인 폭 36 cm, 5레인 폭 60 cm입니다.'},
 ja:{back:'← カブームマップ',title:'ミニ四駆 コースメーカー',sub:'パーツをタップしてコースをつなげます。広告なし、ブラウザだけで動きます。',
- g_s:'ストレート',g_c:'コーナー',g_x:'セクション',dirR:'右',dirL:'左',
+ L_cut:'カット直線',cutName:'カット直線',cutHint:'直線1本({n} cm)より短く · mm',cutBad:'{a}〜{b} mm で入力してください',g_s:'ストレート',g_c:'コーナー',g_x:'セクション',dirR:'右',dirL:'左',
  L_straight:'ストレート',L_start:'スタート',L_corner45:'45°コーナー',L_corner90:'90°コーナー',L_lane:'レーンチェンジャー',L_rainbow:'レインボーチェンジャー',L_wave:'ウェーブ',L_slope:'スロープ',L_jump:'ジャンプ',L_bank:'バンク',
  L_str14:'ストレート ¼',L_str12:'ストレート ½',L_str34:'ストレート ¾',L_digital:'デジタルカーブ',L_r2100:'R2100カーブ',L_burning:'バーニングチェンジャー',L_slope12:'スロープ ½',
- undo:'元に戻す',redo:'やり直す',del:'削除',rot:'スタート向き',flipH:'左右反転',flipV:'上下反転',move:'コース移動 (10 cm)',tMove:'作成 (Q)',save:'保存',buzz:'振動テスト',buzzOk:'信号を送信（感じない場合は端末設定を確認）',buzzNo:'この端末では振動不可',apply:'適用',print:'印刷',printH:'印刷画面が出ない場合は、画像を長押しして保存し、写真アプリから印刷してください。',imgT:'コース画像',imgH:'画像を長押し、または右クリックして保存してください。',imgErr:'画像を作成できませんでした。スクリーンショットをご利用ください。',close:'閉じる',tDel:'削除ツール (W)',lane3:'3レーン',lane5:'5レーン',
- clear:'すべて消す',reset:'初期化',random:'ランダム作成',zin:'拡大',zout:'縮小',fit:'画面に合わせる',
+ undo:'元に戻す',redo:'やり直す',del:'削除',rot:'スタート向き',flipH:'左右反転',flipV:'上下反転',move:'コース移動 (10 cm)',tMove:'作成モード (Q)',save:'保存',buzz:'振動テスト',apply:'適用',print:'印刷',printH:'印刷画面が出ない場合は、画像を長押しして保存し、写真アプリから印刷してください。',imgH:'画像を長押し、または右クリックして保存してください。',imgErr:'画像を作成できませんでした。スクリーンショットをご利用ください。',close:'閉じる',tDel:'削除モード (W)',tSwitch:'押すと 作成 ⇄ 削除 が切り替わります',lane3:'3レーン',lane5:'5レーン',
+ share:'共有',shareT:'コースを共有',shImgH:'盤面を画像のまま送る',shLinkH:'相手が同じコースを開いて編集',shImg:'画像を共有',shLink:'リンクを共有',shCopy:'コピー',shCopied:'コピーしました',shOpenT:'受け取ったコースを開く',shPh:'リンクまたはコードを貼り付け',shOpen:'開く',shBad:'開けないリンクまたはコードです',shShared:'共有しました',clear:'すべて消す',reset:'初期化',random:'ランダム作成',zin:'拡大',zout:'縮小',fit:'画面に合わせる',
  pieces:'パーツ',len:'トラック長',lap:'1レーン平均 {v} m',size:'必要な広さ',board:'ボード',inside:'ボードに収まります',outside:'ボードからはみ出します',
  empty:'パーツをタップしてコースを始めましょう。緑の矢印をドラッグするとスタート位置を動かせます。',
- boardLen:'トラック長',
+ boardLen:'トラック長',fxOn:'エフェクト ON',fxOff:'エフェクト OFF',fxTip:'持ち上げ・火花・カチッという音のオン/オフ',noFit:'このスタート位置ではコースを作れません。スタートの位置を変えてください。',pillar:'支柱',
  note:'マス目1つが1 mです。トラック長は各パーツに決まった長さを全レーン分で合計した値です(3レーンなら3周分)。幅は3レーン36 cm、5レーン60 cmです。'},
 en:{back:'← Kaboom Map',title:'Mini 4WD Course Maker',sub:'Tap a piece to extend the course. No ads, and it runs entirely in your browser.',
- g_s:'Straights',g_c:'Corners',g_x:'Special sections',dirR:'right',dirL:'left',
+ L_cut:'Cut straight',cutName:'Cut straight',cutHint:'Shorter than one straight ({n} cm) · mm',cutBad:'Enter {a} to {b} mm',g_s:'Straights',g_c:'Corners',g_x:'Special sections',dirR:'right',dirL:'left',
  L_straight:'Straight',L_start:'Start',L_corner45:'45° corner',L_corner90:'90° corner',L_lane:'Lane changer',L_rainbow:'Rainbow changer',L_wave:'Wave',L_slope:'Slope',L_jump:'Jump',L_bank:'Bank',
  L_str14:'Straight ¼',L_str12:'Straight ½',L_str34:'Straight ¾',L_digital:'Digital curve',L_r2100:'R2100 curve',L_burning:'Burning changer',L_slope12:'Slope ½',
- undo:'Undo',redo:'Redo',del:'Delete',rot:'Rotate start',flipH:'Flip left-right',flipV:'Flip up-down',move:'Move track (10 cm)',tMove:'Build (Q)',save:'Save',buzz:'Vibration test',buzzOk:'Haptic sent (if you feel nothing, check phone settings)',buzzNo:'Vibration not available here',apply:'Apply',print:'Print',printH:'If no print dialog opens, press and hold the image to save it, then print it from your photos app.',imgT:'Course image',imgH:'Press and hold the image, or right-click it, to save.',imgErr:'Could not create the image. Please use a screenshot.',close:'Close',tDel:'Delete tool (W)',lane3:'3-lane',lane5:'5-lane',
- clear:'Clear all',reset:'Reset',random:'Random',zin:'Zoom in',zout:'Zoom out',fit:'Fit to screen',
+ undo:'Undo',redo:'Redo',del:'Delete',rot:'Rotate start',flipH:'Flip left-right',flipV:'Flip up-down',move:'Move track (10 cm)',tMove:'Build mode (Q)',save:'Save',buzz:'Vibration test',apply:'Apply',print:'Print',printH:'If no print dialog opens, press and hold the image to save it, then print it from your photos app.',imgH:'Press and hold the image, or right-click it, to save.',imgErr:'Could not create the image. Please use a screenshot.',close:'Close',tDel:'Delete mode (W)',tSwitch:'Click to switch between build and delete',lane3:'3-lane',lane5:'5-lane',
+ share:'Share',shareT:'Share course',shImgH:'Send the board as a picture',shLinkH:'Opens the same course to edit',shImg:'Share image',shLink:'Share link',shCopy:'Copy',shCopied:'Copied',shOpenT:'Open a shared course',shPh:'Paste a link or code',shOpen:'Open',shBad:'That link or code can not be opened',shShared:'Shared',clear:'Clear all',reset:'Reset',random:'Random',zin:'Zoom in',zout:'Zoom out',fit:'Fit to screen',
  pieces:'Pieces',len:'Track length',lap:'average per lane {v} m',size:'Footprint',board:'Board',inside:'Fits on the board',outside:'Runs off the board',
  empty:'Tap a piece to start the course. Drag the green arrow to move the start.',
- boardLen:'Track length',
+ boardLen:'Track length',fxOn:'Effects ON',fxOff:'Effects OFF',fxTip:'Switch the lift, sparks and click sound on or off',noFit:'A course can not be made from this start. Please change the start position.',pillar:'Supports',
  note:'One grid square is 1 m. Track length adds each piece\'s set length across all lanes (3 laps on a 3-lane track). Width is 36 cm for 3 lanes and 60 cm for 5 lanes.'}
 };
 
 let lang='ko',zoomV=2;const ZMIN=.4,ZMAX=6;
+let viewLock=false;try{viewLock=localStorage.getItem('m4wd_lock')==='1'}catch(_){} // screen lock: the board is fitted to the view and stays put, only the parts move
 let state={lanes:3,pieces:[],free:[],savedFree:{3:[],5:[]},saved:{3:[],5:[]},start:{x:100,y:100,a:0},bw:6,bh:4},sel=-1,undoS=[],redoS=[];
 const $=id=>document.getElementById(id);
 const t=k=>(I18N[lang][k]??I18N.en[k]??k);
@@ -248,6 +339,8 @@ const pname=id=>{const d=DEFS[id];return t('L_'+d.lab)+(d.dir&&d.lab!=='rainbow'
 // ---------- geometry ----------
 function pathD(p,close){return 'M'+p.map(q=>q.x.toFixed(2)+' '+q.y.toFixed(2)).join('L')+(close?'Z':'')}
 const CL={};
+// the wave bump measured on the reference piece: flat for the first 5%, then an S-shaped rise up to the middle (a smoothstep, not a plain cosine), and back down the same way
+const waveF=u=>{const ss=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};return ss((u-.05)/.425)*ss((.95-u)/.425)};
 function centerline(id){
   if(CL[id])return CL[id];
   const d=DEFS[id],S=[{x:0,y:0,a:0,s:0}];
@@ -262,8 +355,8 @@ function centerline(id){
     }else{
       const L=g[1],Am=g[2],n=Math.ceil(L/3),x0=c.x,y0=c.y;let px=x0,py=y0,s=c.s;
       for(let i=1;i<=n;i++){
-        const u=i/n,x=x0+L*u,y=y0+Am*(Math.cos(2*Math.PI*u)-1);
-        const du=1e-3,dy=Am*(Math.cos(2*Math.PI*(u+du))-Math.cos(2*Math.PI*(u-du)))/(2*du),a=Math.atan2(dy,L)*180/Math.PI;
+        const u=i/n,x=x0+L*u,y=y0-2*Am*waveF(u);
+        const du=1e-3,dy=-2*Am*(waveF(u+du)-waveF(u-du))/(2*du),a=Math.atan2(dy,L)*180/Math.PI;
         s+=Math.hypot(x-px,y-py);px=x;py=y;c={x,y,a,s};S.push(c);
       }
       c={...c,a:0};S[S.length-1]=c;
@@ -275,6 +368,7 @@ function centerline(id){
 // ---- looks (colors sampled from the reference pieces; shapes drawn here) ----
 let UID=0;
 const CREAM={fill:'#efeae5',edge:'#8f8b87',hi:'#f6f1ec',div:'#aeaaa6'};
+const CUT={fill:'#2b2825',edge:'#000000',hi:'#5a544d',div:'#6d665d'};
 const BLUE={fill:'#3f7cc8',edge:'#264f94',hi:'#6a9be0',div:'#2f66b0'};
 const GREEN={edge:'#2f9b73',hi:'#3dcf9f',div:'rgba(0,50,30,.2)'};
 const STY={
@@ -284,7 +378,7 @@ const STY={
  Bri4:{edge:'#b04540',hi:'#f5a39d',div:'#c97c77',stops:[[0,'#e0524c'],[.08,'#e25c56'],[.25,'#e67c76'],[.5,'#eba39e'],[.75,'#f1c6c2'],[.92,'#f5e1de'],[1,'#f7ebe9']]},
  Ban2:{edge:'#a98f68',hi:'#f0c887',div:'#b9a58a',stops:[[0,'#deab5b'],[.2,'#dbaf6b'],[.37,'#dfb981'],[.56,'#e3c69a'],[.74,'#e7d2b3'],[.93,'#ebddcb'],[1,'#f2e6d6']]}
 };
-const styleOf=id=>{const d=DEFS[id];if(STY[id])return STY[id];if(/^Cor/.test(id))return BLUE;if(d.n===3&&d.deco==='sl')return STY.slope3;if(d.n===3&&d.deco==='bk')return STY.bank3;return CREAM};
+const styleOf=id=>{const d=DEFS[id];if(STY[id])return STY[id];if(d.deco==='ct')return CUT;if(/^Cor/.test(id))return BLUE;if(d.n===3&&d.deco==='sl')return STY.slope3;if(d.n===3&&d.deco==='bk')return STY.bank3;return CREAM};
 const smooth=u=>u*u*(3-2*u);
 
 function build(id,pose){
@@ -365,22 +459,27 @@ function build(id,pose){
     svg+=polyline(sub(0,total,-LW/2),CREAM.div,2);svg+=polyline(sub(0,e,LW/2),CREAM.div,2);
     svg+=line(P(e,h-LW),P(e,h),'#7f7b78',2);
   }else{
-    if(rid==='Lan1'){
-      // 3-lane lane changer: flat legs at both ends, the middle is only the two crossing lanes (small gaps show the board)
-      const Q=pp=>pp.map(q=>P(q[0],q[1]-18));
-      shape(Q([[0,0],[162,0],[162,36],[0,36]]),CREAM.fill,CREAM.edge); // one block, not three cells
-    }else if(rid!=='Lan4')stdBody();
-    if(rid==='Lan4'){
-      // 5-lane lane changer: lanes 1-4 slide down one lane while the bottom lane rises across to the top
-      const u=x=>smooth(Math.max(0,Math.min(1,(x-30)/175))),v=x=>smooth(Math.max(0,Math.min(1,(x-25)/190)));
-      const cup=x=>47-47*v(x),clo=x=>60-48*v(x),xs=[];for(let x=0;x<=240;x+=4)xs.push(x);
-      const Q=(f)=>xs.map(x=>P(x,f(x)-30));
-      const topE=Q(x=>Math.min(12*u(x),cup(x))),botE=Q(x=>Math.max(clo(x),48+12*u(x)));
+    if(rid!=='Lan4'&&rid!=='Lan1')stdBody();
+    if(rid==='Lan4'||rid==='Lan1'){
+      // lane changer: the lanes slide down one lane while the bottom lane rises across to the top, all of it inside the width of the track
+      // (5 lanes: lanes 1-4 slide, 3 lanes: lanes 1-2 slide)
+      const big=rid==='Lan4',T=big?240:162,H=big?30:18,nb=big?4:2,a0=big?30:22,al=big?175:112,b0=big?25:18,bl=big?190:122,cu0=big?47:23,cl0=big?60:36,cl1=big?48:24;
+      const clamp01=t=>Math.max(0,Math.min(1,t)),u=x=>smooth(clamp01((x-a0)/al)),v=x=>smooth(clamp01((x-b0)/bl));
+      const cup=x=>cu0-cu0*v(x),clo=x=>cl0-cl1*v(x),xs=[],nn=Math.round(T/4);for(let q=0;q<=nn;q++)xs.push(T*q/nn);
+      const Q=(f)=>xs.map(x=>P(x,f(x)-H));
+      const topE=Q(x=>Math.min(12*u(x),cup(x))),botE=Q(x=>Math.max(clo(x),12*nb+12*u(x)));
       shape(topE.concat(botE.slice().reverse()),CREAM.fill,CREAM.edge);
-      [1,2,3].forEach(k=>{svg+=polyline(Q(x=>12*k+12*u(x)),CREAM.div,2)});
-      const bu=Q(cup),bl=Q(clo);
-      svg+=S(pathD(bu.concat(bl.slice().reverse()),true),{fill:CREAM.fill});
-      svg+=polyline(bu,CREAM.div,2)+polyline(bl,CREAM.div,2);
+      for(let k=1;k<nb;k++)svg+=polyline(Q(x=>12*k+12*u(x)),CREAM.div,2);
+      const bu=Q(cup),bl2=Q(clo);
+      if(!big){ // 3 lanes: the two end pieces are jumps (the crossing lane ramps up in the left one, flies over the middle and comes down in the right one)
+        const gg=gradient([[0,'#f0ebe6'],[54/T,'#c0bcb8'],[108/T,'#c0bcb8'],[1,'#f6f1ec']],P(0,0),P(T,0));
+        svg+=S(pathD(bu.concat(bl2.slice().reverse()),true),{fill:gg});
+        svg+=polyline(bu,'#9f9b98',1.4)+polyline(bl2,'#9f9b98',1.4);
+        [54,108].forEach(x=>{svg+=line(P(x,cup(x)-H),P(x,clo(x)-H),'#8f8b87',2.4)});
+      }else{
+      svg+=S(pathD(bu.concat(bl2.slice().reverse()),true),{fill:CREAM.fill});
+      svg+=polyline(bu,CREAM.div,2)+polyline(bl2,CREAM.div,2);
+      }
     }else if(d.deco==='lc'){
       const gray=rid==='Lan1',half=LW/2;
       const [s0,s1]=gray?[54,108]:[75,175];
@@ -401,6 +500,10 @@ function build(id,pose){
       }
     }else{
       dividers();
+      if(d.deco==='ct'&&d.cutmm){ // the length in cm, written on the piece; short pieces get it across so it fits
+        const cm=(d.cutmm/10).toFixed(1).replace(/\.0$/,'')+' cm',m=P(total/2,0),across=total<26;
+        let ang=((rho+(across?90:0))%360+360)%360;if(ang>90&&ang<=270)ang+=180;
+        svg+=`<text transform="translate(${m.x.toFixed(2)} ${m.y.toFixed(2)}) rotate(${ang})" text-anchor="middle" dominant-baseline="central" font-size="${across?8:10}" font-weight="800" font-family="Arial,sans-serif" fill="#ffffff" stroke="#000000" stroke-width="2" paint-order="stroke" stroke-linejoin="round">${cm}</text>`}
       if(d.deco==='dg'){for(let i=1;i<loc.length-1;i++)svg+=line(P(loc[i].s,-h),P(loc[i].s,h),'#d4cfca',1.4)}
       if(d.deco==='sl'){
         let ang=((pose.a%360)+360)%360;if(ang>90&&ang<=270)ang+=180;
@@ -416,16 +519,32 @@ function build(id,pose){
     }
   }
   const end=rev?{...G(0,0),a:rho+180}:(l=>({x:l.x,y:l.y,a:l.a}))(pts[pts.length-1]);
-  return{svg,defs,outline,pts:allPts,end,id};
+  return{svg,defs,outline,pts:allPts,end,id,mid:P(total/2,0)};
 }
 function pieceSvg(b,extra){return `<g ${extra||''}><defs>${b.defs}</defs>${b.svg}<path data-o="1" d="${b.outline}" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="round" pointer-events="none" ${VE}/></g>`}
 // a slope up lifts the track off the board until the next slope down: those pieces are in the air, so other track may pass underneath
-function elevOf(ids,cyc){
-  const n=ids.length,E=new Set(),kind=i=>{const d=DEFS[ids[i]];return d&&d.deco==='sl'?(d.rev?'D':'U'):0};
-  let up=-1;
+// floors: every slope UP climbs one floor and every DOWN comes back one; the pieces in between sit on floor 1 (shown "2") or floor 2 (shown "3")
+function levOf(ids,cyc){
+  const n=ids.length,L=new Array(n).fill(0),kind=i=>{const d=DEFS[ids[i]];return d&&d.deco==='sl'?(d.rev?'D':'U'):0},st=[],seen=new Set();let un=0;
   for(let q=0;q<(cyc?2*n:n);q++){const i=q%n,k=kind(i);
-    if(k==='U')up=q;else if(k==='D'&&up>=0){for(let r=up+1;r<q;r++)E.add(r%n);up=-1}}
-  return E;
+    if(k==='U')st.push(q);
+    else if(k==='D'&&st.length){const u=st.pop();if(q-u<n){const key=(u%n)+'-'+(q%n);if(!seen.has(key)){seen.add(key);for(let r=u+1;r<q;r++)L[r%n]++}}}}
+  return L;
+}
+let ELSET=new Set();
+// a loose piece lying on top of another piece (the track or a loose piece laid before it) takes the raised-floor tint
+const OVC=document.createElement('canvas').getContext('2d');
+const bbOf=b=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const q of b.pts){if(q.x<x0)x0=q.x;if(q.x>x1)x1=q.x;if(q.y<y0)y0=q.y;if(q.y>y1)y1=q.y}return{x0,y0,x1,y1}};
+function freeOver(chain,free){
+  const out=new Set();if(!free.length)return out;
+  const bc=chain.map(b=>b.outline&&b.pts.length?bbOf(b):null),bf=free.map(b=>b.outline&&b.pts.length?bbOf(b):null),pc=[],pf=[];
+  const path=(arr,cache,i)=>cache[i]||(cache[i]=new Path2D(arr[i].outline));
+  const hit=(pa,A,pb,B)=>{const x0=Math.max(A.x0,B.x0),x1=Math.min(A.x1,B.x1),y0=Math.max(A.y0,B.y0),y1=Math.min(A.y1,B.y1);if(x1-x0<2||y1-y0<2)return false;
+    let n=0;for(let x=x0+1.3;x<x1;x+=3)for(let y=y0+1.3;y<y1;y+=3)if(OVC.isPointInPath(pa,x,y)&&OVC.isPointInPath(pb,x,y)&&++n>=6)return true;return false};
+  for(let k=0;k<free.length;k++){const A=bf[k];if(!A)continue;const pa=path(free,pf,k);
+    for(let i=0;i<chain.length&&!out.has(k);i++)if(bc[i]&&hit(pa,A,path(chain,pc,i),bc[i]))out.add(k);
+    for(let j=0;j<k&&!out.has(k);j++)if(bf[j]&&hit(pa,A,path(free,pf,j),bf[j]))out.add(k)}
+  return out;
 }
 function compute(){
   let pose={...state.start};const chain=[];
@@ -447,9 +566,15 @@ function buildPalette(){
       btn.innerHTML=`<svg viewBox="${x0-3} ${y0-3} ${x1-x0+6} ${y1-y0+6}" aria-hidden="true">${pieceSvg(b)}</svg><span data-name="${id}"></span>`;
       box.appendChild(btn);
     });
+    // a straight cut to length: black piece + a box for the length in mm (shorter than one straight)
+    const un=state.lanes,cell=document.createElement('div');cell.className='cutcell';
+    const pv=build('CutP'+un,{x:0,y:0,a:0});let a0=1e9,b0=1e9,a1=-1e9,b1=-1e9;pv.pts.forEach(q=>{a0=Math.min(a0,q.x);b0=Math.min(b0,q.y);a1=Math.max(a1,q.x);b1=Math.max(b1,q.y)});
+    cell.innerHTML=`<button class="pc cutb" type="button" id="cutAdd"><svg viewBox="${a0-3} ${b0-3} ${a1-a0+6} ${b1-b0+6}" aria-hidden="true">${pieceSvg(pv)}</svg><span data-cutname></span></button><div class="cutin"><input id="cutmm" type="number" inputmode="numeric" step="1" min="${CUTMIN}" max="${CUTMAX[un]}" placeholder="mm" aria-label="mm"><small data-cuthint></small></div>`;
+    box.appendChild(cell);
     pal.appendChild(box);
   }
   pal.querySelectorAll('[data-name]').forEach(e=>e.textContent=pname(e.dataset.name));
+  pal.querySelectorAll('[data-cutname]').forEach(e=>e.textContent=t('cutName'));pal.querySelectorAll('[data-cuthint]').forEach(e=>e.textContent=t('cutHint').replace('{n}',CUTUNIT[state.lanes]));
   pal.querySelectorAll('h2').forEach(e=>e.textContent=t(e.dataset.k));
 }
 
@@ -458,16 +583,21 @@ function render(){
   const z=zoomV,Wc=state.bw*100,Hc=state.bh*100,{chain,end,free}=compute();
   let s=`<svg xmlns="http://www.w3.org/2000/svg" id="svg" width="${Wc*z}" height="${Hc*z}" viewBox="0 0 ${Wc} ${Hc}" role="img" aria-label="${t('title')}">`;
   s+=`<defs><pattern id="g1" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#4a5552" stroke-opacity=".2" stroke-width="1" ${VE}/></pattern>
-  <filter id="gry" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".25"/><feComponentTransfer><feFuncR type="linear" slope=".86"/><feFuncG type="linear" slope=".86"/><feFuncB type="linear" slope=".86"/></feComponentTransfer></filter><filter id="drk" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1.3"/><feComponentTransfer><feFuncR type="linear" slope=".5"/><feFuncG type="linear" slope=".55"/><feFuncB type="linear" slope=".75"/></feComponentTransfer></filter><pattern id="g2" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#4a5552" stroke-opacity=".5" stroke-width="1.5" ${VE}/></pattern></defs>`;
+  <filter id="gry" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".25"/><feComponentTransfer><feFuncR type="linear" slope=".86"/><feFuncG type="linear" slope=".86"/><feFuncB type="linear" slope=".86"/></feComponentTransfer></filter><filter id="drk" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1.3"/><feComponentTransfer><feFuncR type="linear" slope=".5"/><feFuncG type="linear" slope=".55"/><feFuncB type="linear" slope=".75"/></feComponentTransfer></filter><filter id="sred" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope=".8"/><feFuncG type="linear" slope=".72"/><feFuncB type="linear" slope=".72"/></feComponentTransfer></filter><filter id="sred2" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope=".7"/><feFuncG type="linear" slope=".6"/><feFuncB type="linear" slope=".6"/></feComponentTransfer></filter><filter id="gry2" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".2"/><feComponentTransfer><feFuncR type="linear" slope=".6"/><feFuncG type="linear" slope=".6"/><feFuncB type="linear" slope=".6"/></feComponentTransfer></filter><filter id="drk2" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1.3"/><feComponentTransfer><feFuncR type="linear" slope=".3"/><feFuncG type="linear" slope=".33"/><feFuncB type="linear" slope=".5"/></feComponentTransfer></filter><pattern id="g2" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#4a5552" stroke-opacity=".5" stroke-width="1.5" ${VE}/></pattern></defs>`;
   s+=`<rect width="${Wc}" height="${Hc}" fill="#cdd2d0"/><rect width="${Wc}" height="${Hc}" fill="url(#g2)"/>`;
   const fs=11/z;
   for(let m=1;m<state.bw;m++)s+=`<text x="${m*100+3}" y="${fs+2}" font-size="${fs}" fill="#3a4643" fill-opacity=".9">${m} m</text>`;
   for(let m=1;m<state.bh;m++)s+=`<text x="3" y="${m*100-3}" font-size="${fs}" fill="#3a4643" fill-opacity=".9">${m} m</text>`;
   s+=`<rect width="${Wc}" height="${Hc}" fill="none" stroke="#7d8a86" stroke-width="2" ${VE}/>`;
-  const dA=((end.a-state.start.a)%360+360)%360,closed=chain.length>3&&Math.hypot(end.x-state.start.x,end.y-state.start.y)<1.5&&(dA<1||dA>359),EL=elevOf(state.pieces,closed);
+  const dA=((end.a-state.start.a)%360+360)%360,closed=chain.length>3&&Math.hypot(end.x-state.start.x,end.y-state.start.y)<1.5&&(dA<1||dA>359),LV=levOf(state.pieces,closed),EL=new Set();LV.forEach((v,i)=>{if(v>0)EL.add(i)});ELSET=EL;
   chain.forEach((b,i)=>{if(!EL.has(i))s+=pieceSvg(b,`data-i="${i}"`)});
-  chain.forEach((b,i)=>{if(EL.has(i))s+=`<g filter="url(#${/^Cor/.test(state.pieces[i])?'drk':'gry'})">`+pieceSvg(b,`data-i="${i}"`)+`</g>`});
-  free.forEach((b,k)=>{s+=pieceSvg(b,`data-f="${k}"`)});
+  chain.forEach((b,i)=>{if(EL.has(i))s+=`<g filter="url(#${DEFS[state.pieces[i]].deco==='sl'?'sred':/^Cor/.test(state.pieces[i])?'drk':'gry'}${LV[i]>1?'2':''})">`+pieceSvg(b,`data-i="${i}"`)+`</g>`});
+  chain.forEach((b,i)=>{if(EL.has(i)&&b.mid&&DEFS[b.id]&&DEFS[b.id].deco!=='sl'&&!DEFS[b.id].ghost)s+=`<text x="${b.mid.x.toFixed(1)}" y="${(b.mid.y+4.5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" fill-opacity=".8" stroke="rgba(0,0,0,.18)" stroke-width="1.6" paint-order="stroke" pointer-events="none" style="font-family:system-ui,sans-serif">${LV[i]>1?3:2}</text>`});
+  const FO=freeOver(chain,free);
+  // supports (받침대): one per cell of a piece on the 2nd floor, two per cell on the 3rd; a lane changer is 3 cells, a rainbow changer 7, every other piece 1
+  const cellsOf=id=>{const d=DEFS[id];return d.lab==='lane'?(d.n===3?3:4):d.lab==='rainbow'?7:d.lab==='burning'?3:1};
+  let pillars=0;chain.forEach((b,i)=>{const d=DEFS[state.pieces[i]];if(LV[i]>0&&d&&!d.ghost)pillars+=cellsOf(state.pieces[i])*(LV[i]>1?2:1)});free.forEach((b,k)=>{if(FO.has(k))pillars+=cellsOf(state.free[k].id)});
+  free.forEach((b,k)=>{const p=pieceSvg(b,`data-f="${k}"`);s+=FO.has(k)&&!(drag&&drag.k==='carry'&&drag.fi===k)?`<g filter="url(#${DEFS[state.free[k].id].deco==='sl'?'sred':/^Cor/.test(state.free[k].id)?'drk':'gry'})">`+p+`</g>`:p});
   if(sel>=0&&chain[sel])s+=`<path d="${chain[sel].outline}" fill="none" stroke="#ef6a1a" stroke-width="3" pointer-events="none" data-ui="1" ${VE}/>`;
   const ip=sel>=0&&chain[sel]?chain[sel].end:end,sc=state.start,tri=(p,pts,fill)=>{const c=Math.cos(rad(p.a)),n=Math.sin(rad(p.a));return `<polygon points="${pts.map(q=>(p.x+q[0]*c-q[1]*n).toFixed(1)+','+(p.y+q[0]*n+q[1]*c).toFixed(1)).join(' ')}" fill="${fill}" stroke="#17302b" stroke-width="1" ${VE} pointer-events="none" data-ui="1"/>`};
   if(chain.length)s+=tri(ip,[[0,-6],[10,0],[0,6]],'#ef6a1a'); // no arrow on an empty board
@@ -486,12 +616,13 @@ function render(){
     off+=sp;s+=`<text x="${5/z}" y="${Hc-off}" font-size="${f1}" font-weight="700">${t('boardLen')} ${total.toFixed(2)} m</text>`;
     off+=2/z;
     tally.forEach((n,lab)=>{off+=sp;s+=`<text x="${5/z}" y="${Hc-off}" font-size="${f2}">${t('L_'+lab)} ×${n}</text>`});
+    if(pillars){off+=sp;s+=`<text x="${5/z}" y="${Hc-off}" font-size="${f2}">${t('pillar')} ×${pillars}</text>`}
     s+='</g>';
   }
   s+='</svg>';
   $('svg').outerHTML=s;
   const tl=$('tally');tl.hidden=!any;
-  if(any){let h=`<div class="tt"><span>${t('boardLen')}</span><span>${total.toFixed(2)} m</span></div>`;tally.forEach((n,lab)=>{h+=`<div class="tr"><span>${t('L_'+lab)}</span><b>×${n}</b></div>`});tl.innerHTML=h}
+  if(any){let h=`<div class="tt"><span>${t('boardLen')}</span><span>${total.toFixed(2)} m</span></div>`;tally.forEach((n,lab)=>{h+=`<div class="tr"><span>${t('L_'+lab)}</span><b>×${n}</b></div>`});if(pillars)h+=`<div class="tr"><span>${t('pillar')}</span><b>×${pillars}</b></div>`;tl.innerHTML=h}
 
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   chain.concat(free).forEach(b=>{b.pts.forEach(p=>{x0=Math.min(x0,p.x);y0=Math.min(y0,p.y);x1=Math.max(x1,p.x);y1=Math.max(y1,p.y)})});
@@ -507,7 +638,6 @@ function render(){
   }else{$('vSize').textContent='–';$('vFit').textContent='';$('vFit').className=''}
   const has=any;
   $('bUndo').disabled=!undoS.length;$('bRedo').disabled=!redoS.length;$('bDel').disabled=!has;$('bFlipH').disabled=!has;$('bFlipV').disabled=!has;
-  $('bZout').disabled=zoomV<=ZMIN+1e-6;$('bZin').disabled=zoomV>=ZMAX-1e-6;
   $('bLane').textContent=t('lane'+state.lanes)+' ⇄ '+t('lane'+(state.lanes===3?5:3));
   $('bw').value=state.bw;$('bh').value=state.bh;
   try{localStorage.setItem('m4wd.layout2',JSON.stringify(state))}catch(e){}
@@ -517,10 +647,10 @@ function render(){
 // ---------- language ----------
 function applyLang(){
   document.documentElement.lang=lang;document.title=t('title');
-  $('ttl').innerHTML='';$('ttl').append(t('title')+' ');{const v=document.createElement('small');v.className='ver';v.textContent='v1.0';$('ttl').appendChild(v)}$('sub').textContent=t('sub');$('back').textContent=t('back');
-  $('bTMove').textContent=t('tMove');$('bTDel').textContent=t('tDel');
-  $('bApply').textContent=t('apply');$('bReset').textContent=t('reset');$('bRandom').textContent=t('random');$('bUndo').textContent=t('undo');$('bRedo').textContent=t('redo');$('bDel').textContent=t('del');$('bFlipH').textContent=t('flipH');$('bFlipV').textContent=t('flipV');$('lMove').textContent=t('move');$('mvG').setAttribute('aria-label',t('move'));$('bSave').textContent=t('save');$('bPrint').textContent=t('print');$('ovX').textContent=t('close');
-  $('bZin').textContent='+ '+t('zin');$('bZout').textContent='− '+t('zout');$('bFit').textContent=t('fit');
+  $('ttl').innerHTML='';$('ttl').append(t('title')+' ');{const v=document.createElement('small');v.className='ver';v.textContent='v1.7';$('ttl').appendChild(v)}$('ttl').insertAdjacentHTML('beforeend','<svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Mini Boss"><defs><linearGradient id="lgBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3c7a66"/><stop offset="1" stop-color="#17352d"/></linearGradient><linearGradient id="lgCar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a3c"/><stop offset="1" stop-color="#e5560f"/></linearGradient></defs><rect x="1.5" y="1.5" width="45" height="45" rx="12" fill="url(#lgBg)" stroke="#0f241e" stroke-width="1.5"/><path d="M16 15H32a8 8 0 0 1 0 16H16a8 8 0 0 1 0-16Z" fill="none" stroke="#f3f6f4" stroke-width="5.5" stroke-linejoin="round"/><path d="M16 15H32a8 8 0 0 1 0 16H16a8 8 0 0 1 0-16Z" fill="none" stroke="#2d5a4c" stroke-width="2" stroke-dasharray="2.2 2.6"/><g transform="translate(9 8) rotate(-8 8 4)"><path d="M-1 2.5h-5M-1 5.5h-7M-1 8.5h-4" stroke="#ffd9b0" stroke-width="1.4" stroke-linecap="round"/><rect x="0" y="0" width="16" height="10" rx="4" fill="url(#lgCar)" stroke="#9c3a08" stroke-width="1"/><rect x="6" y="1.8" width="5" height="6.4" rx="2" fill="#fff3e6"/><circle cx="3.4" cy="10" r="2.2" fill="#22302c"/><circle cx="12.6" cy="10" r="2.2" fill="#22302c"/></g><path d="M33 36l6-4.5v9z" fill="#ffd43b"/></svg>');$('sub').textContent=t('sub');$('back').textContent=t('back');
+  setTool(tool);setFx();
+  $('bApply').textContent=t('apply');$('bReset').textContent=t('reset');$('bRandom').textContent=t('random');$('bUndo').textContent=t('undo');$('bRedo').textContent=t('redo');$('bDel').textContent=t('del');$('bFlipH').textContent=t('flipH');$('bFlipV').textContent=t('flipV');$('lMove').textContent=t('move');$('mvG').setAttribute('aria-label',t('move'));setIcon('bSave','save');shText();setIcon('bPrint','print');$('ovX').textContent=t('close');
+  setFit();
   $('lPieces').textContent=t('pieces');$('lLen').textContent=t('len');$('lSize').textContent=t('size');$('lBoard').textContent=t('board');$('note').textContent=t('note');
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
   try{localStorage.setItem('m4wd.lang',lang)}catch(e){}
@@ -531,18 +661,80 @@ function applyLang(){
 const snap=()=>JSON.stringify({lanes:state.lanes,pieces:state.pieces,free:state.free,savedFree:state.savedFree,saved:state.saved,start:state.start,bw:state.bw,bh:state.bh});
 function push(){undoS.push(snap());redoS=[]}
 function restore(j){const o=JSON.parse(j),lanesChanged=o.lanes!==state.lanes;state={lanes:o.lanes,pieces:o.pieces,free:o.free||[],savedFree:o.savedFree||{3:[],5:[]},saved:o.saved,start:o.start,bw:o.bw,bh:o.bh};sel=Math.min(sel,state.pieces.length-1);if(lanesChanged)buildPalette()}
+// sound: a short wooden "tock", like a stone set down on a go or janggi board. Made with the Web Audio API, so there are no files to load.
+let AC=null,NB=null,sndOn=true;
+// effects (lift, sparks, click sound) can be switched off with one small button; the choice is remembered on this device when the browser allows it
+let fxOn=true;try{fxOn=localStorage.getItem('m4wd_fx')!=='0'}catch(_){}
+const LF=v=>fxOn?v:1; // scale of a lifted piece
+
+const audio=()=>{try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==='suspended'){const r=AC.resume();if(r&&r.catch)r.catch(()=>{})}return AC}catch(_){return null}};
+function tock(strong){
+  if(!sndOn||!fxOn)return;const ac=audio();if(!ac)return;
+  try{
+    const t=ac.currentTime,out=ac.createGain();out.gain.value=strong?.85:.5;out.connect(ac.destination);
+    // the thump of the wood: a quick falling sine
+    const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(strong?250:210,t);o.frequency.exponentialRampToValueAtTime(95,t+.07);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.9,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(g);g.connect(out);o.start(t);o.stop(t+.14);
+    // the click of the stone touching the board: a very short burst of band-passed noise
+    if(!NB||NB.ac!==ac){const len=Math.floor(ac.sampleRate*.03),buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);NB={ac,buf}} // made once
+    const nz=ac.createBufferSource();nz.buffer=NB.buf;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=strong?2400:1800;bp.Q.value=1.2;const ng=ac.createGain();ng.gain.value=.7;nz.connect(bp);bp.connect(ng);ng.connect(out);nz.start(t);
+    // a quick hollow tone on top, so it rings like wood
+    const o2=ac.createOscillator(),g2=ac.createGain();o2.type='triangle';o2.frequency.setValueAtTime(strong?520:440,t);o2.frequency.exponentialRampToValueAtTime(300,t+.05);g2.gain.setValueAtTime(.25,t);g2.gain.exponentialRampToValueAtTime(.0001,t+.06);o2.connect(g2);g2.connect(out);o2.start(t);o2.stop(t+.07);
+  }catch(_){}
+}
+window.addEventListener('pointerdown',()=>{if(sndOn)audio()}); // phones only let sound start after a touch
 // short haptic tick: Vibration API where it exists (Android); iPhone Safari has none, so a hidden switch toggle gives its light tap
 const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(_){}};
 let flashT=null; // what to flash after the next render: a short glow shows that a piece attached
-function add(id){push();buzz(14);const i=sel>=0?sel+1:state.pieces.length;state.pieces.splice(i,0,id);sel=i;flashT='[data-i="'+i+'"]';render()}
+function add(id){tock(true);push();buzz(14);const i=sel>=0?sel+1:state.pieces.length;state.pieces.splice(i,0,id);sel=i;flashT='[data-i="'+i+'"]';render()}
 // drop a loose piece: it jumps to the nearest open end of another piece and joins it
+// magnifier: while a piece is carried, a round loupe above it shows the piece and its surroundings enlarged, so a finger that covers the piece cannot hide where it is
+let loupeEl=null;
+let loupeRaf=0;
+function loupeStop(){if(loupeRaf){cancelAnimationFrame(loupeRaf);loupeRaf=0}if(loupeEl){loupeEl.remove();loupeEl=null}}
+// the loupe glides to where it should be (its position and what it shows) instead of jumping, e.g. when it switches between the piece and a spark, or when the spark moves from one side to the other
+function loupeTo(vx,vy,w,x,y){const e=loupeEl;if(!e)return;e._t={vx,vy,w,x,y};if(!e._c){e._c={vx,vy,w,x,y};loupeDraw();return}if(!loupeRaf)loupeRaf=requestAnimationFrame(loupeStep)}
+function loupeDraw(){const e=loupeEl;if(!e||!e._c)return;const c=e._c;e.firstChild.setAttribute('viewBox',c.vx.toFixed(1)+' '+c.vy.toFixed(1)+' '+c.w.toFixed(1)+' '+c.w.toFixed(1));e.style.left=c.x.toFixed(0)+'px';e.style.top=c.y.toFixed(0)+'px'}
+function loupeStep(){loupeRaf=0;const e=loupeEl;if(!e||!e._t||!e._c)return;const c=e._c,T=e._t;let done=true;for(const k of ['vx','vy','w','x','y']){const d=T[k]-c[k];if(Math.abs(d)>(k==='x'||k==='y'?.5:.05)){c[k]+=d*.28;done=false}else c[k]=T[k]}loupeDraw();if(!done)loupeRaf=requestAnimationFrame(loupeStep)}
+function loupeStart(g){
+  loupeStop();if(!fxOn||!g)return;
+  let bb;try{bb=g.getBBox()}catch(e){return}
+  if(!bb||!(bb.width>0))return;
+  const z=zoomV,pd=Math.max(bb.width,bb.height)*z,L=Math.round(Math.max(150,Math.min(5*pd,innerWidth*.8,innerHeight*.42,340))),M=Math.max(1.7,.5*L/pd);
+  const d=document.createElement('div');d.id='loupe';d.setAttribute('aria-hidden','true');
+  d.style.cssText='position:fixed;z-index:60;pointer-events:none;width:'+L+'px;height:'+L+'px;border-radius:50%;overflow:hidden;background:#cdd5d1;border:3px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.35);left:-999px;top:0';
+  d.innerHTML='<svg width="'+L+'" height="'+L+'" viewBox="0 0 '+L+' '+L+'" style="display:block"><use href="#svg"/><circle cx="'+L/2+'" cy="'+L/2+'" r="'+L*.47+'" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="'+L*.06+'"/></svg>';
+  document.body.appendChild(d);loupeEl=d;
+  drag.lp={L,M,bb,z};loupeUpdate();
+}
+function loupeUpdate(){
+  if(!loupeEl||!drag||drag.k!=='carry'||!drag.lp||!drag.g)return;
+  const {L,M,bb,z}=drag.lp,f=state.free[drag.fi];if(!f)return;
+  const sr=$('svg').getBoundingClientRect(),dx=f.x-drag.x0,dy=f.y-drag.y0,sp=sparkA&&sparkB&&sparkEl&&sparkEl.isConnected?{x:(sparkA.x+sparkB.x)/2,y:(sparkA.y+sparkB.y)/2}:null,cx=(sp?sp.x:bb.x+bb.width/2+dx)*z,cy=(sp?sp.y:bb.y+bb.height/2+dy)*z; // the loupe shows the spark where the pieces are about to join; with no spark it shows the piece itself (board pixels)
+  const w=L/M;
+  const r=drag.g.getBoundingClientRect(),mx=sr.left+cx; // r also holds the hand, so the loupe sits above both
+  let x=Math.max(6,Math.min(innerWidth-L-6,mx-L/2)),y=Math.max(6,r.top-L-10); // always above the finger, never below it
+  loupeTo(cx-w/2,cy-w/2,w,x,y);
+}
 // a hand reaches in from above and holds the picked-up piece
-const HAND='<g stroke="#a8744d" stroke-width=".8" stroke-linejoin="round" stroke-linecap="round" fill="#f3cfa8"><path d="M3.5 13.5C3.5 10.5 5 9 8 9H19C22 9 23.5 11 23.5 14V18C23.5 23 20 26.5 14.5 26.5H12C7 26.5 3.5 23 3.5 18Z"/><path d="M4.5 15C2 14.2 1 11.6 2.6 10.2C4 9 6.2 10.2 7.6 12.6Z"/><rect x="6.2" y="2.4" width="3.8" height="10.5" rx="1.9"/><rect x="10" y="0.6" width="3.8" height="12.4" rx="1.9"/><rect x="13.8" y="1.2" width="3.8" height="11.8" rx="1.9"/><rect x="17.5" y="3.4" width="3.6" height="9.6" rx="1.8"/><path d="M10 7.5V12M13.8 7.5V12M17.5 8V12" fill="none" stroke="#c99a74" stroke-width=".6"/></g>';
+const HAND=(()=>{ // a hand pinching the piece between thumb and index finger; the other fingers are curled; strokes are drawn twice (outline, then skin) so the fingers look rounded
+  const line=(d,w)=>`<path d="${d}" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="${w}"/>`;
+  const fingers=[['M14.2 15C14.4 10.4 15.2 6.6 16.4 3.8',5],['M8.6 22C5.2 20 3.8 16.4 4.8 12.8C5.6 10.4 7.2 9 9.4 8.2',5.6]];
+  const sk='#f2c9a0',ol='#b27a52';
+  let h=`<g>`;
+  h+=`<path d="M9.5 38V28.5C8.6 24.6 9.2 21.4 11.4 19.4L22.6 17.2C26.2 17.6 28 20.6 28 25V38Z" fill="${sk}" stroke="${ol}" stroke-width=".9" stroke-linejoin="round"/>`; // back of the hand and wrist
+  for(const [cx,cy,rx,ry,rot] of [[22.4,17.6,3.2,3.7,-12],[25.9,20.4,3,3.5,-4],[27.4,24.6,2.7,3.2,4]])h+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${cx} ${cy})" fill="${sk}" stroke="${ol}" stroke-width=".9"/>`; // curled middle, ring and little finger
+  for(const [d,w] of fingers)h+=`<g stroke="${ol}">${line(d,w+1.3)}</g>`;
+  for(const [d,w] of fingers)h+=`<g stroke="${sk}">${line(d,w)}</g>`;
+  h+=`<path d="M13.6 9.6C14.6 9.2 15.8 9.4 16.4 10" fill="none" stroke="#d9a67c" stroke-width=".7" stroke-linecap="round"/>`; // finger joint
+  h+=`<ellipse cx="16.2" cy="4.6" rx="1.6" ry="1.1" transform="rotate(-72 16.2 4.6)" fill="#fbe7d3" stroke="#d9a67c" stroke-width=".5"/>`; // nail
+  h+=`<path d="M9.5 36H28V44H9.5Z" fill="#53627d" stroke="#3d4a63" stroke-width=".9" stroke-linejoin="round"/>`; // sleeve
+  return h+`</g>`})();
 function addHands(g){
   let b;try{b=g.getBBox()}catch(e){return}
   if(!b||!(b.width>0))return;
   const sc=Math.max(.7,Math.min(1.3,Math.min(b.width,b.height)/32)),x=b.x+b.width*.7,y=b.y;
-  g.insertAdjacentHTML('beforeend',`<g data-ui="1" pointer-events="none" style="opacity:0;transform:translateY(-8px);transition:opacity .12s ease-out,transform .12s ease-out"><g transform="translate(${x} ${y}) rotate(160) scale(${sc*.9}) translate(-13 -14)">${HAND}</g></g>`);
+  g.insertAdjacentHTML('beforeend',`<g data-ui="1" pointer-events="none" style="opacity:0;transform:translateY(-8px);transition:opacity .12s ease-out,transform .12s ease-out"><image href="data:image/png;base64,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" width="170" height="161" transform="translate(${x} ${y}) scale(${sc*46*2/7/170}) translate(-119.3 -151.4)"/></g>`);
   void g.getBoundingClientRect();
   g.querySelectorAll('[data-ui]').forEach(h=>{h.style.opacity='1';h.style.transform='none'});
 }
@@ -571,27 +763,88 @@ function flipFreeCorner(k){
     f.id=nid;f.x=ownEnd.x-(rel.x*c-rel.y*n);f.y=ownEnd.y-(rel.x*n+rel.y*c);f.a=norm(Xa);return true}
   return false;
 }
-function snapFree(k){
-  const f=state.free[k];if(!f)return;
-  const rel=build(f.id,{x:0,y:0,a:0}).end,own=build(f.id,{x:f.x,y:f.y,a:f.a}).end;
+// where would the free piece k join if it were let go now? Returns the nearest joint within reach (without moving anything).
+// conn = the joints of the course and of the other loose pieces; pass the result of snapConns(k) to avoid rebuilding it on every move.
+function snapConns(k){
   let pose={...state.start};const conn=[];
   state.pieces.forEach((id,i)=>{const b=build(id,pose);conn.push({inn:pose,out:b.end,i,id});pose=b.end});
   state.free.forEach((g,j)=>{if(j!==k)conn.push({inn:{x:g.x,y:g.y,a:g.a},out:build(g.id,{x:g.x,y:g.y,a:g.a}).end,free:true})});
   if(!state.pieces.length)conn.push({out:{...state.start}});
+  return conn;
+}
+function findSnap(k,conn0){
+  const f=state.free[k];if(!f)return null;
+  const rel=build(f.id,{x:0,y:0,a:0}).end,own=build(f.id,{x:f.x,y:f.y,a:f.a}).end,conn=conn0||snapConns(k);
+  const nid=ROT[f.id]||f.id,relN=build(nid,{x:0,y:0,a:0}).end; // the same part driven the other way round: same footprint, entry and exit swapped
   let best=null;const MAXD=60;
-  const consider=(d,fn)=>{if(d<=MAXD&&(!best||d<best.d))best={d,fn}};
+  const consider=(d,fn,pt,from,ra,nosp)=>{if(d>MAXD)return;const sc=d+(ra===undefined?0:Math.abs((((ra-f.a)%360)+540)%360-180)*.25);if(!best||sc<best.sc)best={d,sc,fn,pt,from,nosp}}; // among the joints in reach, one that keeps the piece pointing the way it was held wins over a slightly nearer one that would turn it round // pt = the joint it will click onto, from = the joint on the carried piece that goes there
   conn.forEach(c=>{
-    if(c.out){const Q=c.out;consider(Math.hypot(f.x-Q.x,f.y-Q.y),()=>{
+    if(c.out&&!(c.id&&DEFS[c.id].ghost)){const Q=c.out;consider(Math.hypot(f.x-Q.x,f.y-Q.y),()=>{
       f.x=Q.x;f.y=Q.y;f.a=norm(Q.a);
       if(!c.free&&c.i===state.pieces.length-1){state.pieces.push(f.id);state.free.splice(k,1);sel=state.pieces.length-1} // joins the end of the course
-    })}
+    },Q,{x:f.x,y:f.y},norm(Q.a));
+      // the far end of the held piece is the one near the joint (held head-on): keep the shape exactly as held and lay the piece the other way round, instead of spinning it 180 degrees
+      consider(Math.hypot(own.x-Q.x,own.y-Q.y),()=>{
+        f.id=nid;f.x=Q.x;f.y=Q.y;f.a=norm(Q.a);
+        if(!c.free&&c.i===state.pieces.length-1){state.pieces.push(f.id);state.free.splice(k,1);sel=state.pieces.length-1}
+      },Q,{x:own.x,y:own.y},f.a+Q.a-own.a-180)}
     if(c.inn){const Q=c.inn,Xa=Q.a-rel.a,ca=Math.cos(rad(Xa)),sa=Math.sin(rad(Xa));
-      consider(Math.hypot(own.x-Q.x,own.y-Q.y),()=>{f.x=Q.x-(rel.x*ca-rel.y*sa);f.y=Q.y-(rel.x*sa+rel.y*ca);f.a=norm(Xa)});
-      if(c.id&&DEFS[c.id].ghost&&DEFS[c.id].real===f.id)consider(Math.hypot(f.x-Q.x,f.y-Q.y),()=>{state.pieces[c.i]=f.id;state.free.splice(k,1);sel=c.i}); // back into its own empty place
+      if(!(c.id&&DEFS[c.id].ghost)){consider(Math.hypot(own.x-Q.x,own.y-Q.y),()=>{f.x=Q.x-(rel.x*ca-rel.y*sa);f.y=Q.y-(rel.x*sa+rel.y*ca);f.a=norm(Xa)},Q,{x:own.x,y:own.y},norm(Xa));
+      consider(Math.hypot(f.x-Q.x,f.y-Q.y),()=>{const Xb=Q.a-relN.a,cb=Math.cos(rad(Xb)),sb=Math.sin(rad(Xb));f.id=nid;f.x=Q.x-(relN.x*cb-relN.y*sb);f.y=Q.y-(relN.x*sb+relN.y*cb);f.a=norm(Xb)},Q,{x:f.x,y:f.y},Q.a-180)} // the invisible place of a removed piece is no joint to join: only its own piece may go back there
+      if(c.id&&DEFS[c.id].ghost&&DEFS[c.id].real===f.id)consider(Math.hypot(f.x-Q.x,f.y-Q.y),()=>{state.pieces[c.i]=f.id;state.free.splice(k,1);sel=c.i},Q,{x:f.x,y:f.y},undefined,true); // back into its own empty place
     }
   });
+  return best;
+}
+function snapFree(k){
+  const f=state.free[k];if(!f)return;
+  const best=findSnap(k);
   if(best){best.fn();buzz(18);flashT=state.free.includes(f)?'[data-f="'+k+'"]':'[data-i="'+sel+'"]'}
   else{f.x=Math.round(f.x/5)*5;f.y=Math.round(f.y/5)*5}
+}
+// yellow sparks at the joint while a piece is carried close enough to snap, so you can see where it will click on before you let go
+let sparkEl=null,sparkTimer=0,sparkA=null,sparkB=null;
+const SVGNS='http://www.w3.org/2000/svg';
+// the bolt jumps across the gap between the two joints that are about to meet (a few jagged strands that change every frame)
+function zap(){
+  if(!sparkEl||!sparkA||!sparkB)return;
+  const R=n=>Math.random()*n,dx=sparkB.x-sparkA.x,dy=sparkB.y-sparkA.y,L=Math.hypot(dx,dy),ux=L>.01?dx/L:1,uy=L>.01?dy/L:0,nx=-uy,ny=ux;
+  const strands=[],ns=3,segs=Math.max(4,Math.min(9,Math.round(L/6)));
+  for(let k=0;k<ns;k++){
+    let d='M'+sparkA.x.toFixed(1)+' '+sparkA.y.toFixed(1);
+    for(let q=1;q<segs;q++){const t=q/segs,amp=Math.min(7,3+L*.12)*(1-Math.abs(t-.5)*.5),o=(R(2)-1)*amp;d+=' L'+(sparkA.x+dx*t+nx*o).toFixed(1)+' '+(sparkA.y+dy*t+ny*o).toFixed(1)}
+    d+=' L'+sparkB.x.toFixed(1)+' '+sparkB.y.toFixed(1);strands.push(d)}
+  // right on top of each other (distance ~0): a little star of short bolts instead
+  if(L<2){strands.length=0;for(let k=0;k<4;k++){const ag=R(Math.PI*2),r=6+R(8);strands.push('M'+sparkA.x.toFixed(1)+' '+sparkA.y.toFixed(1)+' L'+(sparkA.x+Math.cos(ag)*r*.5+R(3)).toFixed(1)+' '+(sparkA.y+Math.sin(ag)*r*.5+R(3)).toFixed(1)+' L'+(sparkA.x+Math.cos(ag)*r).toFixed(1)+' '+(sparkA.y+Math.sin(ag)*r).toFixed(1))}}
+  const d=strands.join(' ');
+  sparkEl.querySelector('.s0').setAttribute('d',d);sparkEl.querySelector('.s0b').setAttribute('d',d);sparkEl.querySelector('.s1').setAttribute('d',d);sparkEl.querySelector('.s2').setAttribute('d',d);
+  const star=(p,k)=>{const r=5+R(7),w=1.1+R(.8),x=p.x,y=p.y;sparkEl.querySelector(k).setAttribute('d','M'+x.toFixed(1)+' '+(y-r).toFixed(1)+' L'+(x+w).toFixed(1)+' '+(y-w).toFixed(1)+' L'+(x+r).toFixed(1)+' '+y.toFixed(1)+' L'+(x+w).toFixed(1)+' '+(y+w).toFixed(1)+' L'+x.toFixed(1)+' '+(y+r).toFixed(1)+' L'+(x-w).toFixed(1)+' '+(y+w).toFixed(1)+' L'+(x-r).toFixed(1)+' '+y.toFixed(1)+' L'+(x-w).toFixed(1)+' '+(y-w).toFixed(1)+'Z')}; // a twinkling four-point star on each joint
+  star(sparkA,'.t1');star(sparkB,'.t2');
+  const h1=sparkEl.querySelector('.h1'),h2=sparkEl.querySelector('.h2'),hr=(20+R(8)).toFixed(1);
+  h1.setAttribute('cx',sparkA.x.toFixed(1));h1.setAttribute('cy',sparkA.y.toFixed(1));h1.setAttribute('r',hr);h2.setAttribute('cx',sparkB.x.toFixed(1));h2.setAttribute('cy',sparkB.y.toFixed(1));h2.setAttribute('r',hr);
+  const g1=sparkEl.querySelector('.g1'),g2=sparkEl.querySelector('.g2'),rr=(4+R(3)).toFixed(1);
+  g1.setAttribute('cx',sparkA.x.toFixed(1));g1.setAttribute('cy',sparkA.y.toFixed(1));g1.setAttribute('r',rr);
+  g2.setAttribute('cx',sparkB.x.toFixed(1));g2.setAttribute('cy',sparkB.y.toFixed(1));g2.setAttribute('r',rr);
+}
+// the carried piece is drawn lifted (enlarged about its middle and moved with the finger), so its joint is not where the board coordinates say: find where the joint is actually seen, so the spark starts on the lifted piece and reaches down to the joint it will attach to
+function liftPt(p){
+  const dr=drag;if(!p||!dr||dr.k!=='carry'||!dr.g||!fxOn)return p;
+  let b;try{b=dr.g.getBBox()}catch(e){return p}
+  const f=state.free[dr.fi];if(!f||!b)return p;
+  const S=LF(2),ox=b.x+b.width/2,oy=b.y+b.height/2,dx=f.x-dr.x0,dy=f.y-dr.y0;
+  return{x:ox+dx+S*(p.x-dx-ox),y:oy+dy+S*(p.y-dy-oy)};
+}
+function sparkAt(a,b){
+  if(!a||!b||!fxOn){if(sparkEl){sparkEl.remove();sparkEl=null}if(sparkTimer){clearInterval(sparkTimer);sparkTimer=0}sparkA=sparkB=null;return}
+  const svg=$('svg');if(!svg)return;
+  sparkA={x:a.x,y:a.y};sparkB={x:b.x,y:b.y};
+  if(!sparkEl||!sparkEl.isConnected){
+    sparkEl=document.createElementNS(SVGNS,'g');sparkEl.setAttribute('pointer-events','none');sparkEl.setAttribute('id','spark');
+    sparkEl.innerHTML='<defs><radialGradient id="sparkHalo"><stop offset="0" stop-color="#fffbe0" stop-opacity=".95"/><stop offset=".35" stop-color="#ffe45c" stop-opacity=".55"/><stop offset="1" stop-color="#ffc400" stop-opacity="0"/></radialGradient></defs><circle class="h1" r="22" fill="url(#sparkHalo)"/><circle class="h2" r="22" fill="url(#sparkHalo)"/><circle class="g1" r="5" fill="#fff6b0" fill-opacity=".7"/><circle class="g2" r="5" fill="#fff6b0" fill-opacity=".7"/><path class="s0" fill="none" stroke="#ff9d00" stroke-opacity=".35" stroke-width="13" stroke-linecap="round"/><path class="s0b" fill="none" stroke="#ffb300" stroke-opacity=".6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="s1" fill="none" stroke="#ffd21f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path class="s2" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path class="t1" fill="#fff" stroke="none"/><path class="t2" fill="#fff" stroke="none"/>';
+    // no CSS blur filter on the bolt: the soft halo circles and the wide orange stroke already glow, and a filter would be repainted every frame while the piece moves
+    svg.appendChild(sparkEl)}
+  if(!sparkTimer)sparkTimer=setInterval(zap,70);
+  zap();
 }
 function removeAt(i){
   const P=state.pieces,id=P[i];
@@ -599,14 +852,19 @@ function removeAt(i){
   while(P.length&&DEFS[P[P.length-1]].ghost)P.pop();
 }
 function del(){if(!state.pieces.length){if(state.free.length){push();state.free.pop();render()}return}push();const i=sel>=0&&sel<state.pieces.length?sel:state.pieces.length-1;removeAt(i);sel=Math.min(i-1,state.pieces.length-1);if(sel<0)sel=-1;render()}
-function undo(){if(!undoS.length)return;redoS.push(snap());restore(undoS.pop());render()}
-function redo(){if(!redoS.length)return;undoS.push(snap());restore(redoS.pop());render()}
+function undo(){if(!undoS.length)return;redoS.push(snap());restore(undoS.pop());render();if(viewLock)fitLocked()}
+function redo(){if(!redoS.length)return;undoS.push(snap());restore(redoS.pop());render();if(viewLock)fitLocked()}
 function setLanes(n){
   if(state.lanes===n)return;push();
   state.saved[state.lanes]=state.pieces;state.savedFree[state.lanes]=state.free;state.lanes=n;state.pieces=state.saved[n]||[];state.free=state.savedFree[n]||[];sel=-1;buildPalette();render();
 }
 
 $('pal').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)add(b.dataset.add)});
+function addCut(){const inp=$('cutmm');if(!inp)return;const mm=Math.round(+inp.value),lo=CUTMIN,hi=CUTMAX[state.lanes];
+  if(!inp.value||!(mm>=lo&&mm<=hi)){inp.setCustomValidity(t('cutBad').replace('{a}',lo).replace('{b}',hi));inp.reportValidity();inp.setCustomValidity('');inp.focus();return}
+  add(cutId(state.lanes,mm))}
+$('pal').addEventListener('click',e=>{if(e.target.closest('#cutAdd'))addCut()});
+$('pal').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='cutmm'){e.preventDefault();addCut()}});
 $('bLane').onclick=()=>setLanes(state.lanes===3?5:3);
 $('bUndo').onclick=undo;$('bRedo').onclick=redo;$('bDel').onclick=del;
 
@@ -633,7 +891,7 @@ const LOOP={
   3:{R:54,hw:18,str:[['Str1',54,6],['Chi1',54,.5],['Bri2',54,.4]],plain:'Str1',lan:['Lan1',162],start:['Str2',54],bank:['Ban1',28,'Str1',54],slopes:[['Bri1',54,'Str1']],turn:h=>[['Cor1'+h,'Cor1'+h]],u:['Lan2',108]},
   5:{R:60,hw:30,str:[['Str3',30,2],['Str4',60,3],['Str5',90,2],['Str6',120,3],['Chi2',120,.5]],plain:null,lan:['Lan4',240],start:null,bank:['Ban2',54,'Str4',60],slopes:[['Bri3',60,'Str4'],['Bri4',120,'Str6']],turn:h=>[['Cor3'+h],['Cor4'+h],['Cor2'+h,'Cor2'+h]],u:['Lan3',0]}
 };
-function randomCourse(){
+function randomCourse(lock){ // lock = {x,y,a}: the start stays exactly there and the loop is built from it
   const C=LOOP[state.lanes],W=state.bw*100,H=state.bh*100,R=C.R,D=2*R,rnd=n=>Math.floor(Math.random()*n),cache={};
   const pick=list=>{let t=list.reduce((x,e)=>x+e[2],0),r=Math.random()*t;for(const e of list){r-=e[2];if(r<=0)return e}return list[0]};
   const base=id=>cache[id]||(cache[id]=(()=>{const b=build(id,{x:0,y:0,a:0}),d=[];
@@ -645,8 +903,9 @@ function randomCourse(){
   const fillRun=len=>{const out=[];let r=len;while(r>.01){const ok=C.str.filter(e=>e[1]<=r+.01);if(!ok.length)return null;out.push(pick(ok)[0]);r-=DEFS[out[out.length-1]].seg[0][1]}return out};
   const plen=id=>DEFS[id].seg.reduce((x,g)=>x+(g[0]==='s'||g[0]==='w'?g[1]:0),0);
   // ---- 1. the loop on the grid ----
-  const M=Math.floor((W-2*(C.hw+4))/D)+1,N=Math.floor((H-2*(C.hw+4))/D)+1;
-  if(M<2||N<2)return null;
+  const xb=state.bw>=4&&state.bh>=4?1:0, // on a big board the course may run past the edge of the board: one more grid step each way
+    M0=Math.floor((W-2*(C.hw+4))/D)+1,N0=Math.floor((H-2*(C.hw+4))/D)+1;let M=M0,N=N0;
+  if(M0<2||N0<2)return null;
   const key=q=>q[0]*64+q[1];
   // a node may be visited twice only when both passes go straight and cross each other at right angles
   const okNodes=(c,nodes)=>{
@@ -659,6 +918,10 @@ function randomCourse(){
     return true};
   const edgesOk=c=>{const st=new Set();for(let k=0;k<c.length;k++){const a=key(c[k]),b=key(c[(k+1)%c.length]),e=a<b?a+'-'+b:b+'-'+a;if(st.has(e))return false;st.add(e)}return true};
   const crossCount=c=>{const m=new Map();c.forEach(q=>m.set(key(q),(m.get(key(q))||0)+1));return [...m.values()].filter(v=>v>1).length};
+  const roomX=c=>{const L=c.length,at=k=>c[((k%L)+L)%L],dir=k=>{const a=at(k),b=at(k+1);return a[0]+','+a[1]+'>'+(b[0]-a[0])+','+(b[1]-a[1])};
+    const m=new Map();c.forEach((q,i)=>{const k=key(q);if(!m.has(k))m.set(k,[]);m.get(k).push(i)});
+    for(const ix of m.values())if(ix.length===2)for(const i of ix){const d=[-2,-1,0,1].map(o=>{const a=at(i+o),b=at(i+o+1);return(b[0]-a[0])+','+(b[1]-a[1])});if(d.every(v=>v===d[0]))return true}
+    return false};
   const grow=allowX=>{
     const i0=rnd(M-1),j0=rnd(N-1);let cyc=[[i0,j0],[i0+1,j0],[i0+1,j0+1],[i0,j0+1]];
     for(;;){
@@ -711,7 +974,9 @@ function randomCourse(){
   const bridgeify=ids0=>{
     const ids=expandIds(ids0),pl=placeAll(ids),pairs=closePairs(pl),out=[];
     if(!pairs.length)return out;
-    const [j0,i0]=pairs[rnd(pairs.length)];
+    // every crossing of the course is tried (a few, in random order), not just one: the one with room for two slopes is the one that works
+    const seen=new Set(),seeds=[];pairs.slice().sort(()=>Math.random()-.5).forEach(p=>{const k=Math.floor(p[0]/5)+','+Math.floor(p[1]/5);if(!seen.has(k)){seen.add(k);seeds.push(p)}});
+    for(const [j0,i0] of seeds.slice(0,5)){
     const SA=new Set(),SB=new Set();
     pairs.forEach(([a,b])=>{if(Math.abs(a-j0)<=3&&Math.abs(b-i0)<=3){SA.add(a);SB.add(b)}});
     const groups=Math.random()<.5?[[SA,SB],[SB,SA]]:[[SB,SA],[SA,SB]];
@@ -722,10 +987,11 @@ function randomCourse(){
       for(let ku=1;ku<=9;ku++)for(let kd=1;kd<=9;kd++){
         const u=e0-ku,d=e1+kd;if(u<0||d>=ids.length)continue;
         for(const sp of C.slopes){
-          if(ids[u]!==sp[2]||ids[d]!==sp[2])continue;
+          const sameP=id=>id===sp[2]||(/^(Chi|Bri2)/.test(id)&&DEFS[id].l===DEFS[sp[2]].l);if(!sameP(ids[u])||!sameP(ids[d]))continue; // a wave or jump piece of the same length can be turned into the slope too
           let fine=true;for(let q=u+1;q<d;q++)if(!okAir(ids[q])){fine=false;break}
           for(const g of ground)if(g>=u-1&&g<=d+1)fine=false; // the track underneath must not be part of the raised stretch
           if(!fine)continue;
+          const nb=j=>/^Cor/.test(ids[(j+ids.length)%ids.length]);if(nb(u-1)||nb(u+1)||nb(d-1)||nb(d+1))continue; // a slope never touches a corner
           // the slopes themselves stay on the board, so they must keep clear of the track that passes under the bridge
           let dmin=1e9;for(let g=0;g<pl.length;g++){if(g>u-2&&g<d+2)continue;for(const w of [u,d])for(const a of pl[w].pts)for(const b of pl[g].pts){const dd=Math.hypot(a.x-b.x,a.y-b.y);if(dd<dmin)dmin=dd}}
           if(dmin<C.hw+3)continue;
@@ -733,19 +999,44 @@ function randomCourse(){
       cand.sort(()=>Math.random()-.5);
       for(const [u,d,sp] of cand.slice(0,4)){const c=ids.slice();c[u]=sp[0];c[d]=sp[0]+'~';out.push(c)}
     }
+    }
     return out;
   };
+  // more slope pairs: always an UP and a DOWN of the same piece, in alternating order along the course, so the count stays even
+  const extraSlopes=ids=>{
+    const big=state.bw>=4&&state.bh>=4,pairs=big?(Math.random()<.1?0:1+rnd(8)):(Math.random()<.5?0:Math.random()<.6?1:2);if(!pairs)return ids; // on a board of 4 x 4 m or more, 2 or 3 slope pairs are the usual
+    const c=expandIds(ids).slice(),n=c.length; // on 5 lanes this cuts long straights into the sizes a slope can replace
+    const okLv=a=>{const L=levOf(a,true);let st=0,m=0;for(let i=0;i<a.length;i++)m=Math.max(m,L[i]);if(m>2)return false;
+      // every UP needs its DOWN
+      const k=i=>{const d=DEFS[a[i]];return d&&d.deco==='sl'?(d.rev?-1:1):0};let up=0,dn=0;for(let i=0;i<a.length;i++){if(k(i)>0)up++;else if(k(i)<0)dn++}for(let i=0;i<a.length;i++){const d=DEFS[a[i]],e=DEFS[a[(i+1)%a.length]];if(d.deco==='sl'&&d.rev&&e.deco==='sl')return false}return up===dn};
+    for(let t=0;t<pairs;t++){
+      const sp=C.slopes[rnd(C.slopes.length)],L0=levOf(c,true),nest=big&&Math.random()<.4;
+      // a slope may touch another slope, but never a corner, a bank, a lane changer or the start piece
+      const bad=j=>/^(Cor|Ban|Lan|Str2)/.test(c[(j+n)%n]),cand=[];
+      for(let i=0;i<n;i++)if((c[i]===sp[2]||(/^Chi/.test(c[i])&&DEFS[c[i]].l===DEFS[sp[2]].l))&&(nest?L0[i]===1:L0[i]===0)&&!bad(i-1)&&!bad(i+1))cand.push(i); // a wave piece of the same length can be turned into a slope too
+      if(cand.length<2){if(nest)continue;break}
+      let done=false;
+      for(let tr=0;tr<24&&!done;tr++){
+        const x=cand[rnd(cand.length)],cl=cand.filter(v=>Math.abs(v-x)>=2&&Math.abs(v-x)<=16),y=cl.length?cl[rnd(cl.length)]:cand[rnd(cand.length)];if(Math.abs(x-y)<2)continue; // the stretch between the two is kept short, so there is space for more pairs
+        const a=Math.min(x,y),b=Math.max(x,y),o0=c[a],o1=c[b];
+        c[a]=sp[0];c[b]=sp[0]+'~';
+        if(okLv(c)){done=true}else{c[a]=o0;c[b]=o1}}
+      if(!done&&!nest)break}
+    return c};
   const tries=[];const t0=performance.now();
-  while(performance.now()-t0<1000||!tries.length){
-    if(performance.now()-t0>4000)break;
-    const wantBridge=Math.random()<.5,cyc=grow(wantBridge);if(cyc.length<4)continue;const hasX=crossCount(cyc)>0;
+  const budget=state.bw>=4&&state.bh>=4?1800:1000;
+  while(performance.now()-t0<budget||!tries.length){
+    if(performance.now()-t0>5000)break;
+    if(lock){M=2+rnd(M0-1);N=2+rnd(N0-1);if(Math.random()<.25){M=M0;N=N0}} // a fixed start: loops of every size, so one of them fits around it
+    else if(xb&&Math.random()<.35){M=M0+1;N=N0+1}else{M=M0;N=N0} // now and then the grid is one step bigger, so the course reaches a little past the board
+    const wantBridge=Math.random()<(state.bw>=4&&state.bh>=4?.8:.5),cyc=grow(wantBridge);if(cyc.length<4)continue;const hasX=crossCount(cyc)>0;
+    // on a big board a bridge needs room: the track that goes over must run straight for two grid steps on each side of the crossing, so a slope can stand on each side
+    if(wantBridge&&hasX&&state.bw>=4&&state.bh>=4&&!roomX(cyc))continue;
     const {runs,tn}=parts(cyc),n=runs.length;
     // fill the runs
     let ok=true;for(const r of runs){r.pieces=fillRun(r.len);if(!r.pieces){ok=false;break}}
     if(!ok)continue;
-    const turnHand=i=>tn[i].hand; // turn i sits just before run i
     const mode=Math.random()<.75?'lan':'u';
-    const items=new Array(n); // run i, with the turn that precedes it
     // lane changer in a long run
     if(mode==='lan'){
       const c=[];runs.forEach((r,i)=>{if(r.len>=C.lan[1]-.01)c.push(i)});if(!c.length)continue;
@@ -770,18 +1061,26 @@ function randomCourse(){
     // slopes: one up, one down, same piece
     const snap=()=>runs.map(r=>r.pieces.slice()),back=sv=>runs.forEach((r,i)=>r.pieces=sv[i]);
     if(!(wantBridge&&hasX)&&Math.random()<.6){ // no slopes is fine; if there are slopes there is one up and one down
-      const sv=snap(),sp=C.slopes[rnd(C.slopes.length)],ne=runs.map((r,i)=>r.pieces.length?i:-1).filter(i=>i>=0),a=ne[rnd(ne.length)],b=ne[rnd(ne.length)];
+      const sv=snap(),sp=C.slopes[rnd(C.slopes.length)],ne=runs.map((r,i)=>r.pieces.length?i:-1).filter(i=>i>=0);let a=ne[rnd(ne.length)],b=ne[rnd(ne.length)];
+      if(state.bw>=4&&state.bh>=4&&ne.length>3){const aa=ne[rnd(ne.length-2)],near=ne.filter(i=>i>aa&&i<=aa+3);if(near.length){b=near[rnd(near.length)];a=aa}} // big board: a short raised stretch, so room is left for more pairs
+      
       const ka=takePlain(runs[a],sp[2],sp[1],0);let good=false;
       if(ka>=0){runs[a].pieces[ka]=sp[0];const kb=takePlain(runs[b],sp[2],sp[1],0);if(kb>=0){runs[b].pieces[kb]=sp[0]+'~';good=true}}
       if(!good)back(sv);
     }
-    // banks: two of them, on runs that point in opposite directions, so the loop still closes
-    if(Math.random()<.6){
-      const sv=snap(),opp=[];let good=false;
-      for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(runs[i].pieces.length&&runs[j].pieces.length&&(runs[i].head+2)%4===runs[j].head)opp.push([i,j]);
-      if(opp.length){const [a,b]=opp[rnd(opp.length)],ka=takePlain(runs[a],C.bank[2],C.bank[3],0);
-        if(ka>=0){runs[a].pieces[ka]=C.bank[0];const kb=takePlain(runs[b],C.bank[2],C.bank[3],0);if(kb>=0){runs[b].pieces[kb]=C.bank[0];good=true}}}
-      if(!good)back(sv);
+    // exactly one cut straight: a 45-degree shortcut across one corner.
+    // The shortcut (corner, diagonal, corner) pushes the corner out by s on both axes, so the run before and the run after each give up s = k straights.
+    // The diagonal has to be k*sqrt(2) straights long: m whole straights plus one cut piece for the rest, which is what closes the loop.
+    if(Math.random()<.5){
+      const u=C.bank[3],uid=C.bank[2],hi=CUTMAX[state.lanes],cands=[];
+      for(let i=0;i<n;i++){const r1=runs[i],r2=runs[(i+1)%n];if(r1===r2||!r1.pieces.length||!r2.pieces.length)continue;
+        for(const k of [1,2]){const m=Math.floor(k*Math.SQRT2+1e-9),mm=Math.round((k*u*Math.SQRT2-m*u)*10);if(mm>=CUTMIN&&mm<=hi)cands.push({i,k,m,mm})}}
+      cands.sort(()=>Math.random()-.5);
+      for(const c of cands.slice(0,8)){
+        const sv=snap();let ok=true;
+        for(const r of [runs[c.i],runs[(c.i+1)%n]])for(let q=0;q<c.k&&ok;q++){const k=takePlain(r,uid,u,0);if(k<0)ok=false;else r.pieces.splice(k,1)}
+        if(ok){runs[c.i].cham=c;break}
+        back(sv)}
     }
     // build the part list: starting at run si
     let seq=[],gotU=false;
@@ -790,14 +1089,14 @@ function randomCourse(){
       r.pieces.sort?0:0;
       // the turn that ends this run is turn (i+1); with an empty run before it the pair may become a half-turn changer
       seq.push({run:r.pieces.slice()});
-      seq.push({turn:runs[i].turnAfter,idx:i});
+      seq.push({turn:runs[i].turnAfter,idx:i,cham:!!runs[i].cham});
     }
     if(mode==='u'){
       // find two same-hand turns with nothing between them; a rainbow also needs 2 plain straights on each side
       const c=[];
       for(let q=0;q<seq.length;q+=2){const A=seq[q+1],B=seq[(q+3)%seq.length],mid=seq[(q+2)%seq.length];
         if(q+3>=seq.length)continue;
-        if(A.turn!==B.turn||mid.run.length)continue;
+        if(A.turn!==B.turn||mid.run.length||A.cham||B.cham)continue;
         if(C.u[1]===0){c.push(q)}
         else{const before=seq[q].run,after=seq[q+4]&&seq[q+4].run;
           if(q===0&&si>=0&&C.start)continue;
@@ -807,21 +1106,45 @@ function randomCourse(){
       seq[q+1]={uturn:C.u[0]+h};seq[q+2]={run:[]};seq[q+3]={skip:true};
       if(C.u[1]){seq[q].run=seq[q].run.slice(0,-2);seq[q+4].run=seq[q+4].run.slice(2)}
     }
+    // banks: always a pair around a U-turn, mirror images of each other:
+    //   bank, N plain pieces, corner x2, (anything in the middle), corner x2, the same N plain pieces backwards, bank
+    for(let rep=0;rep<3&&Math.random()<(rep?.4:.6);rep++){
+      const okP=id=>/^(Str\d|Chi\d)$/.test(id)&&id!==(C.start&&C.start[0]),
+        rl=r=>r.reduce((x,id)=>x+plen(id),0),bl=C.bank[3],L=seq.length,cand=[];
+      const plainOpts=C.str.map(e=>e[0]).filter(id=>/^(Str\d|Chi\d)$/.test(id));
+      for(let q=0;q<L;q+=2){
+        const bA=seq[q],A=seq[q+1],B=seq[(q+3)%L],aA=seq[(q+4)%L];
+        if((q+4)%L===q||!bA.run||!A.turn||!seq[(q+2)%L].run||!B.turn||!aA.run||A.turn!==B.turn||A.cham||B.cham)continue;
+        if(!bA.run.every(okP)||!aA.run.every(okP))continue;
+        const lb=rl(bA.run),la=rl(aA.run);
+        for(const nn of (Math.random()<.5?[1,2]:[2,1])){
+          const ps=[];for(let k=0;k<nn;k++)ps.push(plainOpts[rnd(plainOpts.length)]);
+          const Lt=bl+rl(ps);if(lb<Lt-.01||la<Lt-.01)continue;
+          const rb=fillRun(lb-Lt),ra=fillRun(la-Lt);if(!rb||!ra)continue;
+          cand.push({bA,aA,ps,rb,ra});break}}
+      if(!cand.length)break;
+      const c=cand[rnd(cand.length)];
+      c.bA.run=c.rb.concat([C.bank[0]],c.ps);c.aA.run=c.ps.slice().reverse().concat([C.bank[0]],c.ra)
+    }
     const ids=[];
-    for(const e of seq){if(e.skip)continue;if(e.run)ids.push(...e.run);else if(e.uturn)ids.push(e.uturn);else if(e.turn)ids.push(...turnIds(e.turn))}
-    if(wantBridge&&hasX){bridgeify(ids).forEach(c=>tries.push(c));if(tries.length>=160)break;continue}
-    tries.push(ids);
-    if(tries.length>=160)break;
+    for(const e of seq){if(e.skip)continue;if(e.run)ids.push(...e.run);else if(e.uturn)ids.push(e.uturn);else if(e.turn){const ch=runs[e.idx].cham;
+      if(ch){const o=C.turn(e.turn).find(x=>x.length===2),dg=Array(ch.m).fill(C.bank[2]);dg.splice(rnd(dg.length+1),0,cutId(state.lanes,ch.mm));ids.push(o[0],...dg,o[1])}else ids.push(...turnIds(e.turn))}}
+    if(wantBridge&&hasX){const first=bridgeify(ids),big=state.bw>=4&&state.bh>=4,both=[];if(big&&crossCount(cyc)>=2)first.forEach(c=>{bridgeify(c).forEach(d=>both.push(d))});first.concat(both).forEach(c=>{tries.push(extraSlopes(c));if(state.bw>=4&&state.bh>=4)for(let q=0;q<3;q++)tries.push(extraSlopes(c))});if(tries.length>=260)break;continue}
+    tries.push(extraSlopes(ids));if(state.bw>=4&&state.bh>=4)for(let q=0;q<5;q++)tries.push(extraSlopes(ids)); // a few slope variants of the same course, so one with 2-3 pairs can win
+    if(tries.length>=260)break;
   }
   // ---- 3. check each candidate on the board: closes, fits, no overlap ----
   const check=ids=>{
-    let P={x:0,y:0,a:0},x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const placed=[];
-    for(const id of ids){const f=place(id,P);placed.push(f);for(const q of f.pts){if(q.x<x0)x0=q.x;if(q.x>x1)x1=q.x;if(q.y<y0)y0=q.y;if(q.y>y1)y1=q.y}P=f.end}
+    let P={x:0,y:0,a:0},x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const placed=[],poses=[];
+    for(const id of ids){poses.push({x:P.x,y:P.y,a:P.a});const f=place(id,P);placed.push(f);for(const q of f.pts){if(q.x<x0)x0=q.x;if(q.x>x1)x1=q.x;if(q.y<y0)y0=q.y;if(q.y>y1)y1=q.y}P=f.end}
     const ang=((P.a%360)+360)%360;
     if(Math.hypot(P.x,P.y)>.6||(ang>.5&&ang<359.5))return null;
     for(let i=0;i<ids.length;i++){if(DEFS[ids[i]].deco==='sl'&&(/^Cor/.test(ids[(i+1)%ids.length])||/^Cor/.test(ids[(i+ids.length-1)%ids.length])))return null} // no corner may touch a slope, before or after it
-    for(let i=0;i<ids.length;i++){if(DEFS[ids[i]].deco==='jp'&&/^Cor/.test(ids[(i+1)%ids.length]))return null} // nor come straight after a jump
-    const E=elevOf(ids,true),sl=i=>DEFS[ids[i]].deco==='sl';let cross=false;
+    for(let i=0;i<ids.length;i++){const d=DEFS[ids[i]],e=DEFS[ids[(i+1)%ids.length]];if(d.deco==='sl'&&d.rev&&e.deco==='sl')return null} // nothing but a plain piece may follow a DOWN: no slope straight after it
+    for(let i=0;i<ids.length;i++){const d=DEFS[ids[i]];if(d.deco==='sl'&&d.rev){const n1=ids[(i+1)%ids.length],n2=ids[(i+2)%ids.length];if(!/^(Str[13456]|Cut)/.test(n1)&&!/^(Str[13456]|Cut)/.test(n2))return null}} // after a DOWN, the 1st or 2nd piece must be a straight
+    for(let i=0;i<ids.length;i++){if(/^Lan[14]/.test(ids[i])&&!/^Str[13456]$/.test(ids[(i+1)%ids.length]))return null} // in the driving direction a lane changer is always followed straight away by a plain straight
+    for(let i=0;i<ids.length;i++){if(DEFS[ids[i]].deco!=='jp')continue;let ok=false;for(let j=1;j<ids.length;j++){const q=ids[(i+j)%ids.length];if(/^Cor/.test(q))break;if(/^(Str[13456]|Cut)/.test(q)){ok=true;break}}if(!ok)return null} // after a jump, a plain straight must come before the next corner (anything else may sit in between)
+    const LV=levOf(ids,true),sl=i=>DEFS[ids[i]].deco==='sl';let cross=false;const under=new Set();
     const occ=new Map();
     for(let i=0;i<placed.length;i++){const mine=new Set();
       for(const q of placed[i].pts){const kx=Math.floor(q.x/6),ky=Math.floor(q.y/6);
@@ -829,42 +1152,112 @@ function randomCourse(){
           if(os)for(const o of os){
             if(o===i||o===i-1||(i===placed.length-1&&o===0))continue;
             // track that passes under a bridge is fine: one of the two is in the air, the other is a flat piece (not a slope)
-            if((E.has(i)&&!E.has(o)&&!sl(o)&&!/^(Lan|Str2$)/.test(ids[o]))||(E.has(o)&&!E.has(i)&&!sl(i)&&!/^(Lan|Str2$)/.test(ids[i]))){cross=true;continue} // lane changers, rainbow changers and the start piece may not sit under a raised stretch
+            if((LV[i]>LV[o]&&!sl(o)&&!/^Lan/.test(ids[o]))||(LV[o]>LV[i]&&!sl(i)&&!/^Lan/.test(ids[i]))){cross=true;under.add(LV[i]>LV[o]?o:i);continue} // a flat piece may pass under a raised stretch, but never a slope, a lane changer or a rainbow changer: nothing higher goes over those
             return null}}
         mine.add(kx*4096+ky+2048)}
       mine.forEach(k=>{let a=occ.get(k);if(!a){a=[];occ.set(k,a)}if(a[a.length-1]!==i)a.push(i)})}
-    return{x0,y0,x1,y1,cross};
+    const ug=[...under].sort((a,b)=>a-b);let nx=0;ug.forEach((v,k)=>{if(!k||v-ug[k-1]>3)nx++});
+    return{x0,y0,x1,y1,cross,nx,poses};
   };
   let best=null;
+  const big=state.bw>=4&&state.bh>=4;
+  const score=(ids,bb,ww,hh,len,pen)=>ww*hh+len*10-pen+(bb.cross?(big?(bb.nx>=2?900000:600000):7000):0)+(C.plain===null&&ids.some(x=>/^Ban/.test(x))?5000:0)+(C.plain===null&&ids.some(x=>/^Cut/.test(x))?3000:0)+(big?(n=>n>=3?160000+(n-3)*40000:n===2?120000:n===1?60000:0)(ids.filter(x=>DEFS[x].deco==='sl'&&!DEFS[x].rev).length):0)+(big&&Math.max(...levOf(ids,true))>=2?70000:0)+Math.random()*3000;
   for(const ids of tries){const bb=check(ids);if(!bb)continue;const w=bb.x1-bb.x0,h=bb.y1-bb.y0,len=ids.reduce((x,id)=>x+DEFS[id].l,0);
-    for(const th of [0,90,180,270]){const sw=th%180!==0,ww=sw?h:w,hh=sw?w:h;if(ww>W-8||hh>H-8)continue;
-      const sc=ww*hh+len*10+(bb.cross?7000:0)+Math.random()*3000;if(!best||sc>best.sc)best={sc,ids,bb,th,ww,hh}}}
+    if(lock&&C.start){
+      // the start is fixed: the start piece may sit on any plain straight of the loop, so try each one and keep the place where the loop fits the board best
+      const n2=ids.length,LVl=levOf(ids,true);
+      for(let k=0;k<n2;k++){
+        if(k>0&&(ids[k]!=='Str1'||LVl[k]>0||/^Lan/.test(ids[(k+n2-1)%n2])))continue;
+        const p=bb.poses[k],dA=(lock.a-p.a)*Math.PI/180,co=Math.cos(dA),si=Math.sin(dA),
+          cr=[[bb.x0,bb.y0],[bb.x1,bb.y0],[bb.x0,bb.y1],[bb.x1,bb.y1]].map(([x,y])=>[lock.x+(x-p.x)*co-(y-p.y)*si,lock.y+(x-p.x)*si+(y-p.y)*co]),
+          ax0=Math.min(...cr.map(v=>v[0])),ax1=Math.max(...cr.map(v=>v[0])),ay0=Math.min(...cr.map(v=>v[1])),ay1=Math.max(...cr.map(v=>v[1])),
+          ovr=Math.max(0,4-ax0)+Math.max(0,ax1-(W-4))+Math.max(0,4-ay0)+Math.max(0,ay1-(H-4));
+        { // the first corner met after the start must turn toward the inside of the board
+          let j=-1;for(let q=1;q<=n2;q++){const jj=(k+q)%n2;if(/^Cor/.test(ids[jj])){j=jj;break}}
+          if(j>=0){const pj=bb.poses[j],a2=j+1<n2?bb.poses[j+1].a:360,da=((a2-pj.a)%360+360)%360,
+            th0=(pj.a+(lock.a-p.a))*Math.PI/180,
+            px=lock.x+(pj.x-p.x)*co-(pj.y-p.y)*si,py=lock.y+(pj.x-p.x)*si+(pj.y-p.y)*co,
+            cross=Math.cos(th0)*(H/2-py)-Math.sin(th0)*(W/2-px);
+            if(Math.abs(cross)>25&&((da<180)!==(cross>0)))continue}
+        }
+        const out=Math.max(0,-ax0-.5)+Math.max(0,ax1-W-.5)+Math.max(0,-ay0-.5)+Math.max(0,ay1-H-.5); // past the real board edge: only when no loop fits inside, and then as little as possible
+        if(out>300)continue;
+        const sc=score(ids,bb,ax1-ax0,ay1-ay0,len,ovr*12000)-out*1e7;if(!best||sc>best.sc)best={sc,ids,bb,rot:k}}
+      continue}
+    for(const th of (lock?[((lock.a%360)+360)%360]:[0,90,180,270])){
+      const co=Math.cos(th*Math.PI/180),si=Math.sin(th*Math.PI/180),rc=[[bb.x0,bb.y0],[bb.x1,bb.y0],[bb.x0,bb.y1],[bb.x1,bb.y1]].map(([x,y])=>[x*co-y*si,x*si+y*co]),
+        rx0=Math.min(...rc.map(v=>v[0])),rx1=Math.max(...rc.map(v=>v[0])),ry0=Math.min(...rc.map(v=>v[1])),ry1=Math.max(...rc.map(v=>v[1])),
+        ww=rx1-rx0,hh=ry1-ry0;
+      let ovr,lockOut=0;
+      if(lock){ // the start is fixed, so the board edge decides: inside is best, a little outside is accepted only when the start leaves no other way
+        ovr=Math.max(0,4-(lock.x+rx0))+Math.max(0,lock.x+rx1-(W-4))+Math.max(0,4-(lock.y+ry0))+Math.max(0,lock.y+ry1-(H-4));
+        lockOut=Math.max(0,-(lock.x+rx0)-.5)+Math.max(0,lock.x+rx1-W-.5)+Math.max(0,-(lock.y+ry0)-.5)+Math.max(0,lock.y+ry1-H-.5);if(lockOut>300)continue}
+      else{ovr=Math.max(0,ww-(W-8))+Math.max(0,hh-(H-8));if(xb?(ww>W+.5||hh>H+.5):ovr>0)continue} // at most half a metre past the edge; fitting inside the board always scores better
+      const sc=ww*hh+len*10-ovr*(lock?60:2500)-lockOut*1e7+(bb.cross?(state.bw>=4&&state.bh>=4?(bb.nx>=2?900000:600000):7000):0)+(C.plain===null&&ids.some(x=>/^Ban/.test(x))?5000:0)+(C.plain===null&&ids.some(x=>/^Cut/.test(x))?3000:0)+(state.bw>=4&&state.bh>=4?(n=>n>=3?160000+(n-3)*40000:n===2?120000:n===1?60000:0)(ids.filter(x=>DEFS[x].deco==='sl'&&!DEFS[x].rev).length):0)+(state.bw>=4&&state.bh>=4&&Math.max(...levOf(ids,true))>=2?70000:0)+Math.random()*3000;if(!best||sc>best.sc)best={sc,ids,bb,th,ww,hh}}}
   if(!best)return null;
   // put the loop in the middle of the board, rotated so that it fits
   const {bb,th,ww,hh}=best,c=Math.cos(th*Math.PI/180),n=Math.sin(th*Math.PI/180);
   const cx=[[bb.x0,bb.y0],[bb.x1,bb.y0],[bb.x0,bb.y1],[bb.x1,bb.y1]].map(([x,y])=>[x*c-y*n,x*n+y*c]);
   const rx=Math.min(...cx.map(v=>v[0])),ry=Math.min(...cx.map(v=>v[1]));
+  if(lock){let a=best.ids.slice();const r=best.rot||0;if(r){a[0]='Str1';a[r]='Str2';a=a.slice(r).concat(a.slice(0,r))} // the start piece moves to the chosen straight; the old start piece becomes a plain straight
+    return{ids:a,start:{x:lock.x,y:lock.y,a:lock.a}}}
   return{ids:best.ids,start:{x:(W-ww)/2-rx,y:(H-hh)/2-ry,a:th}};
 }
+// a start placed on its own (or a start that was already used for a random course) stays where it is: every press builds a new course from that start
+let lockedStart=null,toastT=0;
+function toast(msg){let e=$('toast');if(!e){e=document.createElement('div');e.id='toast';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=msg;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),3500)}
 $('bRandom').onclick=()=>{
-  const r=randomCourse();if(!r)return;
-  push();state.pieces=r.ids;state.free=[];state.start={x:Math.round(r.start.x*10)/10,y:Math.round(r.start.y*10)/10,a:r.start.a};sel=-1;render();buzz(20);
+  const st=state.start,P=state.pieces,same=(a,b)=>a&&Math.abs(a.x-b.x)<.6&&Math.abs(a.y-b.y)<.6&&Math.abs(((a.a-b.a)%360+360)%360)<.6;
+  const startOnly=P.length===1&&P[0]==='Str2'; // only the start piece is on the board
+  const loneFree=!P.length&&state.free.length===1&&state.free[0].id==='Str2'?state.free[0]:null; // the start piece was picked up and put down somewhere: that is the start
+  if(loneFree)lockedStart={x:loneFree.x,y:loneFree.y,a:norm(loneFree.a)};
+  else if(startOnly)lockedStart={x:st.x,y:st.y,a:st.a};
+  else if(!(lockedStart&&same(lockedStart,st)&&P[0]==='Str2'))lockedStart=null;
+  // a fixed start: the course must lie wholly on the board, so keep trying (within a time limit) until one does
+  const outOf=r=>{let P={...r.start},x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;r.ids.forEach((id,i)=>{const b=build(id,P);if(i>0&&i<r.ids.length-1)for(const q of b.pts){if(q.x<x0)x0=q.x;if(q.x>x1)x1=q.x;if(q.y<y0)y0=q.y;if(q.y>y1)y1=q.y}P=b.end}); // the start piece and the piece right before it may stick out: they sit on the board edge itself
+    const tol=(state.lanes===3?18:30)+1; // a start laid right on the edge has its track half-width past the line
+    return Math.max(0,-x0-tol)+Math.max(0,x1-state.bw*100-tol)+Math.max(0,-y0-tol)+Math.max(0,y1-state.bh*100-tol)};
+  let r=null;
+  if(lockedStart){const t0=performance.now();for(let n=0;n<40&&performance.now()-t0<6000;n++){const c=randomCourse(lockedStart);if(c&&outOf(c)===0){r=c;break}}}
+  else r=randomCourse(null);
+  if(!r){if(lockedStart)toast(t('noFit'));return}
+  push();state.pieces=r.ids;state.free=[];state.start={x:Math.round(r.start.x*10)/10,y:Math.round(r.start.y*10)/10,a:r.start.a};if(lockedStart)lockedStart={...state.start};sel=-1;render();buzz(20);
 };
 // reset: both lane layouts, the loose pieces, the start spot and the board size go back to how the page first opens (undo brings it all back)
-$('bReset').onclick=()=>{push();state.lanes=3;state.pieces=[];state.free=[];state.saved={3:[],5:[]};state.savedFree={3:[],5:[]};state.start={x:100,y:100,a:0};state.bw=6;state.bh=4;sel=-1;buildPalette();render();
+$('bReset').onclick=()=>{push();state.lanes=3;state.pieces=[];state.free=[];state.saved={3:[],5:[]};state.savedFree={3:[],5:[]};state.start={x:100,y:100,a:0};sel=-1;buildPalette();render();
   const m=$('map');m.scrollLeft=Math.round(m.clientWidth*.3);m.scrollTop=Math.round(m.clientHeight*(innerWidth<=760?0:.2))};
-const zoomBy=f=>{const m=$('map'),r=m.getBoundingClientRect(),svg=$('svg').getBoundingClientRect(),cx=(r.left+r.width/2-svg.left)/zoomV,cy=(r.top+r.height/2-svg.top)/zoomV;
+const zoomBy=f=>{if(viewLock)return;const m=$('map'),r=m.getBoundingClientRect(),svg=$('svg').getBoundingClientRect(),cx=(r.left+r.width/2-svg.left)/zoomV,cy=(r.top+r.height/2-svg.top)/zoomV;
   zoomV=Math.max(ZMIN,Math.min(ZMAX,zoomV*f));render();
   const n=$('svg').getBoundingClientRect();m.scrollLeft+=n.left+cx*zoomV-(r.left+r.width/2);m.scrollTop+=n.top+cy*zoomV-(r.top+r.height/2)};
-$('bZin').onclick=()=>zoomBy(1.25);$('bZout').onclick=()=>zoomBy(.8);
+$('map').addEventListener('wheel',e=>{e.preventDefault();if(viewLock)return;const m=$('map'),svg=$('svg').getBoundingClientRect(),cx=(e.clientX-svg.left)/zoomV,cy=(e.clientY-svg.top)/zoomV,old=zoomV;zoomV=Math.max(ZMIN,Math.min(ZMAX,zoomV*(e.deltaY<0?1.15:1/1.15)));if(zoomV===old)return;render();const n=$('svg').getBoundingClientRect();m.scrollLeft+=n.left+cx*zoomV-e.clientX;m.scrollTop+=n.top+cy*zoomV-e.clientY},{passive:false}); // mouse wheel zooms around the pointer
 // fit: the whole board in view, centred
-$('bFit').onclick=()=>{const m=$('map'),cs=getComputedStyle(m),tl=$('tally'),mr0=m.getBoundingClientRect(),
+function fitFree(){const m=$('map'),cs=getComputedStyle(m),tl=$('tally'),mr0=m.getBoundingClientRect(),
     // the part of the map you can actually see: not below the window edge, not under the stuck list at the bottom
     vis=innerWidth<=760?m.clientHeight:Math.max(120,Math.min(m.clientHeight,innerHeight-Math.max(0,mr0.top)-(tl.hidden?0:tl.offsetHeight))), // on a phone the page itself scrolls, so use the whole map box
     aw=m.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=vis-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
   zoomV=Math.max(ZMIN,Math.min(ZMAX,.88*Math.min(aw/(state.bw*100),(ah-30)/(state.bh*100))));render(); // a little smaller than a tight fit, so there is room above and below
   const r=$('svg').getBoundingClientRect(),mr=m.getBoundingClientRect();
   m.scrollLeft+=r.left+r.width/2-(mr.left+mr.width/2);m.scrollTop+=r.top+r.height/2-(mr.top+vis/2);if(innerWidth<=760)m.scrollIntoView({block:'center',behavior:'smooth'})};
+const LOCKL={ko:['화면 고정 OFF','화면 고정 ON'],ja:['画面固定 OFF','画面固定 ON'],en:['Lock view OFF','Lock view ON']};
+const LOCKTIP={ko:'켜면 보드가 화면에 딱 맞게 고정되고, 부품만 움직여요',ja:'オンにするとボードが画面にぴったり固定され、パーツだけ動かせます',en:'On: the board is fitted to the screen and stays put; only the parts move'};
+// icons for save / share / print: three different shapes (a tray with an arrow, three linked dots, a printer)
+const ICONS={
+ save:'<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="6" fill="#5aa8ff" stroke="#2b7bd8"/><path d="M12 6.5v6M9.2 10l2.8 2.9 2.8-2.9" stroke="#fff"/><circle cx="8.6" cy="16" r=".7" fill="#fff" stroke="none"/><circle cx="15.4" cy="16" r=".7" fill="#fff" stroke="none"/><path d="M10.4 17.2q1.6 1.4 3.2 0" stroke="#fff" stroke-width="1.4"/></svg>',
+ share:'<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#5ccf8a" stroke="#2a9a5a"/><path d="M8.4 12l7-3.6M8.4 12l7 3.6" stroke="#fff" stroke-width="1.6"/><circle cx="8" cy="12" r="2.1" fill="#fff" stroke="#2a9a5a" stroke-width="1.2"/><circle cx="16" cy="8.2" r="2.1" fill="#fff" stroke="#2a9a5a" stroke-width="1.2"/><circle cx="16" cy="15.8" r="2.1" fill="#fff" stroke="#2a9a5a" stroke-width="1.2"/></svg>',
+ print:'<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="7" rx="1.5" fill="#fff" stroke="#ef6a1a"/><rect x="3" y="8.5" width="18" height="9" rx="4" fill="#ffa65c" stroke="#ef6a1a"/><rect x="7" y="14" width="10" height="7" rx="1.5" fill="#fff" stroke="#ef6a1a"/><circle cx="8.6" cy="12" r=".8" fill="#fff" stroke="none"/><circle cx="15.4" cy="12" r=".8" fill="#fff" stroke="none"/></svg>'};
+function setIcon(id,k){$(id).innerHTML=ICONS[k]+'<span>'+t(k)+'</span>'}
+function setFit(){const b=$('bFit');b.textContent=LOCKL[lang][+viewLock];b.setAttribute('aria-pressed',viewLock);b.title=LOCKTIP[lang]}
+function fitLocked(){
+  const m=$('map');if(!m)return;
+  m.classList.add('lock');m.style.height='';
+  const ph=innerWidth<=760,H=Math.max(260,Math.round(innerHeight*(ph?.64:.72))),W=m.clientWidth;
+  m.style.height=H+'px';if(W<=0)return;
+  zoomV=Math.floor(Math.min(W/(state.bw*100),H/(state.bh*100))*1000)/1000; // the whole board, exactly to the edge of the view on its tighter side; the other side is left empty
+  render();m.scrollLeft=0;m.scrollTop=0;
+}
+function unlockView(){const m=$('map');m.classList.remove('lock');m.style.height='';render();m.scrollLeft=Math.round(m.clientWidth*.3);m.scrollTop=Math.round(m.clientHeight*(innerWidth<=760?0:.2))}
+function fitOnce(){viewLock?fitLocked():fitFree()}
+$('bFit').onclick=()=>{viewLock=!viewLock;try{localStorage.setItem('m4wd_lock',viewLock?'1':'0')}catch(_){}if(viewLock)fitLocked();else unlockView();setFit()};
 const applySize=()=>{
   const g=id=>{let v=parseFloat($(id).value);if(!(v>=1))v=1;if(v>10)v=10;return Math.round(v*2)/2};
   const w=g('bw'),h=g('bh');
@@ -906,6 +1299,46 @@ function showImage(mode){
 }
 $('bSave').onclick=()=>showImage('save');$('bPrint').onclick=()=>showImage('print');
 
+
+// ---- sharing: the course as an image, or as a link / code that opens the same course ----
+function shText(){setIcon('bShare','share');$('shT').textContent=t('shareT');$('shImgT').textContent=t('shImg');$('shImgH').textContent=t('shImgH');$('shLinkT').textContent=t('shLink');$('shLinkH').textContent=t('shLinkH');$('shCopy').textContent=t('shCopy');$('shO').textContent=t('shOpenT');$('shIn').placeholder=t('shPh');$('shX').setAttribute('aria-label',t('close'));$('shOpen').textContent=t('shOpen');}
+const b64e=x=>btoa(unescape(encodeURIComponent(x))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=x=>decodeURIComponent(escape(atob(x.replace(/-/g,'+').replace(/_/g,'/'))));
+const r1=v=>Math.round(v*10)/10;
+function packState(){return b64e(JSON.stringify({l:state.lanes,p:state.pieces,f:state.free.map(f=>[f.id,r1(f.x),r1(f.y),r1(f.a)]),s:[r1(state.start.x),r1(state.start.y),r1(state.start.a)],w:state.bw,h:state.bh}))}
+function unpackState(txt){
+  try{let c=String(txt||'').trim();const m=c.match(/[#?&]c=([A-Za-z0-9_-]+)/);if(m)c=m[1];c=c.replace(/^c=/,'');
+    const o=JSON.parse(b64d(c));if(!o||!Array.isArray(o.p))return null;
+    return{lanes:o.l===5?5:3,pieces:o.p.filter(x=>typeof x==='string'),free:(Array.isArray(o.f)?o.f:[]).map(f=>({id:f[0],x:+f[1],y:+f[2],a:+f[3]})),start:{x:+o.s[0],y:+o.s[1],a:+o.s[2]},bw:+o.w,bh:+o.h}}
+  catch(e){return null}}
+const shareLink=()=>location.href.split('#')[0]+'#c='+packState();
+function regCuts(o){(JSON.stringify(o).match(/Cut[35]_\d+/g)||[]).forEach(k=>{const m=k.match(/^Cut([35])_(\d+)$/);if(m)cutId(+m[1],+m[2])})}
+function loadShared(sv){
+  regCuts(sv);const lanes=sv.lanes,okK=k=>DEFS[k]&&DEFS[k].n===lanes;
+  push();state.lanes=lanes;state.pieces=sv.pieces.filter(okK);state.free=sv.free.filter(f=>okK(f.id)&&isFinite(f.x)&&isFinite(f.y)&&isFinite(f.a));
+  state.start=isFinite(sv.start.x)&&isFinite(sv.start.y)&&isFinite(sv.start.a)?sv.start:{x:100,y:100,a:0};
+  state.bw=sv.bw>=1&&sv.bw<=10?sv.bw:6;state.bh=sv.bh>=1&&sv.bh<=10?sv.bh:4;sel=-1;
+  $('bw').value=state.bw;$('bh').value=state.bh;buildPalette();render();fitOnce()}
+function pngBlob(){return new Promise((res,rej)=>{const {xml,w,h}=exportSvg(),url=URL.createObjectURL(new Blob([xml],{type:'image/svg+xml'})),im=new Image();
+  im.onload=()=>{try{const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);cv.toBlob(b=>b?res(b):rej(new Error('png')),'image/png')}catch(e){rej(e)}};im.onerror=rej;im.src=url})}
+const shMsg=k=>{$('shM').textContent=k?t(k):''};
+async function copyText(x){try{await navigator.clipboard.writeText(x);return true}catch(e){const i=$('shCode');i.focus();i.select();try{return document.execCommand('copy')}catch(_){return false}}}
+function openShare(){shText();$('shCode').value=shareLink();$('shIn').value='';shMsg('');$('shOv').hidden=false;$('shX').focus()}
+function closeShare(){$('shOv').hidden=true}
+$('bShare').onclick=openShare;$('shX').onclick=closeShare;$('shOv').addEventListener('click',e=>{if(e.target.id==='shOv')closeShare()});
+$('shCode').onfocus=()=>$('shCode').select();
+$('shCopy').onclick=async()=>{shMsg(await copyText($('shCode').value)?'shCopied':'')};
+$('shLink').onclick=async()=>{const url=$('shCode').value;
+  if(navigator.share){try{await navigator.share({title:'Mini 4WD Course Maker',url});shMsg('shShared');return}catch(e){if(e&&e.name==='AbortError')return}}
+  shMsg(await copyText(url)?'shCopied':'')};
+$('shImg').onclick=async()=>{
+  try{const b=await pngBlob(),f=new File([b],'mini4wd-course.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Mini 4WD Course Maker'});shMsg('shShared');return}catch(e){if(e&&e.name==='AbortError')return}}
+    closeShare();showImage('save')}
+  catch(e){closeShare();showImage('save')}};
+$('shOpen').onclick=()=>{const sv=unpackState($('shIn').value);if(!sv){shMsg('shBad');return}loadShared(sv);closeShare()};
+$('shIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('shOpen').click()}});
+
 // tools and dragging
 let tool='move',drag=null,rafP=false;
 // parts that lie outside the board are drawn but the browser does not report them under the finger, so find them by their outline
@@ -917,11 +1350,22 @@ function pieceAt(cx,cy){
   for(const g of gs){const o=g.querySelector('path[data-o]');try{if(o&&o.isPointInFill(pt))return g}catch(_){}}
   return null;
 }
-const HOLD=150; // ms of holding before a piece is picked up
+const HOLD=110; // ms of holding before a piece is picked up (short, so a piece is grabbed easily)
+// a fingertip is wider than a thin piece: if nothing is under the exact touch point, take the nearest piece within about a fingertip's reach
+function nearPiece(cx,cy){
+  for(const rad of [9,17,25])for(let a=0;a<8;a++){
+    const el=document.elementFromPoint(cx+rad*Math.cos(a*Math.PI/4),cy+rad*Math.sin(a*Math.PI/4));
+    const g=el&&el.closest&&el.closest('#svg [data-i],#svg [data-f]');if(g)return g;
+  }
+  return null;
+}
 const POP='transform-box:fill-box;transform-origin:center;';
 const unpress=d=>{if(d&&d.pg&&d.pg.isConnected){d.pg.style.transition='transform .12s ease-out';d.pg.style.transform=''}};
-function setTool(x){tool=x;$('bTMove').setAttribute('aria-pressed',x==='move');$('bTDel').setAttribute('aria-pressed',x==='delete');$('map').dataset.tool=x}
-$('bTMove').onclick=()=>setTool('move');$('bTDel').onclick=()=>setTool('delete');
+// one button switches between build and delete; the label always says which mode is on, and in delete mode the button and the board edge turn red
+function setTool(x){x='move';tool=x;$('map').dataset.tool=x}
+function setFx(){const b=$('bFx');b.setAttribute('aria-pressed',fxOn);b.textContent=t(fxOn?'fxOn':'fxOff');b.title=t('fxTip')}
+$('bFx').onclick=()=>{fxOn=!fxOn;if(!fxOn)loupeStop();try{localStorage.setItem('m4wd_fx',fxOn?'1':'0')}catch(_){}if(!fxOn)sparkAt(null,null);setFx()};
+
 // two fingers: pinch to zoom (1 grid square stays 1 m, only the screen scale changes) and slide to pan
 const ptrs=new Map();let gest=null;
 function gestStart(){
@@ -938,17 +1382,20 @@ $('map').addEventListener('contextmenu',e=>e.preventDefault());
 $('map').addEventListener('pointerdown',e=>{
   // the board is redrawn on every move, so a touch must stay bound to the board itself, not to the piece that was pressed
   try{$('map').setPointerCapture(e.pointerId)}catch(_){}
+  if(e.isPrimary){ptrs.clear();gest=null;if(drag){clearTimeout(drag.timer);unpress(drag);drag=null}} // a new first finger always starts clean: a lost pointer-up must never leave the board stuck in two-finger mode
+  if(viewLock&&ptrs.size>0)return; // screen lock: a second finger does nothing (no pinch, no pan)
   ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(ptrs.size===2){if(drag){clearTimeout(drag.timer);unpress(drag)}drag=null;gestStart();e.preventDefault();return}
+  if(ptrs.size===2){loupeStop();if(drag){clearTimeout(drag.timer);unpress(drag)}drag=null;gestStart();e.preventDefault();return}
   if(ptrs.size>2||gest)return;
   if(e.target.closest('[data-start]')){push();drag={k:'start'};e.preventDefault();return}
-  const arw=e.target.closest('[data-ar]'),ph=(arw||e.target.closest('[data-i],[data-f]'))?null:pieceAt(e.clientX,e.clientY);
+  const arw=e.target.closest('[data-ar]'),ph=(arw||e.target.closest('[data-i],[data-f]'))?null:(pieceAt(e.clientX,e.clientY)||nearPiece(e.clientX,e.clientY));
   const g=arw?document.querySelector('#svg g[data-i="'+arw.dataset.ar+'"]'):(e.target.closest('[data-i]')||(ph&&ph.dataset.i!==undefined?ph:null)),i=g?+g.dataset.i:-1,gf=e.target.closest('[data-f]')||(ph&&ph.dataset.f!==undefined?ph:null),fi=gf?+gf.dataset.f:-1;
   if(tool==='delete'){if(fi>=0){push();state.free.splice(fi,1);render()}else if(i>=0){push();removeAt(i);sel=-1;render()}return}
-  const m=$('map'),dr=drag={k:'track',sx:e.clientX,sy:e.clientY,sl:m.scrollLeft,st:m.scrollTop,moved:false,i,fi,done:false};
+  const m=$('map'),lockd=false; // raised (2nd and 3rd floor) pieces can be pressed, picked up (long press), flipped and turned like any other piece
+  const dr=drag={k:'track',sx:e.clientX,sy:e.clientY,sl:m.scrollLeft,st:m.scrollTop,moved:false,i:lockd?-1:i,fi,done:false};
   // press and hold a piece to pick it up: from then on only that piece follows the finger
-  const pg=gf||g;if(pg&&(i>=0||fi>=0)){pg.style.cssText=POP+'transition:transform .15s ease-out;transform:scale(1.2)';dr.pg=pg}
-  if(i>=0||fi>=0)dr.timer=setTimeout(()=>{
+  const pg=lockd?null:(gf||g);if(pg&&(i>=0||fi>=0)){pg.style.cssText=POP+'transition:transform .15s ease-out;transform:scale('+LF(2)+')';dr.pg=pg}
+  if(!lockd&&(i>=0||fi>=0))dr.timer=setTimeout(()=>{
     if(drag!==dr||dr.moved)return;
     push();
     let k=fi;
@@ -956,6 +1403,7 @@ $('map').addEventListener('pointerdown',e=>{
       let pose={...state.start};const ch=compute().chain;for(let q=0;q<i;q++)pose=ch[q].end;
       const id=state.pieces[i];state.free.push({id,x:pose.x,y:pose.y,a:pose.a});removeAt(i);sel=-1;k=state.free.length-1;
     }
+    else if(k<state.free.length-1){const [fz]=state.free.splice(k,1);state.free.push(fz);k=state.free.length-1} // the piece held last goes on top of the ones it overlaps
     const r=$('svg').getBoundingClientRect(),f=state.free[k];
     drag={k:'carry',fi:k,gx:(dr.sx-r.left)/zoomV-f.x,gy:(dr.sy-r.top)/zoomV-f.y,x0:f.x,y0:f.y};
     try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}
@@ -963,17 +1411,29 @@ $('map').addEventListener('pointerdown',e=>{
     drag.g=document.querySelector('[data-f="'+k+'"]');drag.r=$('svg').getBoundingClientRect();
     // the picked-up piece looks lifted: slightly larger, with a soft shadow
     if(drag.g){const lg=drag.g;
-      lg.style.cssText=POP+'transform:scale(1.12);filter:drop-shadow(0 1px 1px rgba(0,0,0,.2))';
+      lg.style.cssText=POP+'transform:scale('+LF(1.8)+');'+(fxOn?'filter:drop-shadow(0 1px 1px rgba(0,0,0,.2))':'');
       void lg.getBoundingClientRect();
       // lifted up with both hands: swells a touch past full size, settles, and the shadow drops away from the board
       lg.style.transition='transform .12s cubic-bezier(.2,1.7,.4,1),filter .12s ease-out';
-      lg.style.transform='scale(1.2)';lg.style.filter='drop-shadow(0 6px 8px rgba(0,0,0,.4))';
+      lg.style.transform='scale('+LF(2)+')';lg.style.filter=fxOn?'drop-shadow(0 8px 5px rgba(0,0,0,.38))':'none';
       setTimeout(()=>{lg.style.transition='none'},140);
-      addHands(lg);
+      if(fxOn){loupeStart(lg);addHands(lg)}
     }
   },HOLD);
 });
+// while a piece is carried, pressing the mouse wheel (middle button) turns it 45 degrees about the point being held: eight directions in all
+window.addEventListener('mousedown',e=>{
+  if(e.button!==1||!drag||drag.k!=='carry')return;
+  e.preventDefault();const f=state.free[drag.fi];if(!f)return;
+  const gx=f.x+drag.gx,gy=f.y+drag.gy,c=Math.SQRT1_2,n=Math.SQRT1_2,dx=f.x-gx,dy=f.y-gy;
+  f.x=gx+dx*c-dy*n;f.y=gy+dx*n+dy*c;f.a=norm(f.a+45);drag.gx=gx-f.x;drag.gy=gy-f.y;drag.x0=f.x;drag.y0=f.y;drag.conn=null;
+  render();drag.g=document.querySelector('[data-f="'+drag.fi+'"]');drag.r=$('svg').getBoundingClientRect();
+  if(drag.g){const lg=drag.g;lg.style.cssText=POP+'transform:scale('+LF(2)+');transition:none;'+(fxOn?'filter:drop-shadow(0 8px 5px rgba(0,0,0,.38))':'');if(fxOn){loupeStart(lg);addHands(lg)}}
+  tock(false);
+});
+window.addEventListener('auxclick',e=>{if(e.button===1&&drag&&drag.k==='carry')e.preventDefault()});
 window.addEventListener('pointermove',e=>{
+  if(viewLock&&!ptrs.has(e.pointerId))return;
   if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(gest){if(ptrs.size>=2)gestMove();return}
   if(!drag)return;
@@ -982,24 +1442,29 @@ window.addEventListener('pointermove',e=>{
     const f=state.free[drag.fi];if(!f)return;
     // only the carried piece is shifted (a cheap transform), so it follows the finger at full frame rate
     const r=drag.r;f.x=(e.clientX-r.left)/z-drag.gx;f.y=(e.clientY-r.top)/z-drag.gy;
-    if(drag.g)drag.g.style.transform='translate('+(f.x-drag.x0).toFixed(2)+'px,'+(f.y-drag.y0).toFixed(2)+'px) scale(1.2)';else render();
+    if(drag.g)drag.g.style.transform='translate('+(f.x-drag.x0).toFixed(2)+'px,'+(f.y-drag.y0).toFixed(2)+'px) scale('+LF(2)+')';else render();
+    loupeUpdate();
+    {const dr0=drag,pv=()=>{if(drag!==dr0||dr0.k!=='carry')return;dr0.tp=performance.now();if(!dr0.conn)dr0.conn=snapConns(dr0.fi);const sn=findSnap(dr0.fi,dr0.conn);dr0.near=!!sn;const sk=sn&&sn.d<=30&&!sn.nosp;sparkAt(sk?liftPt(sn.from):null,sk?sn.pt:null);loupeUpdate()}; // sparks only when the joints are really close, and never at an empty place
+      clearTimeout(dr0.tt);if(!dr0.tp||performance.now()-dr0.tp>50)pv();else dr0.tt=setTimeout(pv,55)} // at most every 50 ms, with a last update once the finger stops
   }else if(drag.k==='start'){
     const r=$('svg').getBoundingClientRect();
     const x=Math.round((e.clientX-r.left)/z/5)*5,y=Math.round((e.clientY-r.top)/z/5)*5;
     state.start.x=Math.max(0,Math.min(state.bw*100,x));state.start.y=Math.max(0,Math.min(state.bh*100,y));if(!rafP){rafP=true;requestAnimationFrame(()=>{rafP=false;render()})}
   }else{
     const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
-    if(!drag.moved){if(Math.hypot(dx,dy)<8)return;drag.moved=true;clearTimeout(drag.timer);unpress(drag)}
+    if(!drag.moved){if(Math.hypot(dx,dy)<14)return;drag.moved=true;clearTimeout(drag.timer);unpress(drag)}
     // dragging slides the floor under the track (the view pans); the track itself keeps its place on the board
     const m=$('map');m.scrollLeft=drag.sl-dx;m.scrollTop=drag.st-dy;
   }
 });
 const ptrEnd=e=>{
   ptrs.delete(e.pointerId);
-  if(gest){if(ptrs.size<2){gest=null;drag=null;render()}return}
+  if(drag&&drag.k==='carry'){loupeStop()}
+  if(drag&&drag.k==='carry')tock(!!drag.near); // the sound comes first, the instant the finger lifts (a click-on if a joint was in reach, a softer tock if not)
+  if(gest){if(ptrs.size<2){gest=null;drag=null;sparkAt(null,null);render()}return}
   if(drag)clearTimeout(drag.timer);
   unpress(drag);
-  if(drag&&drag.k==='carry'){snapFree(drag.fi);render()}
+  if(drag&&drag.k==='carry'){sparkAt(null,null);const kk=drag.fi;drag={k:'x'};snapFree(kk);render()} // the drop is drawn after the carry has ended, so a piece lying on a raised stretch gets its raised tint back
   if(e.type==='pointerup'&&drag&&drag.k==='track'&&!drag.moved&&!drag.done&&drag.fi>=0){push();const f=state.free[drag.fi];if(/^Cor/.test(f.id)){if(!flipFreeCorner(drag.fi))f.a=norm(f.a+45)}else if(DEFS[f.id].deco==='sl'&&ROT[f.id]){f.id=ROT[f.id]}else{ // a loose slope switches UP/DOWN where it lies; other parts: 180 turn in place: spin about the middle of the piece, not about its entry
           const bb=build(f.id,{x:f.x,y:f.y,a:f.a}),q=bb.pts&&bb.pts.length?bb.pts:[{x:f.x,y:f.y},bb.end];
           const cx=(Math.min(...q.map(v=>v.x))+Math.max(...q.map(v=>v.x)))/2,cy=(Math.min(...q.map(v=>v.y))+Math.max(...q.map(v=>v.y)))/2;
@@ -1013,9 +1478,7 @@ window.addEventListener('keydown',e=>{
   if(mod&&k==='z'){e.preventDefault();e.shiftKey?redo():undo()}
   else if(mod&&k==='y'){e.preventDefault();redo()}
   else if(k==='delete'||k==='backspace'){e.preventDefault();del()}
-  else if(k==='q'){setTool('move')}
-  else if(k==='w'){setTool('delete')}
-  else if(k==='escape'){if(!$('ov').hidden)closeOv();else{sel=-1;render()}}
+  else if(k==='escape'){if(!$('shOv').hidden)closeShare();else if(!$('ov').hidden)closeOv();else{sel=-1;render()}}
   else if(k==='arrowleft'&&state.pieces.length){sel=sel<=0?state.pieces.length-1:sel-1;render()}
   else if(k==='arrowright'&&state.pieces.length){sel=sel<0||sel>=state.pieces.length-1?0:sel+1;render()}
 });
@@ -1024,8 +1487,10 @@ window.addEventListener('keydown',e=>{
 function start(d){
   try{const l=localStorage.getItem('m4wd.lang');if(l&&I18N[l])lang=l;else{const n=(navigator.language||'ko').slice(0,2);lang=I18N[n]?n:'en'}}catch(e){}
   let saved=d&&d.pieces?d:null;
+  if(/[#&]c=/.test(location.hash)){const sv=unpackState(location.hash);if(sv)saved=sv}
   if(!saved){try{const j=JSON.parse(localStorage.getItem('m4wd.layout2')||'null');if(j&&Array.isArray(j.pieces))saved=j}catch(e){}}
   if(saved){
+    regCuts(saved);
     const lanes=saved.lanes===5?5:3,ok=a=>(Array.isArray(a)?a:[]).filter(k=>DEFS[k]&&DEFS[k].n===lanes);
     const sv=saved.saved||{};
     const okF=a=>(Array.isArray(a)?a:[]).filter(f=>f&&DEFS[f.id]&&DEFS[f.id].n===lanes&&isFinite(f.x)&&isFinite(f.y)&&isFinite(f.a));
@@ -1038,11 +1503,10 @@ function start(d){
   // free panning: extra room around the board so it can be dragged in any direction, not only to its own edges
   const mp=$('map'),setPad=()=>{mp.style.setProperty('--px',Math.round(mp.clientWidth*.3)+'px');mp.style.setProperty('--py',innerWidth<=760?'8px':Math.round(mp.clientHeight*.2)+'px')};
   setPad();mp.scrollLeft=Math.round(mp.clientWidth*.3);mp.scrollTop=Math.round(mp.clientHeight*(innerWidth<=760?0:.2));
-  addEventListener('resize',setPad);
+  addEventListener('resize',()=>{setPad();if(viewLock)fitLocked()});if(viewLock)setTimeout(fitLocked,60);
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 })();
 </script>
-<script>/* 카붐맵 탭 안(iframe)에서는 '← 카붐맵' 링크를 숨깁니다 */try{if(window.self!==window.top){var b=document.getElementById('back');if(b)b.style.display='none'}}catch(e){var b2=document.getElementById('back');if(b2)b2.style.display='none'}</script>
 </body>
 </html>

@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="ko">
+<!-- (c) 2026 Mini Boss. Free for Mini 4WD event use. No selling or redistribution without permission. Keep this notice. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>토너먼트 대진표 만들기</title>
+<title>대진표 만들기</title>
 <meta name="claude:search" content="참가자 이름을 넣으면 토너먼트 대진표를 만들어 주는 도구입니다. 한국어, 일본어, 영어로 쓸 수 있습니다. 한 번 지면 탈락하는 방식으로 한 경기 2명 또는 3명, 패자부활전을 고르고, 경기마다 승자를 눌러 올립니다. 한 라운드 우승자를 뺀 나머지로 다음 라운드를 자동으로 만들고 우승자 게시판에 남깁니다. 대회 대진표 생성기, 브래킷 메이커라고도 부릅니다.">
 <style>
 :root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--mute:#8a8a84;--line:#dcdad2;--acc:#e8590c;--accsoft:#fff0e6;--win:#e6f4ea;--winink:#1b6b3a;}
@@ -100,6 +101,15 @@ body.panning,body.panning *{cursor:grabbing!important;user-select:none}
 .m .p.gr .ln{font-style:normal;font-size:11px;font-weight:600;color:var(--mute);text-align:left;text-decoration:none}
 .m .p.gr.win .ln{color:inherit;opacity:1;font-size:14px;font-weight:800}
 .m .p.gr i{display:block}
+.m .p.gr .wdb{border:0;background:transparent;color:var(--mute);font:inherit;font-size:12px;line-height:1;width:22px;height:22px;padding:0;border-radius:6px;cursor:pointer;justify-self:end}
+.m .p.gr .wdb:hover{background:rgba(176,42,0,.15);color:#b02a00}
+.clrn{margin-left:8px;padding:7px 12px;font-size:13px;font-weight:700;background:#fff;color:#b02a00;border:2px solid #b02a00;border-radius:8px;cursor:pointer;white-space:nowrap}
+.clrn.warn{background:#b02a00;color:#fff}
+.clrn:disabled{opacity:.4;cursor:default}
+.m .p.gr.wdn{opacity:.5;cursor:default}
+.m .p.gr.wdn span{text-decoration:line-through}
+@media (pointer:coarse){.m .p.gr .wdb{width:36px;height:36px;font-size:15px}}
+body.locked .wdb{display:none}
 .m .p.lose{text-decoration:none}
 .m .p.lose span{text-decoration:line-through}
 .m .p.gr .rk{margin-left:0;justify-self:end}
@@ -215,6 +225,22 @@ body.locked .p[data-id]{cursor:not-allowed}
 .m.finalm .p.gr{border-top-color:#111}
 .m.finalm .p.win{background:#111;color:#ffd43b}
 .m.finalm .p.sec{background:#ffe3e3;color:#7a1010}
+.setup[hidden]{display:none}
+.settog{padding:9px 16px;font-size:14px;font-weight:700;background:var(--card);border:2px solid #2b8a3e;color:#1f6b2e;border-radius:10px}
+/* --- 디자인 정리: 주황 → 초록 하나로, 글자 대비 올리기 --- */
+:root{--acc:#2b8a3e;--accsoft:#e7f5ea;--mute:#66665f}
+@media (prefers-color-scheme:dark){:root{--acc:#51cf66;--accsoft:#1f3a29;--mute:#a7a69d}}
+.fitbtn:not(.on):not(.printbtn):not(.sharebtn){border-color:var(--line)!important;color:var(--ink)!important;background:var(--card)!important}
+.sharebtn{background:var(--card)!important;border:2px solid #2b8a3e!important;color:#1f6b2e!important}
+.board{position:relative}
+.board svg.cn{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+.board .col{position:relative;z-index:1}
+/* --- 폰(터치): 승리 누르는 칸을 손가락 크기로 --- */
+@media (pointer:coarse){
+ .m .p.gr,.board.dense .m .p.gr{min-height:44px;padding:8px 8px}
+ .m .p.win,.board.dense .m .p.win,.m .p.sec,.board.dense .m .p.sec{min-height:44px}
+ .m .p.gr .ln{font-size:11px}
+}
 #printview{position:fixed;inset:0;z-index:60;background:#fff;color:#000;overflow:auto;color-scheme:light;cursor:default}
 #printview[hidden]{display:none}
 .pv-tools{position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:#f1f1ee;border-bottom:1px solid #ccc}
@@ -224,23 +250,27 @@ body.locked .p[data-id]{cursor:not-allowed}
 @media print{body>*:not(#printview){display:none!important}#printview{position:static;overflow:visible}.pv-tools{display:none}}
 .rk{font-style:normal;font-size:11px;background:var(--winink);color:var(--win);border-radius:6px;padding:0 6px;margin-left:6px;align-self:center}
 </style>
+<nav id="modebar" class="modebar" aria-label="mode"><button type="button" data-mode="t" aria-pressed="true" data-gt="modeT"></button><button type="button" data-mode="g" aria-pressed="false" data-gt="modeG"></button><button type="button" data-mode="l" aria-pressed="false" data-gt="modeL"></button></nav>
+
 <header>
 <a id="kmback" class="kmback" href="https://bbs1982.github.io/mini4wd-korea-map/" target="_blank" rel="noopener" data-i18n="kmBack"></a>
 <div class="top">
 <h1 data-i18n="title"></h1>
-<div class="lang" role="group" aria-label="Language">
+<select id="langsel" class="langsel" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="tw">繁體中文</option><option value="zh">简体中文</option><option value="th">ไทย</option><option value="id">Indonesia</option><option value="fil">Filipino</option><option value="ms">Bahasa Melayu</option><option value="vi">Tiếng Việt</option><option value="km">ខ្មែរ</option><option value="ar">العربية</option></select>
+<div class="lang" role="group" aria-label="Language" hidden>
 <button type="button" data-lang="ko">한국어</button>
 <button type="button" data-lang="ja">日本語</button>
-<button type="button" data-lang="en">English</button>
+<button type="button" data-lang="en">English</button><button type="button" data-lang="tw">繁體中文</button><button type="button" data-lang="zh">简体中文</button><button type="button" data-lang="th">ไทย</button><button type="button" data-lang="id">Indonesia</button><button type="button" data-lang="fil">Filipino</button><button type="button" data-lang="ms">Bahasa Melayu</button><button type="button" data-lang="vi">Tiếng Việt</button><button type="button" data-lang="km">ខ្មែរ</button><button type="button" data-lang="ar">العربية</button>
 </div>
 </div>
 <p data-i18n="intro"></p>
 </header>
+<div id="setbar" hidden style="max-width:1100px;margin:6px auto 0;padding:0 16px"><button id="settog" type="button" class="settog"></button></div>
 <section class="setup">
 <div class="panel">
 <h2 data-i18n="playersH"></h2>
 <div class="ta"><div id="gut" class="gut" aria-hidden="true"></div><textarea id="names" wrap="off" spellcheck="false"></textarea></div>
-<div class="mk"><button class="primary" id="make" data-i18n="make"></button><span id="cnt" class="cnt"></span></div>
+<div class="mk"><button class="primary" id="make" data-i18n="make"></button><span id="cnt" class="cnt"></span><button type="button" id="clearnames" class="clrn" data-i18n="clearNames"></button></div>
 <small class="mkd" data-i18n="makeD"></small>
 <div class="msg" id="msg"></div>
 </div>
@@ -258,6 +288,7 @@ body.locked .p[data-id]{cursor:not-allowed}
 <label><input type="radio" name="adv" value="2"><span data-i18n="adv2"></span><small data-i18n="adv2S"></small></label>
 </div>
 </div>
+<details class="advbox"><summary id="advsum">Advanced</summary>
 <h2 data-i18n="rsH"></h2>
 <div class="opt">
 <label><input type="radio" name="rs" value="fixed" checked><span data-i18n="fixed"></span><small data-i18n="fixedS"></small></label>
@@ -268,6 +299,7 @@ body.locked .p[data-id]{cursor:not-allowed}
 <label><input type="radio" name="rp" value="off" checked><span data-i18n="rpOff"></span><small data-i18n="rpOffS"></small></label>
 <label><input type="radio" name="rp" value="on"><span data-i18n="rpOn"></span><small data-i18n="rpOnS"></small></label>
 </div>
+</details>
 </div>
 <h2 data-i18n="trH"></h2>
 <div class="opt">
@@ -298,6 +330,43 @@ body.locked .p[data-id]{cursor:not-allowed}
 <div class="act"><button id="resetall" type="button" disabled data-i18n="resetAll"></button><small data-i18n="resetAllD"></small></div>
 <div class="act"><button id="pwchg" type="button" data-i18n="pwChange"></button><small data-i18n="pwChangeD"></small></div>
 </section>
+<section id="glapp" hidden>
+<p class="glintro" data-gt="intro"></p>
+<section class="setup">
+<div class="panel">
+<h2 data-gt="plH"></h2>
+<textarea id="glnames" wrap="off" spellcheck="false"></textarea>
+<div class="btns"><button type="button" class="primary" id="glmake" data-gt="make"></button><button type="button" id="glclear" class="clrn" data-gt="clear"></button><span id="glcnt" class="cnt"></span></div>
+<div class="msg" id="glmsg"></div>
+</div>
+<div class="panel">
+<h2 data-gt="gsH"></h2>
+<div class="opt"><label><input type="radio" name="glgs" value="3"><span data-gt="gsN" data-gn="3"></span></label><label><input type="radio" name="glgs" value="4" checked><span data-gt="gsN" data-gn="4"></span></label><label><input type="radio" name="glgs" value="5"><span data-gt="gsN" data-gn="5"></span></label></div>
+<h2 data-gt="advH"></h2>
+<div class="opt"><label><input type="radio" name="gladv" value="1"><span data-gt="adv1"></span></label><label><input type="radio" name="gladv" value="2" checked><span data-gt="adv2"></span></label></div>
+<h2 data-gt="seedH"></h2>
+<div class="opt"><label><input type="radio" name="glseed" value="random" checked><span data-gt="seedR"></span></label><label><input type="radio" name="glseed" value="input"><span data-gt="seedI"></span></label></div>
+</div>
+</section>
+<div class="glact"><button type="button" class="fitbtn" data-glact="now"></button><button type="button" class="fitbtn" data-glact="share"></button><button type="button" class="fitbtn" data-glact="print"></button><button type="button" class="fitbtn" data-timer>⏱</button></div>
+<div id="glbody"></div>
+<div id="estG" class="est"></div>
+</section>
+<section id="lgapp" hidden>
+<p class="glintro" data-gt="lgIntro"></p>
+<section class="setup">
+<div class="panel">
+<h2 data-gt="plH"></h2>
+<textarea id="lgnames" wrap="off" spellcheck="false"></textarea>
+<div class="btns"><button type="button" class="primary" id="lgmake" data-gt="make"></button><button type="button" id="lgclear" class="clrn" data-gt="clear"></button><span id="lgcnt" class="cnt"></span></div>
+<div class="msg" id="lgmsg"></div>
+</div>
+<div class="panel"><h2 id="lgszh"></h2><div class="opt"><label><input type="radio" name="lgsz" value="2" checked><span data-gt="gsN" data-gn="2"></span></label><label><input type="radio" name="lgsz" value="3"><span data-gt="gsN" data-gn="3"></span></label></div></div>
+</section>
+<div class="glact"><button type="button" class="fitbtn" data-glact="now"></button><button type="button" class="fitbtn" data-glact="share"></button><button type="button" class="fitbtn" data-glact="print"></button><button type="button" class="fitbtn" data-timer>⏱</button></div>
+<div id="lgbody"></div>
+<div id="estL" class="est"></div>
+</section>
 <div id="sharemodal" hidden><div class="pwbox shbox"><div id="shTitle"></div><textarea id="shText" readonly rows="12"></textarea><div id="shMsg"></div><div class="pwbtns"><button type="button" class="primary" id="shCopy"></button><button type="button" id="shSend" hidden></button><button type="button" id="shClose"></button></div></div></div>
 <div id="pwmodal" hidden><div class="pwbox"><div id="pwTitle"></div><input id="pwIn" type="password" autocomplete="off" maxlength="40"><div id="pwMsg"></div><div class="pwbtns"><button type="button" class="primary" id="pwOk" data-i18n="pwOk"></button><button type="button" id="pwNo" data-i18n="pwNo"></button></div></div></div>
 <div id="printview" hidden>
@@ -312,6 +381,9 @@ body.locked .p[data-id]{cursor:not-allowed}
 <div id="pvSheet"></div>
 </div>
 
+<div id="estT" class="est"></div>
+<footer class="lic" data-i18n="lic"></footer>
+<div id="lic2" class="lic" style="margin-top:-10px"></div>
 <script>
 // ---- 대진표 로직 ----
 const BYE = -1;
@@ -424,6 +496,7 @@ function interleave(a,b){
   return res;
 }
 const asArr=v=>Array.isArray(v)?v:(v===undefined?[]:[v]);
+let WD=new Set();
 function buildG(N,g,reshuffle,picks,perms,rep,order,adv){
   // 한 조에서 클릭한 사람은 모두 다음 라운드로 올라간다(1명 이상). 결승만 1·2·3등 순위를 매긴다.
   const st={kind:'g',N,g,adv:1,reshuffle,plan:[],rounds:[],champ:null};
@@ -456,7 +529,10 @@ function buildG(N,g,reshuffle,picks,perms,rep,order,adv){
         if(slots.length===1){gr.done=true;gr.auto=true;gr.w=[slots[0]];gr.sel=gr.w;}
         else{
           const sel=[];
-          for(const v of asArr(picks[gr.id])) if(slots.includes(v)&&!sel.includes(v)&&(!final||sel.length<need)) sel.push(v);
+          for(const v of asArr(picks[gr.id])) if(slots.includes(v)&&!sel.includes(v)&&(!final||sel.length<need)&&(final||!WD.has(v))) sel.push(v);
+          {const rem=slots.filter(v=>!WD.has(v));
+            if(!sel.length&&rem.length<slots.length){if(rem.length===1)sel.push(rem[0]);else if(rem.length===0)sel.push(slots[0]);}
+            if(final&&sel.length<need&&rem.length<slots.length&&rem.every(v=>sel.includes(v))){for(const v of slots)if(!sel.includes(v)&&sel.length<need)sel.push(v);}}
           if(final&&need>=2&&sel.length===need-1){const last=slots.find(v=>!sel.includes(v));if(last!==undefined)sel.push(last);}
           gr.sel=sel;
           if(final?sel.length===need:sel.length>=1){gr.done=true;gr.w=sel;}
@@ -499,7 +575,7 @@ function buildG(N,g,reshuffle,picks,perms,rep,order,adv){
 // ---- 언어 ----
 const T={
 ko:{
- title:'토너먼트 대진표 만들기',
+ title:'대진표 만들기',
  intro:'참가자를 한 줄에 한 명씩 적고 방식을 고르세요. 한 라운드가 끝나 우승자가 나오면, 그 사람을 뺀 나머지끼리 다음 라운드가 자동으로 만들어집니다 (최대 6라운드).',
  playersH:'참가자 (한 줄에 한 명)', playersPh:'예)\n김민수\n이서준\n박지호\n...',
  modeH:'방식', modeSingle:'싱글 엘리미네이션', modeSingleS:'한 번 지면 탈락', modeDouble:'더블 엘리미네이션', modeDoubleS:'두 번 지면 탈락',
@@ -529,11 +605,11 @@ ko:{
  hintAdv:' 3명 경기는 1등, 2등 순서로 두 명을 눌러 주세요. (3등은 탈락)',
  champ:(n,name)=>`🏆 ${n}라운드 우승: ${name}`, rankH:'우승자 게시판', rankRow:n=>`${n}라운드 우승`, inProg:'진행 중',
  footMax:(m,r)=>`${m}라운드까지 모두 끝났어요.`+(r?` (남은 ${r}명)`:''), footLast:name=>`마지막으로 남은 사람: ${name}`, footDone:'모든 참가자의 순서가 정해졌어요.',
- trH:'총 몇 라운드까지 할까요?', trD:'정한 라운드 수만큼 모든 라운드가 처음부터 미리 짜여요. 앞 라운드 우승자가 정해지면 그 사람은 뒤 라운드에서 자동으로 빠져요.', trN:n=>`${n}라운드`, pendTab:'참가자가 부족해서 열 수 없어요', champOut:(k,name)=>`${k}라운드 우승 ${name}님은 뒤 라운드에서 빠졌어요.`, champBack:(k,name)=>`${k}라운드 우승이 취소돼서 ${name}님이 뒤 라운드에 다시 들어갔어요.`, viewH:'가로', viewV:'세로', viewTip:'누르면 가로 ↔ 세로로 바뀌어요', pwSetT:'잠금을 풀 때 쓸 비밀번호를 정해 주세요', pwAskT:'잠금을 풀 비밀번호를 입력하세요', pwNewT:'새 비밀번호를 입력하세요', pwOk:'확인', pwNo:'취소', pwWrong:'비밀번호가 맞지 않아요.', pwEmpty:'한 글자 이상 입력해 주세요.', pwChange:'비밀번호 바꾸기', pwChangeD:'잠금을 풀 때 쓰는 비밀번호', lockOn:'🔓 잠그기', lockOff:'🔒 잠김 · 풀기', lockNote:'🔒 잠금 중이에요. 접수(이름 추가)만 할 수 있고, 진행 방식과 승리 표시는 바꿀 수 없어요.', lockNoRemove:'잠금 중에는 이름 추가(접수)만 할 수 있어요. 지우거나 바꾼 이름은 되돌렸어요.', pwSaved:'비밀번호를 저장했어요.', victory:'승리', print:'출력', printSave:'인쇄용 파일 저장', printNow:'바로 인쇄', printClose:'대진표로 돌아가기', printHint:'대진표만 인쇄용으로 보여 드려요. 이 창에서 인쇄가 안 되면 "인쇄용 파일 저장"으로 받은 파일을 열어서 인쇄하세요. (Ctrl+P, 맥은 ⌘P)', printHint2:()=>'인쇄 버튼을 누르거나 Ctrl+P (맥은 ⌘P)를 누르세요. 용지는 A4 '+(vert?'세로':'가로')+'가 가장 잘 맞아요.', printFile:n=>`대진표 ${n}라운드.html`, printSaved:'파일을 저장했어요. 저장한 파일을 열어서 인쇄하세요.', printNoDl:'이 화면에서는 파일 저장을 쓸 수 없어요. "바로 인쇄"를 눌러 보거나 Ctrl+P (맥은 ⌘P)를 눌러 주세요.', printFail:'파일을 저장하지 못했어요.', fit:'한 화면에 맞추기', zoomL:'확대', kmBack:'← 카붐맵으로 돌아가기', share:'공유하기', shareTitle:'대진표 공유', shareCopy:'복사하기', shareClose:'닫기', shareCopied:'복사했어요. 붙여넣어서 보내세요.', shareManual:'자동 복사가 안 돼요. 글자 칸을 길게 눌러 전체 선택한 뒤 복사하세요.', shareHead:n=>`토너먼트 대진표 · ${n}라운드`, shareWin:'승리', shareChamp:'우승',  resetBar:'초기화', resetBarConfirm:'한 번 더 누르면 초기화', resetBarD:'결과를 모두 지우고 처음부터 다시 시작해요 (이름은 그대로)',  finalHeat:'결승전', count:n=>`참가 ${n}명`, rank:i=>`${i}등`,
+ clearNames:'이름 전부 지우기', clearNamesConfirm:'한 번 더 누르면 모두 지워져요', wdBtn:'기권', wdBack:'기권 취소', wdLab:'기권', trH:'총 몇 라운드까지 할까요?', trD:'정한 라운드 수만큼 모든 라운드가 처음부터 미리 짜여요. 앞 라운드 우승자가 정해지면 그 사람은 뒤 라운드에서 자동으로 빠져요.', trN:n=>`${n}라운드`, pendTab:'참가자가 부족해서 열 수 없어요', champOut:(k,name)=>`${k}라운드 우승 ${name}님은 뒤 라운드에서 빠졌어요.`, champBack:(k,name)=>`${k}라운드 우승이 취소돼서 ${name}님이 뒤 라운드에 다시 들어갔어요.`, viewH:'가로', viewV:'세로', viewTip:'누르면 가로 ↔ 세로로 바뀌어요', pwSetT:'잠금을 풀 때 쓸 비밀번호를 정해 주세요', pwAskT:'잠금을 풀 비밀번호를 입력하세요', pwNewT:'새 비밀번호를 입력하세요', pwOk:'확인', pwNo:'취소', pwWrong:'비밀번호가 맞지 않아요.', pwEmpty:'한 글자 이상 입력해 주세요.', pwChange:'비밀번호 바꾸기', pwChangeD:'잠금을 풀 때 쓰는 비밀번호', lockOn:'🔓 잠그기', lockOff:'🔒 잠김 · 풀기', lockNote:'🔒 잠금 중이에요. 접수(이름 추가)만 할 수 있고, 진행 방식과 승리 표시는 바꿀 수 없어요.', lockNoRemove:'잠금 중에는 이름 추가(접수)만 할 수 있어요. 지우거나 바꾼 이름은 되돌렸어요.', pwSaved:'비밀번호를 저장했어요.', victory:'승리', print:'출력', printSave:'인쇄용 파일 저장', printNow:'바로 인쇄', printClose:'대진표로 돌아가기', printHint:'대진표만 인쇄용으로 보여 드려요. 이 창에서 인쇄가 안 되면 "인쇄용 파일 저장"으로 받은 파일을 열어서 인쇄하세요. (Ctrl+P, 맥은 ⌘P)', printHint2:()=>'인쇄 버튼을 누르거나 Ctrl+P (맥은 ⌘P)를 누르세요. 용지는 A4 '+(vert?'세로':'가로')+'가 가장 잘 맞아요.', printFile:n=>`대진표 ${n}라운드.html`, printSaved:'파일을 저장했어요. 저장한 파일을 열어서 인쇄하세요.', printNoDl:'이 화면에서는 파일 저장을 쓸 수 없어요. "바로 인쇄"를 눌러 보거나 Ctrl+P (맥은 ⌘P)를 눌러 주세요.', printFail:'파일을 저장하지 못했어요.', fit:'한 화면에 맞추기', zoomL:'확대', viewBtn:'📺 관람 화면', viewExit:'✕ 나가기', liveTag:'● 진행 중', nextTag:'다음', nowBtn:'🏁 지금 조', nowLive:'● 지금', nowNext:'다음 조', nowNone:'지금 할 조가 없어요', nowExit:'✕ 닫기', nowDoneT:'이번 라운드가 끝났어요', lic:'© 2026 Mini Boss · 미니4WD 대회 운영에는 자유롭게 사용할 수 있습니다. 허락 없이 판매하거나 다시 배포할 수 없고, 이 표시는 지우지 마세요.', setOpen:'⚙ 설정 열기 ▼', setClose:'⚙ 설정 접기 ▲', kmBack:'← 카붐맵으로 돌아가기', share:'공유하기', shareTitle:'대진표 공유', shareCopy:'복사하기', shareClose:'닫기', shareCopied:'복사했어요. 붙여넣어서 보내세요.', shareManual:'자동 복사가 안 돼요. 글자 칸을 길게 눌러 전체 선택한 뒤 복사하세요.', shareHead:n=>`토너먼트 대진표 · ${n}라운드`, shareWin:'승리', shareChamp:'우승',  resetBar:'초기화', resetBarConfirm:'한 번 더 누르면 초기화', resetBarD:'결과를 모두 지우고 처음부터 다시 시작해요 (이름은 그대로)',  finalHeat:'결승전', count:n=>`참가 ${n}명`, rank:i=>`${i}등`,
  sampleNames:['은평하리보','서울번개호','부산돌격대','대구질풍호','인천총알이','광주번쩍이','대전로켓단','울산미니카','수원날쌘돌','제주바람돌','성남빠른발','고양터보맨','용인질주왕','창원번개손','청주무적호','전주날다람','천안굴러라','안산쌩쌩이','남양주총알','화성슈퍼카','평택빠름이','포항불꽃돌','김해쏜살이','파주번개맨','구미돌진호','원주바람개','아산초록이','제천날렵이','여수파랑새','목포돌풍이']
 },
 ja:{
- title:'トーナメント表メーカー',
+ title:'対戦表メーカー',
  intro:'参加者を1行に1人ずつ入力し、方式を選んでください。1ラウンドが終わって優勝者が決まると、その人を除いた残りの人で次のラウンドが自動で作られます（最大6ラウンド）。',
  playersH:'参加者（1行に1人）', playersPh:'例)\n田中\n佐藤\n鈴木\n...',
  modeH:'方式', modeSingle:'シングルエリミネーション', modeSingleS:'1回負けたら敗退', modeDouble:'ダブルエリミネーション', modeDoubleS:'2回負けたら敗退',
@@ -563,11 +639,11 @@ ja:{
  hintAdv:' 3人の試合は、1位・2位の順に2人を押してください。（3位は敗退）',
  champ:(n,name)=>`🏆 ラウンド${n}優勝：${name}`, rankH:'優勝者ボード', rankRow:n=>`ラウンド${n}優勝`, inProg:'進行中',
  footMax:(m,r)=>`${m}ラウンドまですべて終了しました。`+(r?`（残り${r}人）`:''), footLast:name=>`最後に残った人：${name}`, footDone:'全員の順位が決まりました。',
- trH:'全部で何ラウンド？', trD:'決めたラウンド数ぶん、全ラウンドを最初から組みます。前のラウンドの優勝者が決まると、その人は後のラウンドから自動で外れます。', trN:n=>`${n}ラウンド`, pendTab:'参加者が足りず開けません', champOut:(k,name)=>`ラウンド${k}の優勝者 ${name} は後のラウンドから外れました。`, champBack:(k,name)=>`ラウンド${k}の優勝が取り消され、${name} が後のラウンドに戻りました。`, viewH:'横', viewV:'縦', viewTip:'押すと横 ↔ 縦に切り替わります', pwSetT:'ロック解除に使うパスワードを決めてください', pwAskT:'解除のパスワードを入力してください', pwNewT:'新しいパスワードを入力してください', pwOk:'OK', pwNo:'キャンセル', pwWrong:'パスワードが違います。', pwEmpty:'1文字以上入力してください。', pwChange:'パスワード変更', pwChangeD:'ロック解除に使うパスワード', lockOn:'🔓 ロック', lockOff:'🔒 ロック中 · 解除', lockNote:'🔒 ロック中です。受付（名前の追加）のみ可能で、進行方法と勝敗は変更できません。', lockNoRemove:'ロック中は名前の追加（受付）のみ可能です。削除・変更した名前は元に戻しました。', pwSaved:'パスワードを保存しました。', victory:'勝利', print:'印刷', printSave:'印刷用ファイルを保存', printNow:'今すぐ印刷', printClose:'対戦表に戻る', printHint:'対戦表だけを印刷用に表示しています。この画面で印刷できない場合は「印刷用ファイルを保存」で保存したファイルを開いて印刷してください。（Ctrl+P、Macは⌘P）', printHint2:()=>'印刷ボタンまたはCtrl+P（Macは⌘P）を押してください。用紙はA4'+(vert?'縦':'横')+'が最適です。', printFile:n=>`対戦表 ラウンド${n}.html`, printSaved:'ファイルを保存しました。保存したファイルを開いて印刷してください。', printNoDl:'この画面ではファイル保存を使えません。「今すぐ印刷」またはCtrl+P（Macは⌘P）をお試しください。', printFail:'ファイルを保存できませんでした。', fit:'画面に合わせる', zoomL:'拡大', kmBack:'← カブームマップに戻る', share:'共有', shareTitle:'対戦表を共有', shareCopy:'コピー', shareClose:'閉じる', shareCopied:'コピーしました。貼り付けて送ってください。', shareManual:'自動コピーできません。文字欄を長押しして全選択し、コピーしてください。', shareHead:n=>`トーナメント対戦表 · ラウンド${n}`, shareWin:'勝利', shareChamp:'優勝',  resetBar:'リセット', resetBarConfirm:'もう一度押すとリセット', resetBarD:'結果をすべて消して最初からやり直します（名前はそのまま）',  finalHeat:'決勝戦', count:n=>`参加 ${n}人`, rank:i=>`${i}位`,
+ clearNames:'名前を全部消す', clearNamesConfirm:'もう一度押すと全部消えます', wdBtn:'棄権', wdBack:'棄権を取り消す', wdLab:'棄権', trH:'全部で何ラウンド？', trD:'決めたラウンド数ぶん、全ラウンドを最初から組みます。前のラウンドの優勝者が決まると、その人は後のラウンドから自動で外れます。', trN:n=>`${n}ラウンド`, pendTab:'参加者が足りず開けません', champOut:(k,name)=>`ラウンド${k}の優勝者 ${name} は後のラウンドから外れました。`, champBack:(k,name)=>`ラウンド${k}の優勝が取り消され、${name} が後のラウンドに戻りました。`, viewH:'横', viewV:'縦', viewTip:'押すと横 ↔ 縦に切り替わります', pwSetT:'ロック解除に使うパスワードを決めてください', pwAskT:'解除のパスワードを入力してください', pwNewT:'新しいパスワードを入力してください', pwOk:'OK', pwNo:'キャンセル', pwWrong:'パスワードが違います。', pwEmpty:'1文字以上入力してください。', pwChange:'パスワード変更', pwChangeD:'ロック解除に使うパスワード', lockOn:'🔓 ロック', lockOff:'🔒 ロック中 · 解除', lockNote:'🔒 ロック中です。受付（名前の追加）のみ可能で、進行方法と勝敗は変更できません。', lockNoRemove:'ロック中は名前の追加（受付）のみ可能です。削除・変更した名前は元に戻しました。', pwSaved:'パスワードを保存しました。', victory:'勝利', print:'印刷', printSave:'印刷用ファイルを保存', printNow:'今すぐ印刷', printClose:'対戦表に戻る', printHint:'対戦表だけを印刷用に表示しています。この画面で印刷できない場合は「印刷用ファイルを保存」で保存したファイルを開いて印刷してください。（Ctrl+P、Macは⌘P）', printHint2:()=>'印刷ボタンまたはCtrl+P（Macは⌘P）を押してください。用紙はA4'+(vert?'縦':'横')+'が最適です。', printFile:n=>`対戦表 ラウンド${n}.html`, printSaved:'ファイルを保存しました。保存したファイルを開いて印刷してください。', printNoDl:'この画面ではファイル保存を使えません。「今すぐ印刷」またはCtrl+P（Macは⌘P）をお試しください。', printFail:'ファイルを保存できませんでした。', fit:'画面に合わせる', zoomL:'拡大', viewBtn:'📺 観戦画面', viewExit:'✕ 閉じる', liveTag:'● 進行中', nextTag:'次', nowBtn:'🏁 いまの組', nowLive:'● 今', nowNext:'次の組', nowNone:'進行中の組はありません', nowExit:'✕ 閉じる', nowDoneT:'このラウンドは終了しました', lic:'© 2026 Mini Boss · ミニ四駆の大会運営には自由にご利用いただけます。無断での販売・再配布はできません。この表示は削除しないでください。', setOpen:'⚙ 設定を開く ▼', setClose:'⚙ 設定を閉じる ▲', kmBack:'← カブームマップに戻る', share:'共有', shareTitle:'対戦表を共有', shareCopy:'コピー', shareClose:'閉じる', shareCopied:'コピーしました。貼り付けて送ってください。', shareManual:'自動コピーできません。文字欄を長押しして全選択し、コピーしてください。', shareHead:n=>`トーナメント対戦表 · ラウンド${n}`, shareWin:'勝利', shareChamp:'優勝',  resetBar:'リセット', resetBarConfirm:'もう一度押すとリセット', resetBarD:'結果をすべて消して最初からやり直します（名前はそのまま）',  finalHeat:'決勝戦', count:n=>`参加 ${n}人`, rank:i=>`${i}位`,
  sampleNames:['田中 太郎','佐藤 花子','鈴木 一郎','高橋 美咲','伊藤 健太','渡辺 結衣','山本 大輔','中村 彩']
 },
 en:{
- title:'Tournament Bracket Maker',
+ title:'Bracket Maker',
  intro:'Enter one participant per line and pick a format. When a round ends and a winner is decided, the next round is built automatically from everyone except the winners (up to 6 rounds).',
  playersH:'Participants (one per line)', playersPh:'e.g.\nAlex\nBen\nChris\n...',
  modeH:'Format', modeSingle:'Single elimination', modeSingleS:'One loss and you are out', modeDouble:'Double elimination', modeDoubleS:'Out after two losses',
@@ -597,13 +673,338 @@ en:{
  hintAdv:' In 3-player matches, tap two players: 1st first, then 2nd. (3rd is out)',
  champ:(n,name)=>`🏆 Round ${n} winner: ${name}`, rankH:'Winners board', rankRow:n=>`Round ${n} winner`, inProg:'In progress',
  footMax:(m,r)=>`All ${m} rounds are finished.`+(r?` (${r} left)`:''), footLast:name=>`Last one remaining: ${name}`, footDone:'Everyone\'s placing is decided.',
- trH:'Total rounds', trD:'All rounds are set up from the start. Once a round has a winner, that person is removed from the later rounds automatically.', trN:n=>`${n} round${n===1?'':'s'}`, pendTab:'Not enough players to open this round', champOut:(k,name)=>`Round ${k} winner ${name} was removed from the later rounds.`, champBack:(k,name)=>`Round ${k} winner was cleared, so ${name} is back in the later rounds.`, viewH:'Horizontal', viewV:'Vertical', viewTip:'Click to switch horizontal ↔ vertical', pwSetT:'Choose a password to unlock with', pwAskT:'Enter the password to unlock', pwNewT:'Enter a new password', pwOk:'OK', pwNo:'Cancel', pwWrong:'Wrong password.', pwEmpty:'Please enter at least one character.', pwChange:'Change password', pwChangeD:'Password used to unlock', lockOn:'🔓 Lock', lockOff:'🔒 Locked · Unlock', lockNote:'🔒 Locked. You can only register new players; the format and winners cannot be changed.', lockNoRemove:'While locked you can only add names. Removed or edited names were restored.', pwSaved:'Password saved.', victory:'Win', print:'Print', printSave:'Save printable file', printNow:'Print now', printClose:'Back to bracket', printHint:'Only the bracket is shown, laid out for printing. If printing does not work in this window, save the printable file and open it to print. (Ctrl+P, ⌘P on Mac)', printHint2:()=>'Press the Print button or Ctrl+P (⌘P on Mac). A4 '+(vert?'portrait':'landscape')+' fits best.', printFile:n=>`Bracket Round ${n}.html`, printSaved:'File saved. Open it to print.', printNoDl:'Saving files is not available in this view. Try Print now, or press Ctrl+P (⌘P on Mac).', printFail:'Could not save the file.', fit:'Fit to screen', zoomL:'Zoom', kmBack:'← Back to Kaboom Map', share:'Share', shareTitle:'Share bracket', shareCopy:'Copy', shareClose:'Close', shareCopied:'Copied. Paste it to send.', shareManual:'Could not copy automatically. Long-press the text, select all, then copy.', shareHead:n=>`Tournament bracket · Round ${n}`, shareWin:'Win', shareChamp:'Champion',  resetBar:'Reset', resetBarConfirm:'Press again to reset', resetBarD:'Clears all results and restarts (names are kept)',  finalHeat:'Final', count:n=>`${n} player${n===1?'':'s'}`, rank:i=>['','1st','2nd','3rd'][i]||`${i}th`,
+ clearNames:'Clear all names', clearNamesConfirm:'Press again to clear everything', wdBtn:'Withdraw', wdBack:'Undo withdraw', wdLab:'OUT', trH:'Total rounds', trD:'All rounds are set up from the start. Once a round has a winner, that person is removed from the later rounds automatically.', trN:n=>`${n} round${n===1?'':'s'}`, pendTab:'Not enough players to open this round', champOut:(k,name)=>`Round ${k} winner ${name} was removed from the later rounds.`, champBack:(k,name)=>`Round ${k} winner was cleared, so ${name} is back in the later rounds.`, viewH:'Horizontal', viewV:'Vertical', viewTip:'Click to switch horizontal ↔ vertical', pwSetT:'Choose a password to unlock with', pwAskT:'Enter the password to unlock', pwNewT:'Enter a new password', pwOk:'OK', pwNo:'Cancel', pwWrong:'Wrong password.', pwEmpty:'Please enter at least one character.', pwChange:'Change password', pwChangeD:'Password used to unlock', lockOn:'🔓 Lock', lockOff:'🔒 Locked · Unlock', lockNote:'🔒 Locked. You can only register new players; the format and winners cannot be changed.', lockNoRemove:'While locked you can only add names. Removed or edited names were restored.', pwSaved:'Password saved.', victory:'Win', print:'Print', printSave:'Save printable file', printNow:'Print now', printClose:'Back to bracket', printHint:'Only the bracket is shown, laid out for printing. If printing does not work in this window, save the printable file and open it to print. (Ctrl+P, ⌘P on Mac)', printHint2:()=>'Press the Print button or Ctrl+P (⌘P on Mac). A4 '+(vert?'portrait':'landscape')+' fits best.', printFile:n=>`Bracket Round ${n}.html`, printSaved:'File saved. Open it to print.', printNoDl:'Saving files is not available in this view. Try Print now, or press Ctrl+P (⌘P on Mac).', printFail:'Could not save the file.', fit:'Fit to screen', zoomL:'Zoom', viewBtn:'📺 Viewer', viewExit:'✕ Exit', liveTag:'● LIVE', nextTag:'NEXT', nowBtn:'🏁 Now & Next', nowLive:'● NOW', nowNext:'NEXT HEAT', nowNone:'No heat to run right now', nowExit:'✕ Close', nowDoneT:'This round is finished', lic:'© 2026 Mini Boss · Free to use for running Mini 4WD events. No selling or redistributing without permission. Please keep this notice.', setOpen:'⚙ Open settings ▼', setClose:'⚙ Close settings ▲', kmBack:'← Back to Kaboom Map', share:'Share', shareTitle:'Share bracket', shareCopy:'Copy', shareClose:'Close', shareCopied:'Copied. Paste it to send.', shareManual:'Could not copy automatically. Long-press the text, select all, then copy.', shareHead:n=>`Tournament bracket · Round ${n}`, shareWin:'Win', shareChamp:'Champion',  resetBar:'Reset', resetBarConfirm:'Press again to reset', resetBarD:'Clears all results and restarts (names are kept)',  finalHeat:'Final', count:n=>`${n} player${n===1?'':'s'}`, rank:i=>['','1st','2nd','3rd'][i]||`${i}th`,
  sampleNames:['Alex','Ben','Chris','Dana','Eli','Fay','Gus','Hana']
-}};
+},
+zh:{
+ title:'对阵表生成器',
+ intro:'每行输入一名参赛者并选择赛制。一轮结束产生冠军后，其余选手会自动编排下一轮（最多 6 轮）。',
+ playersH:'参赛者（每行一人）', playersPh:'例如：\n小明\n小红\n小刚\n...',
+ modeH:'赛制', modeSingle:'单败淘汰', modeSingleS:'输一场就淘汰', modeDouble:'双败淘汰', modeDoubleS:'输两场才淘汰',
+ gH:'每场几人', g2:'2人', g2S:'1对1', g3:'3人', g3S:'三人一场',
+ advH:'三人一场时几人晋级？', adv1:'仅第1名', adv1S:'其余两人淘汰', adv2:'第1、2名', adv2S:'仅第3名淘汰',
+ rsH:'胜者进入下一轮', fixed:'按对阵表', fixedS:'保持对阵表顺序', shuffle:'重新抽签', shuffleS:'每轮结束后重抽',
+ rpH:'复活赛', rpOff:'关闭', rpOffS:'输了就淘汰', rpOn:'开启', rpOnS:'首轮落败者再比一次，胜者回到第2轮',
+ dnote:'双败淘汰仅支持1对1和按对阵表。败者组本身就相当于复活赛。',
+ seatH:'首轮座位', random:'随机', randomS:'打乱顺序', order:'输入顺序', orderS:'按输入的顺序',
+ make:'生成对阵表', makeD:'用上面的名字从头生成。（已录入的结果会丢失。）',
+ apply:'应用赛制', applyDiff:n=>`用新赛制进行第${n}轮`, applyD:'保留参赛者，用下面选择的赛制重建当前查看的这一轮。',
+ sample:'填入示例名字', sampleD:'在名单框中填入练习用的名字。',
+ clear:'清除本轮结果', clearD:'清除当前轮已选的胜者，用同样的选手重新开始。',
+ resetAll:'重置整个比赛', resetAllD:'清除所有轮次和结果，从头开始。', resetAllConfirm:'真的要重来吗？请再点一次',
+ add:'报名 ↵', addT:'比赛报名', undo:'撤销修改', addPh:'姓名或昵称', addHint:'输入姓名或昵称后点“报名”（或按回车），会立刻加入对阵表。',
+ errMin:'请至少输入两名参赛者。', errMax:'最多支持64名参赛者。', keepMin:'至少需要两名参赛者，所以对阵表保持不变。',
+ pRename:n=>`改名 ${n}`, pAdd:n=>`新增 ${n}`, pRemove:n=>`删除 ${n}`, sep:'，', applied:' — 已应用',
+ reshuffledNote:'（还没有结果，所以本轮已重新抽签）', dropped:n=>` · 有 ${n} 个结果与新对阵表不符，已被移除`,
+ undone:'已撤销修改', optsApplied:n=>`第${n}轮已按新赛制重建`,
+ champChanged:(k,n)=>`第${k}轮的冠军变了，所以后面的 ${n} 轮已被移除。`,
+ autoNext:(k,name,rest)=>`第${k}轮冠军：${name} → 已用其余 ${rest} 人自动编排第${k+1}轮。请看上方标签。`,
+ clearedLater:(k,n)=>`清除第${k}轮时，后面的 ${n} 轮也被移除了。`, resetDone:'整个比赛已重置。',
+ round:n=>`第${n}轮`, matchNo:n=>`第${n}场`, heat:n=>`第${n}组`, lane:n=>`${n}号道`, semi:'半决赛', bye:'轮空', wait:'等待中', draw:'待抽签', reshuffleBtn:'重新抽签', repLabel:'复活赛',
+ rOf:n=>`${n}强`, final:'决赛', wbR:n=>`胜者组第${n}轮`, wbF:'胜者组决赛', lbR:n=>`败者组第${n}轮`, lbF:'败者组决赛', gf:'总决赛', gf2:'总决赛重赛',
+ secW:'胜者组', secL:'败者组', secF:'决赛', gfHint:'如果败者组决赛选手赢下总决赛，对方才输了一场，所以要再赛一场。',
+ hint:(n,c)=>`第${n}轮 · ${c}人。点击胜者的名字让其晋级；点多个人则都会晋级。再点一次可撤销。轮空自动晋级。`,
+ hintAdv:' 三人一场时，请点两个人：先点第1名，再点第2名。（第3名淘汰）',
+ champ:(n,name)=>`🏆 第${n}轮冠军：${name}`, rankH:'冠军榜', rankRow:n=>`第${n}轮冠军`, inProg:'进行中',
+ footMax:(m,r)=>`全部 ${m} 轮已结束。`+(r?`（还剩 ${r} 人）`:''), footLast:name=>`最后剩下：${name}`, footDone:'所有人的名次都已确定。',
+ clearNames:'清空所有名字', clearNamesConfirm:'再点一次将全部清除', wdBtn:'弃权', wdBack:'取消弃权', wdLab:'弃权', trH:'总共几轮', trD:'所有轮次从一开始就预先编排好。某一轮产生冠军后，该选手会自动从后面的轮次中移除。', trN:n=>`${n}轮`, pendTab:'人数不足，无法开启这一轮', champOut:(k,name)=>`第${k}轮冠军 ${name} 已从后面的轮次中移除。`, champBack:(k,name)=>`第${k}轮冠军被取消，${name} 回到后面的轮次。`, viewH:'横向', viewV:'纵向', viewTip:'点击切换横向 ↔ 纵向', pwSetT:'请设置解锁密码', pwAskT:'请输入密码以解锁', pwNewT:'请输入新密码', pwOk:'确定', pwNo:'取消', pwWrong:'密码错误。', pwEmpty:'请至少输入一个字符。', pwChange:'修改密码', pwChangeD:'用于解锁的密码', lockOn:'🔓 锁定', lockOff:'🔒 已锁定 · 解锁', lockNote:'🔒 已锁定。只能报名新选手，不能更改赛制和胜者。', lockNoRemove:'锁定期间只能添加名字。删除或修改的名字已恢复。', pwSaved:'密码已保存。', victory:'胜', print:'打印', printSave:'保存可打印文件', printNow:'立即打印', printClose:'返回对阵表', printHint:'只显示对阵表，并按打印排版。如果此窗口无法打印，请保存可打印文件后打开再打印。（Ctrl+P，Mac 为 ⌘P）', printHint2:()=>'点打印按钮或按 Ctrl+P（Mac 为 ⌘P）。A4 '+(vert?'纵向':'横向')+'最合适。', printFile:n=>`对阵表 第${n}轮.html`, printSaved:'文件已保存。打开后即可打印。', printNoDl:'此界面无法保存文件。请试试“立即打印”或按 Ctrl+P（Mac 为 ⌘P）。', printFail:'无法保存文件。', fit:'适应屏幕', zoomL:'缩放', setOpen:'⚙ 展开设置 ▼', setClose:'⚙ 收起设置 ▲', kmBack:'← 返回卡崩地图', share:'分享', shareTitle:'分享对阵表', shareCopy:'复制', shareClose:'关闭', shareCopied:'已复制，粘贴即可发送。', shareManual:'无法自动复制。请长按文字，全选后复制。', shareHead:n=>`对阵表 · 第${n}轮`, shareWin:'胜', shareChamp:'冠军',  resetBar:'重置', resetBarConfirm:'再点一次即重置', resetBarD:'清除所有结果并重新开始（保留名字）',  finalHeat:'决赛', count:n=>`${n}人`, rank:i=>`第${i}名`,
+ viewBtn:'📺 观赛画面', viewExit:'✕ 退出', liveTag:'● 进行中', nextTag:'下一组', nowBtn:'🏁 当前组', nowLive:'● 当前', nowNext:'下一组', nowNone:'现在没有要比的组', nowExit:'✕ 关闭', nowDoneT:'本轮已结束',
+ lic:'© 2026 Mini Boss · 可免费用于迷你四驱车比赛的组织。未经许可不得销售或再次分发，请勿删除此声明。',
+ sampleNames:['王小明','李小红','张小刚','刘小芳','陈小龙','杨小梅','赵小军','黄小燕']
+},
+tw:{
+ title:'對陣表生成器',
+ intro:'每行輸入一名參賽者並選擇賽制。一輪結束產生冠軍後，其餘選手會自動編排下一輪（最多 6 輪）。',
+ playersH:'參賽者（每行一人）', playersPh:'例如：\n小明\n小紅\n小剛\n...',
+ modeH:'賽制', modeSingle:'單敗淘汰', modeSingleS:'輸一場就淘汰', modeDouble:'雙敗淘汰', modeDoubleS:'輸兩場才淘汰',
+ gH:'每場幾人', g2:'2人', g2S:'1對1', g3:'3人', g3S:'三人一場',
+ advH:'三人一場時幾人晉級？', adv1:'僅第1名', adv1S:'其餘兩人淘汰', adv2:'第1、2名', adv2S:'僅第3名淘汰',
+ rsH:'勝者進入下一輪', fixed:'按對陣表', fixedS:'保持對陣表順序', shuffle:'重新抽籤', shuffleS:'每輪結束後重抽',
+ rpH:'復活賽', rpOff:'關閉', rpOffS:'輸了就淘汰', rpOn:'開啟', rpOnS:'首輪落敗者再比一次，勝者回到第2輪',
+ dnote:'雙敗淘汰僅支援1對1和按對陣表。敗者組本身就相當於復活賽。',
+ seatH:'首輪座位', random:'隨機', randomS:'打亂順序', order:'輸入順序', orderS:'按輸入的順序',
+ make:'生成對陣表', makeD:'用上面的名字從頭生成。（已錄入的結果會丟失。）',
+ apply:'應用賽制', applyDiff:n=>`用新賽制進行第${n}輪`, applyD:'保留參賽者，用下面選擇的賽制重建當前檢視的這一輪。',
+ sample:'填入示例名字', sampleD:'在名單框中填入練習用的名字。',
+ clear:'清除本輪結果', clearD:'清除當前輪已選的勝者，用同樣的選手重新開始。',
+ resetAll:'重置整個比賽', resetAllD:'清除所有輪次和結果，從頭開始。', resetAllConfirm:'真的要重來嗎？請再點一次',
+ add:'報名 ↵', addT:'比賽報名', undo:'撤銷修改', addPh:'姓名或暱稱', addHint:'輸入姓名或暱稱後點“報名”（或按回車），會立刻加入對陣表。',
+ errMin:'請至少輸入兩名參賽者。', errMax:'最多支援64名參賽者。', keepMin:'至少需要兩名參賽者，所以對陣表保持不變。',
+ pRename:n=>`改名 ${n}`, pAdd:n=>`新增 ${n}`, pRemove:n=>`刪除 ${n}`, sep:'，', applied:' — 已應用',
+ reshuffledNote:'（還沒有結果，所以本輪已重新抽籤）', dropped:n=>` · 有 ${n} 個結果與新對陣表不符，已被移除`,
+ undone:'已撤銷修改', optsApplied:n=>`第${n}輪已按新賽制重建`,
+ champChanged:(k,n)=>`第${k}輪的冠軍變了，所以後面的 ${n} 輪已被移除。`,
+ autoNext:(k,name,rest)=>`第${k}輪冠軍：${name} → 已用其餘 ${rest} 人自動編排第${k+1}輪。請看上方標籤。`,
+ clearedLater:(k,n)=>`清除第${k}輪時，後面的 ${n} 輪也被移除了。`, resetDone:'整個比賽已重置。',
+ round:n=>`第${n}輪`, matchNo:n=>`第${n}場`, heat:n=>`第${n}組`, lane:n=>`${n}號道`, semi:'半決賽', bye:'輪空', wait:'等待中', draw:'待抽籤', reshuffleBtn:'重新抽籤', repLabel:'復活賽',
+ rOf:n=>`${n}強`, final:'決賽', wbR:n=>`勝者組第${n}輪`, wbF:'勝者組決賽', lbR:n=>`敗者組第${n}輪`, lbF:'敗者組決賽', gf:'總決賽', gf2:'總決賽重賽',
+ secW:'勝者組', secL:'敗者組', secF:'決賽', gfHint:'如果敗者組決賽選手贏下總決賽，對方才輸了一場，所以要再賽一場。',
+ hint:(n,c)=>`第${n}輪 · ${c}人。點選勝者的名字讓其晉級；點多個人則都會晉級。再點一次可撤銷。輪空自動晉級。`,
+ hintAdv:' 三人一場時，請點兩個人：先點第1名，再點第2名。（第3名淘汰）',
+ champ:(n,name)=>`🏆 第${n}輪冠軍：${name}`, rankH:'冠軍榜', rankRow:n=>`第${n}輪冠軍`, inProg:'進行中',
+ footMax:(m,r)=>`全部 ${m} 輪已結束。`+(r?`（還剩 ${r} 人）`:''), footLast:name=>`最後剩下：${name}`, footDone:'所有人的名次都已確定。',
+ clearNames:'清空所有名字', clearNamesConfirm:'再點一次將全部清除', wdBtn:'棄權', wdBack:'取消棄權', wdLab:'棄權', trH:'總共幾輪', trD:'所有輪次從一開始就預先編排好。某一輪產生冠軍後，該選手會自動從後面的輪次中移除。', trN:n=>`${n}輪`, pendTab:'人數不足，無法開啟這一輪', champOut:(k,name)=>`第${k}輪冠軍 ${name} 已從後面的輪次中移除。`, champBack:(k,name)=>`第${k}輪冠軍被取消，${name} 回到後面的輪次。`, viewH:'橫向', viewV:'縱向', viewTip:'點選切換橫向 ↔ 縱向', pwSetT:'請設定解鎖密碼', pwAskT:'請輸入密碼以解鎖', pwNewT:'請輸入新密碼', pwOk:'確定', pwNo:'取消', pwWrong:'密碼錯誤。', pwEmpty:'請至少輸入一個字元。', pwChange:'修改密碼', pwChangeD:'用於解鎖的密碼', lockOn:'🔓 鎖定', lockOff:'🔒 已鎖定 · 解鎖', lockNote:'🔒 已鎖定。只能報名新選手，不能更改賽制和勝者。', lockNoRemove:'鎖定期間只能新增名字。刪除或修改的名字已恢復。', pwSaved:'密碼已儲存。', victory:'勝', print:'列印', printSave:'儲存可列印檔案', printNow:'立即列印', printClose:'返回對陣表', printHint:'只顯示對陣表，並按列印排版。如果此視窗無法列印，請儲存可列印檔案後開啟再列印。（Ctrl+P，Mac 為 ⌘P）', printHint2:()=>'點列印按鈕或按 Ctrl+P（Mac 為 ⌘P）。A4 '+(vert?'縱向':'橫向')+'最合適。', printFile:n=>`對陣表 第${n}輪.html`, printSaved:'檔案已儲存。開啟後即可列印。', printNoDl:'此介面無法儲存檔案。請試試“立即列印”或按 Ctrl+P（Mac 為 ⌘P）。', printFail:'無法儲存檔案。', fit:'適應螢幕', zoomL:'縮放', setOpen:'⚙ 展開設定 ▼', setClose:'⚙ 收起設定 ▲', kmBack:'← 返回卡崩地圖', share:'分享', shareTitle:'分享對陣表', shareCopy:'複製', shareClose:'關閉', shareCopied:'已複製，貼上即可傳送。', shareManual:'無法自動複製。請長按文字，全選後複製。', shareHead:n=>`對陣表 · 第${n}輪`, shareWin:'勝', shareChamp:'冠軍',  resetBar:'重置', resetBarConfirm:'再點一次即重置', resetBarD:'清除所有結果並重新開始（保留名字）',  finalHeat:'決賽', count:n=>`${n}人`, rank:i=>`第${i}名`,
+ viewBtn:'📺 觀賽畫面', viewExit:'✕ 退出', liveTag:'● 進行中', nextTag:'下一組', nowBtn:'🏁 當前組', nowLive:'● 當前', nowNext:'下一組', nowNone:'現在沒有要比的組', nowExit:'✕ 關閉', nowDoneT:'本輪已結束',
+ lic:'© 2026 Mini Boss · 可免費用於迷你四驅車比賽的組織。未經許可不得銷售或再次分發，請勿刪除此宣告。',
+ sampleNames:['王小明','李小紅','張小剛','劉小芳','陳小龍','楊小梅','趙小軍','黃小燕']
+},
+th:{
+ title:'ตัวสร้างสายการแข่งขัน',
+ intro:'พิมพ์ชื่อผู้เข้าแข่งขันบรรทัดละหนึ่งคนและเลือกรูปแบบ เมื่อจบหนึ่งรอบและได้ผู้ชนะ รอบถัดไปจะถูกจัดให้อัตโนมัติจากคนที่เหลือ (สูงสุด 6 รอบ)',
+ playersH:'ผู้เข้าแข่งขัน (บรรทัดละหนึ่งคน)', playersPh:'ตัวอย่าง:\nสมชาย\nสมหญิง\nวิชัย\n...',
+ modeH:'รูปแบบ', modeSingle:'แพ้คัดออก', modeSingleS:'แพ้หนึ่งครั้งก็ตกรอบ', modeDouble:'แพ้สองครั้งคัดออก', modeDoubleS:'ตกรอบเมื่อแพ้สองครั้ง',
+ gH:'จำนวนผู้เล่นต่อแมตช์', g2:'2 คน', g2S:'1 ต่อ 1', g3:'3 คน', g3S:'สามคนต่อหนึ่งแมตช์',
+ advH:'แมตช์ 3 คน ผ่านเข้ารอบกี่คน?', adv1:'อันดับ 1 เท่านั้น', adv1S:'อีกสองคนตกรอบ', adv2:'อันดับ 1 และ 2', adv2S:'เฉพาะอันดับ 3 ตกรอบ',
+ rsH:'รอบถัดไปของผู้ชนะ', fixed:'ตามสาย', fixedS:'คงลำดับตามสาย', shuffle:'สุ่มใหม่', shuffleS:'จับสลากใหม่ทุกรอบ',
+ rpH:'รอบชิงกลับ', rpOff:'ปิด', rpOffS:'แพ้แล้วตกรอบ', rpOn:'เปิด', rpOnS:'ผู้แพ้รอบแรกแข่งอีกครั้ง ผู้ชนะกลับเข้ารอบที่ 2',
+ dnote:'แพ้สองครั้งคัดออกใช้ได้เฉพาะ 1 ต่อ 1 และตามสาย สายผู้แพ้ทำหน้าที่เป็นรอบชิงกลับอยู่แล้ว',
+ seatH:'การจัดที่นั่งรอบแรก', random:'สุ่ม', randomS:'สลับลำดับ', order:'ตามลำดับที่พิมพ์', orderS:'ตามลำดับที่ใส่',
+ make:'สร้างสาย', makeD:'สร้างใหม่ทั้งหมดจากชื่อด้านบน (ผลที่ใส่ไว้แล้วจะหายไป)',
+ apply:'ใช้รูปแบบนี้', applyDiff:n=>`แข่งรอบที่ ${n} ด้วยรูปแบบใหม่`, applyD:'คงผู้เข้าแข่งขันไว้ และสร้างรอบที่กำลังดูใหม่ตามรูปแบบที่เลือกด้านล่าง',
+ sample:'ใส่ชื่อตัวอย่าง', sampleD:'ใส่ชื่อสำหรับฝึกลงในช่องชื่อ',
+ clear:'ล้างผลของรอบนี้', clearD:'ลบผู้ชนะที่เลือกไว้ในรอบนี้ แล้วเริ่มใหม่ด้วยผู้เล่นเดิม',
+ resetAll:'รีเซ็ตทั้งงาน', resetAllD:'ล้างทุกรอบและผลทั้งหมด แล้วเริ่มใหม่ตั้งแต่ต้น', resetAllConfirm:'เริ่มใหม่จริงหรือ? แตะอีกครั้ง',
+ add:'ลงทะเบียน ↵', addT:'ลงทะเบียนเข้าร่วม', undo:'ย้อนการเปลี่ยนแปลง', addPh:'ชื่อหรือชื่อเล่น', addHint:'พิมพ์ชื่อหรือชื่อเล่น แล้วกดลงทะเบียน (หรือ Enter) จะเข้าสายทันที',
+ errMin:'กรุณาใส่ผู้เข้าแข่งขันอย่างน้อยสองคน', errMax:'รองรับสูงสุด 64 คน', keepMin:'ต้องมีอย่างน้อยสองคน จึงคงสายไว้เหมือนเดิม',
+ pRename:n=>`เปลี่ยนชื่อ ${n}`, pAdd:n=>`เพิ่ม ${n}`, pRemove:n=>`ลบ ${n}`, sep:', ', applied:' — ใช้แล้ว',
+ reshuffledNote:' (ยังไม่มีผล จึงสุ่มรอบนี้ใหม่)', dropped:n=>` · ผล ${n} รายการไม่ตรงกับสายใหม่และถูกลบ`,
+ undone:'ย้อนการเปลี่ยนแปลงแล้ว', optsApplied:n=>`สร้างรอบที่ ${n} ใหม่ด้วยรูปแบบใหม่แล้ว`,
+ champChanged:(k,n)=>`ผู้ชนะรอบที่ ${k} เปลี่ยน จึงลบ ${n} รอบถัดไป`,
+ autoNext:(k,name,rest)=>`ผู้ชนะรอบที่ ${k}: ${name} → สร้างรอบที่ ${k+1} อัตโนมัติจากผู้เล่นอีก ${rest} คน ดูแท็บด้านบน`,
+ clearedLater:(k,n)=>`การล้างรอบที่ ${k} ทำให้รอบถัดไป ${n} รอบถูกลบด้วย`, resetDone:'รีเซ็ตทั้งงานแล้ว',
+ round:n=>`รอบที่ ${n}`, matchNo:n=>`แมตช์ ${n}`, heat:n=>`ชุดที่ ${n}`, lane:n=>`เลน ${n}`, semi:'รอบรองชนะเลิศ', bye:'ผ่านเข้ารอบ', wait:'รอ', draw:'รอจับสลาก', reshuffleBtn:'สุ่มใหม่', repLabel:'รอบชิงกลับ',
+ rOf:n=>`รอบ ${n} คน`, final:'รอบชิงชนะเลิศ', wbR:n=>`สายชนะ ร.${n}`, wbF:'ชิงสายชนะ', lbR:n=>`สายแพ้ ร.${n}`, lbF:'ชิงสายแพ้', gf:'แกรนด์ไฟนอล', gf2:'แกรนด์ไฟนอลแข่งซ้ำ',
+ secW:'สายผู้ชนะ', secL:'สายผู้แพ้', secF:'รอบชิง', gfHint:'ถ้าผู้เข้ารอบชิงสายผู้แพ้ชนะแกรนด์ไฟนอล อีกฝ่ายยังแพ้แค่ครั้งเดียว จึงต้องแข่งอีกหนึ่งแมตช์',
+ hint:(n,c)=>`รอบที่ ${n} · ${c} คน แตะชื่อผู้ชนะเพื่อให้ผ่านเข้ารอบ แตะหลายคนก็ผ่านทั้งหมด แตะซ้ำเพื่อยกเลิก คนที่ผ่านอัตโนมัติจะเข้ารอบเอง`,
+ hintAdv:' แมตช์ 3 คน ให้แตะสองคน: อันดับ 1 ก่อน แล้วอันดับ 2 (อันดับ 3 ตกรอบ)',
+ champ:(n,name)=>`🏆 ผู้ชนะรอบที่ ${n}: ${name}`, rankH:'กระดานผู้ชนะ', rankRow:n=>`ผู้ชนะรอบที่ ${n}`, inProg:'กำลังแข่ง',
+ footMax:(m,r)=>`จบครบ ${m} รอบแล้ว`+(r?` (เหลือ ${r} คน)`:''), footLast:name=>`เหลือคนสุดท้าย: ${name}`, footDone:'ลำดับของทุกคนถูกกำหนดแล้ว',
+ clearNames:'ล้างชื่อทั้งหมด', clearNamesConfirm:'กดอีกครั้งเพื่อล้างทั้งหมด', wdBtn:'ถอนตัว', wdBack:'ยกเลิกการถอนตัว', wdLab:'ถอนตัว', trH:'จำนวนรอบทั้งหมด', trD:'ทุกรอบถูกจัดไว้ล่วงหน้าตั้งแต่ต้น เมื่อรอบหนึ่งมีผู้ชนะ คนนั้นจะถูกเอาออกจากรอบถัดไปอัตโนมัติ', trN:n=>`${n} รอบ`, pendTab:'ผู้เล่นไม่พอที่จะเปิดรอบนี้', champOut:(k,name)=>`ผู้ชนะรอบที่ ${k} ${name} ถูกเอาออกจากรอบถัดไปแล้ว`, champBack:(k,name)=>`ยกเลิกผู้ชนะรอบที่ ${k} ${name} จึงกลับเข้ารอบถัดไป`, viewH:'แนวนอน', viewV:'แนวตั้ง', viewTip:'คลิกเพื่อสลับแนวนอน ↔ แนวตั้ง', pwSetT:'ตั้งรหัสผ่านสำหรับปลดล็อก', pwAskT:'ใส่รหัสผ่านเพื่อปลดล็อก', pwNewT:'ใส่รหัสผ่านใหม่', pwOk:'ตกลง', pwNo:'ยกเลิก', pwWrong:'รหัสผ่านไม่ถูกต้อง', pwEmpty:'กรุณาใส่อย่างน้อยหนึ่งตัวอักษร', pwChange:'เปลี่ยนรหัสผ่าน', pwChangeD:'รหัสผ่านที่ใช้ปลดล็อก', lockOn:'🔓 ล็อก', lockOff:'🔒 ล็อกอยู่ · ปลดล็อก', lockNote:'🔒 ล็อกอยู่ ลงทะเบียนผู้เล่นใหม่ได้เท่านั้น เปลี่ยนรูปแบบและผู้ชนะไม่ได้', lockNoRemove:'ขณะล็อกเพิ่มชื่อได้เท่านั้น ชื่อที่ลบหรือแก้ถูกคืนค่าแล้ว', pwSaved:'บันทึกรหัสผ่านแล้ว', victory:'ชนะ', print:'พิมพ์', printSave:'บันทึกไฟล์สำหรับพิมพ์', printNow:'พิมพ์เลย', printClose:'กลับไปที่สาย', printHint:'แสดงเฉพาะสายที่จัดหน้าสำหรับพิมพ์ ถ้าพิมพ์ในหน้าต่างนี้ไม่ได้ ให้บันทึกไฟล์แล้วเปิดเพื่อพิมพ์ (Ctrl+P, Mac ใช้ ⌘P)', printHint2:()=>'กดปุ่มพิมพ์หรือ Ctrl+P (Mac ใช้ ⌘P) กระดาษ A4 '+(vert?'แนวตั้ง':'แนวนอน')+'เหมาะที่สุด', printFile:n=>`สาย รอบที่ ${n}.html`, printSaved:'บันทึกไฟล์แล้ว เปิดเพื่อพิมพ์', printNoDl:'หน้านี้บันทึกไฟล์ไม่ได้ ลองกดพิมพ์เลย หรือ Ctrl+P (Mac ใช้ ⌘P)', printFail:'บันทึกไฟล์ไม่ได้', fit:'พอดีหน้าจอ', zoomL:'ซูม', setOpen:'⚙ เปิดการตั้งค่า ▼', setClose:'⚙ ปิดการตั้งค่า ▲', kmBack:'← กลับไป Kaboom Map', share:'แชร์', shareTitle:'แชร์สาย', shareCopy:'คัดลอก', shareClose:'ปิด', shareCopied:'คัดลอกแล้ว วางเพื่อส่งได้เลย', shareManual:'คัดลอกอัตโนมัติไม่ได้ กดค้างที่ข้อความ เลือกทั้งหมด แล้วคัดลอก', shareHead:n=>`สายการแข่งขัน · รอบที่ ${n}`, shareWin:'ชนะ', shareChamp:'แชมป์',  resetBar:'รีเซ็ต', resetBarConfirm:'กดอีกครั้งเพื่อรีเซ็ต', resetBarD:'ล้างผลทั้งหมดแล้วเริ่มใหม่ (เก็บชื่อไว้)',  finalHeat:'รอบชิง', count:n=>`${n} คน`, rank:i=>`อันดับ ${i}`,
+ viewBtn:'📺 หน้าจอรับชม', viewExit:'✕ ออก', liveTag:'● กำลังแข่ง', nextTag:'ถัดไป', nowBtn:'🏁 ตอนนี้ & ถัดไป', nowLive:'● ตอนนี้', nowNext:'ชุดถัดไป', nowNone:'ตอนนี้ไม่มีชุดที่กำลังแข่ง', nowExit:'✕ ปิด', nowDoneT:'รอบนี้จบแล้ว',
+ lic:'© 2026 Mini Boss · ใช้จัดการแข่งขัน Mini 4WD ได้ฟรี ห้ามขายหรือแจกจ่ายต่อโดยไม่ได้รับอนุญาต โปรดอย่าลบข้อความนี้',
+ sampleNames:['สมชาย','สมหญิง','วิชัย','มานี','ประเสริฐ','สุดา','ธนา','นภา']
+},
+id:{
+ title:'Pembuat Bagan Turnamen',
+ intro:'Tulis satu peserta per baris dan pilih format. Setelah satu babak selesai dan ada pemenang, babak berikutnya dibuat otomatis dari peserta lainnya (maksimal 6 babak).',
+ playersH:'Peserta (satu per baris)', playersPh:'Contoh:\nAndi\nBudi\nCitra\n...',
+ modeH:'Format', modeSingle:'Gugur tunggal', modeSingleS:'Sekali kalah langsung gugur', modeDouble:'Gugur ganda', modeDoubleS:'Gugur setelah dua kali kalah',
+ gH:'Pemain per pertandingan', g2:'2 pemain', g2S:'1 lawan 1', g3:'3 pemain', g3S:'Tiga orang sekali main',
+ advH:'Berapa yang lolos dari pertandingan 3 pemain?', adv1:'Juara 1 saja', adv1S:'Dua lainnya gugur', adv2:'Juara 1 dan 2', adv2S:'Hanya juara 3 yang gugur',
+ rsH:'Babak berikutnya untuk pemenang', fixed:'Sesuai bagan', fixedS:'Urutan bagan tetap', shuffle:'Acak ulang', shuffleS:'Diundi lagi tiap babak',
+ rpH:'Repechage', rpOff:'Mati', rpOffS:'Kalah berarti gugur', rpOn:'Hidup', rpOnS:'Yang kalah di babak 1 main lagi; pemenangnya kembali di babak 2',
+ dnote:'Gugur ganda hanya 1 lawan 1 dan sesuai bagan. Bagan yang kalah sudah berfungsi sebagai repechage.',
+ seatH:'Penempatan babak pertama', random:'Acak', randomS:'Diacak', order:'Urutan input', orderS:'Sesuai urutan ketikan',
+ make:'Buat bagan', makeD:'Membuat semuanya dari awal dengan nama di atas. (Hasil yang sudah dimasukkan hilang.)',
+ apply:'Terapkan format', applyDiff:n=>`Jalankan Babak ${n} dengan format baru`, applyD:'Peserta tetap, babak yang sedang dilihat dibuat ulang dengan format di bawah.',
+ sample:'Isi nama contoh', sampleD:'Mengisi kotak nama dengan nama latihan.',
+ clear:'Hapus hasil babak ini', clearD:'Menghapus pemenang yang dipilih di babak ini dan mengulang dengan pemain yang sama.',
+ resetAll:'Reset seluruh acara', resetAllD:'Menghapus semua babak dan hasil, lalu mulai dari awal.', resetAllConfirm:'Yakin mulai ulang? Ketuk lagi',
+ add:'Daftar ↵', addT:'Pendaftaran acara', undo:'Batalkan perubahan', addPh:'Nama atau nama panggilan', addHint:'Ketik nama atau nama panggilan lalu tekan Daftar (atau Enter): langsung masuk ke bagan.',
+ errMin:'Masukkan minimal dua peserta.', errMax:'Maksimal 64 peserta.', keepMin:'Dibutuhkan minimal dua peserta, jadi bagan dibiarkan apa adanya.',
+ pRename:n=>`${n} diganti nama`, pAdd:n=>`${n} ditambah`, pRemove:n=>`${n} dihapus`, sep:', ', applied:' — diterapkan',
+ reshuffledNote:' (Belum ada hasil, jadi babak ini diacak ulang)', dropped:n=>` · ${n} hasil tidak cocok dengan bagan baru dan dihapus`,
+ undone:'Perubahan dibatalkan', optsApplied:n=>`Babak ${n} dibuat ulang dengan format baru`,
+ champChanged:(k,n)=>`Pemenang Babak ${k} berubah, jadi ${n} babak setelahnya dihapus.`,
+ autoNext:(k,name,rest)=>`Pemenang Babak ${k}: ${name} → Babak ${k+1} dibuat otomatis dari ${rest} pemain lain. Lihat tab di atas.`,
+ clearedLater:(k,n)=>`Menghapus Babak ${k} juga menghapus ${n} babak setelahnya.`, resetDone:'Seluruh acara telah direset.',
+ round:n=>`Babak ${n}`, matchNo:n=>`Laga ${n}`, heat:n=>`Heat ${n}`, lane:n=>`Lajur ${n}`, semi:'Semifinal', bye:'Bye', wait:'Menunggu', draw:'Menunggu undian', reshuffleBtn:'Acak ulang', repLabel:'Repechage',
+ rOf:n=>`Babak ${n} besar`, final:'Final', wbR:n=>`Menang B${n}`, wbF:'Final bagan menang', lbR:n=>`Kalah B${n}`, lbF:'Final bagan kalah', gf:'Grand final', gf2:'Grand final ulang',
+ secW:'Bagan menang', secL:'Bagan kalah', secF:'Final', gfHint:'Jika finalis bagan kalah menang di grand final, lawannya baru kalah sekali, jadi main sekali lagi.',
+ hint:(n,c)=>`Babak ${n} · ${c} pemain. Ketuk nama pemenang agar maju; ketuk lebih dari satu dan semuanya maju. Ketuk lagi untuk membatalkan. Bye maju otomatis.`,
+ hintAdv:' Di pertandingan 3 pemain, ketuk dua orang: juara 1 dulu, lalu juara 2. (Juara 3 gugur)',
+ champ:(n,name)=>`🏆 Pemenang Babak ${n}: ${name}`, rankH:'Papan pemenang', rankRow:n=>`Pemenang Babak ${n}`, inProg:'Berlangsung',
+ footMax:(m,r)=>`Semua ${m} babak selesai.`+(r?` (${r} tersisa)`:''), footLast:name=>`Tersisa satu: ${name}`, footDone:'Peringkat semua orang sudah ditentukan.',
+ clearNames:'Hapus semua nama', clearNamesConfirm:'Tekan lagi untuk menghapus semuanya', wdBtn:'Mundur', wdBack:'Batal mundur', wdLab:'MUNDUR', trH:'Jumlah babak', trD:'Semua babak disiapkan dari awal. Begitu satu babak punya pemenang, orang itu otomatis dikeluarkan dari babak berikutnya.', trN:n=>`${n} babak`, pendTab:'Pemain tidak cukup untuk membuka babak ini', champOut:(k,name)=>`Pemenang Babak ${k} ${name} dikeluarkan dari babak berikutnya.`, champBack:(k,name)=>`Pemenang Babak ${k} dibatalkan, jadi ${name} kembali ke babak berikutnya.`, viewH:'Horizontal', viewV:'Vertikal', viewTip:'Klik untuk ganti horizontal ↔ vertikal', pwSetT:'Pilih kata sandi untuk membuka kunci', pwAskT:'Masukkan kata sandi untuk membuka kunci', pwNewT:'Masukkan kata sandi baru', pwOk:'OK', pwNo:'Batal', pwWrong:'Kata sandi salah.', pwEmpty:'Masukkan minimal satu karakter.', pwChange:'Ganti kata sandi', pwChangeD:'Kata sandi untuk membuka kunci', lockOn:'🔓 Kunci', lockOff:'🔒 Terkunci · Buka', lockNote:'🔒 Terkunci. Hanya bisa mendaftarkan pemain baru; format dan pemenang tidak bisa diubah.', lockNoRemove:'Saat terkunci hanya bisa menambah nama. Nama yang dihapus atau diubah dipulihkan.', pwSaved:'Kata sandi disimpan.', victory:'Menang', print:'Cetak', printSave:'Simpan file cetak', printNow:'Cetak sekarang', printClose:'Kembali ke bagan', printHint:'Hanya bagan yang ditampilkan, ditata untuk dicetak. Jika cetak tidak berfungsi di jendela ini, simpan file cetak lalu buka untuk mencetak. (Ctrl+P, ⌘P di Mac)', printHint2:()=>'Tekan tombol Cetak atau Ctrl+P (⌘P di Mac). A4 '+(vert?'potret':'lanskap')+' paling pas.', printFile:n=>`Bagan Babak ${n}.html`, printSaved:'File disimpan. Buka untuk mencetak.', printNoDl:'Menyimpan file tidak tersedia di tampilan ini. Coba Cetak sekarang, atau tekan Ctrl+P (⌘P di Mac).', printFail:'File tidak bisa disimpan.', fit:'Sesuaikan layar', zoomL:'Zoom', setOpen:'⚙ Buka pengaturan ▼', setClose:'⚙ Tutup pengaturan ▲', kmBack:'← Kembali ke Kaboom Map', share:'Bagikan', shareTitle:'Bagikan bagan', shareCopy:'Salin', shareClose:'Tutup', shareCopied:'Tersalin. Tempel untuk mengirim.', shareManual:'Tidak bisa menyalin otomatis. Tekan lama teks, pilih semua, lalu salin.', shareHead:n=>`Bagan turnamen · Babak ${n}`, shareWin:'Menang', shareChamp:'Juara',  resetBar:'Reset', resetBarConfirm:'Tekan lagi untuk reset', resetBarD:'Menghapus semua hasil dan mulai ulang (nama tetap)',  finalHeat:'Final', count:n=>`${n} pemain`, rank:i=>`Peringkat ${i}`,
+ viewBtn:'📺 Layar penonton', viewExit:'✕ Keluar', liveTag:'● BERLANGSUNG', nextTag:'BERIKUTNYA', nowBtn:'🏁 Sekarang & Berikutnya', nowLive:'● SEKARANG', nowNext:'HEAT BERIKUTNYA', nowNone:'Tidak ada heat yang berjalan', nowExit:'✕ Tutup', nowDoneT:'Babak ini selesai',
+ lic:'© 2026 Mini Boss · Bebas dipakai untuk menyelenggarakan acara Mini 4WD. Dilarang menjual atau mendistribusikan ulang tanpa izin. Jangan hapus pemberitahuan ini.',
+ sampleNames:['Andi','Budi','Citra','Dewi','Eko','Fajar','Gita','Hadi']
+},
+fil:{
+ title:'Bracket Maker',
+ intro:'Maglagay ng isang kalahok kada linya at pumili ng format. Kapag tapos na ang isang round at may nanalo, awtomatikong gagawa ng susunod na round mula sa iba pang kalahok (hanggang 6 na round).',
+ playersH:'Mga kalahok (isa kada linya)', playersPh:'Halimbawa:\nJuan\nMaria\nPedro\n...',
+ modeH:'Format', modeSingle:'Single elimination', modeSingleS:'Isang talo, out ka na', modeDouble:'Double elimination', modeDoubleS:'Out pagkatapos ng dalawang talo',
+ gH:'Ilang manlalaro kada laban', g2:'2 manlalaro', g2S:'1 laban sa 1', g3:'3 manlalaro', g3S:'Tatlo sa isang laban',
+ advH:'Ilan ang uusad mula sa laban na may 3 manlalaro?', adv1:'1st lang', adv1S:'Out ang dalawa pa', adv2:'1st at 2nd', adv2S:'3rd lang ang out',
+ rsH:'Susunod na round para sa mga nanalo', fixed:'Ayon sa bracket', fixedS:'Panatilihin ang ayos ng bracket', shuffle:'I-shuffle ulit', shuffleS:'Bunot ulit pagkatapos ng bawat round',
+ rpH:'Repechage', rpOff:'Naka-off', rpOffS:'Kapag natalo, out na', rpOn:'Naka-on', rpOnS:'Maglalaro ulit ang natalo sa unang round; babalik sa round 2 ang mananalo',
+ dnote:'Ang double elimination ay 1 laban sa 1 at ayon sa bracket lang. Ang losers bracket ay gumagana nang repechage.',
+ seatH:'Ayos sa unang round', random:'Random', randomS:'Hinalo', order:'Ayon sa pagkakasulat', orderS:'Ayon sa pagkakasunod na tinype',
+ make:'Gumawa ng bracket', makeD:'Gagawin ang lahat mula sa simula gamit ang mga pangalan sa itaas. (Mawawala ang mga resultang naipasok na.)',
+ apply:'Ilapat ang format', applyDiff:n=>`Patakbuhin ang Round ${n} gamit ang bagong format`, applyD:'Mananatili ang mga kalahok at gagawing muli ang round na tinitingnan gamit ang format sa ibaba.',
+ sample:'Lagyan ng sample na pangalan', sampleD:'Maglalagay ng mga pangalang pang-praktis sa kahon.',
+ clear:'Burahin ang resulta ng round na ito', clearD:'Buburahin ang mga napiling nanalo sa round na ito at uulitin gamit ang parehong manlalaro.',
+ resetAll:'I-reset ang buong event', resetAllD:'Buburahin ang lahat ng round at resulta at magsisimula ulit.', resetAllConfirm:'Sigurado ka bang magsisimula ulit? I-tap ulit',
+ add:'Magrehistro ↵', addT:'Pagpaparehistro sa event', undo:'I-undo ang pagbabago', addPh:'Pangalan o palayaw', addHint:'Mag-type ng pangalan o palayaw at pindutin ang Magrehistro (o Enter): papasok agad sa bracket.',
+ errMin:'Maglagay ng hindi bababa sa dalawang kalahok.', errMax:'Hanggang 64 na kalahok lang.', keepMin:'Kailangan ng hindi bababa sa dalawang kalahok, kaya hindi ginalaw ang bracket.',
+ pRename:n=>`${n} pinalitan ng pangalan`, pAdd:n=>`${n} idinagdag`, pRemove:n=>`${n} inalis`, sep:', ', applied:' — nailapat',
+ reshuffledNote:' (Wala pang resulta, kaya na-shuffle ulit ang round na ito)', dropped:n=>` · ${n} resulta ang hindi na akma sa bagong bracket at inalis`,
+ undone:'Na-undo ang pagbabago', optsApplied:n=>`Ginawang muli ang Round ${n} gamit ang bagong format`,
+ champChanged:(k,n)=>`Nagbago ang nanalo sa Round ${k}, kaya inalis ang ${n} susunod na round.`,
+ autoNext:(k,name,rest)=>`Nanalo sa Round ${k}: ${name} → Awtomatikong ginawa ang Round ${k+1} mula sa ${rest} pang manlalaro. Tingnan ang mga tab sa itaas.`,
+ clearedLater:(k,n)=>`Dahil binura ang Round ${k}, inalis din ang ${n} susunod na round.`, resetDone:'Na-reset ang buong event.',
+ round:n=>`Round ${n}`, matchNo:n=>`Laban ${n}`, heat:n=>`Heat ${n}`, lane:n=>`Lane ${n}`, semi:'Semifinal', bye:'Bye', wait:'Naghihintay', draw:'Naghihintay ng bunutan', reshuffleBtn:'I-shuffle ulit', repLabel:'Repechage',
+ rOf:n=>`Round of ${n}`, final:'Final', wbR:n=>`Winners R${n}`, wbF:'Winners final', lbR:n=>`Losers R${n}`, lbF:'Losers final', gf:'Grand final', gf2:'Grand final reset',
+ secW:'Winners bracket', secL:'Losers bracket', secF:'Finals', gfHint:'Kung manalo ang finalist ng losers bracket sa grand final, minsan pa lang natalo ang kabila, kaya may isa pang laban.',
+ hint:(n,c)=>`Round ${n} · ${c} manlalaro. I-tap ang pangalan ng nanalo para umusad; kung higit sa isa ang tinap, lahat uusad. I-tap ulit para i-undo. Awtomatikong uusad ang bye.`,
+ hintAdv:' Sa laban na may 3 manlalaro, mag-tap ng dalawa: 1st muna, saka 2nd. (Out ang 3rd)',
+ champ:(n,name)=>`🏆 Nanalo sa Round ${n}: ${name}`, rankH:'Listahan ng nanalo', rankRow:n=>`Nanalo sa Round ${n}`, inProg:'Ongoing',
+ footMax:(m,r)=>`Tapos na ang lahat ng ${m} round.`+(r?` (${r} ang natira)`:''), footLast:name=>`Huling natira: ${name}`, footDone:'Tapos nang matukoy ang ranggo ng lahat.',
+ clearNames:'Burahin lahat ng pangalan', clearNamesConfirm:'Pindutin ulit para burahin lahat', wdBtn:'Umatras', wdBack:'Ikansela ang pag-atras', wdLab:'ATRAS', trH:'Kabuuang bilang ng round', trD:'Inihahanda ang lahat ng round mula sa simula. Kapag may nanalo na sa isang round, awtomatiko siyang aalisin sa mga susunod na round.', trN:n=>`${n} round`, pendTab:'Kulang ang manlalaro para buksan ang round na ito', champOut:(k,name)=>`Inalis si ${name}, nanalo sa Round ${k}, sa mga susunod na round.`, champBack:(k,name)=>`Nakansela ang nanalo sa Round ${k}, kaya bumalik si ${name} sa mga susunod na round.`, viewH:'Pahalang', viewV:'Patayo', viewTip:'I-click para magpalit ng pahalang ↔ patayo', pwSetT:'Pumili ng password para sa pag-unlock', pwAskT:'Ilagay ang password para i-unlock', pwNewT:'Maglagay ng bagong password', pwOk:'OK', pwNo:'Kanselahin', pwWrong:'Maling password.', pwEmpty:'Maglagay ng kahit isang karakter.', pwChange:'Palitan ang password', pwChangeD:'Password na gagamitin sa pag-unlock', lockOn:'🔓 I-lock', lockOff:'🔒 Naka-lock · I-unlock', lockNote:'🔒 Naka-lock. Makapagrerehistro lang ng bagong manlalaro; hindi mababago ang format at mga nanalo.', lockNoRemove:'Habang naka-lock, makakapagdagdag lang ng pangalan. Naibalik ang mga inalis o binago.', pwSaved:'Na-save ang password.', victory:'Panalo', print:'I-print', printSave:'I-save ang file na pang-print', printNow:'I-print ngayon', printClose:'Bumalik sa bracket', printHint:'Bracket lang ang ipinapakita, nakaayos para sa pag-print. Kung hindi gumagana ang pag-print sa window na ito, i-save ang file at buksan ito para mag-print. (Ctrl+P, ⌘P sa Mac)', printHint2:()=>'Pindutin ang Print o Ctrl+P (⌘P sa Mac). Pinakaangkop ang A4 '+(vert?'portrait':'landscape')+'.', printFile:n=>`Bracket Round ${n}.html`, printSaved:'Na-save ang file. Buksan ito para mag-print.', printNoDl:'Hindi available ang pag-save ng file sa view na ito. Subukan ang I-print ngayon, o Ctrl+P (⌘P sa Mac).', printFail:'Hindi ma-save ang file.', fit:'Isukat sa screen', zoomL:'Zoom', setOpen:'⚙ Buksan ang settings ▼', setClose:'⚙ Isara ang settings ▲', kmBack:'← Bumalik sa Kaboom Map', share:'Ibahagi', shareTitle:'Ibahagi ang bracket', shareCopy:'Kopyahin', shareClose:'Isara', shareCopied:'Nakopya. I-paste para ipadala.', shareManual:'Hindi awtomatikong makopya. Pindutin nang matagal ang teksto, piliin lahat, saka kopyahin.', shareHead:n=>`Tournament bracket · Round ${n}`, shareWin:'Panalo', shareChamp:'Kampeon',  resetBar:'I-reset', resetBarConfirm:'Pindutin ulit para i-reset', resetBarD:'Buburahin ang lahat ng resulta at magsisimula ulit (mananatili ang mga pangalan)',  finalHeat:'Final', count:n=>`${n} manlalaro`, rank:i=>`Ika-${i}`,
+ viewBtn:'📺 Panonood', viewExit:'✕ Lumabas', liveTag:'● LIVE', nextTag:'SUSUNOD', nowBtn:'🏁 Ngayon & Susunod', nowLive:'● NGAYON', nowNext:'SUSUNOD NA HEAT', nowNone:'Walang heat na tumatakbo ngayon', nowExit:'✕ Isara', nowDoneT:'Tapos na ang round na ito',
+ lic:'© 2026 Mini Boss · Libreng gamitin sa pagpapatakbo ng mga event ng Mini 4WD. Bawal magbenta o mamahagi ulit nang walang pahintulot. Huwag alisin ang paunawang ito.',
+ sampleNames:['Juan','Maria','Pedro','Ana','Jose','Liza','Carlo','Mika']
+},
+ms:{
+ title:'Pembuat Carta Kejohanan',
+ intro:'Taip seorang peserta setiap baris dan pilih format. Selepas satu pusingan tamat dan ada pemenang, pusingan seterusnya dibuat secara automatik daripada peserta lain (maksimum 6 pusingan).',
+ playersH:'Peserta (satu setiap baris)', playersPh:'Contoh:\nAli\nBala\nChong\n...',
+ modeH:'Format', modeSingle:'Kalah keluar tunggal', modeSingleS:'Sekali kalah terus tersingkir', modeDouble:'Kalah keluar berganda', modeDoubleS:'Tersingkir selepas dua kali kalah',
+ gH:'Pemain setiap perlawanan', g2:'2 pemain', g2S:'1 lawan 1', g3:'3 pemain', g3S:'Tiga orang sekali lumba',
+ advH:'Berapa orang layak daripada perlawanan 3 pemain?', adv1:'Tempat pertama sahaja', adv1S:'Dua lagi tersingkir', adv2:'Tempat pertama dan kedua', adv2S:'Hanya tempat ketiga tersingkir',
+ rsH:'Pusingan seterusnya untuk pemenang', fixed:'Ikut carta', fixedS:'Kekalkan susunan carta', shuffle:'Kocok semula', shuffleS:'Undi semula setiap pusingan',
+ rpH:'Repechage', rpOff:'Mati', rpOffS:'Kalah bermakna tersingkir', rpOn:'Hidup', rpOnS:'Yang kalah pusingan 1 bertanding semula; pemenang kembali ke pusingan 2',
+ dnote:'Kalah keluar berganda hanya 1 lawan 1 dan ikut carta. Carta yang kalah sudah berfungsi sebagai repechage.',
+ seatH:'Susunan pusingan pertama', random:'Rawak', randomS:'Dikocok', order:'Ikut input', orderS:'Ikut susunan yang ditaip',
+ make:'Buat carta', makeD:'Membina semuanya dari awal dengan nama di atas. (Keputusan yang sudah dimasukkan akan hilang.)',
+ apply:'Guna format', applyDiff:n=>`Jalankan Pusingan ${n} dengan format baharu`, applyD:'Peserta kekal, pusingan yang sedang dilihat dibina semula dengan format di bawah.',
+ sample:'Isi nama contoh', sampleD:'Mengisi kotak nama dengan nama latihan.',
+ clear:'Padam keputusan pusingan ini', clearD:'Memadam pemenang yang dipilih dalam pusingan ini dan bermula semula dengan pemain yang sama.',
+ resetAll:'Set semula seluruh acara', resetAllD:'Memadam semua pusingan dan keputusan, lalu bermula dari awal.', resetAllConfirm:'Betul mahu mula semula? Ketik sekali lagi',
+ add:'Daftar ↵', addT:'Pendaftaran acara', undo:'Buat asal perubahan', addPh:'Nama atau nama panggilan', addHint:'Taip nama atau nama panggilan dan tekan Daftar (atau Enter): terus masuk ke carta.',
+ errMin:'Masukkan sekurang-kurangnya dua peserta.', errMax:'Maksimum 64 peserta.', keepMin:'Sekurang-kurangnya dua peserta diperlukan, jadi carta dibiarkan.',
+ pRename:n=>`${n} ditukar nama`, pAdd:n=>`${n} ditambah`, pRemove:n=>`${n} dibuang`, sep:', ', applied:' — digunakan',
+ reshuffledNote:' (Belum ada keputusan, jadi pusingan ini dikocok semula)', dropped:n=>` · ${n} keputusan tidak sepadan dengan carta baharu dan dibuang`,
+ undone:'Perubahan dibuat asal', optsApplied:n=>`Pusingan ${n} dibina semula dengan format baharu`,
+ champChanged:(k,n)=>`Pemenang Pusingan ${k} berubah, jadi ${n} pusingan selepasnya dibuang.`,
+ autoNext:(k,name,rest)=>`Pemenang Pusingan ${k}: ${name} → Pusingan ${k+1} dibina secara automatik daripada ${rest} pemain lain. Lihat tab di atas.`,
+ clearedLater:(k,n)=>`Memadam Pusingan ${k} turut membuang ${n} pusingan selepasnya.`, resetDone:'Seluruh acara telah disetkan semula.',
+ round:n=>`Pusingan ${n}`, matchNo:n=>`Perlawanan ${n}`, heat:n=>`Heat ${n}`, lane:n=>`Lorong ${n}`, semi:'Separuh akhir', bye:'Bye', wait:'Menunggu', draw:'Menunggu undian', reshuffleBtn:'Kocok semula', repLabel:'Repechage',
+ rOf:n=>`${n} terbaik`, final:'Akhir', wbR:n=>`Menang P${n}`, wbF:'Akhir carta menang', lbR:n=>`Kalah P${n}`, lbF:'Akhir carta kalah', gf:'Akhir besar', gf2:'Akhir besar ulangan',
+ secW:'Carta menang', secL:'Carta kalah', secF:'Akhir', gfHint:'Jika finalis carta kalah menang di akhir besar, lawannya baru kalah sekali, jadi satu lagi perlawanan diadakan.',
+ hint:(n,c)=>`Pusingan ${n} · ${c} pemain. Ketik nama pemenang untuk memajukannya; ketik lebih daripada seorang dan semuanya maju. Ketik lagi untuk membatalkan. Bye maju secara automatik.`,
+ hintAdv:' Dalam perlawanan 3 pemain, ketik dua orang: tempat pertama dahulu, kemudian kedua. (Ketiga tersingkir)',
+ champ:(n,name)=>`🏆 Pemenang Pusingan ${n}: ${name}`, rankH:'Papan pemenang', rankRow:n=>`Pemenang Pusingan ${n}`, inProg:'Sedang berlangsung',
+ footMax:(m,r)=>`Semua ${m} pusingan telah tamat.`+(r?` (${r} lagi)`:''), footLast:name=>`Tinggal seorang: ${name}`, footDone:'Kedudukan semua orang telah ditentukan.',
+ clearNames:'Padam semua nama', clearNamesConfirm:'Tekan sekali lagi untuk padam semua', wdBtn:'Tarik diri', wdBack:'Batal tarik diri', wdLab:'TARIK DIRI', trH:'Jumlah pusingan', trD:'Semua pusingan disediakan dari awal. Sebaik sahaja satu pusingan ada pemenang, orang itu dikeluarkan daripada pusingan seterusnya secara automatik.', trN:n=>`${n} pusingan`, pendTab:'Pemain tidak cukup untuk membuka pusingan ini', champOut:(k,name)=>`Pemenang Pusingan ${k} ${name} dikeluarkan daripada pusingan seterusnya.`, champBack:(k,name)=>`Pemenang Pusingan ${k} dibatalkan, jadi ${name} kembali ke pusingan seterusnya.`, viewH:'Mendatar', viewV:'Menegak', viewTip:'Klik untuk tukar mendatar ↔ menegak', pwSetT:'Pilih kata laluan untuk membuka kunci', pwAskT:'Masukkan kata laluan untuk membuka kunci', pwNewT:'Masukkan kata laluan baharu', pwOk:'OK', pwNo:'Batal', pwWrong:'Kata laluan salah.', pwEmpty:'Masukkan sekurang-kurangnya satu aksara.', pwChange:'Tukar kata laluan', pwChangeD:'Kata laluan untuk membuka kunci', lockOn:'🔓 Kunci', lockOff:'🔒 Dikunci · Buka', lockNote:'🔒 Dikunci. Hanya boleh mendaftar pemain baharu; format dan pemenang tidak boleh diubah.', lockNoRemove:'Semasa dikunci hanya boleh menambah nama. Nama yang dibuang atau diubah telah dipulihkan.', pwSaved:'Kata laluan disimpan.', victory:'Menang', print:'Cetak', printSave:'Simpan fail cetak', printNow:'Cetak sekarang', printClose:'Kembali ke carta', printHint:'Hanya carta dipaparkan, disusun untuk cetakan. Jika cetak tidak berfungsi dalam tetingkap ini, simpan fail cetak dan buka untuk mencetak. (Ctrl+P, ⌘P pada Mac)', printHint2:()=>'Tekan butang Cetak atau Ctrl+P (⌘P pada Mac). A4 '+(vert?'potret':'landskap')+' paling sesuai.', printFile:n=>`Carta Pusingan ${n}.html`, printSaved:'Fail disimpan. Buka untuk mencetak.', printNoDl:'Menyimpan fail tidak tersedia dalam paparan ini. Cuba Cetak sekarang, atau tekan Ctrl+P (⌘P pada Mac).', printFail:'Fail tidak dapat disimpan.', fit:'Muat skrin', zoomL:'Zum', setOpen:'⚙ Buka tetapan ▼', setClose:'⚙ Tutup tetapan ▲', kmBack:'← Kembali ke Kaboom Map', share:'Kongsi', shareTitle:'Kongsi carta', shareCopy:'Salin', shareClose:'Tutup', shareCopied:'Disalin. Tampal untuk menghantar.', shareManual:'Tidak dapat menyalin secara automatik. Tekan lama teks, pilih semua, kemudian salin.', shareHead:n=>`Carta kejohanan · Pusingan ${n}`, shareWin:'Menang', shareChamp:'Juara',  resetBar:'Set semula', resetBarConfirm:'Tekan lagi untuk set semula', resetBarD:'Memadam semua keputusan dan bermula semula (nama kekal)',  finalHeat:'Akhir', count:n=>`${n} pemain`, rank:i=>`Tempat ke-${i}`,
+ viewBtn:'📺 Skrin penonton', viewExit:'✕ Keluar', liveTag:'● BERLANGSUNG', nextTag:'SETERUSNYA', nowBtn:'🏁 Kini & Seterusnya', nowLive:'● KINI', nowNext:'HEAT SETERUSNYA', nowNone:'Tiada heat yang sedang berjalan', nowExit:'✕ Tutup', nowDoneT:'Pusingan ini telah tamat',
+ lic:'© 2026 Mini Boss · Bebas digunakan untuk menganjurkan acara Mini 4WD. Dilarang menjual atau mengedar semula tanpa kebenaran. Jangan buang notis ini.',
+ sampleNames:['Ali','Bala','Chong','Dewi','Esa','Farah','Gopal','Hana']
+},
+vi:{
+ title:'Tạo sơ đồ giải đấu',
+ intro:'Nhập mỗi người một dòng và chọn thể thức. Khi một vòng kết thúc và có người thắng, vòng tiếp theo sẽ tự động được lập từ những người còn lại (tối đa 6 vòng).',
+ playersH:'Người tham gia (mỗi dòng một người)', playersPh:'Ví dụ:\nAn\nBình\nChi\n...',
+ modeH:'Thể thức', modeSingle:'Loại trực tiếp', modeSingleS:'Thua một trận là bị loại', modeDouble:'Loại kép', modeDoubleS:'Thua hai trận mới bị loại',
+ gH:'Số người mỗi trận', g2:'2 người', g2S:'1 đấu 1', g3:'3 người', g3S:'Ba người một trận',
+ advH:'Trận 3 người thì mấy người đi tiếp?', adv1:'Chỉ hạng nhất', adv1S:'Hai người còn lại bị loại', adv2:'Hạng nhất và nhì', adv2S:'Chỉ hạng ba bị loại',
+ rsH:'Vòng sau của người thắng', fixed:'Theo sơ đồ', fixedS:'Giữ thứ tự sơ đồ', shuffle:'Xáo lại', shuffleS:'Bốc thăm lại sau mỗi vòng',
+ rpH:'Vòng vớt', rpOff:'Tắt', rpOffS:'Thua là bị loại', rpOn:'Bật', rpOnS:'Người thua vòng 1 đấu lại; người thắng trở lại vòng 2',
+ dnote:'Loại kép chỉ có 1 đấu 1 và theo sơ đồ. Nhánh thua đã đóng vai trò vòng vớt.',
+ seatH:'Xếp chỗ vòng đầu', random:'Ngẫu nhiên', randomS:'Xáo trộn', order:'Theo thứ tự nhập', orderS:'Theo thứ tự đã gõ',
+ make:'Tạo sơ đồ', makeD:'Tạo lại toàn bộ từ đầu bằng các tên ở trên. (Kết quả đã nhập sẽ mất.)',
+ apply:'Áp dụng thể thức', applyDiff:n=>`Chạy Vòng ${n} với thể thức mới`, applyD:'Giữ nguyên người tham gia và tạo lại vòng đang xem theo thể thức chọn bên dưới.',
+ sample:'Điền tên mẫu', sampleD:'Điền các tên luyện tập vào ô tên.',
+ clear:'Xóa kết quả vòng này', clearD:'Xóa người thắng đã chọn ở vòng này và bắt đầu lại với cùng người chơi.',
+ resetAll:'Đặt lại toàn bộ giải', resetAllD:'Xóa mọi vòng và kết quả rồi bắt đầu lại.', resetAllConfirm:'Chắc chắn làm lại? Chạm lần nữa',
+ add:'Đăng ký ↵', addT:'Đăng ký tham gia', undo:'Hoàn tác thay đổi', addPh:'Tên hoặc biệt danh', addHint:'Gõ tên hoặc biệt danh rồi bấm Đăng ký (hoặc Enter): vào sơ đồ ngay.',
+ errMin:'Hãy nhập ít nhất hai người.', errMax:'Tối đa 64 người.', keepMin:'Cần ít nhất hai người nên sơ đồ được giữ nguyên.',
+ pRename:n=>`${n} đổi tên`, pAdd:n=>`${n} thêm`, pRemove:n=>`${n} xóa`, sep:', ', applied:' — đã áp dụng',
+ reshuffledNote:' (Chưa có kết quả nên vòng này đã được xáo lại)', dropped:n=>` · ${n} kết quả không còn khớp với sơ đồ mới và đã bị xóa`,
+ undone:'Đã hoàn tác thay đổi', optsApplied:n=>`Vòng ${n} đã được tạo lại theo thể thức mới`,
+ champChanged:(k,n)=>`Người thắng Vòng ${k} đã thay đổi nên ${n} vòng sau bị xóa.`,
+ autoNext:(k,name,rest)=>`Người thắng Vòng ${k}: ${name} → Vòng ${k+1} được tự động lập từ ${rest} người còn lại. Xem các tab phía trên.`,
+ clearedLater:(k,n)=>`Xóa Vòng ${k} cũng xóa ${n} vòng sau.`, resetDone:'Toàn bộ giải đã được đặt lại.',
+ round:n=>`Vòng ${n}`, matchNo:n=>`Trận ${n}`, heat:n=>`Bảng ${n}`, lane:n=>`Làn ${n}`, semi:'Bán kết', bye:'Miễn đấu', wait:'Đang chờ', draw:'Chờ bốc thăm', reshuffleBtn:'Xáo lại', repLabel:'Vòng vớt',
+ rOf:n=>`Vòng ${n}`, final:'Chung kết', wbR:n=>`Thắng V${n}`, wbF:'CK nhánh thắng', lbR:n=>`Thua V${n}`, lbF:'CK nhánh thua', gf:'Chung kết tổng', gf2:'Chung kết tổng đá lại',
+ secW:'Nhánh thắng', secL:'Nhánh thua', secF:'Chung kết', gfHint:'Nếu người vào chung kết nhánh thua thắng chung kết tổng, đối thủ mới thua một lần nên phải đấu thêm một trận.',
+ hint:(n,c)=>`Vòng ${n} · ${c} người. Chạm tên người thắng để đi tiếp; chạm nhiều người thì tất cả cùng đi tiếp. Chạm lần nữa để hoàn tác. Người miễn đấu tự đi tiếp.`,
+ hintAdv:' Ở trận 3 người, chạm hai người: hạng nhất trước, rồi hạng nhì. (Hạng ba bị loại)',
+ champ:(n,name)=>`🏆 Người thắng Vòng ${n}: ${name}`, rankH:'Bảng người thắng', rankRow:n=>`Người thắng Vòng ${n}`, inProg:'Đang diễn ra',
+ footMax:(m,r)=>`Đã xong cả ${m} vòng.`+(r?` (còn ${r} người)`:''), footLast:name=>`Người cuối cùng còn lại: ${name}`, footDone:'Thứ hạng của mọi người đã được xác định.',
+ clearNames:'Xóa tất cả tên', clearNamesConfirm:'Bấm lần nữa để xóa hết', wdBtn:'Bỏ cuộc', wdBack:'Hủy bỏ cuộc', wdLab:'BỎ CUỘC', trH:'Tổng số vòng', trD:'Mọi vòng được lập sẵn từ đầu. Khi một vòng có người thắng, người đó tự động bị loại khỏi các vòng sau.', trN:n=>`${n} vòng`, pendTab:'Không đủ người để mở vòng này', champOut:(k,name)=>`Người thắng Vòng ${k} ${name} đã bị loại khỏi các vòng sau.`, champBack:(k,name)=>`Người thắng Vòng ${k} đã bị hủy nên ${name} quay lại các vòng sau.`, viewH:'Ngang', viewV:'Dọc', viewTip:'Bấm để đổi ngang ↔ dọc', pwSetT:'Chọn mật khẩu để mở khóa', pwAskT:'Nhập mật khẩu để mở khóa', pwNewT:'Nhập mật khẩu mới', pwOk:'OK', pwNo:'Hủy', pwWrong:'Sai mật khẩu.', pwEmpty:'Hãy nhập ít nhất một ký tự.', pwChange:'Đổi mật khẩu', pwChangeD:'Mật khẩu dùng để mở khóa', lockOn:'🔓 Khóa', lockOff:'🔒 Đã khóa · Mở khóa', lockNote:'🔒 Đã khóa. Chỉ có thể đăng ký người mới; không thể đổi thể thức và người thắng.', lockNoRemove:'Khi khóa chỉ có thể thêm tên. Các tên đã xóa hoặc sửa đã được khôi phục.', pwSaved:'Đã lưu mật khẩu.', victory:'Thắng', print:'In', printSave:'Lưu tệp để in', printNow:'In ngay', printClose:'Quay lại sơ đồ', printHint:'Chỉ hiển thị sơ đồ, bố cục để in. Nếu không in được trong cửa sổ này, hãy lưu tệp rồi mở ra để in. (Ctrl+P, ⌘P trên Mac)', printHint2:()=>'Bấm nút In hoặc Ctrl+P (⌘P trên Mac). A4 '+(vert?'dọc':'ngang')+' là vừa nhất.', printFile:n=>`Sơ đồ Vòng ${n}.html`, printSaved:'Đã lưu tệp. Mở ra để in.', printNoDl:'Không thể lưu tệp ở chế độ này. Hãy thử In ngay hoặc Ctrl+P (⌘P trên Mac).', printFail:'Không lưu được tệp.', fit:'Vừa màn hình', zoomL:'Thu phóng', setOpen:'⚙ Mở cài đặt ▼', setClose:'⚙ Đóng cài đặt ▲', kmBack:'← Quay lại Kaboom Map', share:'Chia sẻ', shareTitle:'Chia sẻ sơ đồ', shareCopy:'Sao chép', shareClose:'Đóng', shareCopied:'Đã sao chép. Dán để gửi.', shareManual:'Không thể tự động sao chép. Nhấn giữ văn bản, chọn tất cả rồi sao chép.', shareHead:n=>`Sơ đồ giải đấu · Vòng ${n}`, shareWin:'Thắng', shareChamp:'Vô địch',  resetBar:'Đặt lại', resetBarConfirm:'Bấm lần nữa để đặt lại', resetBarD:'Xóa mọi kết quả và bắt đầu lại (giữ nguyên tên)',  finalHeat:'Chung kết', count:n=>`${n} người`, rank:i=>`Hạng ${i}`,
+ viewBtn:'📺 Màn hình xem', viewExit:'✕ Thoát', liveTag:'● ĐANG ĐẤU', nextTag:'TIẾP THEO', nowBtn:'🏁 Hiện tại & Tiếp', nowLive:'● HIỆN TẠI', nowNext:'BẢNG TIẾP THEO', nowNone:'Hiện chưa có bảng nào đang đấu', nowExit:'✕ Đóng', nowDoneT:'Vòng này đã kết thúc',
+ lic:'© 2026 Mini Boss · Được dùng miễn phí để tổ chức giải Mini 4WD. Không được bán hoặc phân phối lại khi chưa được phép. Vui lòng giữ nguyên thông báo này.',
+ sampleNames:['Nguyễn An','Trần Bình','Lê Chi','Phạm Dũng','Hoàng Em','Vũ Giang','Đặng Hải','Bùi Khoa']
+},
+km:{
+ title:'កម្មវិធីបង្កើតតារាងប្រកួត',
+ intro:'សរសេរអ្នកចូលរួមម្នាក់ក្នុងមួយបន្ទាត់ ហើយជ្រើសរើសទម្រង់។ ពេលជុំមួយចប់ ហើយមានអ្នកឈ្នះ ជុំបន្ទាប់នឹងត្រូវបង្កើតដោយស្វ័យប្រវត្តិពីអ្នកដែលនៅសល់ (ច្រើនបំផុត ៦ ជុំ)។',
+ playersH:'អ្នកចូលរួម (ម្នាក់មួយបន្ទាត់)', playersPh:'ឧទាហរណ៍៖\nសុខា\nចន្ទ្រា\nវិចិត្រ\n...',
+ modeH:'ទម្រង់', modeSingle:'ចាញ់ចេញម្តង', modeSingleS:'ចាញ់មួយដងគឺចេញ', modeDouble:'ចាញ់ពីរដងចេញ', modeDoubleS:'ចេញក្រោយចាញ់ពីរដង',
+ gH:'ចំនួនអ្នកលេងក្នុងមួយការប្រកួត', g2:'២ នាក់', g2S:'១ ទល់នឹង ១', g3:'៣ នាក់', g3S:'បីនាក់ក្នុងមួយការប្រកួត',
+ advH:'ការប្រកួត ៣ នាក់ មានប៉ុន្មាននាក់ឡើងទៅមុខ?', adv1:'លេខ ១ តែប៉ុណ្ណោះ', adv1S:'ពីរនាក់ទៀតចេញ', adv2:'លេខ ១ និងលេខ ២', adv2S:'មានតែលេខ ៣ ទេដែលចេញ',
+ rsH:'ជុំបន្ទាប់សម្រាប់អ្នកឈ្នះ', fixed:'តាមតារាង', fixedS:'រក្សាលំដាប់តារាង', shuffle:'ច្របល់ឡើងវិញ', shuffleS:'ចាប់ឆ្នោតឡើងវិញរៀងរាល់ជុំ',
+ rpH:'ជុំសង្គ្រោះ', rpOff:'បិទ', rpOffS:'ចាញ់គឺចេញ', rpOn:'បើក', rpOnS:'អ្នកចាញ់ជុំទី ១ លេងម្តងទៀត អ្នកឈ្នះត្រឡប់ទៅជុំទី ២',
+ dnote:'ចាញ់ពីរដងចេញ មានតែ ១ ទល់នឹង ១ និងតាមតារាងប៉ុណ្ណោះ។ សាខាអ្នកចាញ់ដើរតួជាជុំសង្គ្រោះរួចហើយ។',
+ seatH:'ការរៀបជុំទី ១', random:'ចៃដន្យ', randomS:'ច្របល់', order:'តាមលំដាប់បញ្ចូល', orderS:'តាមលំដាប់ដែលបានវាយ',
+ make:'បង្កើតតារាង', makeD:'បង្កើតទាំងអស់ពីដំបូងដោយប្រើឈ្មោះខាងលើ។ (លទ្ធផលដែលបានបញ្ចូលនឹងបាត់។)',
+ apply:'ប្រើទម្រង់', applyDiff:n=>`ប្រកួតជុំទី ${n} តាមទម្រង់ថ្មី`, applyD:'រក្សាអ្នកចូលរួម ហើយបង្កើតជុំដែលកំពុងមើលឡើងវិញតាមទម្រង់ខាងក្រោម។',
+ sample:'បំពេញឈ្មោះគំរូ', sampleD:'ដាក់ឈ្មោះសម្រាប់ហ្វឹកហាត់ក្នុងប្រអប់ឈ្មោះ។',
+ clear:'លុបលទ្ធផលជុំនេះ', clearD:'លុបអ្នកឈ្នះដែលបានជ្រើសក្នុងជុំនេះ ហើយចាប់ផ្តើមឡើងវិញជាមួយអ្នកលេងដដែល។',
+ resetAll:'កំណត់ព្រឹត្តិការណ៍ទាំងមូលឡើងវិញ', resetAllD:'លុបគ្រប់ជុំ និងលទ្ធផលទាំងអស់ ហើយចាប់ផ្តើមពីដំបូង។', resetAllConfirm:'ពិតជាចង់ចាប់ផ្តើមឡើងវិញមែនទេ? ចុចម្តងទៀត',
+ add:'ចុះឈ្មោះ ↵', addT:'ការចុះឈ្មោះចូលរួម', undo:'មិនធ្វើវិញការផ្លាស់ប្តូរ', addPh:'ឈ្មោះ ឬឈ្មោះហៅ', addHint:'វាយឈ្មោះ ឬឈ្មោះហៅ ហើយចុចចុះឈ្មោះ (ឬ Enter)៖ វានឹងចូលទៅក្នុងតារាងភ្លាមៗ។',
+ errMin:'សូមបញ្ចូលអ្នកចូលរួមយ៉ាងតិចពីរនាក់។', errMax:'គាំទ្រអតិបរមា ៦៤ នាក់។', keepMin:'ត្រូវការយ៉ាងតិចពីរនាក់ ដូច្នេះតារាងត្រូវបានទុកដដែល។',
+ pRename:n=>`ប្តូរឈ្មោះ ${n}`, pAdd:n=>`បន្ថែម ${n}`, pRemove:n=>`លុប ${n}`, sep:', ', applied:' — បានប្រើ',
+ reshuffledNote:' (មិនទាន់មានលទ្ធផល ដូច្នេះជុំនេះត្រូវបានច្របល់ឡើងវិញ)', dropped:n=>` · លទ្ធផល ${n} មិនត្រូវនឹងតារាងថ្មី ហើយត្រូវបានលុប`,
+ undone:'បានមិនធ្វើវិញការផ្លាស់ប្តូរ', optsApplied:n=>`ជុំទី ${n} ត្រូវបានបង្កើតឡើងវិញតាមទម្រង់ថ្មី`,
+ champChanged:(k,n)=>`អ្នកឈ្នះជុំទី ${k} បានផ្លាស់ប្តូរ ដូច្នេះ ${n} ជុំបន្ទាប់ត្រូវបានលុប។`,
+ autoNext:(k,name,rest)=>`អ្នកឈ្នះជុំទី ${k}៖ ${name} → ជុំទី ${k+1} ត្រូវបានបង្កើតដោយស្វ័យប្រវត្តិពីអ្នកលេង ${rest} នាក់ទៀត។ មើលផ្ទាំងខាងលើ។`,
+ clearedLater:(k,n)=>`ការលុបជុំទី ${k} ក៏បានលុប ${n} ជុំបន្ទាប់ដែរ។`, resetDone:'ព្រឹត្តិការណ៍ទាំងមូលត្រូវបានកំណត់ឡើងវិញ។',
+ round:n=>`ជុំទី ${n}`, matchNo:n=>`ការប្រកួតទី ${n}`, heat:n=>`ក្រុមទី ${n}`, lane:n=>`ផ្លូវ ${n}`, semi:'ពាក់កណ្ដាលផ្តាច់ព្រ័ត្រ', bye:'ឆ្លងកាត់', wait:'កំពុងរង់ចាំ', draw:'រង់ចាំចាប់ឆ្នោត', reshuffleBtn:'ច្របល់ឡើងវិញ', repLabel:'ជុំសង្គ្រោះ',
+ rOf:n=>`ជុំ ${n} នាក់`, final:'ផ្តាច់ព្រ័ត្រ', wbR:n=>`សាខាឈ្នះ ជុំ${n}`, wbF:'ផ្តាច់ព្រ័ត្រសាខាឈ្នះ', lbR:n=>`សាខាចាញ់ ជុំ${n}`, lbF:'ផ្តាច់ព្រ័ត្រសាខាចាញ់', gf:'ផ្តាច់ព្រ័ត្រធំ', gf2:'ផ្តាច់ព្រ័ត្រធំលេងឡើងវិញ',
+ secW:'សាខាអ្នកឈ្នះ', secL:'សាខាអ្នកចាញ់', secF:'ផ្តាច់ព្រ័ត្រ', gfHint:'បើអ្នកចូលផ្តាច់ព្រ័ត្រសាខាចាញ់ឈ្នះផ្តាច់ព្រ័ត្រធំ ភាគីម្ខាងទៀតទើបចាញ់តែមួយដង ដូច្នេះត្រូវប្រកួតម្តងទៀត។',
+ hint:(n,c)=>`ជុំទី ${n} · ${c} នាក់។ ចុចឈ្មោះអ្នកឈ្នះដើម្បីឱ្យឡើងទៅមុខ ចុចច្រើននាក់នោះទាំងអស់ឡើងទៅមុខ។ ចុចម្តងទៀតដើម្បីលុបចោល។ អ្នកឆ្លងកាត់ឡើងទៅមុខដោយស្វ័យប្រវត្តិ។`,
+ hintAdv:' ក្នុងការប្រកួត ៣ នាក់ ចុចពីរនាក់៖ លេខ ១ មុន រួចលេខ ២។ (លេខ ៣ ចេញ)',
+ champ:(n,name)=>`🏆 អ្នកឈ្នះជុំទី ${n}៖ ${name}`, rankH:'ក្តារអ្នកឈ្នះ', rankRow:n=>`អ្នកឈ្នះជុំទី ${n}`, inProg:'កំពុងដំណើរការ',
+ footMax:(m,r)=>`ចប់គ្រប់ ${m} ជុំហើយ។`+(r?` (នៅសល់ ${r} នាក់)`:''), footLast:name=>`នៅសល់ម្នាក់ចុងក្រោយ៖ ${name}`, footDone:'ចំណាត់ថ្នាក់របស់គ្រប់គ្នាត្រូវបានកំណត់ហើយ។',
+ clearNames:'លុបឈ្មោះទាំងអស់', clearNamesConfirm:'ចុចម្តងទៀតដើម្បីលុបទាំងអស់', wdBtn:'ដកខ្លួន', wdBack:'បោះបង់ការដកខ្លួន', wdLab:'ដកខ្លួន', trH:'ចំនួនជុំសរុប', trD:'គ្រប់ជុំត្រូវបានរៀបចំទុកតាំងពីដំបូង។ ពេលជុំមួយមានអ្នកឈ្នះ អ្នកនោះនឹងត្រូវដកចេញពីជុំបន្ទាប់ដោយស្វ័យប្រវត្តិ។', trN:n=>`${n} ជុំ`, pendTab:'អ្នកលេងមិនគ្រប់ដើម្បីបើកជុំនេះ', champOut:(k,name)=>`អ្នកឈ្នះជុំទី ${k} ${name} ត្រូវបានដកចេញពីជុំបន្ទាប់។`, champBack:(k,name)=>`អ្នកឈ្នះជុំទី ${k} ត្រូវបានលុបចោល ដូច្នេះ ${name} ត្រឡប់ទៅជុំបន្ទាប់វិញ។`, viewH:'ផ្ដេក', viewV:'បញ្ឈរ', viewTip:'ចុចដើម្បីប្តូរ ផ្ដេក ↔ បញ្ឈរ', pwSetT:'ជ្រើសពាក្យសម្ងាត់សម្រាប់ដោះសោ', pwAskT:'បញ្ចូលពាក្យសម្ងាត់ដើម្បីដោះសោ', pwNewT:'បញ្ចូលពាក្យសម្ងាត់ថ្មី', pwOk:'យល់ព្រម', pwNo:'បោះបង់', pwWrong:'ពាក្យសម្ងាត់មិនត្រឹមត្រូវ។', pwEmpty:'សូមបញ្ចូលយ៉ាងតិចមួយតួអក្សរ។', pwChange:'ប្តូរពាក្យសម្ងាត់', pwChangeD:'ពាក្យសម្ងាត់ដែលប្រើដោះសោ', lockOn:'🔓 ចាក់សោ', lockOff:'🔒 បានចាក់សោ · ដោះសោ', lockNote:'🔒 បានចាក់សោ។ អាចចុះឈ្មោះអ្នកលេងថ្មីបានតែប៉ុណ្ណោះ មិនអាចប្តូរទម្រង់ និងអ្នកឈ្នះបានទេ។', lockNoRemove:'ពេលចាក់សោ អាចបន្ថែមឈ្មោះបានតែប៉ុណ្ណោះ។ ឈ្មោះដែលបានលុប ឬកែត្រូវបានស្ដារវិញ។', pwSaved:'បានរក្សាទុកពាក្យសម្ងាត់។', victory:'ឈ្នះ', print:'បោះពុម្ព', printSave:'រក្សាទុកឯកសារសម្រាប់បោះពុម្ព', printNow:'បោះពុម្ពឥឡូវ', printClose:'ត្រឡប់ទៅតារាង', printHint:'បង្ហាញតែតារាងដែលរៀបសម្រាប់បោះពុម្ព។ បើបោះពុម្ពក្នុងបង្អួចនេះមិនបាន សូមរក្សាទុកឯកសារ ហើយបើកដើម្បីបោះពុម្ព។ (Ctrl+P, Mac ប្រើ ⌘P)', printHint2:()=>'ចុចប៊ូតុងបោះពុម្ព ឬ Ctrl+P (Mac ប្រើ ⌘P)។ A4 '+(vert?'បញ្ឈរ':'ផ្ដេក')+' សមបំផុត។', printFile:n=>`តារាង ជុំទី ${n}.html`, printSaved:'បានរក្សាទុកឯកសារ។ បើកដើម្បីបោះពុម្ព។', printNoDl:'ការរក្សាទុកឯកសារមិនអាចធ្វើបានក្នុងទិដ្ឋភាពនេះទេ។ សាកល្បងបោះពុម្ពឥឡូវ ឬ Ctrl+P (Mac ប្រើ ⌘P)។', printFail:'មិនអាចរក្សាទុកឯកសារបានទេ។', fit:'សមនឹងអេក្រង់', zoomL:'ពង្រីក', setOpen:'⚙ បើកការកំណត់ ▼', setClose:'⚙ បិទការកំណត់ ▲', kmBack:'← ត្រឡប់ទៅ Kaboom Map', share:'ចែករំលែក', shareTitle:'ចែករំលែកតារាង', shareCopy:'ចម្លង', shareClose:'បិទ', shareCopied:'បានចម្លង។ បិទភ្ជាប់ដើម្បីផ្ញើ។', shareManual:'មិនអាចចម្លងដោយស្វ័យប្រវត្តិបានទេ។ ចុចអត្ថបទឱ្យយូរ ជ្រើសរើសទាំងអស់ រួចចម្លង។', shareHead:n=>`តារាងប្រកួត · ជុំទី ${n}`, shareWin:'ឈ្នះ', shareChamp:'ជើងឯក',  resetBar:'កំណត់ឡើងវិញ', resetBarConfirm:'ចុចម្តងទៀតដើម្បីកំណត់ឡើងវិញ', resetBarD:'លុបលទ្ធផលទាំងអស់ ហើយចាប់ផ្តើមឡើងវិញ (រក្សាឈ្មោះ)',  finalHeat:'ផ្តាច់ព្រ័ត្រ', count:n=>`${n} នាក់`, rank:i=>`លេខ ${i}`,
+ viewBtn:'📺 អេក្រង់មើល', viewExit:'✕ ចេញ', liveTag:'● កំពុងប្រកួត', nextTag:'បន្ទាប់', nowBtn:'🏁 ឥឡូវ & បន្ទាប់', nowLive:'● ឥឡូវ', nowNext:'ក្រុមបន្ទាប់', nowNone:'ពេលនេះមិនមានក្រុមកំពុងប្រកួតទេ', nowExit:'✕ បិទ', nowDoneT:'ជុំនេះបានចប់ហើយ',
+ lic:'© 2026 Mini Boss · អាចប្រើដោយឥតគិតថ្លៃសម្រាប់រៀបចំការប្រកួត Mini 4WD។ មិនអនុញ្ញាតឱ្យលក់ ឬចែកចាយបន្តដោយគ្មានការអនុញ្ញាតទេ។ សូមកុំលុបសេចក្តីជូនដំណឹងនេះ។',
+ sampleNames:['សុខា','ចន្ទ្រា','វិចិត្រ','សុភា','ដារា','ស្រីមុំ','ពិសិដ្ឋ','ម៉ាលី']
+},
+ar:{
+ title:'منشئ جدول البطولة',
+ intro:'اكتب مشاركًا واحدًا في كل سطر واختر النظام. عندما تنتهي جولة ويظهر الفائز، تُنشأ الجولة التالية تلقائيًا من بقية المشاركين (حتى 6 جولات).',
+ playersH:'المشاركون (واحد في كل سطر)', playersPh:'مثال:\nأحمد\nسارة\nخالد\n...',
+ modeH:'النظام', modeSingle:'خروج المغلوب', modeSingleS:'خسارة واحدة وتخرج', modeDouble:'خروج المغلوب المزدوج', modeDoubleS:'تخرج بعد خسارتين',
+ gH:'عدد اللاعبين في المباراة', g2:'لاعبان', g2S:'1 ضد 1', g3:'3 لاعبين', g3S:'ثلاثة في مباراة واحدة',
+ advH:'كم يتأهل من مباراة 3 لاعبين؟', adv1:'الأول فقط', adv1S:'يخرج الاثنان الآخران', adv2:'الأول والثاني', adv2S:'يخرج الثالث فقط',
+ rsH:'الجولة التالية للفائزين', fixed:'حسب الجدول', fixedS:'الإبقاء على ترتيب الجدول', shuffle:'إعادة الخلط', shuffleS:'سحب جديد بعد كل جولة',
+ rpH:'جولة الإنقاذ', rpOff:'إيقاف', rpOffS:'الخاسر يخرج', rpOn:'تشغيل', rpOnS:'خاسرو الجولة الأولى يلعبون مجددًا، والفائز يعود في الجولة 2',
+ dnote:'خروج المغلوب المزدوج لا يدعم إلا 1 ضد 1 وحسب الجدول. جدول الخاسرين يعمل أصلًا كجولة إنقاذ.',
+ seatH:'ترتيب الجولة الأولى', random:'عشوائي', randomS:'مخلوط', order:'حسب الإدخال', orderS:'بترتيب الكتابة',
+ make:'إنشاء الجدول', makeD:'يُنشأ كل شيء من البداية بالأسماء أعلاه. (النتائج المدخلة ستضيع.)',
+ apply:'تطبيق النظام', applyDiff:n=>`تشغيل الجولة ${n} بالنظام الجديد`, applyD:'يبقى المشاركون ويُعاد بناء الجولة المعروضة بالنظام المختار أدناه.',
+ sample:'ملء أسماء تجريبية', sampleD:'يضع أسماء للتدريب في خانة الأسماء.',
+ clear:'مسح نتائج هذه الجولة', clearD:'يزيل الفائزين المختارين في هذه الجولة ويبدأ من جديد بنفس اللاعبين.',
+ resetAll:'إعادة ضبط البطولة كلها', resetAllD:'يمسح كل الجولات والنتائج ويبدأ من البداية.', resetAllConfirm:'هل تريد البدء من جديد فعلًا؟ المس مرة أخرى',
+ add:'تسجيل ↵', addT:'تسجيل المشاركة', undo:'التراجع عن التغيير', addPh:'الاسم أو اللقب', addHint:'اكتب اسمًا أو لقبًا ثم اضغط تسجيل (أو Enter): يدخل الجدول فورًا.',
+ errMin:'أدخل مشاركين اثنين على الأقل.', errMax:'الحد الأقصى 64 مشاركًا.', keepMin:'يلزم مشاركان على الأقل، لذلك بقي الجدول كما هو.',
+ pRename:n=>`تغيير اسم ${n}`, pAdd:n=>`إضافة ${n}`, pRemove:n=>`حذف ${n}`, sep:'، ', applied:' — تم التطبيق',
+ reshuffledNote:' (لا توجد نتائج بعد، لذلك أُعيد خلط هذه الجولة)', dropped:n=>` · ${n} نتيجة لم تعد تناسب الجدول الجديد وحُذفت`,
+ undone:'تم التراجع عن التغيير', optsApplied:n=>`أُعيد بناء الجولة ${n} بالنظام الجديد`,
+ champChanged:(k,n)=>`تغيّر فائز الجولة ${k}، لذلك حُذفت ${n} جولات لاحقة.`,
+ autoNext:(k,name,rest)=>`فائز الجولة ${k}: ${name} ← أُنشئت الجولة ${k+1} تلقائيًا من ${rest} لاعبين آخرين. انظر التبويبات أعلاه.`,
+ clearedLater:(k,n)=>`مسح الجولة ${k} أزال أيضًا ${n} جولات لاحقة.`, resetDone:'أُعيد ضبط البطولة كلها.',
+ round:n=>`الجولة ${n}`, matchNo:n=>`المباراة ${n}`, heat:n=>`المجموعة ${n}`, lane:n=>`المسار ${n}`, semi:'نصف النهائي', bye:'إعفاء', wait:'بانتظار', draw:'بانتظار السحب', reshuffleBtn:'إعادة الخلط', repLabel:'جولة الإنقاذ',
+ rOf:n=>`دور الـ${n}`, final:'النهائي', wbR:n=>`الفائزون ج${n}`, wbF:'نهائي الفائزين', lbR:n=>`الخاسرون ج${n}`, lbF:'نهائي الخاسرين', gf:'النهائي الكبير', gf2:'إعادة النهائي الكبير',
+ secW:'جدول الفائزين', secL:'جدول الخاسرين', secF:'النهائيات', gfHint:'إذا فاز متأهل جدول الخاسرين بالنهائي الكبير، فالطرف الآخر لم يخسر إلا مرة واحدة، فتُلعب مباراة أخرى.',
+ hint:(n,c)=>`الجولة ${n} · ${c} لاعبين. المس اسم الفائز ليتقدم؛ ولو لمست أكثر من واحد يتقدمون جميعًا. المس مرة أخرى للتراجع. المعفى يتقدم تلقائيًا.`,
+ hintAdv:' في مباراة 3 لاعبين، المس اثنين: الأول ثم الثاني. (الثالث يخرج)',
+ champ:(n,name)=>`🏆 فائز الجولة ${n}: ${name}`, rankH:'لوحة الفائزين', rankRow:n=>`فائز الجولة ${n}`, inProg:'جارية',
+ footMax:(m,r)=>`انتهت كل الجولات (${m}).`+(r?` (بقي ${r})`:''), footLast:name=>`آخر من تبقى: ${name}`, footDone:'تم تحديد ترتيب الجميع.',
+ clearNames:'مسح كل الأسماء', clearNamesConfirm:'اضغط مرة أخرى لمسح الكل', wdBtn:'انسحاب', wdBack:'إلغاء الانسحاب', wdLab:'منسحب', trH:'إجمالي الجولات', trD:'تُجهَّز كل الجولات من البداية. عندما يظهر فائز في جولة، يُزال تلقائيًا من الجولات اللاحقة.', trN:n=>`${n} جولات`, pendTab:'لا يوجد لاعبون كافون لفتح هذه الجولة', champOut:(k,name)=>`أُزيل فائز الجولة ${k} (${name}) من الجولات اللاحقة.`, champBack:(k,name)=>`أُلغي فائز الجولة ${k}، لذلك عاد ${name} إلى الجولات اللاحقة.`, viewH:'أفقي', viewV:'عمودي', viewTip:'انقر للتبديل بين أفقي ↔ عمودي', pwSetT:'اختر كلمة مرور لفتح القفل', pwAskT:'أدخل كلمة المرور لفتح القفل', pwNewT:'أدخل كلمة مرور جديدة', pwOk:'موافق', pwNo:'إلغاء', pwWrong:'كلمة المرور غير صحيحة.', pwEmpty:'أدخل حرفًا واحدًا على الأقل.', pwChange:'تغيير كلمة المرور', pwChangeD:'كلمة المرور المستخدمة لفتح القفل', lockOn:'🔓 قفل', lockOff:'🔒 مقفل · فتح', lockNote:'🔒 مقفل. يمكن فقط تسجيل لاعبين جدد؛ لا يمكن تغيير النظام أو الفائزين.', lockNoRemove:'أثناء القفل يمكن إضافة الأسماء فقط. أُعيدت الأسماء المحذوفة أو المعدلة.', pwSaved:'حُفظت كلمة المرور.', victory:'فوز', print:'طباعة', printSave:'حفظ ملف للطباعة', printNow:'اطبع الآن', printClose:'العودة إلى الجدول', printHint:'يُعرض الجدول فقط بتنسيق مناسب للطباعة. إذا لم تعمل الطباعة في هذه النافذة، فاحفظ الملف وافتحه للطباعة. (Ctrl+P، وعلى ماك ⌘P)', printHint2:()=>'اضغط زر الطباعة أو Ctrl+P (على ماك ⌘P). الأنسب A4 '+(vert?'عمودي':'أفقي')+'.', printFile:n=>`جدول الجولة ${n}.html`, printSaved:'حُفظ الملف. افتحه للطباعة.', printNoDl:'حفظ الملفات غير متاح في هذا العرض. جرّب اطبع الآن أو Ctrl+P (على ماك ⌘P).', printFail:'تعذر حفظ الملف.', fit:'ملاءمة الشاشة', zoomL:'تكبير', setOpen:'⚙ فتح الإعدادات ▼', setClose:'⚙ إغلاق الإعدادات ▲', kmBack:'→ العودة إلى Kaboom Map', share:'مشاركة', shareTitle:'مشاركة الجدول', shareCopy:'نسخ', shareClose:'إغلاق', shareCopied:'تم النسخ. الصقه للإرسال.', shareManual:'تعذر النسخ تلقائيًا. اضغط مطولًا على النص وحدد الكل ثم انسخ.', shareHead:n=>`جدول البطولة · الجولة ${n}`, shareWin:'فوز', shareChamp:'البطل',  resetBar:'إعادة ضبط', resetBarConfirm:'اضغط مرة أخرى للإعادة', resetBarD:'يمسح كل النتائج ويبدأ من جديد (تبقى الأسماء)',  finalHeat:'النهائي', count:n=>`${n} لاعبين`, rank:i=>`المركز ${i}`,
+ viewBtn:'📺 شاشة المشاهدة', viewExit:'✕ خروج', liveTag:'● جارية', nextTag:'التالية', nowBtn:'🏁 الآن والتالية', nowLive:'● الآن', nowNext:'المجموعة التالية', nowNone:'لا توجد مجموعة جارية الآن', nowExit:'✕ إغلاق', nowDoneT:'انتهت هذه الجولة',
+ lic:'© 2026 Mini Boss · مجاني لتنظيم بطولات Mini 4WD. يُمنع البيع أو إعادة التوزيع دون إذن. يرجى عدم حذف هذا الإشعار.',
+ sampleNames:['أحمد','سارة','خالد','ليلى','عمر','هدى','يوسف','منى']
+}
+};
 let lang='ko';
 try{lang=localStorage.getItem('bracket-lang')||'';}catch(e){}
-if(!T[lang]){const n=(navigator.language||'ko').slice(0,2);lang=n==='ko'?'ko':n==='ja'?'ja':'en';}
-const t=(k,...a)=>{const v=(T[lang][k]!==undefined?T[lang]:T.ko)[k];return typeof v==='function'?v(...a):v;};
+if(!T[lang]){const nl=(navigator.language||'ko').toLowerCase();lang=nl.startsWith('ko')?'ko':nl.startsWith('ja')?'ja':nl.startsWith('zh')?(/tw|hk|mo|hant/.test(nl)?'tw':'zh'):nl.startsWith('th')?'th':nl.startsWith('id')?'id':(nl.startsWith('fil')||nl.startsWith('tl'))?'fil':nl.startsWith('ms')?'ms':nl.startsWith('vi')?'vi':nl.startsWith('km')?'km':nl.startsWith('ar')?'ar':'en';}
+const t=(k,...a)=>{const v=(T[lang][k]!==undefined?T[lang]:T.en)[k];return typeof v==='function'?v(...a):v;};
 
 // ---- 화면 ----
 const $=id=>document.getElementById(id);
@@ -626,9 +1027,9 @@ function optsNow(){
   const g=+radio('g');
   return {mode:'single',g,adv:1,reshuffle:radio('rs')==='shuffle',rep:radio('rp')==='on'};
 }
-function ser(){return {names:S.names,gone:S.gone,cur:S.cur,total:S.total,stages:S.stages.map(x=>({order:x.order,opts:x.opts,seed:x.seed,picks:x.picks,perms:x.perms,champ:x.champ}))};}
+function ser(){return {names:S.names,gone:S.gone,cur:S.cur,total:S.total,wd:S.wd||[],stages:S.stages.map(x=>({order:x.order,opts:x.opts,seed:x.seed,picks:x.picks,perms:x.perms,champ:x.champ}))};}
 function save(){
-  const data={text:$('names').value,seed:radio('seed'),g:radio('g'),adv:radio('adv'),rs:radio('rs'),rp:radio('rp'),S:ser()};
+  const data={text:$('names').value,seed:radio('seed'),g:radio('g'),adv:radio('adv'),rs:radio('rs'),rp:radio('rp'),cleared:!S.stages.length&&!$('names').value.trim(),S:ser()};
   try{localStorage.setItem('bracket-v2',JSON.stringify(data));}catch(e){}
   try{window.claude?.hot?.snapshot(()=>data);}catch(e){}
 }
@@ -660,6 +1061,7 @@ function remaining(){
   return aliveIds().filter(i=>!ch.has(i));
 }
 function recalc(){
+  WD=new Set(S.wd||[]);
   const msgs=[], R=Math.min(Math.max(S.total||1,1),MAXST);
   // 미리 정한 라운드 수까지 모든 라운드를 처음부터 만든다 (앞 라운드 우승자는 뒤에서 빠질 예정이라 k명씩 줄어든다고 보고 계산)
   const mk=()=>{const o=optsNow(),seed=radio('seed'),ids=aliveIds();return {order:seed==='random'?shuffle(ids):ids,opts:o,seed,picks:{},perms:{},champ:null};};
@@ -724,7 +1126,7 @@ function colsHTML(cols){
 }
 function groupHTML(gr,r,num){
   if(gr.auto){
-    return `<div class="m bye"><div class="no">${t('bye')}</div><div class="p win"><span>${esc(nm(gr.w[0]))}</span></div></div>`;
+    return `<div class="m bye" data-gid="${gr.id}"><div class="no">${t('bye')}</div><div class="p win"><span>${esc(nm(gr.w[0]))}</span></div></div>`;
   }
   const wait=cs().opts.reshuffle&&r>0?t('draw'):t('wait');
   const rows=gr.slots.map((v,i)=>{
@@ -733,10 +1135,14 @@ function groupHTML(gr,r,num){
     const idx=gr.sel.indexOf(v);
     const cls=idx>=0?((gr.final&&idx>0)?'sec':'win'):(gr.done?'lose':'');
     if(idx>=0) lane=`<em class="ln">${gr.need>1?t('rank',idx+1):t('victory')}</em>`;
-    const badge='<i></i>';
+    if(WD.has(v)){
+      const ub=`<button type="button" class="wdb back" data-wd="${v}" title="${t('wdBack')}" aria-label="${t('wdBack')}">↩</button>`;
+      return `<div class="p gr wdn"><em class="ln">${t('wdLab')}</em><span>${esc(nm(v))}</span>${ub}</div>`;
+    }
+    const badge=cls===''?`<button type="button" class="wdb" data-wd="${v}" title="${t('wdBtn')}" aria-label="${t('wdBtn')}">✕</button>`:'<i></i>';
     return `<div class="p gr ${cls}" data-id="${gr.id}" data-player="${v}" role="button" tabindex="0">${lane}<span>${esc(nm(v))}</span>${badge}</div>`;
   }).join('');
-  return `<div class="m ${gr.rep?'rep':''} ${gr.final?'finalm':''}"><div class="no">${gr.rep?t('repLabel')+' ':''}${gr.final?t('finalHeat'):t('heat',num)}</div>${rows}</div>`;
+  return `<div class="m ${gr.rep?'rep':''} ${gr.final?'finalm':''}" data-gid="${gr.id}"><div class="no">${gr.rep?t('repLabel')+' ':''}${gr.final?t('finalHeat'):t('heat',num)}</div>${rows}</div>`;
 }
 let vert=false;try{vert=localStorage.getItem('bracket-orient')==='v';}catch(e){}
 let fitMode=true;
@@ -766,11 +1172,1037 @@ function renderG(){
   });
   return h+`</div></div>`;
 }
-function fitBoard(){
+function drawLines(){
+  try{
+    const board=document.querySelector('#out .board'); if(!board) return;
+    const old=board.querySelector('svg.cn'); if(old) old.remove();
+    if(vert||board.querySelector('.col.multi')||st.kind!=='g') return;
+    const br=board.getBoundingClientRect(), sc=br.width/board.offsetWidth||1;
+    const where={}; // 선수 -> 이긴 조
+    const segs=[];
+    st.rounds.forEach((groups,r)=>{
+      groups.forEach(gr=>{
+        const dst=board.querySelector(`[data-gid="${gr.id}"]`);
+        if(dst){
+          const d=dst.getBoundingClientRect();
+          (gr.auto?(gr.w||[]):gr.slots).forEach(v=>{
+            if(v===null||v===undefined||where[v]===undefined) return;
+            const sEl=board.querySelector(`[data-gid="${where[v]}"]`); if(!sEl) return;
+            const s=sEl.getBoundingClientRect();
+            const x1=(s.right-br.left)/sc,y1=(s.top+s.height/2-br.top)/sc,x2=(d.left-br.left)/sc,y2=(d.top+d.height/2-br.top)/sc;
+            const xm=(x1+x2)/2;
+            segs.push(`M${x1},${y1} H${xm} V${y2} H${x2}`);
+          });
+        }
+        (gr.w||[]).forEach(v=>{where[v]=gr.id;});
+      });
+    });
+    if(!segs.length) return;
+    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+    svg.setAttribute('class','cn');
+    svg.innerHTML=`<path d="${segs.join(' ')}" fill="none" stroke="#2b8a3e" stroke-width="2" stroke-linejoin="round" opacity=".55"/>`;
+    board.appendChild(svg);
+  }catch(e){}
+}
+function fitBoard(){fitBoard0();drawLines();markLive();renderNow();}
+/* ===== 조별리그 + 토너먼트 탭 ===== */
+const GT={
+ko:{modeT:'🏆 토너먼트',modeG:'⚽ 조별리그 + 토너먼트',intro:'먼저 조별 리그로 모두 서로 한 번씩 겨룬 뒤, 각 조 상위 선수만 토너먼트로 올라가요. 한 번 졌다고 바로 끝나지 않아요.',
+plH:'참가자 (한 줄에 한 명)',plPh:'이름을 한 줄에 하나씩 적어 주세요',make:'대진표 만들기',makeAgain:'결과가 지워져요. 한 번 더 누르세요',clear:'이름 전부 지우기',clearC:'한 번 더 누르면 모두 지워져요',
+cnt:n=>`참가 ${n}명`,gsH:'조당 인원',gsN:n=>`${n}명씩`,advH:'조별 통과',adv1:'1위만',adv2:'1·2위',seedH:'조 배치',seedR:'무작위',seedI:'입력 순서대로',
+errMin:'이름이 2명 이상 필요해요.',errMax:'최대 64명까지예요.',grpH:'조별 리그',grp:i=>`${String.fromCharCode(65+i)}조`,
+cName:'이름',cGames:'경기',cW:'승',cL:'패',cPts:'승점',qual:'진출',
+tieMsg:'동률이에요. 위로 올라갈 순서대로 눌러 주세요.',tieReset:'다시 고르기',
+wait:n=>`조별 경기가 모두 끝나면 토너먼트가 만들어져요. (남은 경기 ${n})`,waitTie:'동률을 정해 주세요. 정하면 토너먼트가 만들어져요.',
+koH:'토너먼트',rFinal:'결승',rSemi:'준결승',rN:n=>`${n}강`,matchFinal:'결승전',bye:'부전승',pend:'대기 중',
+champ:n=>`🏆 우승 ${n}`,second:n=>`🥈 준우승 ${n}`,third:n=>`🥉 공동 3위 ${n}`,vs:'vs',hint:'이긴 사람 이름을 누르세요. 다시 누르면 취소돼요.'},
+ja:{modeT:'🏆 トーナメント',modeG:'⚽ グループリーグ＋トーナメント',intro:'まずグループで総当たり戦を行い、各グループの上位だけがトーナメントに進みます。1回負けてもすぐには終わりません。',
+plH:'参加者（1行に1人）',plPh:'名前を1行に1人ずつ書いてください',make:'対戦表を作る',makeAgain:'結果が消えます。もう一度押してください',clear:'名前を全部消す',clearC:'もう一度押すと全部消えます',
+cnt:n=>`参加 ${n}人`,gsH:'1組の人数',gsN:n=>`${n}人ずつ`,advH:'グループ通過',adv1:'1位のみ',adv2:'1・2位',seedH:'組分け',seedR:'ランダム',seedI:'入力順',
+errMin:'名前が2人以上必要です。',errMax:'最大64人までです。',grpH:'グループリーグ',grp:i=>`${String.fromCharCode(65+i)}組`,
+cName:'名前',cGames:'試合',cW:'勝',cL:'敗',cPts:'勝点',qual:'通過',
+tieMsg:'同率です。上に進む順に押してください。',tieReset:'選び直す',
+wait:n=>`グループの試合がすべて終わるとトーナメントができます。（残り ${n}試合）`,waitTie:'同率を決めてください。決まるとトーナメントができます。',
+koH:'トーナメント',rFinal:'決勝',rSemi:'準決勝',rN:n=>`${n}強`,matchFinal:'決勝戦',bye:'不戦勝',pend:'待機中',
+champ:n=>`🏆 優勝 ${n}`,second:n=>`🥈 準優勝 ${n}`,third:n=>`🥉 3位タイ ${n}`,vs:'vs',hint:'勝った人の名前を押してください。もう一度押すと取り消せます。'},
+en:{modeT:'🏆 Tournament',modeG:'⚽ Group stage + knockout',intro:'Everyone races everyone in their group first. Only the top players of each group move on to the knockout bracket, so one loss does not end your day.',
+plH:'Players (one per line)',plPh:'One name per line',make:'Make bracket',makeAgain:'Results will be erased. Press again',clear:'Clear all names',clearC:'Press again to clear everything',
+cnt:n=>`${n} players`,gsH:'Group size',gsN:n=>`${n} each`,advH:'Advance from group',adv1:'Top 1',adv2:'Top 2',seedH:'Group draw',seedR:'Random',seedI:'Input order',
+errMin:'At least 2 names are needed.',errMax:'Up to 64 players.',grpH:'Group stage',grp:i=>`Group ${String.fromCharCode(65+i)}`,
+cName:'Name',cGames:'P',cW:'W',cL:'L',cPts:'Pts',qual:'Q',
+tieMsg:'Tied. Tap in the order they should advance.',tieReset:'Pick again',
+wait:n=>`The knockout is built once all group matches are done. (${n} left)`,waitTie:'Break the tie to build the knockout.',
+koH:'Knockout',rFinal:'Final',rSemi:'Semifinal',rN:n=>`Round of ${n}`,matchFinal:'Final',bye:'Bye',pend:'TBD',
+champ:n=>`🏆 Champion ${n}`,second:n=>`🥈 Runner-up ${n}`,third:n=>`🥉 Joint 3rd ${n}`,vs:'vs',hint:'Tap the winner. Tap again to undo.'},
+zh:{modeT:'🏆 淘汰赛',modeG:'⚽ 小组赛 + 淘汰赛',intro:'先进行小组循环赛，每组前几名再进入淘汰赛。输一场不会立刻出局。',
+plH:'参赛者（每行一人）',plPh:'每行输入一个名字',make:'生成对阵表',makeAgain:'结果将被清除，请再点一次',clear:'清空所有名字',clearC:'再点一次将全部清除',
+cnt:n=>`共 ${n} 人`,gsH:'每组人数',gsN:n=>`每组${n}人`,advH:'小组出线',adv1:'仅第1名',adv2:'第1、2名',seedH:'分组方式',seedR:'随机',seedI:'按输入顺序',
+errMin:'至少需要2个名字。',errMax:'最多64人。',grpH:'小组赛',grp:i=>`${String.fromCharCode(65+i)}组`,
+cName:'姓名',cGames:'场',cW:'胜',cL:'负',cPts:'积分',qual:'出线',
+tieMsg:'积分相同。请按晋级的先后顺序点击。',tieReset:'重新选择',
+wait:n=>`所有小组赛结束后才会生成淘汰赛。（还剩 ${n} 场）`,waitTie:'请先决定同分的名次，之后会生成淘汰赛。',
+koH:'淘汰赛',rFinal:'决赛',rSemi:'半决赛',rN:n=>`${n}强`,matchFinal:'决赛',bye:'轮空',pend:'待定',
+champ:n=>`🏆 冠军 ${n}`,second:n=>`🥈 亚军 ${n}`,third:n=>`🥉 并列第三 ${n}`,vs:'vs',hint:'点击获胜者的名字，再点一次可撤销。'},
+tw:{modeT:'🏆 淘汰賽',modeG:'⚽ 小組賽 + 淘汰賽',intro:'先進行小組循環賽，每組前幾名再進入淘汰賽。輸一場不會立刻出局。',
+plH:'參賽者（每行一人）',plPh:'每行輸入一個名字',make:'生成對陣表',makeAgain:'結果將被清除，請再點一次',clear:'清空所有名字',clearC:'再點一次將全部清除',
+cnt:n=>`共 ${n} 人`,gsH:'每組人數',gsN:n=>`每組${n}人`,advH:'小組出線',adv1:'僅第1名',adv2:'第1、2名',seedH:'分組方式',seedR:'隨機',seedI:'按輸入順序',
+errMin:'至少需要2個名字。',errMax:'最多64人。',grpH:'小組賽',grp:i=>`${String.fromCharCode(65+i)}組`,
+cName:'姓名',cGames:'場',cW:'勝',cL:'負',cPts:'積分',qual:'出線',
+tieMsg:'積分相同。請按晉級的先後順序點選。',tieReset:'重新選擇',
+wait:n=>`所有小組賽結束後才會生成淘汰賽。（還剩 ${n} 場）`,waitTie:'請先決定同分的名次，之後會生成淘汰賽。',
+koH:'淘汰賽',rFinal:'決賽',rSemi:'半決賽',rN:n=>`${n}強`,matchFinal:'決賽',bye:'輪空',pend:'待定',
+champ:n=>`🏆 冠軍 ${n}`,second:n=>`🥈 亞軍 ${n}`,third:n=>`🥉 並列第三 ${n}`,vs:'vs',hint:'點選獲勝者的名字，再點一次可撤銷。'},
+th:{modeT:'🏆 แพ้คัดออก',modeG:'⚽ รอบแบ่งกลุ่ม + แพ้คัดออก',intro:'ทุกคนแข่งกันเองในกลุ่มก่อน เฉพาะอันดับต้น ๆ ของแต่ละกลุ่มที่เข้ารอบแพ้คัดออก แพ้หนึ่งครั้งจึงยังไม่จบ',
+plH:'ผู้เข้าแข่งขัน (บรรทัดละหนึ่งคน)',plPh:'ชื่อละหนึ่งบรรทัด',make:'สร้างสาย',makeAgain:'ผลจะถูกลบ กดอีกครั้ง',clear:'ล้างชื่อทั้งหมด',clearC:'กดอีกครั้งเพื่อล้างทั้งหมด',
+cnt:n=>`${n} คน`,gsH:'จำนวนต่อกลุ่ม',gsN:n=>`กลุ่มละ ${n} คน`,advH:'ผ่านเข้ารอบจากกลุ่ม',adv1:'อันดับ 1',adv2:'อันดับ 1 และ 2',seedH:'การแบ่งกลุ่ม',seedR:'สุ่ม',seedI:'ตามลำดับที่ใส่',
+errMin:'ต้องมีอย่างน้อย 2 ชื่อ',errMax:'สูงสุด 64 คน',grpH:'รอบแบ่งกลุ่ม',grp:i=>`กลุ่ม ${String.fromCharCode(65+i)}`,
+cName:'ชื่อ',cGames:'แข่ง',cW:'ชนะ',cL:'แพ้',cPts:'แต้ม',qual:'ผ่าน',
+tieMsg:'คะแนนเท่ากัน แตะตามลำดับที่จะเข้ารอบ',tieReset:'เลือกใหม่',
+wait:n=>`จะสร้างรอบแพ้คัดออกเมื่อแข่งในกลุ่มครบ (เหลือ ${n} แมตช์)`,waitTie:'กรุณากำหนดอันดับที่คะแนนเท่ากันเพื่อสร้างรอบแพ้คัดออก',
+koH:'รอบแพ้คัดออก',rFinal:'รอบชิงชนะเลิศ',rSemi:'รองชนะเลิศ',rN:n=>`รอบ ${n} คน`,matchFinal:'ชิงชนะเลิศ',bye:'ผ่านเข้ารอบ',pend:'รอ',
+champ:n=>`🏆 แชมป์ ${n}`,second:n=>`🥈 รองแชมป์ ${n}`,third:n=>`🥉 อันดับ 3 ร่วม ${n}`,vs:'vs',hint:'แตะชื่อผู้ชนะ แตะซ้ำเพื่อยกเลิก'},
+id:{modeT:'🏆 Turnamen',modeG:'⚽ Babak grup + gugur',intro:'Semua bertanding di dalam grup lebih dulu. Hanya peringkat atas tiap grup yang maju ke babak gugur, jadi sekali kalah tidak langsung selesai.',
+plH:'Peserta (satu per baris)',plPh:'Satu nama per baris',make:'Buat bagan',makeAgain:'Hasil akan terhapus. Tekan lagi',clear:'Hapus semua nama',clearC:'Tekan lagi untuk menghapus semuanya',
+cnt:n=>`${n} peserta`,gsH:'Jumlah per grup',gsN:n=>`${n} orang`,advH:'Lolos dari grup',adv1:'Peringkat 1',adv2:'Peringkat 1 dan 2',seedH:'Pembagian grup',seedR:'Acak',seedI:'Urutan input',
+errMin:'Minimal 2 nama.',errMax:'Maksimal 64 peserta.',grpH:'Babak grup',grp:i=>`Grup ${String.fromCharCode(65+i)}`,
+cName:'Nama',cGames:'Main',cW:'M',cL:'K',cPts:'Poin',qual:'Lolos',
+tieMsg:'Seri. Ketuk sesuai urutan yang lolos.',tieReset:'Pilih ulang',
+wait:n=>`Babak gugur dibuat setelah semua laga grup selesai. (Sisa ${n} laga)`,waitTie:'Tentukan peringkat seri agar babak gugur dibuat.',
+koH:'Babak gugur',rFinal:'Final',rSemi:'Semifinal',rN:n=>`Babak ${n} besar`,matchFinal:'Final',bye:'Bye',pend:'Menunggu',
+champ:n=>`🏆 Juara ${n}`,second:n=>`🥈 Runner-up ${n}`,third:n=>`🥉 Juara 3 bersama ${n}`,vs:'vs',hint:'Ketuk nama pemenang. Ketuk lagi untuk membatalkan.'},
+fil:{modeT:'🏆 Tournament',modeG:'⚽ Group stage + knockout',intro:'Magkakaharap muna ang lahat sa loob ng grupo. Ang mga nasa itaas lang ng bawat grupo ang uusad sa knockout, kaya hindi agad tapos ang isang talo.',
+plH:'Mga kalahok (isa kada linya)',plPh:'Isang pangalan kada linya',make:'Gumawa ng bracket',makeAgain:'Mabubura ang mga resulta. Pindutin ulit',clear:'Burahin lahat ng pangalan',clearC:'Pindutin ulit para burahin lahat',
+cnt:n=>`${n} kalahok`,gsH:'Laki ng grupo',gsN:n=>`${n} bawat isa`,advH:'Uusad mula sa grupo',adv1:'Top 1',adv2:'Top 2',seedH:'Paghahati sa grupo',seedR:'Random',seedI:'Ayon sa pagkakasulat',
+errMin:'Kailangan ng hindi bababa sa 2 pangalan.',errMax:'Hanggang 64 na kalahok lang.',grpH:'Group stage',grp:i=>`Group ${String.fromCharCode(65+i)}`,
+cName:'Pangalan',cGames:'Laro',cW:'P',cL:'T',cPts:'Puntos',qual:'Uusad',
+tieMsg:'Tabla. I-tap ayon sa pagkakasunod ng uusad.',tieReset:'Pumili ulit',
+wait:n=>`Gagawin ang knockout kapag tapos na ang lahat ng laban sa grupo. (${n} na lang)`,waitTie:'Tukuyin ang tabla para magawa ang knockout.',
+koH:'Knockout',rFinal:'Final',rSemi:'Semifinal',rN:n=>`Round of ${n}`,matchFinal:'Final',bye:'Bye',pend:'TBD',
+champ:n=>`🏆 Kampeon ${n}`,second:n=>`🥈 Runner-up ${n}`,third:n=>`🥉 Magkasamang ika-3 ${n}`,vs:'vs',hint:'I-tap ang nanalo. I-tap ulit para i-undo.'},
+ms:{modeT:'🏆 Kejohanan',modeG:'⚽ Peringkat kumpulan + kalah mati',intro:'Semua bertanding dalam kumpulan dahulu. Hanya yang teratas setiap kumpulan maju ke peringkat kalah mati, jadi sekali kalah tidak terus tamat.',
+plH:'Peserta (satu setiap baris)',plPh:'Satu nama setiap baris',make:'Buat carta',makeAgain:'Keputusan akan dipadam. Tekan lagi',clear:'Padam semua nama',clearC:'Tekan sekali lagi untuk padam semua',
+cnt:n=>`${n} peserta`,gsH:'Bilangan setiap kumpulan',gsN:n=>`${n} orang`,advH:'Layak daripada kumpulan',adv1:'Tempat pertama sahaja',adv2:'Tempat pertama dan kedua',seedH:'Pembahagian kumpulan',seedR:'Rawak',seedI:'Ikut input',
+errMin:'Sekurang-kurangnya 2 nama.',errMax:'Maksimum 64 peserta.',grpH:'Peringkat kumpulan',grp:i=>`Kumpulan ${String.fromCharCode(65+i)}`,
+cName:'Nama',cGames:'Main',cW:'M',cL:'K',cPts:'Mata',qual:'Layak',
+tieMsg:'Seri. Ketik mengikut susunan yang layak.',tieReset:'Pilih semula',
+wait:n=>`Peringkat kalah mati dibina selepas semua perlawanan kumpulan tamat. (Baki ${n} perlawanan)`,waitTie:'Tentukan kedudukan seri supaya peringkat kalah mati dibina.',
+koH:'Kalah mati',rFinal:'Akhir',rSemi:'Separuh akhir',rN:n=>`${n} terbaik`,matchFinal:'Akhir',bye:'Bye',pend:'Menunggu',
+champ:n=>`🏆 Juara ${n}`,second:n=>`🥈 Naib juara ${n}`,third:n=>`🥉 Tempat ketiga kongsi ${n}`,vs:'lwn',hint:'Ketik nama pemenang. Ketik lagi untuk membatalkan.'},
+vi:{modeT:'🏆 Loại trực tiếp',modeG:'⚽ Vòng bảng + loại trực tiếp',intro:'Mọi người đấu vòng tròn trong bảng trước. Chỉ những người đứng đầu mỗi bảng mới vào vòng loại trực tiếp, nên thua một trận chưa phải là hết.',
+plH:'Người tham gia (mỗi dòng một người)',plPh:'Mỗi dòng một tên',make:'Tạo sơ đồ',makeAgain:'Kết quả sẽ bị xóa. Bấm lần nữa',clear:'Xóa tất cả tên',clearC:'Bấm lần nữa để xóa hết',
+cnt:n=>`${n} người`,gsH:'Số người mỗi bảng',gsN:n=>`${n} người`,advH:'Đi tiếp từ bảng',adv1:'Hạng nhất',adv2:'Hạng nhất và nhì',seedH:'Cách chia bảng',seedR:'Ngẫu nhiên',seedI:'Theo thứ tự nhập',
+errMin:'Cần ít nhất 2 tên.',errMax:'Tối đa 64 người.',grpH:'Vòng bảng',grp:i=>`Bảng ${String.fromCharCode(65+i)}`,
+cName:'Tên',cGames:'Trận',cW:'T',cL:'B',cPts:'Điểm',qual:'Đi tiếp',
+tieMsg:'Bằng điểm. Chạm theo thứ tự đi tiếp.',tieReset:'Chọn lại',
+wait:n=>`Vòng loại trực tiếp sẽ được lập khi mọi trận trong bảng kết thúc. (Còn ${n} trận)`,waitTie:'Hãy xác định thứ hạng bằng điểm để lập vòng loại trực tiếp.',
+koH:'Loại trực tiếp',rFinal:'Chung kết',rSemi:'Bán kết',rN:n=>`Vòng ${n}`,matchFinal:'Chung kết',bye:'Miễn đấu',pend:'Chờ',
+champ:n=>`🏆 Vô địch ${n}`,second:n=>`🥈 Á quân ${n}`,third:n=>`🥉 Đồng hạng ba ${n}`,vs:'vs',hint:'Chạm tên người thắng. Chạm lần nữa để hoàn tác.'},
+km:{modeT:'🏆 ចាញ់ចេញ',modeG:'⚽ ជុំក្រុម + ចាញ់ចេញ',intro:'គ្រប់គ្នាប្រកួតគ្នាក្នុងក្រុមជាមុនសិន។ មានតែអ្នកនៅលំដាប់ខាងលើនៃក្រុមនីមួយៗទេដែលឡើងទៅជុំចាញ់ចេញ ដូច្នេះចាញ់មួយដងមិនទាន់ចប់ទេ។',
+plH:'អ្នកចូលរួម (ម្នាក់មួយបន្ទាត់)',plPh:'ឈ្មោះមួយក្នុងមួយបន្ទាត់',make:'បង្កើតតារាង',makeAgain:'លទ្ធផលនឹងត្រូវលុប។ ចុចម្តងទៀត',clear:'លុបឈ្មោះទាំងអស់',clearC:'ចុចម្តងទៀតដើម្បីលុបទាំងអស់',
+cnt:n=>`${n} នាក់`,gsH:'ចំនួនក្នុងមួយក្រុម',gsN:n=>`ក្រុមៗ ${n} នាក់`,advH:'ឡើងពីក្រុម',adv1:'លេខ ១',adv2:'លេខ ១ និង ២',seedH:'ការបែងចែកក្រុម',seedR:'ចៃដន្យ',seedI:'តាមលំដាប់បញ្ចូល',
+errMin:'ត្រូវការយ៉ាងតិច ២ ឈ្មោះ។',errMax:'អតិបរមា ៦៤ នាក់។',grpH:'ជុំក្រុម',grp:i=>`ក្រុម ${String.fromCharCode(65+i)}`,
+cName:'ឈ្មោះ',cGames:'លេង',cW:'ឈ្នះ',cL:'ចាញ់',cPts:'ពិន្ទុ',qual:'ឡើង',
+tieMsg:'ស្មើគ្នា។ ចុចតាមលំដាប់ដែលត្រូវឡើង។',tieReset:'ជ្រើសរើសឡើងវិញ',
+wait:n=>`ជុំចាញ់ចេញនឹងត្រូវបង្កើតពេលការប្រកួតក្រុមទាំងអស់ចប់។ (នៅសល់ ${n} ប្រកួត)`,waitTie:'សូមកំណត់ចំណាត់ថ្នាក់ស្មើគ្នា ដើម្បីបង្កើតជុំចាញ់ចេញ។',
+koH:'ចាញ់ចេញ',rFinal:'ផ្តាច់ព្រ័ត្រ',rSemi:'ពាក់កណ្ដាលផ្តាច់ព្រ័ត្រ',rN:n=>`ជុំ ${n} នាក់`,matchFinal:'ផ្តាច់ព្រ័ត្រ',bye:'ឆ្លងកាត់',pend:'រង់ចាំ',
+champ:n=>`🏆 ជើងឯក ${n}`,second:n=>`🥈 ជើងឯករង ${n}`,third:n=>`🥉 លេខ ៣ ស្មើគ្នា ${n}`,vs:'vs',hint:'ចុចឈ្មោះអ្នកឈ្នះ។ ចុចម្តងទៀតដើម្បីលុបចោល។'},
+ar:{modeT:'🏆 خروج المغلوب',modeG:'⚽ دور المجموعات + خروج المغلوب',intro:'يتنافس الجميع داخل مجموعاتهم أولًا، ثم يتأهل أصحاب المراكز الأولى من كل مجموعة إلى خروج المغلوب، فلا ينتهي الأمر بخسارة واحدة.',
+plH:'المشاركون (واحد في كل سطر)',plPh:'اسم واحد في كل سطر',make:'إنشاء الجدول',makeAgain:'ستُمسح النتائج. اضغط مرة أخرى',clear:'مسح كل الأسماء',clearC:'اضغط مرة أخرى لمسح الكل',
+cnt:n=>`${n} مشاركين`,gsH:'عدد أفراد المجموعة',gsN:n=>`${n} لكل مجموعة`,advH:'التأهل من المجموعة',adv1:'الأول فقط',adv2:'الأول والثاني',seedH:'توزيع المجموعات',seedR:'عشوائي',seedI:'حسب الإدخال',
+errMin:'يلزم اسمان على الأقل.',errMax:'الحد الأقصى 64 مشاركًا.',grpH:'دور المجموعات',grp:i=>`المجموعة ${String.fromCharCode(65+i)}`,
+cName:'الاسم',cGames:'لعب',cW:'فوز',cL:'خسارة',cPts:'نقاط',qual:'تأهل',
+tieMsg:'تعادل. المس بترتيب التأهل.',tieReset:'اختيار من جديد',
+wait:n=>`يُنشأ خروج المغلوب بعد انتهاء كل مباريات المجموعات. (متبقٍ ${n})`,waitTie:'حدد ترتيب المتعادلين لإنشاء خروج المغلوب.',
+koH:'خروج المغلوب',rFinal:'النهائي',rSemi:'نصف النهائي',rN:n=>`دور الـ${n}`,matchFinal:'النهائي',bye:'إعفاء',pend:'بانتظار',
+champ:n=>`🏆 البطل ${n}`,second:n=>`🥈 الوصيف ${n}`,third:n=>`🥉 المركز الثالث مشترك ${n}`,vs:'ضد',hint:'المس اسم الفائز. المس مرة أخرى للتراجع.'}
+};
+const GT2={
+ko:{modeL:'🔁 리그전',lgIntro:'참가자 전원이 서로 한 번씩 겨뤄요. 이기면 승점 3점, 승수가 많은 순서로 순위가 정해져요. 인원이 적은 대회에 잘 맞아요.',errMaxL:'리그전은 최대 16명까지예요.',lgRound:n=>`${n}라운드`,lgRankH:'순위표',lgMatchH:'경기'},
+ja:{modeL:'🔁 総当たり戦',lgIntro:'参加者全員が互いに1回ずつ対戦します。勝つと勝点3、勝ち数の多い順に順位が決まります。人数の少ない大会に向いています。',errMaxL:'総当たり戦は最大16人までです。',lgRound:n=>`第${n}ラウンド`,lgRankH:'順位表',lgMatchH:'試合'},
+en:{modeL:'🔁 Round robin',lgIntro:'Everyone races everyone once. A win is worth 3 points and the ranking follows the number of wins. Best for events with few players.',errMaxL:'Round robin supports up to 16 players.',lgRound:n=>`Round ${n}`,lgRankH:'Standings',lgMatchH:'Matches'},
+zh:{modeL:'🔁 循环赛',lgIntro:'所有参赛者两两各比一场。胜一场得3分，按胜场数排名。适合人数较少的比赛。',errMaxL:'循环赛最多16人。',lgRound:n=>`第${n}轮`,lgRankH:'排名表',lgMatchH:'比赛'},
+tw:{modeL:'🔁 循環賽',lgIntro:'所有參賽者兩兩各比一場。勝一場得3分，依勝場數排名。適合人數較少的比賽。',errMaxL:'循環賽最多16人。',lgRound:n=>`第${n}輪`,lgRankH:'排名表',lgMatchH:'比賽'},
+id:{modeL:'🔁 Round robin',lgIntro:'Semua peserta bertanding satu kali melawan semua lainnya. Menang bernilai 3 poin dan peringkat mengikuti jumlah kemenangan. Cocok untuk acara dengan sedikit peserta.',errMaxL:'Round robin maksimal 16 peserta.',lgRound:n=>`Babak ${n}`,lgRankH:'Klasemen',lgMatchH:'Pertandingan'},
+ms:{modeL:'🔁 Liga',lgIntro:'Semua peserta bertanding sekali dengan setiap peserta lain. Menang bernilai 3 mata dan kedudukan ikut bilangan kemenangan. Sesuai untuk acara yang pesertanya sedikit.',errMaxL:'Liga menyokong maksimum 16 peserta.',lgRound:n=>`Pusingan ${n}`,lgRankH:'Jadual kedudukan',lgMatchH:'Perlawanan'},
+fil:{modeL:'🔁 Round robin',lgIntro:'Magkakaharap ang lahat nang isang beses. Ang panalo ay 3 puntos at ang ranggo ay ayon sa dami ng panalo. Bagay sa event na kaunti ang kalahok.',errMaxL:'Hanggang 16 na kalahok lang sa round robin.',lgRound:n=>`Round ${n}`,lgRankH:'Standings',lgMatchH:'Mga laban'},
+vi:{modeL:'🔁 Đấu vòng tròn',lgIntro:'Mọi người đều đấu với nhau một lần. Thắng được 3 điểm, thứ hạng theo số trận thắng. Phù hợp với giải ít người.',errMaxL:'Đấu vòng tròn tối đa 16 người.',lgRound:n=>`Vòng ${n}`,lgRankH:'Bảng xếp hạng',lgMatchH:'Các trận đấu'},
+th:{modeL:'🔁 แข่งพบกันหมด',lgIntro:'ทุกคนแข่งกับทุกคนคนละหนึ่งครั้ง ชนะได้ 3 แต้ม จัดอันดับตามจำนวนครั้งที่ชนะ เหมาะกับงานที่มีผู้เข้าแข่งขันน้อย',errMaxL:'แข่งพบกันหมดรองรับสูงสุด 16 คน',lgRound:n=>`รอบที่ ${n}`,lgRankH:'ตารางอันดับ',lgMatchH:'แมตช์'},
+km:{modeL:'🔁 ប្រកួតវិលជុំ',lgIntro:'អ្នកចូលរួមទាំងអស់ប្រកួតគ្នាម្នាក់ម្តង។ ឈ្នះបាន ៣ ពិន្ទុ ហើយចំណាត់ថ្នាក់តាមចំនួនឈ្នះ។ សមស្របសម្រាប់ការប្រកួតដែលមានអ្នកចូលរួមតិច។',errMaxL:'ការប្រកួតវិលជុំគាំទ្រអតិបរមា ១៦ នាក់។',lgRound:n=>`ជុំទី ${n}`,lgRankH:'តារាងចំណាត់ថ្នាក់',lgMatchH:'ការប្រកួត'},
+ar:{modeL:'🔁 دوري',lgIntro:'يلعب كل مشارك ضد كل المشاركين مرة واحدة. الفوز بـ3 نقاط ويكون الترتيب حسب عدد الانتصارات. مناسب للبطولات قليلة المشاركين.',errMaxL:'الدوري يدعم حتى 16 مشاركًا.',lgRound:n=>`الجولة ${n}`,lgRankH:'جدول الترتيب',lgMatchH:'المباريات'}
+};
+
+function gt(k,...a){const L=GT[lang]||{},L2=GT2[lang]||{};let v=L[k]!==undefined?L[k]:L2[k]!==undefined?L2[k]:(GT.en[k]!==undefined?GT.en[k]:GT2.en[k]);return typeof v==='function'?v(...a):v;}
+let G=null,glMode='t',glArm=false,glArmT=null,glClrArm=false,glClrT=null;
+let glCl=false,lgCl=false;
+const GLK='bracket-gl';
+const NW={ko:'승자 없음',en:'No winner',ja:'勝者なし',tw:'無勝者',zh:'无胜者',th:'ไม่มีผู้ชนะ',id:'Tanpa pemenang',fil:'Walang panalo',ms:'Tiada pemenang',vi:'Không có người thắng',km:'គ្មានអ្នកឈ្នះ',ar:'لا فائز'};
+const nwT=()=>NW[lang]||NW.en;
+const NWH={ko:'승자가 없는 경기는 모두 1점씩이에요.',en:'A race with no winner gives everyone 1 point.',ja:'勝者なしのレースは全員1点です。',tw:'無勝者的比賽，每人各得 1 分。',zh:'无胜者的比赛，每人各得 1 分。',th:'เกมที่ไม่มีผู้ชนะ ทุกคนได้ 1 คะแนน',id:'Balapan tanpa pemenang memberi semua peserta 1 poin.',fil:'Kapag walang panalo, 1 puntos ang bawat isa.',ms:'Perlumbaan tanpa pemenang memberi 1 mata kepada semua.',vi:'Lượt đua không có người thắng: mọi người được 1 điểm.',km:'ការប្រណាំងគ្មានអ្នកឈ្នះ ម្នាក់ៗទទួលបាន ១ ពិន្ទុ។',ar:'السباق بلا فائز يمنح الجميع نقطة واحدة.'};
+function lanesOf(st,key){
+  if(!st.ln)st.ln={};
+  if(!st.ln[key]){st.ln[key]=[[1,2],[1,3],[2,3]][Math.floor(Math.random()*3)];st._lnNew=true;}
+  return st.ln[key];
+}
+const lnB=n=>`<i class="ln">${esc(t('lane',n))}</i>`;
+function glRadio(n){const e=document.querySelector(`[name=${n}]:checked`);return e?e.value:null;}
+function glSave(){try{localStorage.setItem(GLK,JSON.stringify({G,cl:glCl,text:document.getElementById('glnames').value,gs:glRadio('glgs'),adv:glRadio('gladv'),seed:glRadio('glseed')}));}catch(e){}}
+function glLoad(){
+  let d=null;try{d=JSON.parse(localStorage.getItem(GLK)||'null');}catch(e){}
+  if(!d) return;
+  glCl=!!d.cl;document.getElementById('glnames').value=d.text||'';
+  for(const [n,v] of [['glgs',d.gs],['gladv',d.adv],['glseed',d.seed]]){const r=document.querySelector(`[name=${n}][value="${v}"]`);if(r)r.checked=true;}
+  if(d.G&&d.G.groups&&d.G.names){G=d.G;G.res=G.res||{};G.tb=G.tb||{};G.ko=G.ko||{};}
+}
+const glKey=(a,b)=>a<b?a+'-'+b:b+'-'+a;
+function glPairs(ids){
+  const a=ids.slice();if(a.length%2)a.push(null);
+  const n=a.length,out=[];
+  for(let r=0;r<n-1;r++){
+    const rd=[];
+    for(let i=0;i<n/2;i++){const x=a[i],y=a[n-1-i];if(x!==null&&y!==null)rd.push([x,y]);}
+    out.push(rd);a.splice(1,0,a.pop());
+  }
+  return out;
+}
+function glMake(force){
+  if(locked) return;
+  const names=document.getElementById('glnames').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  const msg=document.getElementById('glmsg');
+  if(names.length<2){msg.textContent=gt('errMin');return;}
+  if(names.length>64){msg.textContent=gt('errMax');return;}
+  msg.textContent='';
+  const hasRes=G&&(Object.keys(G.res).length||Object.keys(G.ko).length);
+  const btn=document.getElementById('glmake');
+  if(hasRes&&!glArm){glArm=true;btn.textContent=gt('makeAgain');btn.classList.add('warn');glArmT=setTimeout(glDisarm,4000);return;}
+  glDisarm();
+  const gs=+glRadio('glgs')||4,adv=+glRadio('gladv')||2,seed=glRadio('glseed')||'random';
+  const n=names.length,k=Math.max(1,Math.round(n/gs));
+  let ids=names.map((_,i)=>i);
+  if(seed==='random') ids=shuffle(ids);
+  const groups=Array.from({length:k},()=>[]);
+  ids.forEach((id,i)=>groups[i%k].push(id));
+  G={names,gs,adv:Math.min(adv,Math.min(...groups.map(g=>g.length))),seedMode:seed,groups,res:{},tb:{},ko:{}};
+  glSave();glRender();
+}
+function glDisarm(){glArm=false;clearTimeout(glArmT);const b=document.getElementById('glmake');if(b){b.classList.remove('warn');b.textContent=gt('make');}}
+function glClrDisarm(){glClrArm=false;clearTimeout(glClrT);const b=document.getElementById('glclear');if(b){b.classList.remove('warn');b.textContent=gt('clear');}}
+function glClear(){
+  if(locked) return;
+  const ta=document.getElementById('glnames');
+  if(!ta.value.trim()&&!G) return;
+  if(!glClrArm){glClrArm=true;const b=document.getElementById('glclear');b.classList.add('warn');b.textContent=gt('clearC');glClrT=setTimeout(glClrDisarm,4000);return;}
+  glClrDisarm();glDisarm();
+  G=null;glCl=true;ta.value='';document.getElementById('glmsg').textContent='';
+  glSave();glRender();
+}
+function glStand(gi){return glStandX(G.groups[gi],G.res,G.tb[gi]||[],G.adv,false);}
+function glStandX(ids,res,tb,adv,all){
+  const st={};ids.forEach(id=>{st[id]={id,w:0,l:0,d:0,pts:0};});
+  let total=0,done=0;
+  glPairs(ids).flat().forEach(([a,b])=>{
+    total++;const w=res[glKey(a,b)];if(w===undefined)return;
+    done++;if(w===-1){st[a].d++;st[b].d++;st[a].pts++;st[b].pts++;return;}st[w].w++;st[w].pts+=3;st[w===a?b:a].l++;
+  });
+  const rows=ids.map(id=>st[id]).sort((x,y)=>y.pts-x.pts||ids.indexOf(x.id)-ids.indexOf(y.id));
+  const out=[];let needTie=null;
+  for(let s=0;s<rows.length;){
+    let e=s;while(e+1<rows.length&&rows[e+1].pts===rows[s].pts)e++;
+    let blk=rows.slice(s,e+1),resolved=true;
+    if(blk.length===2){
+      const w=res[glKey(blk[0].id,blk[1].id)];
+      if(w!==undefined&&w!==-1){if(w!==blk[0].id)blk.reverse();}
+      else{
+        const i0=tb.indexOf(blk[0].id),i1=tb.indexOf(blk[1].id);
+        if(i0>=0||i1>=0){if((i1>=0&&(i0<0||i1<i0)))blk.reverse();}else resolved=false;
+      }
+    }else if(blk.length>=3){
+      blk.sort((x,y)=>{const ix=tb.indexOf(x.id),iy=tb.indexOf(y.id);return (ix<0?99:ix)-(iy<0?99:iy)||ids.indexOf(x.id)-ids.indexOf(y.id);});
+      resolved=blk.filter(r=>tb.includes(r.id)).length>=blk.length-1;
+    }
+    const strad=all?blk.length>=3:(s<adv&&e>=adv);
+    if(!strad) resolved=true;
+    if(strad&&!resolved&&done===total&&!needTie) needTie=blk.map(r=>r.id);
+    blk.forEach(r=>out.push(Object.assign({},r,{tied:blk.length>1})));
+    s=e+1;
+  }
+  return {rows:out,total,done,complete:done===total,needTie};
+}
+function glSeeds(q){
+  const k=G.groups.length,byRank=[];
+  for(let rk=0;rk<G.adv;rk++){
+    const arr=[];
+    for(let g=0;g<k;g++){const f=q.find(x=>x.g===g&&x.rk===rk);if(f)arr.push(f.id);}
+    if(rk>0){arr.reverse();for(let i=0;i+1<arr.length;i+=2){const t=arr[i];arr[i]=arr[i+1];arr[i+1]=t;}}
+    byRank.push(arr);
+  }
+  return byRank.flat();
+}
+function glRounds(seeds){
+  const q=seeds.length,P=Math.max(2,1<<Math.ceil(Math.log2(q)));
+  let order=[1];while(order.length<P){const m=order.length*2+1;order=order.flatMap(s=>[s,m-s]);}
+  let entries=order.map(s=>s<=q?seeds[s-1]:null);
+  const rounds=[];
+  while(entries.length>1){
+    const ms=[],next=[],r=rounds.length;
+    for(let j=0;j<entries.length/2;j++){
+      const a=entries[2*j],b=entries[2*j+1],id=r+'-'+j;
+      let w,bye=false;
+      if(a===null||b===null){bye=true;w=(a===null?b:a);delete G.ko[id];}
+      else{
+        const pick=G.ko[id];
+        if(a!==undefined&&b!==undefined&&(pick===a||pick===b))w=pick;
+        else{w=undefined;if(pick!==undefined)delete G.ko[id];}
+      }
+      ms.push({id,a,b,bye,w,size:entries.length});next.push(w);
+    }
+    rounds.push(ms);entries=next;
+  }
+  return rounds;
+}
+const glN=id=>{const s=G.names[id];return s===undefined?'':s;};
+let GLKO=null;
+function glRender(){GLKO=null;
+  const body=document.getElementById('glbody');
+  const cn=document.getElementById('glcnt');
+  const nn=document.getElementById('glnames').value.split('\n').filter(s=>s.trim()).length;
+  cn.textContent=gt('cnt',nn);
+  if(!G){body.innerHTML='';return;}
+  let h=`<div class="glhint">${esc(gt('hint'))}</div><h2 class="glh">${esc(gt('grpH'))}</h2><div class="glg">`;
+  const stands=G.groups.map((_,i)=>glStand(i));
+  G.groups.forEach((ids,gi)=>{
+    const s=stands[gi];
+    h+=`<div class="glc"><h3>${esc(gt('grp',gi))}</h3><table class="glt"><thead><tr><th></th><th>${esc(gt('cName'))}</th><th>${esc(gt('cGames'))}</th><th>${esc(gt('cW'))}</th><th>${esc(gt('cL'))}</th><th>${esc(gt('cPts'))}</th></tr></thead><tbody>`;
+    s.rows.forEach((r,i)=>{
+      const q=s.complete&&!s.needTie&&i<G.adv;
+      h+=`<tr class="${q?'q':''}"><td>${i+1}</td><td class="nm">${esc(glN(r.id))}${q?`<b class="qb">${esc(gt('qual'))}</b>`:''}</td><td>${r.w+r.l+r.d}</td><td>${r.w}</td><td>${r.l}</td><td>${r.pts}</td></tr>`;
+    });
+    h+=`</tbody></table>`;
+    if(s.needTie){
+      const tb=G.tb[gi]||[];
+      h+=`<div class="gltie"><div>${esc(gt('tieMsg'))}</div><div class="gltb">`+s.needTie.filter(id=>!tb.includes(id)).map(id=>`<button type="button" class="glp" data-gl="tb" data-g="${gi}" data-p="${id}">${esc(glN(id))}</button>`).join('')+`<button type="button" class="glre" data-gl="tbr" data-g="${gi}">${esc(gt('tieReset'))}</button></div></div>`;
+    }
+    glPairs(ids).forEach(rd=>rd.forEach(([a,b])=>{
+      const w=G.res[glKey(a,b)];
+      const cl=(v)=>w===undefined||w===-1?'':(w===v?' w':' l');
+      const ln=lanesOf(G,glKey(a,b));
+      h+=`<div class="glm"><button type="button" class="glp${cl(a)}" data-gl="res" data-a="${a}" data-b="${b}" data-p="${a}">${lnB(ln[0])}${esc(glN(a))}</button><span>${esc(gt('vs'))}</span><button type="button" class="glp${cl(b)}" data-gl="res" data-a="${a}" data-b="${b}" data-p="${b}">${lnB(ln[1])}${esc(glN(b))}</button><button type="button" class="glnone${w===-1?' on':''}" data-gl="res" data-a="${a}" data-b="${b}" data-p="-1">${esc(nwT())}</button></div>`;
+    }));
+    h+=`</div>`;
+  });
+  h+=`</div><h2 class="glh">${esc(gt('koH'))}</h2>`;
+  const remain=stands.reduce((a,s)=>a+s.total-s.done,0);
+  if(remain>0) h+=`<div class="glwait">${esc(gt('wait',remain))}</div>`;
+  else if(stands.some(s=>s.needTie)) h+=`<div class="glwait">${esc(gt('waitTie'))}</div>`;
+  else{
+    const q=[];stands.forEach((s,g)=>s.rows.slice(0,G.adv).forEach((r,rk)=>q.push({id:r.id,g,rk})));
+    const rounds=glRounds(glSeeds(q));GLKO=rounds;
+    const single=q.length===1;
+    const last=rounds[rounds.length-1][0];
+    if(last.w!==undefined){
+      const fin=last,runner=fin.w===fin.a?fin.b:fin.a;
+      h+=`<div class="champ">${esc(gt('champ',glN(fin.w)))}${single?'':`<br><small>${esc(gt('second',glN(runner)))}</small>`}`;
+      if(!single&&rounds.length>=2){
+        const th=[];rounds[rounds.length-2].forEach(m=>{if(!m.bye&&m.w!==undefined)th.push(glN(m.w===m.a?m.b:m.a));});
+        if(th.length)h+=`<br><small>${esc(gt('third',th.join(', ')))}</small>`;
+      }
+      h+=`</div>`;
+    }
+    if(!single){
+    h+=`<div class="glscroll"><div class="glboard">`;
+    rounds.forEach((ms,r)=>{
+      const sz=ms[0].size,title=sz===2?gt('rFinal'):sz===4?gt('rSemi'):gt('rN',sz);
+      h+=`<div class="glcol"><div class="gct">${esc(title)}</div><div class="gcm">`;
+      ms.forEach(m=>{
+        const fin=sz===2;
+        const row=(v,o)=>{
+          if(v===null) return `<div class="gp empty">${esc(gt('bye'))}</div>`;
+          if(v===undefined) return `<div class="gp empty">${esc(gt('pend'))}</div>`;
+          const cls=m.w===undefined?'':(m.w===v?' win':' lose');
+          const can=!m.bye&&m.a!==undefined&&m.b!==undefined;
+          return `<div class="gp${cls}"${can?` data-gl="ko" data-m="${m.id}" data-p="${v}" role="button" tabindex="0"`:''}>${m.bye?'':lnB(lanesOf(G,'ko'+m.id)[o])}${esc(glN(v))}</div>`;
+        };
+        h+=`<div class="gmc${m.bye?' bye':''}${fin?' final':''}">${fin?`<div class="gno">🏆 ${esc(gt('matchFinal'))}</div>`:''}${row(m.a,0)}${row(m.b,1)}</div>`;
+      });
+      h+=`</div></div>`;
+    });
+    h+=`</div></div>`;
+    }
+  }
+  body.innerHTML=h;if(G&&G._lnNew){delete G._lnNew;glSave();}glNowRefresh();
+}
+function glClick(e){
+  const el=e.target.closest('[data-gl]');if(!el||locked)return;
+  const k=el.dataset.gl,p=+el.dataset.p;
+  if(k==='res'){
+    const a=+el.dataset.a,b=+el.dataset.b,key=glKey(a,b);
+    if(G.res[key]===p)delete G.res[key];else G.res[key]=p;
+  }else if(k==='tb'){
+    const g=+el.dataset.g;(G.tb[g]=G.tb[g]||[]).push(p);
+  }else if(k==='tbr'){delete G.tb[+el.dataset.g];}
+  else if(k==='ko'){
+    const id=el.dataset.m;if(G.ko[id]===p)delete G.ko[id];else G.ko[id]=p;
+  }
+  glSave();glRender();
+}
+
+/* ===== 리그전 ===== */
+let LG=null,lgArm=false,lgArmT=null,lgClrArm=false,lgClrT=null;
+const LGK='bracket-lg';
+function lgSave(){try{localStorage.setItem(LGK,JSON.stringify({LG,cl:lgCl,sz:glRadio('lgsz'),text:document.getElementById('lgnames').value}));}catch(e){}}
+function lgLoad(){
+  let d=null;try{d=JSON.parse(localStorage.getItem(LGK)||'null');}catch(e){}
+  if(!d) return;
+  lgCl=!!d.cl;document.getElementById('lgnames').value=d.text||'';
+  {const rr=document.querySelector(`[name=lgsz][value="${d.sz||2}"]`);if(rr)rr.checked=true;}
+  if(d.LG&&d.LG.names){LG=d.LG;LG.res=LG.res||{};LG.tb=LG.tb||[];if(LG.sz===3&&!LG.races)LG=null;}
+}
+function lgDisarm(){lgArm=false;clearTimeout(lgArmT);const b=document.getElementById('lgmake');if(b){b.classList.remove('warn');b.textContent=gt('make');}}
+function lgClrDisarm(){lgClrArm=false;clearTimeout(lgClrT);const b=document.getElementById('lgclear');if(b){b.classList.remove('warn');b.textContent=gt('clear');}}
+
+const L3={
+ ko:{h:'한 경기 인원',hint:'세 명이 함께 달려요. 들어온 순서대로 이름을 눌러 주세요(3등은 자동). 모두가 서로 한 번 이상 만나고, 1등 3점·2등 2점·3등 1점의 평균 점수로 순위가 정해져요.',avg:'평균',e:'한 경기를 3명이 뛰려면 최소 3명이 필요해요.'},
+ en:{h:'Racers per race',hint:'Three racers run together. Tap the names in finishing order (3rd is filled in automatically). Everyone meets everyone at least once. Points: 1st 3, 2nd 2, 3rd 1; the ranking uses the average per race.',avg:'Avg',e:'You need at least 3 players for 3-player races.'},
+ ja:{h:'1レースの人数',hint:'3人で一緒に走ります。ゴールした順に名前を押してください（3位は自動）。全員が最低1回は顔を合わせます。1位3点・2位2点・3位1点の平均点で順位が決まります。',avg:'平均',e:'3人レースには3人以上必要です。'},
+ tw:{h:'每場人數',hint:'三人同場競速。依抵達順序點選名字（第 3 名自動填入）。每個人至少會和所有人同場一次。第 1 名 3 分、第 2 名 2 分、第 3 名 1 分，以每場平均分數排名。',avg:'平均',e:'三人同場至少需要 3 位選手。'},
+ zh:{h:'每场人数',hint:'三人同场竞速。按到达顺序点选名字（第 3 名自动填入）。每个人至少会和所有人同场一次。第 1 名 3 分、第 2 名 2 分、第 3 名 1 分，按每场平均分排名。',avg:'平均',e:'三人同场至少需要 3 名选手。'},
+ th:{h:'จำนวนผู้แข่งต่อรอบ',hint:'วิ่งพร้อมกันสามคน แตะชื่อตามลำดับที่เข้าเส้นชัย (อันดับ 3 ใส่ให้อัตโนมัติ) ทุกคนจะได้เจอกันอย่างน้อยหนึ่งครั้ง อันดับ 1 ได้ 3 คะแนน อันดับ 2 ได้ 2 อันดับ 3 ได้ 1 และจัดอันดับด้วยคะแนนเฉลี่ยต่อรอบ',avg:'เฉลี่ย',e:'การแข่งสามคนต้องมีผู้เล่นอย่างน้อย 3 คน'},
+ id:{h:'Pembalap per balapan',hint:'Tiga pembalap berlomba bersama. Ketuk nama sesuai urutan finis (juara 3 terisi otomatis). Semua bertemu semua minimal sekali. Poin: juara 1 = 3, juara 2 = 2, juara 3 = 1; peringkat memakai rata-rata per balapan.',avg:'Rata2',e:'Balapan bertiga butuh minimal 3 peserta.'},
+ fil:{h:'Ilan ang karerista kada karera',hint:'Tatlo ang sabay na tatakbo. I-tap ang mga pangalan ayon sa pagkakasunod sa finish (awtomatiko ang pangatlo). Magkakaharap ang lahat nang kahit isang beses. Puntos: 1st 3, 2nd 2, 3rd 1; average kada karera ang basehan ng ranggo.',avg:'Avg',e:'Kailangan ng hindi bababa sa 3 manlalaro.'},
+ ms:{h:'Pelumba setiap perlumbaan',hint:'Tiga pelumba berlumba bersama. Ketik nama mengikut urutan tamat (tempat ke-3 diisi automatik). Semua bertemu semua sekurang-kurangnya sekali. Mata: tempat ke-1 = 3, ke-2 = 2, ke-3 = 1; kedudukan ikut purata setiap perlumbaan.',avg:'Purata',e:'Perlumbaan tiga orang memerlukan sekurang-kurangnya 3 peserta.'},
+ vi:{h:'Số tay đua mỗi lượt',hint:'Ba tay đua chạy cùng lúc. Chạm tên theo thứ tự về đích (hạng 3 tự điền). Mọi người gặp nhau ít nhất một lần. Điểm: hạng 1 được 3, hạng 2 được 2, hạng 3 được 1; xếp hạng theo điểm trung bình mỗi lượt.',avg:'TB',e:'Lượt đua 3 người cần ít nhất 3 người chơi.'},
+ km:{h:'អ្នកប្រណាំងក្នុងមួយជុំ',hint:'អ្នកប្រណាំងបីនាក់រត់ជាមួយគ្នា។ ចុចឈ្មោះតាមលំដាប់ដល់ទី (ទី ៣ បំពេញដោយស្វ័យប្រវត្តិ)។ ម្នាក់ៗជួបគ្នាយ៉ាងហោចណាស់ម្តង។ ពិន្ទុ៖ ទី ១ បាន ៣ ទី ២ បាន ២ ទី ៣ បាន ១ ហើយដាក់ចំណាត់ថ្នាក់តាមមធ្យមភាគក្នុងមួយជុំ។',avg:'មធ្យម',e:'ការប្រណាំងបីនាក់ត្រូវការអ្នកលេងយ៉ាងតិច ៣ នាក់។'},
+ ar:{h:'عدد المتسابقين في كل سباق',hint:'يتسابق ثلاثة معًا. اضغط على الأسماء بترتيب الوصول (المركز الثالث يُملأ تلقائيًا). يلتقي الجميع ببعضهم مرة واحدة على الأقل. النقاط: الأول 3 والثاني 2 والثالث 1، ويُحسب الترتيب بمتوسط النقاط لكل سباق.',avg:'المتوسط',e:'سباق الثلاثة يحتاج إلى 3 لاعبين على الأقل.'}
+};
+const l3t=()=>L3[lang]||L3.en;
+function lg3Sched(n){
+  const cnt=Array(n).fill(0),cov=new Set(),races=[];
+  const key=(a,b)=>a<b?a*100+b:b*100+a;
+  const total=n*(n-1)/2;
+  const pick=(needNew)=>{
+    let best=null,bs=-1e9;
+    for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let c=b+1;c<n;c++){
+      const nw=(cov.has(key(a,b))?0:1)+(cov.has(key(a,c))?0:1)+(cov.has(key(b,c))?0:1);
+      const s=(needNew?nw*1000:0)-(cnt[a]+cnt[b]+cnt[c])*10-(a+b+c)*0.01;
+      if(s>bs){bs=s;best=[a,b,c];}
+    }
+    return best;
+  };
+  const add=t=>{races.push(t);t.forEach(x=>cnt[x]++);cov.add(key(t[0],t[1]));cov.add(key(t[0],t[2]));cov.add(key(t[1],t[2]));};
+  let guard=0;
+  while(cov.size<total&&guard++<400)add(pick(true));
+  guard=0;
+  while(Math.max(...cnt)-Math.min(...cnt)>1&&guard++<100){
+    const order=cnt.map((c,i)=>[c,i]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).slice(0,3).map(x=>x[1]).sort((a,b)=>a-b);
+    add(order);
+  }
+  // 한 라운드에 같은 사람이 두 번 나오지 않게 묶기
+  const per=Math.max(1,Math.floor(n/3)),rounds=[];
+  races.forEach(t=>{
+    let ri=rounds.findIndex(rd=>rd.length<per&&!rd.some(x=>x.some(p=>t.includes(p))));
+    if(ri<0){rounds.push([]);ri=rounds.length-1;}
+    rounds[ri].push(t);
+  });
+  const out=[];rounds.forEach((rd,ri)=>rd.forEach(t=>out.push({p:t,rd:ri})));
+  return out;
+}
+function lg3Perm(){const a=[1,2,3];for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function lg3Stand(){
+  const n=LG.names.length,rows=Array.from({length:n},(_,i)=>({id:i,g:0,c:[0,0,0],pts:0}));
+  let done=0;
+  LG.races.forEach(r=>{if(r.none){done++;r.p.forEach(id=>{rows[id].g++;rows[id].pts+=1;});}else if((r.r||[]).length===3){done++;r.r.forEach((id,k)=>{const x=rows[id];x.g++;x.c[k]++;x.pts+=3-k;});}});
+  rows.forEach(x=>{x.avg=x.g?x.pts/x.g:0;});
+  const tbi=id=>{const i=LG.tb.indexOf(id);return i<0?999:i;};
+  rows.sort((a,b)=>b.avg-a.avg||b.c[0]-a.c[0]||b.c[1]-a.c[1]||tbi(a.id)-tbi(b.id)||a.id-b.id);
+  const tk=x=>x.avg.toFixed(6)+'|'+x.c[0]+'|'+x.c[1];
+  let needTie=null;const complete=done===LG.races.length&&done>0;
+  if(complete){
+    for(let i=0;i<Math.min(3,rows.length)&&!needTie;i++){
+      const grp=rows.filter(x=>tk(x)===tk(rows[i]));
+      if(grp.length>1&&grp.some(x=>rows.indexOf(x)<3)){
+        const rem=grp.filter(x=>!LG.tb.includes(x.id));
+        if(rem.length>1||(rem.length===1&&false))needTie=rem.map(x=>x.id);
+      }
+    }
+  }
+  return {rows,done,complete,needTie};
+}
+function lg3Render(body){
+  const N=n=>esc(LG.names[n]===undefined?'':LG.names[n]),s=lg3Stand(),fin=s.complete&&!s.needTie,L=l3t();
+  let h=`<div class="glhint">${esc(L.hint+' '+(NWH[lang]||NWH.en))}</div>`;
+  if(fin)h+=`<div class="champ">${esc(gt('champ',LG.names[s.rows[0].id]))}${s.rows[1]?`<br><small>${esc(gt('second',LG.names[s.rows[1].id]))}</small>`:''}</div>`;
+  h+=`<h2 class="glh">${esc(gt('lgRankH'))}</h2><div class="glc"><table class="glt"><thead><tr><th></th><th>${esc(gt('cName'))}</th><th>${esc(gt('cGames'))}</th><th>🥇</th><th>🥈</th><th>🥉</th><th>${esc(L.avg)}</th></tr></thead><tbody>`;
+  s.rows.forEach((x,i)=>{
+    const medal=fin&&i<3?['🥇','🥈','🥉'][i]:i+1;
+    h+=`<tr class="${fin&&i===0?'q':''}"><td>${medal}</td><td class="nm">${N(x.id)}</td><td>${x.g}</td><td>${x.c[0]}</td><td>${x.c[1]}</td><td>${x.c[2]}</td><td>${x.avg.toFixed(2)}</td></tr>`;
+  });
+  h+=`</tbody></table>`;
+  if(s.needTie)h+=`<div class="gltie"><div>${esc(gt('tieMsg'))}</div><div class="gltb">`+s.needTie.map(id=>`<button type="button" class="glp" data-lg="tb" data-p="${id}">${N(id)}</button>`).join('')+`<button type="button" class="glre" data-lg="tbr">${esc(gt('tieReset'))}</button></div></div>`;
+  h+=`</div><h2 class="glh">${esc(gt('lgMatchH'))}</h2><div class="glg">`;
+  let cur=-1;
+  LG.races.forEach((rc,i)=>{
+    if(rc.rd!==cur){if(cur>=0)h+=`</div>`;cur=rc.rd;h+=`<div class="glc"><h3>${esc(gt('lgRound',rc.rd+1))}</h3>`;}
+    const order=rc.p.slice().sort((a,b)=>rc.ln[a]-rc.ln[b]);
+    h+=`<div class="gl3">`+order.map(id=>{const k=(rc.r||[]).indexOf(id);return `<button type="button" class="glp${k===0?' w':k>0?' l':''}" data-lg="r3" data-i="${i}" data-p="${id}">${lnB(rc.ln[id])}${k>=0?['🥇 ','🥈 ','🥉 '][k]:''}${N(id)}</button>`;}).join('')+`<button type="button" class="glnone${rc.none?' on':''}" data-lg="r3" data-i="${i}" data-p="-1">${esc(nwT())}</button></div>`;
+  });
+  if(cur>=0)h+=`</div>`;
+  h+=`</div>`;
+  body.innerHTML=h;glNowRefresh();
+}
+function lgMake(){
+  if(locked) return;
+  const names=document.getElementById('lgnames').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  const msg=document.getElementById('lgmsg');
+  const sz=+glRadio('lgsz')||2;
+  if(names.length<2){msg.textContent=gt('errMin');return;}
+  if(sz===3&&names.length<3){msg.textContent=l3t().e;return;}
+  if(names.length>16){msg.textContent=gt('errMaxL');return;}
+  msg.textContent='';
+  const btn=document.getElementById('lgmake');
+  if(LG&&(Object.keys(LG.res).length||(LG.races||[]).some(x=>(x.r||[]).length))&&!lgArm){lgArm=true;btn.textContent=gt('makeAgain');btn.classList.add('warn');lgArmT=setTimeout(lgDisarm,4000);return;}
+  lgDisarm();
+  LG={names,res:{},tb:[],sz};
+  if(sz===3)LG.races=lg3Sched(names.length).map(x=>{const pm=lg3Perm(),ln={};x.p.forEach((id,i)=>{ln[id]=pm[i];});return {p:x.p,rd:x.rd,ln,r:[]};});
+  lgSave();lgRender();
+}
+function lgClear(){
+  if(locked) return;
+  const ta=document.getElementById('lgnames');
+  if(!ta.value.trim()&&!LG) return;
+  if(!lgClrArm){lgClrArm=true;const b=document.getElementById('lgclear');b.classList.add('warn');b.textContent=gt('clearC');lgClrT=setTimeout(lgClrDisarm,4000);return;}
+  lgClrDisarm();lgDisarm();
+  LG=null;lgCl=true;ta.value='';document.getElementById('lgmsg').textContent='';lgSave();lgRender();
+}
+function lgRender(){
+  const body=document.getElementById('lgbody');
+  document.getElementById('lgcnt').textContent=gt('cnt',document.getElementById('lgnames').value.split('\n').filter(s=>s.trim()).length);
+  if(!LG){body.innerHTML='';return;}
+  if(LG.sz===3){lg3Render(body);return;}
+  const ids=LG.names.map((_,i)=>i),N=n=>esc(LG.names[n]===undefined?'':LG.names[n]);
+  const s=glStandX(ids,LG.res,LG.tb,ids.length,true);
+  const fin=s.complete&&!s.needTie;
+  let h=`<div class="glhint">${esc(gt('hint')+' '+(NWH[lang]||NWH.en))}</div>`;
+  if(fin){
+    h+=`<div class="champ">${esc(gt('champ',LG.names[s.rows[0].id]))}${s.rows[1]?`<br><small>${esc(gt('second',LG.names[s.rows[1].id]))}</small>`:''}</div>`;
+  }
+  h+=`<h2 class="glh">${esc(gt('lgRankH'))}</h2><div class="glc"><table class="glt"><thead><tr><th></th><th>${esc(gt('cName'))}</th><th>${esc(gt('cGames'))}</th><th>${esc(gt('cW'))}</th><th>${esc(gt('cL'))}</th><th>${esc(gt('cPts'))}</th></tr></thead><tbody>`;
+  s.rows.forEach((r,i)=>{
+    const medal=fin&&i<3?['🥇','🥈','🥉'][i]:i+1;
+    h+=`<tr class="${fin&&i===0?'q':''}"><td>${medal}</td><td class="nm">${N(r.id)}</td><td>${r.w+r.l+r.d}</td><td>${r.w}</td><td>${r.l}</td><td>${r.pts}</td></tr>`;
+  });
+  h+=`</tbody></table>`;
+  if(s.needTie){
+    h+=`<div class="gltie"><div>${esc(gt('tieMsg'))}</div><div class="gltb">`+s.needTie.filter(id=>!LG.tb.includes(id)).map(id=>`<button type="button" class="glp" data-lg="tb" data-p="${id}">${N(id)}</button>`).join('')+`<button type="button" class="glre" data-lg="tbr">${esc(gt('tieReset'))}</button></div></div>`;
+  }
+  h+=`</div><h2 class="glh">${esc(gt('lgMatchH'))}</h2><div class="glg">`;
+  glPairs(ids).forEach((rd,r)=>{
+    h+=`<div class="glc"><h3>${esc(gt('lgRound',r+1))}</h3>`;
+    rd.forEach(([a,b])=>{
+      const w=LG.res[glKey(a,b)],cl=v=>w===undefined||w===-1?'':(w===v?' w':' l');
+      const ln=lanesOf(LG,glKey(a,b));
+      h+=`<div class="glm"><button type="button" class="glp${cl(a)}" data-lg="res" data-a="${a}" data-b="${b}" data-p="${a}">${lnB(ln[0])}${N(a)}</button><span>${esc(gt('vs'))}</span><button type="button" class="glp${cl(b)}" data-lg="res" data-a="${a}" data-b="${b}" data-p="${b}">${lnB(ln[1])}${N(b)}</button><button type="button" class="glnone${w===-1?' on':''}" data-lg="res" data-a="${a}" data-b="${b}" data-p="-1">${esc(nwT())}</button></div>`;
+    });
+    h+=`</div>`;
+  });
+  h+=`</div>`;
+  body.innerHTML=h;if(LG&&LG._lnNew){delete LG._lnNew;lgSave();}glNowRefresh();
+}
+function lgClick(e){
+  const el=e.target.closest('[data-lg]');if(!el||locked||!LG)return;
+  const k=el.dataset.lg,p=+el.dataset.p;
+  if(k==='res'){const key=glKey(+el.dataset.a,+el.dataset.b);if(LG.res[key]===p)delete LG.res[key];else LG.res[key]=p;}
+  else if(k==='r3'){const rc=LG.races[+el.dataset.i];if(rc){if(p===-1){rc.none=!rc.none;rc.r=[];}else{rc.none=false;const ix=rc.r.indexOf(p);if(ix>=0)rc.r.length=ix;else{rc.r.push(p);if(rc.r.length===2)rc.r.push(rc.p.find(x=>!rc.r.includes(x)));}}}}
+  else if(k==='tb')LG.tb.push(p);
+  else if(k==='tbr')LG.tb=[];
+  lgSave();lgRender();
+}
+
+function glApplyLang(){
+  document.querySelectorAll('[data-gt]').forEach(e=>{
+    const v=gt(e.dataset.gt,...(e.dataset.gn?[+e.dataset.gn]:[]));e.textContent=v;
+  });
+  document.getElementById('glnames').placeholder=gt('plPh');
+  document.getElementById('lgnames').placeholder=gt('plPh');
+  glDisarm();glClrDisarm();lgDisarm();lgClrDisarm();glRender();lgRender();
+  const ls=document.getElementById('langsel');if(ls)ls.value=lang;
+  document.documentElement.lang=({tw:'zh-TW',zh:'zh-CN'})[lang]||lang;
+}
+function setMode(m){
+  glMode=m;
+  document.body.classList.toggle('mode-gl',m!=='t');
+  document.getElementById('glapp').hidden=m!=='g';
+  document.getElementById('lgapp').hidden=m!=='l';
+  document.querySelectorAll('#modebar button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m?'true':'false'));
+  try{localStorage.setItem('bracket-mode',m);}catch(e){}
+  const mn=document.getElementById('names');
+  if(m==='g'){
+    const ta=document.getElementById('glnames');
+    if(!ta.value.trim()&&!G&&!glCl&&mn)ta.value=mn.value;
+    glRender();
+  }else if(m==='l'){
+    const ta=document.getElementById('lgnames');
+    if(!ta.value.trim()&&!LG&&!lgCl&&mn)ta.value=mn.value.split('\n').filter(s=>s.trim()).slice(0,16).join('\n');
+    lgRender();
+  }
+}
+{
+  const _al=applyLang;
+  applyLang=function(){_al();glApplyLang();};
+  glLoad();lgLoad();
+  document.getElementById('lgapp').addEventListener('click',lgClick);
+  document.getElementById('lgmake').addEventListener('click',lgMake);
+  document.getElementById('lgclear').addEventListener('click',lgClear);
+  document.getElementById('lgnames').addEventListener('input',()=>{if(document.getElementById('lgnames').value.trim())lgCl=false;document.getElementById('lgcnt').textContent=gt('cnt',document.getElementById('lgnames').value.split('\n').filter(s=>s.trim()).length);lgSave();});
+  document.getElementById('langsel').addEventListener('change',e=>{const b=document.querySelector('.lang [data-lang="'+e.target.value+'"]');if(b)b.click();});
+  document.getElementById('glapp').addEventListener('click',glClick);
+  document.getElementById('glapp').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.gp[data-gl]')){e.preventDefault();glClick(e);}});
+  document.getElementById('glmake').addEventListener('click',()=>glMake());
+  document.getElementById('glclear').addEventListener('click',glClear);
+  document.getElementById('glnames').addEventListener('input',()=>{if(document.getElementById('glnames').value.trim())glCl=false;document.getElementById('glcnt').textContent=gt('cnt',document.getElementById('glnames').value.split('\n').filter(s=>s.trim()).length);glSave();});
+  document.getElementById('modebar').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(b)setMode(b.dataset.mode);});
+  let m0='t';try{m0=localStorage.getItem('bracket-mode')||'t';}catch(e){}
+  setMode(m0==='g'?'g':m0==='l'?'l':'t');
+}
+
+// ---- 예상 레이스 수 ----
+const EST={
+ ko:{lbl:'예상 레이스',n:n=>`${n}번`,g:(t,a,b)=>`총 ${t}번 (조별리그 ${a} + 토너먼트 ${b})`,l:t=>`총 ${t}번`,t:(r,a,t)=>`${r}라운드를 모두 하면 총 ${t}번 (1라운드 ${a}번)`,d:(a,b)=>`총 약 ${a}~${b}번`,one:t=>`1라운드 ${t}번`},
+ en:{lbl:'Estimated races',n:n=>`${n}`,g:(t,a,b)=>`${t} in total (${a} group + ${b} knockout)`,l:t=>`${t} in total`,t:(r,a,t)=>`${t} in total over ${r} rounds (${a} in round 1)`,d:(a,b)=>`about ${a}–${b} in total`},
+ ja:{lbl:'予想レース数',n:n=>`${n}回`,g:(t,a,b)=>`合計${t}回（グループ${a}＋トーナメント${b}）`,l:t=>`合計${t}回`,t:(r,a,t)=>`${r}ラウンド全部で合計${t}回（1ラウンド目${a}回）`,d:(a,b)=>`合計約${a}〜${b}回`},
+ tw:{lbl:'預估比賽場數',n:n=>`${n}場`,g:(t,a,b)=>`共 ${t} 場（小組賽 ${a} + 淘汰賽 ${b}）`,l:t=>`共 ${t} 場`,t:(r,a,t)=>`打滿 ${r} 輪共 ${t} 場（第 1 輪 ${a} 場）`,d:(a,b)=>`共約 ${a}～${b} 場`},
+ zh:{lbl:'预计比赛场数',n:n=>`${n}场`,g:(t,a,b)=>`共 ${t} 场（小组赛 ${a} + 淘汰赛 ${b}）`,l:t=>`共 ${t} 场`,t:(r,a,t)=>`打满 ${r} 轮共 ${t} 场（第 1 轮 ${a} 场）`,d:(a,b)=>`共约 ${a}～${b} 场`},
+ th:{lbl:'จำนวนการแข่งโดยประมาณ',n:n=>`${n} ครั้ง`,g:(t,a,b)=>`รวม ${t} ครั้ง (รอบกลุ่ม ${a} + แพ้คัดออก ${b})`,l:t=>`รวม ${t} ครั้ง`,t:(r,a,t)=>`ถ้าแข่งครบ ${r} รอบ รวม ${t} ครั้ง (รอบที่ 1 มี ${a} ครั้ง)`,d:(a,b)=>`รวมประมาณ ${a}–${b} ครั้ง`},
+ id:{lbl:'Perkiraan jumlah balapan',n:n=>`${n}`,g:(t,a,b)=>`total ${t} (grup ${a} + gugur ${b})`,l:t=>`total ${t}`,t:(r,a,t)=>`total ${t} untuk ${r} babak (${a} di babak 1)`,d:(a,b)=>`total sekitar ${a}–${b}`},
+ fil:{lbl:'Tinatayang bilang ng karera',n:n=>`${n}`,g:(t,a,b)=>`${t} lahat (${a} group + ${b} knockout)`,l:t=>`${t} lahat`,t:(r,a,t)=>`${t} lahat sa ${r} round (${a} sa round 1)`,d:(a,b)=>`mga ${a}–${b} lahat`},
+ ms:{lbl:'Anggaran bilangan perlumbaan',n:n=>`${n}`,g:(t,a,b)=>`jumlah ${t} (kumpulan ${a} + kalah mati ${b})`,l:t=>`jumlah ${t}`,t:(r,a,t)=>`jumlah ${t} untuk ${r} pusingan (${a} dalam pusingan 1)`,d:(a,b)=>`jumlah lebih kurang ${a}–${b}`},
+ vi:{lbl:'Số lượt đua dự kiến',n:n=>`${n}`,g:(t,a,b)=>`tổng ${t} (vòng bảng ${a} + loại trực tiếp ${b})`,l:t=>`tổng ${t}`,t:(r,a,t)=>`tổng ${t} nếu đủ ${r} vòng (vòng 1 có ${a})`,d:(a,b)=>`tổng khoảng ${a}–${b}`},
+ km:{lbl:'ចំនួនការប្រណាំងប៉ាន់ស្មាន',n:n=>`${n}`,g:(t,a,b)=>`សរុប ${t} (ក្រុម ${a} + បោះបង់ ${b})`,l:t=>`សរុប ${t}`,t:(r,a,t)=>`សរុប ${t} បើធ្វើគ្រប់ ${r} ជុំ (ជុំទី 1 មាន ${a})`,d:(a,b)=>`សរុបប្រហែល ${a}–${b}`},
+ ar:{lbl:'عدد السباقات المتوقع',n:n=>`${n}`,g:(t,a,b)=>`المجموع ${t} (المجموعات ${a} + خروج المغلوب ${b})`,l:t=>`المجموع ${t}`,t:(r,a,t)=>`المجموع ${t} لـ ${r} جولات (${a} في الجولة 1)`,d:(a,b)=>`المجموع حوالي ${a}–${b}`}
+};
+const estS=()=>EST[lang]||EST.en;
+function estCount(id){return document.getElementById(id).value.split('\n').filter(s=>s.trim()).length;}
+const ADV={ko:'고급 설정',en:'Advanced',ja:'詳細設定',tw:'進階設定',zh:'高级设置',th:'ตั้งค่าขั้นสูง',id:'Lanjutan',fil:'Advanced',ms:'Lanjutan',vi:'Nâng cao',km:'កម្រិតខ្ពស់',ar:'خيارات متقدمة'};
+const TRN={ko:'번역이 틀렸다면 관리자에게 문의해 주세요.',en:'If a translation is wrong, please contact the administrator.',ja:'翻訳に誤りがありましたら、管理者までお問い合わせください。',tw:'若翻譯有誤，請聯絡管理員。',zh:'如果翻译有误，请联系管理员。',th:'หากคำแปลผิดพลาด โปรดติดต่อผู้ดูแล',id:'Jika ada terjemahan yang salah, silakan hubungi administrator.',fil:'Kung may mali sa pagsasalin, makipag-ugnayan sa administrator.',ms:'Jika terjemahan salah, sila hubungi pentadbir.',vi:'Nếu bản dịch có sai sót, vui lòng liên hệ quản trị viên.',km:'ប្រសិនបើការបកប្រែមិនត្រឹមត្រូវ សូមទាក់ទងអ្នកគ្រប់គ្រង។',ar:'إذا كانت الترجمة خاطئة، يرجى التواصل مع المسؤول.'};
+function estUpdate(){
+  const s=estS();
+  {const e=document.getElementById('lic2');if(e){const v=TRN[lang]||TRN.en;if(e.textContent!==v)e.textContent=v;}}
+  const as=document.getElementById('advsum');if(as){const v=ADV[lang]||ADV.en;if(as.textContent!==v)as.textContent=v;}
+  const set=(id,txt)=>{const e=document.getElementById(id);if(!e)return;const v=txt?`<b>🏁 ${s.lbl}</b> ${txt}`:'';if(e.innerHTML!==v)e.innerHTML=v;};
+  try{
+    // 토너먼트
+    let n=estCount('names');
+    if(n>=2){
+      const o=optsNow();
+      if(o.mode==='double'){set('estT',s.d?s.d(2*(n-1),2*(n-1)+1):'');}
+      else{
+        let tot=0,first=0,rem=n,r=0;
+        while(rem>=2&&r<MAXST){
+          const st=buildG(rem,o.g,o.reshuffle,{},{},o.rep);
+          let h=0;st.rounds.forEach(rd=>rd.forEach(g=>{if(g.slots.length>=2)h++;}));
+          if(r===0)first=h;tot+=h;rem--;r++;
+        }
+        set('estT',s.t(r,first,tot));
+      }
+    }else set('estT','');
+    // 조별리그 + 토너먼트
+    let gm=0,km=0,ok=false;
+    if(G&&G.groups){
+      G.groups.forEach(g=>{gm+=g.length*(g.length-1)/2;});
+      const q=G.groups.reduce((a,g)=>a+Math.min(G.adv,g.length),0);km=Math.max(0,q-1);ok=true;
+    }else{
+      n=estCount('glnames');
+      if(n>=2&&n<=64){
+        const gs=+glRadio('glgs')||4,adv=+glRadio('gladv')||2,k=Math.max(1,Math.round(n/gs));
+        const sz=Array.from({length:k},(_,i)=>Math.floor(n/k)+(i<n%k?1:0));
+        sz.forEach(x=>{gm+=x*(x-1)/2;});
+        const a=Math.min(adv,Math.min(...sz)),q=k*a;km=Math.max(0,q-1);ok=true;
+      }
+    }
+    set('estG',ok?s.g(gm+km,gm,km):'');
+    // 리그전
+    let ln=LG&&LG.names?LG.names.length:estCount('lgnames');
+    const sz3=LG&&LG.names?LG.sz===3:(+glRadio('lgsz')===3);
+    set('estL',sz3?(ln>=3&&ln<=16?s.l(LG&&LG.races?LG.races.length:lg3Sched(ln).length):''):(ln>=2?s.l(ln*(ln-1)/2):''));
+  }catch(e){}
+}
+setInterval(estUpdate,600);
+
+// ---- 지금 조 / 공유 / 인쇄 (조별리그·리그전 탭) ----
+let glNowOpen=false;
+function glNowItems(){
+  const out=[];
+  if(glMode==='l'){
+    if(!LG) return out;
+    if(LG.sz===3){
+      LG.races.forEach((rc,i)=>{
+        const pl=rc.p.slice().sort((a,b)=>rc.ln[a]-rc.ln[b]).map(id=>({id,nm:LG.names[id],ln:rc.ln[id],rk:(rc.r||[]).indexOf(id)}));
+        out.push({k:'l3',i,done:rc.none||(rc.r||[]).length===3,title:gt('lgRound',rc.rd+1),pl});
+      });
+      return out;
+    }
+    const ids=LG.names.map((_,i)=>i);
+    glPairs(ids).forEach((rd,r)=>rd.forEach(([a,b])=>{
+      const ln=lanesOf(LG,glKey(a,b));
+      out.push({k:'lres',a,b,done:LG.res[glKey(a,b)]!==undefined,title:gt('lgRound',r+1),pl:[{id:a,nm:LG.names[a],ln:ln[0]},{id:b,nm:LG.names[b],ln:ln[1]}]});
+    }));
+    return out;
+  }
+  if(!G) return out;
+  const per=G.groups.map(ids=>glPairs(ids));
+  const maxR=Math.max(...per.map(p=>p.length));
+  for(let r=0;r<maxR;r++)G.groups.forEach((ids,gi)=>{
+    (per[gi][r]||[]).forEach(([a,b])=>{
+      const ln=lanesOf(G,glKey(a,b));
+      out.push({k:'gres',a,b,done:G.res[glKey(a,b)]!==undefined,title:gt('grp',gi),pl:[{id:a,nm:G.names[a],ln:ln[0]},{id:b,nm:G.names[b],ln:ln[1]}]});
+    });
+  });
+  if(GLKO)GLKO.forEach(ms=>{
+    const sz=ms[0].size,title=sz===2?gt('rFinal'):sz===4?gt('rSemi'):gt('rN',sz);
+    ms.forEach(m=>{
+      if(m.bye||m.a===undefined||m.b===undefined||m.a===null||m.b===null)return;
+      const ln=lanesOf(G,'ko'+m.id);
+      out.push({k:'ko',mid:m.id,done:m.w!==undefined,title,pl:[{id:m.a,nm:G.names[m.a],ln:ln[0]},{id:m.b,nm:G.names[m.b],ln:ln[1]}]});
+    });
+  });
+  return out;
+}
+function glNowPanel(it,live){
+  if(!it) return `<div class="nowp-box empty"><div class="nowtag">${esc(t(live?'nowLive':'nowNext'))}</div><div class="nowmsg">${esc(live?t('nowNone'):'—')}</div></div>`;
+  const rows=it.pl.map(p=>`<div class="nowrow" ${live?`data-gnow="${it.k}" data-mid="${it.mid||''}" data-a="${it.a===undefined?'':it.a}" data-b="${it.b===undefined?'':it.b}" data-i="${it.i===undefined?'':it.i}" data-p="${p.id}" role="button" tabindex="0"`:''}><em>${esc(t('lane',p.ln))}</em><span>${p.rk>=0?['🥇 ','🥈 ','🥉 '][p.rk]:''}${esc(p.nm===undefined?'':p.nm)}</span></div>`).join('');
+  const nr=live?`<div class="nowrow nonerow" data-gnow="${it.k}" data-mid="${it.mid||''}" data-a="${it.a===undefined?'':it.a}" data-b="${it.b===undefined?'':it.b}" data-i="${it.i===undefined?'':it.i}" data-p="-1" role="button" tabindex="0"><span>${esc(nwT())}</span></div>`:'';
+  return `<div class="nowp-box ${live?'live':'nxt'}"><div class="nowtag">${esc(t(live?'nowLive':'nowNext'))}</div><div class="nowhd"><b>${esc(it.title)}</b></div><div class="nowrows">${rows}${it.k==='ko'?'':nr}</div></div>`;
+}
+function glNowRefresh(){
+  if(!glNowOpen) return;
+  const el=document.getElementById('nowview');if(!el)return;
+  if(el.hidden){glNowOpen=false;return;}
+  const pend=glNowItems().filter(x=>!x.done);
+  el.querySelector('.nowgrid').innerHTML=glNowPanel(pend[0],true)+glNowPanel(pend[1],false);
+  el.querySelector('#nowexit').textContent=t('nowExit');
+}
+function glNowOpenFn(){
+  if(glMode==='l'?!LG:!G) return;
+  let el=document.getElementById('nowview');
+  if(!el){
+    el=document.createElement('div');el.id='nowview';
+    el.innerHTML='<button type="button" id="nowexit"></button><div class="nowgrid"></div>';
+    document.body.appendChild(el);
+    el.querySelector('#nowexit').addEventListener('click',closeNow);
+  }
+  el.hidden=false;glNowOpen=true;document.body.classList.add('nowopen');glNowRefresh();
+  try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{});}catch(_){}
+}
+function glNowPick(row){
+  const k=row.dataset.gnow,p=row.dataset.p;
+  let sel;
+  if(k==='ko')sel=`#glbody [data-gl=ko][data-m="${row.dataset.mid}"][data-p="${p}"]`;
+  else if(k==='l3')sel=`#lgbody [data-lg=r3][data-i="${row.dataset.i}"][data-p="${p}"]`;
+  else if(k==='gres')sel=`#glbody [data-gl=res][data-a="${row.dataset.a}"][data-b="${row.dataset.b}"][data-p="${p}"]`;
+  else sel=`#lgbody [data-lg=res][data-a="${row.dataset.a}"][data-b="${row.dataset.b}"][data-p="${p}"]`;
+  const b=document.querySelector(sel);if(b)b.click();
+}
+function glShareText(){
+  const L=[`${t('title')} - ${gt(glMode==='l'?'modeL':'modeG')}`,''];
+  if(glMode==='l'&&LG&&LG.sz===3){
+    lg3Stand().rows.forEach((x,i)=>L.push(`${i+1}. ${LG.names[x.id]}  ${x.avg.toFixed(2)} (${x.c[0]}-${x.c[1]}-${x.c[2]})`));
+  }else if(glMode==='l'&&LG){
+    const ids=LG.names.map((_,i)=>i),s=glStandX(ids,LG.res,LG.tb,ids.length,true);
+    s.rows.forEach((r,i)=>L.push(`${i+1}. ${LG.names[r.id]}  ${r.w}-${r.l}  ${r.pts}${gt('cPts')}`));
+  }else if(G){
+    G.groups.forEach((ids,gi)=>{
+      L.push(gt('grp',gi));
+      glStand(gi).rows.forEach((r,i)=>L.push(`${i+1}. ${G.names[r.id]}  ${r.w}-${r.l}`));L.push('');
+    });
+    const ch=document.querySelector('#glbody .champ');if(ch)L.push(ch.innerHTML.replace(/<br\s*\/?>/g,' / ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim());
+  }
+  return L.join('\n').trim();
+}
+function glShareOpen(){
+  document.getElementById('shTitle').textContent=t('shareTitle');document.getElementById('shCopy').textContent=t('shareCopy');document.getElementById('shClose').textContent=t('shareClose');
+  document.getElementById('shMsg').textContent='';document.getElementById('shText').value=glShareText();
+  const sb=document.getElementById('shSend');sb.hidden=!navigator.share;sb.textContent=t('share');
+  document.getElementById('sharemodal').hidden=false;
+}
+document.addEventListener('click',e=>{
+  const row=e.target.closest('.nowrow[data-gnow]');if(row){glNowPick(row);return;}
+  const b=e.target.closest('[data-glact]');if(!b)return;
+  if(b.dataset.glact==='now')glNowOpenFn();
+  else if(b.dataset.glact==='share')glShareOpen();
+  else if(b.dataset.glact==='print')window.print();
+});
+document.getElementById('nowview')&&0;
+function glActLabels(){
+  document.querySelectorAll('[data-glact]').forEach(b=>{const k=b.dataset.glact;const v=k==='now'?t('nowBtn'):k==='share'?t('share'):'🖨 '+t('print');if(b.textContent!==v)b.textContent=v;});
+  const ex=document.getElementById('nowexit');if(ex&&glNowOpen)ex.textContent=t('nowExit');
+  const zh=document.getElementById('lgszh');if(zh){const v=l3t().h;if(zh.textContent!==v)zh.textContent=v;}
+}
+setInterval(glActLabels,600);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')glNowOpen=false;});
+
+// ---- 다음 경기 시작 타이머 ----
+const TM={
+ ko:{b:'타이머',h:m=>m>0?`${m}분 뒤에 시작합니다`:'곧 시작합니다',go:'시작',pause:'일시정지',reset:'처음으로',close:'닫기',min:'분',done:'🏁 시작합니다!',ready:'몇 분 뒤에 시작할까요?'},
+ en:{b:'Timer',h:m=>m>0?`Starting in ${m} min`:'Starting soon',go:'Start',pause:'Pause',reset:'Reset',close:'Close',min:'min',done:'🏁 Go!',ready:'Start in how many minutes?'},
+ ja:{b:'タイマー',h:m=>m>0?`あと${m}分で開始します`:'まもなく開始します',go:'スタート',pause:'一時停止',reset:'リセット',close:'閉じる',min:'分',done:'🏁 スタート！',ready:'何分後に始めますか？'},
+ tw:{b:'計時器',h:m=>m>0?`${m} 分鐘後開始`:'即將開始',go:'開始',pause:'暫停',reset:'重設',close:'關閉',min:'分',done:'🏁 開始！',ready:'幾分鐘後開始？'},
+ zh:{b:'计时器',h:m=>m>0?`${m} 分钟后开始`:'即将开始',go:'开始',pause:'暂停',reset:'重置',close:'关闭',min:'分',done:'🏁 开始！',ready:'几分钟后开始？'},
+ th:{b:'ตัวจับเวลา',h:m=>m>0?`เริ่มในอีก ${m} นาที`:'กำลังจะเริ่ม',go:'เริ่ม',pause:'หยุดชั่วคราว',reset:'รีเซ็ต',close:'ปิด',min:'นาที',done:'🏁 เริ่ม!',ready:'จะเริ่มในอีกกี่นาที?'},
+ id:{b:'Timer',h:m=>m>0?`Mulai dalam ${m} menit`:'Segera dimulai',go:'Mulai',pause:'Jeda',reset:'Atur ulang',close:'Tutup',min:'mnt',done:'🏁 Mulai!',ready:'Mulai dalam berapa menit?'},
+ fil:{b:'Timer',h:m=>m>0?`Magsisimula sa ${m} minuto`:'Magsisimula na',go:'Simulan',pause:'I-pause',reset:'I-reset',close:'Isara',min:'min',done:'🏁 Simula na!',ready:'Ilang minuto bago magsimula?'},
+ ms:{b:'Pemasa',h:m=>m>0?`Bermula dalam ${m} minit`:'Akan bermula',go:'Mula',pause:'Jeda',reset:'Set semula',close:'Tutup',min:'min',done:'🏁 Mula!',ready:'Mula dalam berapa minit?'},
+ vi:{b:'Hẹn giờ',h:m=>m>0?`Bắt đầu sau ${m} phút`:'Sắp bắt đầu',go:'Bắt đầu',pause:'Tạm dừng',reset:'Đặt lại',close:'Đóng',min:'phút',done:'🏁 Xuất phát!',ready:'Bắt đầu sau bao nhiêu phút?'},
+ km:{b:'កម្មវិធីកំណត់ម៉ោង',h:m=>m>0?`ចាប់ផ្តើមក្នុង ${m} នាទី`:'ជិតចាប់ផ្តើម',go:'ចាប់ផ្តើម',pause:'ផ្អាក',reset:'កំណត់ឡើងវិញ',close:'បិទ',min:'នាទី',done:'🏁 ចាប់ផ្តើម!',ready:'ចាប់ផ្តើមក្នុងប៉ុន្មាននាទី?'},
+ ar:{b:'مؤقت',h:m=>m>0?`يبدأ بعد ${m} دقيقة`:'سيبدأ قريبًا',go:'ابدأ',pause:'إيقاف مؤقت',reset:'إعادة',close:'إغلاق',min:'د',done:'🏁 انطلق!',ready:'يبدأ بعد كم دقيقة؟'}
+};
+const tmS=()=>TM[lang]||TM.en;
+let tmPaused=false,tmEnd=0,tmLeft=0,tmRun=false,tmSet=0,tmOpen=false,tmAudio=null,tmBeeped=false;
+
+const TMV={
+ ko:['ko-KR',m=>`다음 경기까지 ${m}분 남았습니다.`,'1분 뒤에 다음 경기가 시작됩니다. 준비해 주세요.','다음 경기를 시작합니다.'],
+ en:['en-US',m=>`${m} minutes until the next race.`,'One minute until the next race. Please get ready.','The next race starts now.'],
+ ja:['ja-JP',m=>`次のレースまであと${m}分です。`,'1分後に次のレースが始まります。準備してください。','次のレースを始めます。'],
+ tw:['zh-TW',m=>`距離下一場比賽還有 ${m} 分鐘。`,'1 分鐘後開始下一場比賽，請準備。','下一場比賽現在開始。'],
+ zh:['zh-CN',m=>`距离下一场比赛还有 ${m} 分钟。`,'1 分钟后开始下一场比赛，请准备。','下一场比赛现在开始。'],
+ th:['th-TH',m=>`อีก ${m} นาทีจะเริ่มการแข่งขันรอบถัดไป`,'อีก 1 นาทีจะเริ่มการแข่งขันรอบถัดไป กรุณาเตรียมตัว','เริ่มการแข่งขันรอบถัดไป'],
+ id:['id-ID',m=>`${m} menit lagi balapan berikutnya.`,'Satu menit lagi balapan berikutnya dimulai. Harap bersiap.','Balapan berikutnya dimulai sekarang.'],
+ fil:['fil-PH',m=>`${m} minuto na lang bago ang susunod na karera.`,'Isang minuto na lang bago ang susunod na karera. Maghanda na po.','Magsisimula na ang susunod na karera.'],
+ ms:['ms-MY',m=>`${m} minit lagi sebelum perlumbaan seterusnya.`,'Satu minit lagi perlumbaan seterusnya bermula. Sila bersedia.','Perlumbaan seterusnya bermula sekarang.'],
+ vi:['vi-VN',m=>`Còn ${m} phút nữa đến lượt đua tiếp theo.`,'Còn 1 phút nữa lượt đua tiếp theo bắt đầu. Xin hãy chuẩn bị.','Lượt đua tiếp theo bắt đầu.'],
+ km:['km-KH',m=>`នៅសល់ ${m} នាទី មុនការប្រណាំងបន្ទាប់`,'នៅសល់ ១ នាទី មុនការប្រណាំងបន្ទាប់ សូមត្រៀមខ្លួន','ការប្រណាំងបន្ទាប់ចាប់ផ្តើមឥឡូវនេះ'],
+ ar:['ar-SA',m=>`باقي ${m} دقائق على السباق التالي.`,'باقي دقيقة واحدة على السباق التالي. يرجى الاستعداد.','يبدأ السباق التالي الآن.']
+};
+
+const TMP={
+ ko:[m=>`연습 경기 종료까지 ${m}분 남았습니다.`,'1분 뒤에 연습 경기를 종료합니다.','자, 연습 경기를 종료해 주세요.','연습 종료','10초 남았습니다.',m=>`${m}분 뒤에 연습이 끝납니다`],
+ en:[m=>`${m} minutes left in practice.`,'One minute left in practice.','Time is up. Please end practice.','Practice end','Ten seconds left.',m=>`Practice ends in ${m} min`],
+ ja:[m=>`練習終了まであと${m}分です。`,'1分後に練習を終了します。','では、練習を終了してください。','練習終了','あと10秒です。',m=>`あと${m}分で練習終了`],
+ tw:[m=>`距離練習結束還有 ${m} 分鐘。`,'1 分鐘後結束練習。','時間到，請結束練習。','練習結束','剩下 10 秒。',m=>`${m} 分鐘後練習結束`],
+ zh:[m=>`距离练习结束还有 ${m} 分钟。`,'1 分钟后结束练习。','时间到，请结束练习。','练习结束','还剩 10 秒。',m=>`${m} 分钟后练习结束`],
+ th:[m=>`อีก ${m} นาทีจะหมดเวลาซ้อม`,'อีก 1 นาทีจะหมดเวลาซ้อม','หมดเวลาแล้ว กรุณาจบการซ้อม','จบการซ้อม','เหลืออีก 10 วินาที',m=>`การซ้อมจบในอีก ${m} นาที`],
+ id:[m=>`${m} menit lagi latihan berakhir.`,'Satu menit lagi latihan berakhir.','Waktu habis. Harap akhiri latihan.','Akhir latihan','Sepuluh detik lagi.',m=>`Latihan berakhir dalam ${m} mnt`],
+ fil:[m=>`${m} minuto na lang bago matapos ang practice.`,'Isang minuto na lang bago matapos ang practice.','Tapos na ang oras. Pakitapos na ang practice.','Tapos ng practice','Sampung segundo na lang.',m=>`Matatapos ang practice sa ${m} min`],
+ ms:[m=>`${m} minit lagi latihan tamat.`,'Satu minit lagi latihan tamat.','Masa tamat. Sila tamatkan latihan.','Tamat latihan','Sepuluh saat lagi.',m=>`Latihan tamat dalam ${m} min`],
+ vi:[m=>`Còn ${m} phút nữa là hết giờ chạy thử.`,'Còn 1 phút nữa là hết giờ chạy thử.','Hết giờ. Xin hãy kết thúc chạy thử.','Kết thúc chạy thử','Còn 10 giây.',m=>`Chạy thử kết thúc sau ${m} phút`],
+ km:[m=>`នៅសល់ ${m} នាទី ដល់ពេលបញ្ចប់ការហ្វឹកហាត់`,'នៅសល់ ១ នាទី ដល់ពេលបញ្ចប់ការហ្វឹកហាត់','អស់ពេលហើយ សូមបញ្ចប់ការហ្វឹកហាត់','បញ្ចប់ហ្វឹកហាត់','នៅសល់ ១០ វិនាទី',m=>`ការហ្វឹកហាត់ចប់ក្នុង ${m} នាទី`],
+ ar:[m=>`باقي ${m} دقائق على نهاية التدريب.`,'باقي دقيقة واحدة على نهاية التدريب.','انتهى الوقت. يرجى إنهاء التدريب.','نهاية التدريب','باقي عشر ثوان.',m=>`ينتهي التدريب بعد ${m} دقيقة`]
+};
+const TMSEC={ko:'10초 남았습니다.',en:'Ten seconds left.',ja:'あと10秒です。',tw:'剩下 10 秒。',zh:'还剩 10 秒。',th:'เหลืออีก 10 วินาที',id:'Sepuluh detik lagi.',fil:'Sampung segundo na lang.',ms:'Sepuluh saat lagi.',vi:'Còn 10 giây.',km:'នៅសល់ ១០ វិនាទី',ar:'باقي عشر ثوان.'};
+const TMN={ko:'다음 경기',en:'Next race',ja:'次のレース',tw:'下一場',zh:'下一场',th:'รอบถัดไป',id:'Balapan berikut',fil:'Susunod na karera',ms:'Perlumbaan seterusnya',vi:'Lượt tiếp theo',km:'ការប្រណាំងបន្ទាប់',ar:'السباق التالي'};
+let tmKind='next',tmSaidS=-1;
+let tmVoice=true,tmSaid=-1;
+function tmSpeak(kind,m){
+  if(!tmVoice)return;
+  try{
+    const ss=window.speechSynthesis;if(!ss)return;
+    const v=TMV[lang]||TMV.en;
+    const p=TMP[lang]||TMP.en;let txt;
+    if(kind==='sec')txt=m===10?(tmKind==='prac'?p[4]:(TMSEC[lang]||TMSEC.en)):String(m);
+    else if(tmKind==='prac')txt=kind==='min'?(m===1?p[1]:p[0](m)):p[2];
+    else txt=kind==='min'?(m===1?v[2]:v[1](m)):v[3];
+    const u=new SpeechSynthesisUtterance(txt);
+    u.lang=v[0];u.rate=0.95;ss.cancel();ss.speak(u);
+  }catch(e){}
+}
+function tmBeep(n){
+  try{
+    tmAudio=tmAudio||new (window.AudioContext||window.webkitAudioContext)();
+    if(tmAudio.state==='suspended')tmAudio.resume();
+    for(let i=0;i<n;i++){
+      const o=tmAudio.createOscillator(),g=tmAudio.createGain();o.type='square';o.frequency.value=i===n-1?1320:880;
+      o.connect(g);g.connect(tmAudio.destination);const t0=tmAudio.currentTime+i*0.35;
+      g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.25,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+0.28);
+      o.start(t0);o.stop(t0+0.3);
+    }
+  }catch(e){}
+  try{if(navigator.vibrate)navigator.vibrate([200,100,200,100,400]);}catch(e){}
+}
+function tmRemain(){return tmRun?Math.max(0,Math.ceil((tmEnd-Date.now())/1000)):tmLeft;}
+function tmFmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function tmEnsure(){
+  let el=document.getElementById('timerview');
+  if(el) return el;
+  el=document.createElement('div');el.id='timerview';el.hidden=true;
+  el.innerHTML='<button type="button" id="tmclose"></button><div class="tmbody"><div class="tmhead" id="tmhead"></div><div class="tmdig" id="tmdig">00:00</div><div class="tmpre" id="tmpre"></div><div class="tmctl"><button type="button" id="tmvoice" data-tm="voice"></button><button type="button" id="tmkind" data-tm="kind"></button><button type="button" data-tm="adj" data-v="-60">−1</button><button type="button" id="tmgo" data-tm="go"></button><button type="button" data-tm="adj" data-v="60">+1</button><button type="button" id="tmreset" data-tm="reset"></button></div></div>';
+  document.body.appendChild(el);
+  el.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.id==='tmclose'){tmClose();return;}
+    const a=b.dataset.tm;
+    if(a==='pre'){const d=(+b.dataset.v)*60;if(tmRun)tmEnd+=d*1000;else{tmLeft+=d;}tmSet=tmRemain();tmBeeped=false;tmSaid=-1;tmSaidS=-1;}
+    else if(a==='go'){if(tmRun){tmLeft=tmRemain();tmRun=false;tmPaused=true;}else{tmStart();tmPaused=false;}}
+    else if(a==='adj'){const d=+b.dataset.v;if(tmRun)tmEnd+=d*1000;else tmLeft=Math.max(0,tmLeft+d);if(tmRemain()>0){tmBeeped=false;tmSaid=-1;tmSaidS=-1;}}
+    else if(a==='reset'){tmRun=false;tmPaused=false;tmLeft=0;tmSet=0;tmBeeped=false;tmSaid=-1;tmSaidS=-1;try{window.speechSynthesis&&speechSynthesis.cancel();}catch(_){}}
+    else if(a==='kind'){tmKind=tmKind==='next'?'prac':'next';}
+    else if(a==='voice'){tmVoice=!tmVoice;if(!tmVoice){try{speechSynthesis.cancel();}catch(_){}}else{tmBeep(1);tmSpeak('min',Math.max(1,Math.ceil(tmRemain()/60)||5));}}
+    tmDraw();
+  });
+  return el;
+}
+function tmStart(){
+  if(tmLeft<=0)return;
+  if(!tmSet)tmSet=tmLeft;
+  tmEnd=Date.now()+tmLeft*1000;tmRun=true;tmBeeped=false;tmSaid=-1;tmSaidS=-1;
+  try{tmAudio=tmAudio||new (window.AudioContext||window.webkitAudioContext)();if(tmAudio.state==='suspended')tmAudio.resume();}catch(e){}
+  // 시작 버튼을 누른 순간(사용자 조작) 소리를 한 번 내서 폰이 소리를 허용하게 하고, 소리가 나는지 바로 확인할 수 있게 한다
+  tmBeep(1);
+  if(tmLeft>=60){const m=Math.ceil(tmLeft/60);tmSpeak('min',m);if(tmLeft%60===0)tmSaid=m;}
+  else tmSpeak('sec',Math.max(1,tmLeft));
+}
+function tmOpenFn(){
+  const el=tmEnsure();el.hidden=false;tmOpen=true;document.body.classList.add('nowopen');tmDraw();
+  try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{});}catch(_){}
+}
+function tmClose(){
+  tmOpen=false;const el=document.getElementById('timerview');if(el)el.hidden=true;
+  if(!document.getElementById('nowview')||document.getElementById('nowview').hidden)document.body.classList.remove('nowopen');
+  try{if(document.fullscreenElement)document.exitFullscreen();}catch(_){}
+}
+function tmDraw(){
+  const s=tmS(),el=document.getElementById('timerview');if(!el||!tmOpen)return;
+  const r=tmRemain(),started=tmRun||tmPaused;
+  const finished=!tmRun&&tmLeft===0&&tmSet>0;
+  el.querySelector('#tmhead').textContent=finished?(tmKind==='prac'?(TMP[lang]||TMP.en)[3]+' 🏁':s.done):(started?(tmKind==='prac'?(TMP[lang]||TMP.en)[5](Math.ceil(r/60)):s.h(Math.ceil(r/60))):s.ready);
+  el.querySelector('#tmdig').textContent=tmFmt(r);
+  el.classList.toggle('tmdone',finished);el.classList.toggle('tmrun',tmRun);
+  el.querySelector('#tmclose').textContent='✕ '+s.close;
+  el.querySelector('#tmgo').textContent=tmRun?s.pause:s.go;
+  el.querySelector('#tmreset').textContent=s.reset;
+  el.querySelector('#tmvoice').textContent=tmVoice?'🔊':'🔇';
+  {let nv=el.querySelector('#tmnov');if(!nv){nv=document.createElement('div');nv.id='tmnov';el.querySelector('.tmbody').appendChild(nv);}const miss=!window.speechSynthesis;const tx=miss?(lang==='ko'?'이 화면에서는 음성 안내를 쓸 수 없어요. 삑 소리만 나요. 사파리나 크롬에서 직접 열어 보세요.':'Voice is not available here (beeps only). Try opening this page directly in Safari or Chrome.'):'';if(nv.textContent!==tx)nv.textContent=tx;}
+  el.querySelector('#tmkind').textContent=tmKind==='prac'?(TMP[lang]||TMP.en)[3]:(TMN[lang]||TMN.en);
+  const pre=el.querySelector('#tmpre');
+  if(!pre.dataset.b||pre.dataset.l!==lang){pre.dataset.b=1;pre.dataset.l=lang;pre.innerHTML=[1,3,5,10].map(m=>`<button type="button" data-tm="pre" data-v="${m}">+${m}${esc(s.min)}</button>`).join('');}
+}
+function tmBar(){
+  const s=tmS(),r=tmRemain(),fin=!tmRun&&tmLeft===0&&tmSet>0;
+  const show=(tmRun||fin)&&!tmOpen;
+  let el=document.getElementById('tmbar');
+  if(!el){
+    el=document.createElement('button');el.type='button';el.id='tmbar';el.hidden=true;
+    el.addEventListener('click',tmOpenFn);document.body.appendChild(el);
+  }
+  el.hidden=!show;document.body.classList.toggle('tmpin',show);el.classList.toggle('fin',fin);
+  if(show){const v=fin?(tmKind==='prac'?(TMP[lang]||TMP.en)[3]+' 🏁':s.done):`⏱ ${tmFmt(r)} · ${tmKind==='prac'?(TMP[lang]||TMP.en)[5](Math.ceil(r/60)):s.h(Math.ceil(r/60))}`;if(el.textContent!==v)el.textContent=v;}
+}
+function tmTick(){
+  if(tmRun){const r2=tmRemain();if(r2>=1&&r2<=10&&r2!==tmSaidS){tmSaidS=r2;tmSpeak('sec',r2);}}
+  if(tmRun){const rr=tmRemain();if(rr>0&&rr%60===0&&rr/60!==tmSaid){tmSaid=rr/60;tmSpeak('min',rr/60);}}
+  if(tmRun&&tmRemain()===0){tmRun=false;tmLeft=0;if(!tmBeeped){tmBeeped=true;tmBeep(3);setTimeout(()=>tmSpeak('done'),1200);}}
+  tmDraw();tmBar();
+  const s=tmS(),r=tmRemain(),run=tmRun&&r>0;
+  document.querySelectorAll('[data-timer]').forEach(b=>{const v='⏱ '+(run?tmFmt(r):s.b);if(b.textContent!==v)b.textContent=v;b.classList.toggle('on',run);});
+}
+setInterval(tmTick,300);
+document.addEventListener('click',e=>{if(e.target.closest('[data-timer]'))tmOpenFn();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tmOpen)tmClose();});
+
+let nowOpen=false;
+function nowReady(){
+  const out=[];
+  st.rounds.forEach((groups,r)=>{
+    const total=st.plan[r].sizes.reduce((a,b)=>a+b,0);
+    const mainIdx=st.plan.map((p,i)=>p.rep?-1:i).filter(i=>i>=0);
+    const finalIdx=mainIdx[mainIdx.length-1], semiIdx=mainIdx.length>=2?mainIdx[mainIdx.length-2]:-1;
+    const title=st.plan[r].rep?t('repLabel'):r===finalIdx?t('final'):r===semiIdx?t('semi'):t('rOf',total);
+    let num=0;
+    groups.forEach(gr=>{
+      if(gr.auto) return;
+      num++;
+      if(gr.sel.length||gr.slots.length<2||gr.slots.some(v=>v===null)) return;
+      out.push({gr,title,name:gr.final?t('finalHeat'):t('heat',num)});
+    });
+  });
+  return out;
+}
+function nowPanel(it,live){
+  if(!it) return `<div class="nowp-box empty"><div class="nowtag">${esc(t(live?'nowLive':'nowNext'))}</div><div class="nowmsg">${esc(live?(st.champ!==null?t('champ',S.cur+1,nm(st.champ)):t('nowNone')):'—')}</div></div>`;
+  const rows=it.gr.slots.map((v,i)=>`<div class="nowrow${WD.has(v)?' wdn':''}" ${live&&!WD.has(v)?`data-id="${it.gr.id}" data-player="${v}" role="button" tabindex="0"`:''}><em>${esc(WD.has(v)?t('wdLab'):t('lane',i+1))}</em><span>${esc(nm(v))}</span></div>`).join('');
+  return `<div class="nowp-box ${live?'live':'nxt'}${it.gr.final?' fin':''}"><div class="nowtag">${esc(t(live?'nowLive':'nowNext'))}</div><div class="nowhd"><b>${esc(it.title)}</b> · ${esc(it.name)}</div><div class="nowrows">${rows}</div></div>`;
+}
+function renderNow(){
+  const el=document.getElementById('nowview'); if(!el||!nowOpen) return;
+  if(!st||st.kind!=='g'){closeNow();return;}
+  const r=nowReady();
+  el.querySelector('.nowgrid').innerHTML=nowPanel(r[0],true)+nowPanel(r[1],false);
+  el.querySelector('#nowexit').textContent=t('nowExit');
+}
+function openNow(){
+  if(!S.stages.length||!st||st.kind!=='g') return;
+  let el=document.getElementById('nowview');
+  if(!el){
+    el=document.createElement('div');el.id='nowview';
+    el.innerHTML='<button type="button" id="nowexit"></button><div class="nowgrid"></div>';
+    document.body.appendChild(el);
+    el.querySelector('#nowexit').addEventListener('click',closeNow);
+    el.addEventListener('click',e=>{const row=e.target.closest('.nowrow[data-id]');if(row){pick(row);}});
+    el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.nowrow[data-id]')){e.preventDefault();pick(e.target);}});
+  }
+  el.hidden=false;nowOpen=true;document.body.classList.add('nowopen');renderNow();
+  try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{});}catch(_){}
+}
+function closeNow(){
+  nowOpen=false;document.body.classList.remove('nowopen');
+  const el=document.getElementById('nowview');if(el)el.hidden=true;
+  try{if(document.fullscreenElement)document.exitFullscreen();}catch(_){}
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nowOpen)closeNow();});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&nowOpen&&nowFS)closeNow();nowFS=!!document.fullscreenElement;});
+let nowFS=false;
+let viewer=false,wasFS=false;
+function setViewer(v){
+  viewer=v;document.body.classList.toggle('viewer',v);
+  let x=document.getElementById('vexit');
+  if(v){
+    if(!x){x=document.createElement('button');x.id='vexit';x.type='button';document.body.appendChild(x);x.addEventListener('click',()=>setViewer(false));}
+    x.textContent=t('viewExit');x.hidden=false;
+    try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{});}catch(_){}
+  }else{
+    if(x)x.hidden=true;
+    try{if(document.fullscreenElement)document.exitFullscreen();}catch(_){}
+  }
+  render();window.scrollTo(0,0);
+}
+document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement)wasFS=true;else if(wasFS){wasFS=false;if(viewer)setViewer(false);}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&viewer)setViewer(false);});
+window.addEventListener('resize',()=>{if(viewer)fitBoard();});
+let liveId=null;
+function markLive(){
+  document.querySelectorAll('.m.live,.m.next').forEach(e=>e.classList.remove('live','next'));
+  if(!st||st.kind!=='g'||st.champ!==null){liveId=null;return;}
+  const ready=[];
+  document.querySelectorAll('#out .board .col').forEach(col=>{
+    col.querySelectorAll('.m:not(.bye)').forEach(m=>{
+      if(m.querySelectorAll('.p.gr').length<2||m.querySelector('.p.empty')||m.querySelector('.p.win,.p.sec')) return;
+      ready.push(m);
+    });
+  });
+  const cur=ready[0],nxt=ready[1];
+  if(nxt){nxt.classList.add('next');nxt.querySelector('.no').setAttribute('data-live',t('nextTag'));}
+  if(!cur){liveId=null;return;}
+  cur.classList.add('live');cur.querySelector('.no').setAttribute('data-live',t('liveTag'));
+  const id=cur.dataset.gid;
+  if(liveId&&id!==liveId&&!viewer){
+    const r=cur.getBoundingClientRect();
+    if(r.top<60||r.bottom>window.innerHeight-20||r.left<0||r.right>window.innerWidth){try{cur.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});}catch(_){}}
+  }
+  liveId=id;
+}
+function fitBoard0(){
   const sc=document.querySelector('#out .scroll'); if(!sc) return;
   const board=sc.querySelector('.board'); board.style.zoom='';
+  if(viewer){
+    const w=sc.clientWidth,n=board.scrollWidth,hh=board.offsetHeight||1,ha=Math.max(300,window.innerHeight-150);
+    board.style.zoom=Math.max(.5,Math.min(2.4,w/n,ha/hh));
+    return;
+  }
   if(zm!==100){board.style.zoom=zm/100;return;}
-  if(!fitMode||vert) return;
+  if(!fitMode) return;
+  if(vert){
+    const availH=Math.max(300,window.innerHeight-170);
+    let z=1;board.style.zoom=1;
+    while(z>0.45&&board.getBoundingClientRect().height>availH){z=Math.round((z-0.05)*100)/100;board.style.zoom=z;}
+    if(z>=1)board.style.zoom='';
+    return;
+  }
   const avail=sc.clientWidth, need=board.scrollWidth;
   if(avail>0&&need>avail) board.style.zoom=Math.max(0.6,avail/need);
 }
@@ -805,11 +2237,12 @@ function updateApply(){
 function render(){
   const out=$('out');
   $('addbar').hidden=!S.stages.length;
+  applySetup();
   updateApply();
   if(!S.stages.length){out.innerHTML='';return;}
   let h='';
   if(notice) h+=`<div class="notice">${esc(notice)}</div>`;
-  h+=`<div class="tabs">`+S.stages.map((sg,k)=>`<button type="button" class="tab ${k===S.cur?'on':''}" data-stage="${k}">${t('round',k+1)}${sg.champ!==null?' ✓':''}</button>`).join('')+pendTabs()+`<div class="tools"><button type="button" class="lockbtn ${locked?'on':''}" data-lock>${t(locked?'lockOff':'lockOn')}</button><button type="button" class="viewbtn" data-orient="toggle" title="${esc(t('viewTip'))}">${vert?'↕':'↔'} ${t(vert?'viewV':'viewH')}</button><span class="zoomctl"><span class="zl">${t('zoomL')}</span>${[25,50,100,150,200].map(p=>`<button type="button" class="${p===zm?'on':''}" data-zoom="${p}">${p}%</button>`).join('')}</span><button type="button" class="fitbtn ${fitOn()?'on':''}" data-fit aria-pressed="${fitMode}">${t('fit')}</button><button type="button" class="fitbtn sharebtn" data-share>${t('share')}</button><button type="button" class="fitbtn printbtn" data-print>🖨 ${t('print')}</button></div></div>`;
+  h+=`<div class="tabs">`+S.stages.map((sg,k)=>`<button type="button" class="tab ${k===S.cur?'on':''}" data-stage="${k}">${t('round',k+1)}${sg.champ!==null?' ✓':''}</button>`).join('')+pendTabs()+`<div class="tools"><button type="button" class="lockbtn ${locked?'on':''}" data-lock>${t(locked?'lockOff':'lockOn')}</button><button type="button" class="viewbtn" data-orient="toggle" title="${esc(t('viewTip'))}">${vert?'↕':'↔'} ${t(vert?'viewV':'viewH')}</button><span class="zoomctl"><span class="zl">${t('zoomL')}</span>${[25,50,100,150,200].map(p=>`<button type="button" class="${p===zm?'on':''}" data-zoom="${p}">${p}%</button>`).join('')}</span><button type="button" class="fitbtn ${fitOn()?'on':''}" data-fit aria-pressed="${fitMode}">${t('fit')}</button><button type="button" class="fitbtn nowbtn" data-now>${t('nowBtn')}</button><button type="button" class="fitbtn timerbtn" data-timer>⏱</button><button type="button" class="fitbtn viewerbtn" data-viewer>${t('viewBtn')}</button><button type="button" class="fitbtn sharebtn" data-share>${t('share')}</button><button type="button" class="fitbtn printbtn" data-print>🖨 ${t('print')}</button></div></div>`;
   if(locked) h+=`<div class="notice lockn">${esc(t('lockNote'))}</div>`;
   if(st.champ!==null) h+=`<div class="champ">${esc(t('champ',S.cur+1,nm(st.champ)))}</div>`;
   const adv2=false;
@@ -855,6 +2288,15 @@ function applyOpts(){
   msg.textContent=t('optsApplied',S.cur+1)+(dropped>0?t('dropped',dropped):'');
   syncedText=$('names').value;
 }
+let setupOpen=true;
+function applySetup(){
+  const has=S.stages.length>0;
+  if(!has) setupOpen=true;
+  $('setbar').hidden=!has;
+  document.querySelector('.setup').hidden=!setupOpen;
+  $('settog').textContent=t(setupOpen?'setClose':'setOpen');
+}
+$('settog').addEventListener('click',()=>{setupOpen=!setupOpen;applySetup();});
 function make(){
   const names=parseNames($('names').value), msg=$('msg');
   if(names.length<2){msg.textContent=t('errMin');return false;}
@@ -863,6 +2305,7 @@ function make(){
   const seed=radio('seed'),ids=names.map((_,i)=>i);
   S={names,gone:[],cur:0,total:+radio('tr'),stages:[{order:seed==='random'?shuffle(ids):ids,opts:optsNow(),seed,picks:{},perms:{},champ:null}]};
   undoData=null;syncedText=$('names').value;$('addmsg').textContent=t('addHint');$('undoadd').hidden=true;
+  setupOpen=false;
   rebuild();
   return true;
 }
@@ -915,6 +2358,7 @@ function pick(el){
   let v,next;
   if(el.dataset.player!==undefined){
     v=+el.dataset.player;
+    if(WD.has(v)) return;
     let grp=null;st.rounds.forEach(rd=>rd.forEach(x=>{if(x.id===id)grp=x;}));
     const cur=(Array.isArray(pk[id])?pk[id]:(pk[id]===undefined?[]:[pk[id]])).filter(x=>grp.slots.includes(x));
     if(cur.includes(v)) next=cur.filter(x=>x!==v);
@@ -927,6 +2371,36 @@ function pick(el){
   if(next.length) pk[id]=(el.dataset.player!==undefined)?next:next[0]; else delete pk[id];
   rebuild();
 }
+function wdToggle(v){
+  if(locked) return;
+  S.wd=S.wd||[];
+  const i=S.wd.indexOf(v);
+  if(i>=0) S.wd.splice(i,1);
+  else{
+    S.wd.push(v);
+    S.stages.forEach(sg=>Object.keys(sg.picks).forEach(id=>{
+      const a=(Array.isArray(sg.picks[id])?sg.picks[id]:[sg.picks[id]]).filter(x=>x!==v);
+      if(a.length) sg.picks[id]=a; else delete sg.picks[id];
+    }));
+  }
+  rebuild();
+}
+let cnArmed=false,cnT=null;
+function cnDisarm(){cnArmed=false;clearTimeout(cnT);const b=$('clearnames');if(b){b.classList.remove('warn');b.textContent=t('clearNames');}}
+function clearNamesClick(){
+  if(locked) return;
+  if(!$('names').value.trim()&&!S.stages.length) return;
+  if(!cnArmed){cnArmed=true;const b=$('clearnames');b.classList.add('warn');b.textContent=t('clearNamesConfirm');cnT=setTimeout(cnDisarm,4000);return;}
+  cnDisarm();clearTimeout(syncT);
+  S={names:[],gone:[],cur:0,total:S.total||3,wd:[],stages:[]};
+  st=null;notice='';undoData=null;
+  setNames('');syncedText='';
+  const am=$('addmsg');if(am)am.textContent='';
+  const ua=$('undoadd');if(ua)ua.hidden=true;
+  setupOpen=true;
+  render();save();
+}
+$('clearnames').addEventListener('click',clearNamesClick);
 let rbArmed=false,rbT=null;
 function rbDisarm(){rbArmed=false;clearTimeout(rbT);const b=$('resetbar');if(b){b.classList.remove('warn');b.textContent=t('resetBar');}}
 function resetBarClick(){
@@ -960,13 +2434,18 @@ function pwSubmit(){
 }
 function setLock(v){locked=v;try{localStorage.setItem('bracket-lock',v?'1':'0');}catch(e){}if(v)disarm();notice='';render();}
 function toggleLock(){
-  if(locked){pwOpen('ask',()=>setLock(false));return;}
-  if(getPw()) setLock(true); else pwOpen('set',()=>setLock(true));
+  // 잠글 때마다 번호를 새로 정하고, 풀 때 그 번호를 입력해요(일회용). 풀리면 번호는 지워져요.
+  if(locked){
+    if(!getPw()){setLock(false);return;}
+    pwOpen('ask',()=>{try{localStorage.removeItem('bracket-pw');}catch(e){}setLock(false);});return;
+  }
+  pwOpen('set',()=>setLock(true));
 }
 function applyLockUI(){
   document.querySelectorAll('[name=seed],[name=g],[name=adv],[name=rs],[name=rp],[name=tr]').forEach(e=>{e.disabled=locked;});
   $('make').disabled=locked;
   $('resetbar').disabled=locked;
+  $('clearnames').disabled=locked;
   if(locked){$('clear').disabled=true;$('resetall').disabled=true;}
   document.body.classList.toggle('locked',locked);
 }
@@ -1016,6 +2495,8 @@ $('undoadd').addEventListener('click',()=>{
   rebuild();
 });
 $('out').addEventListener('click',e=>{
+  if(e.target.closest('[data-now]')){openNow();return;}
+  if(e.target.closest('[data-viewer]')){setViewer(true);return;}
   if(e.target.closest('[data-share]')){openShare();return;}
   if(e.target.closest('[data-print]')){openPrint();return;}
   if(e.target.closest('[data-lock]')){toggleLock();return;}
@@ -1028,21 +2509,23 @@ $('out').addEventListener('click',e=>{
   if(locked&&e.target.closest('[data-reshuffle]')) return;
   const rb=e.target.closest('[data-reshuffle]');
   if(rb){delete cs().perms[+rb.dataset.reshuffle];rebuild();return;}
+  const wb=e.target.closest('[data-wd]');if(wb){wdToggle(+wb.dataset.wd);return;}
   const el=e.target.closest('.p[data-id]');if(el)pick(el);
 });
 $('out').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.p[data-id]')){e.preventDefault();pick(e.target);}});
 
 function start(d){
   if(!d||!d.S){try{d=JSON.parse(localStorage.getItem('bracket-v2')||'null');}catch(e){d=null;}}
-  if(!d||!d.S||!d.S.stages||!d.S.stages.length){if(!$('names').value.trim()) setNames(T[lang].sampleNames.join('\n'));return;}
+  if(!d||!d.S||!d.S.stages||!d.S.stages.length){if(!$('names').value.trim()&&!(d&&d.cleared)) setNames(T[lang].sampleNames.join('\n'));return;}
   setNames(d.text||'');
   for(const [n,v] of [['seed',d.seed],['g',d.g],['adv',d.adv],['rs',d.rs],['rp',d.rp]]){
     const r=document.querySelector(`[name=${n}][value="${v}"]`); if(r) r.checked=true;
   }
-  S=d.S;S.gone=S.gone||[];S.cur=S.cur||0;S.total=S.total||Math.max(3,S.stages.length);
+  S=d.S;S.gone=S.gone||[];S.wd=S.wd||[];S.cur=S.cur||0;S.total=S.total||Math.max(3,S.stages.length);
   {const r=document.querySelector(`[name=tr][value="${S.total}"]`);if(r)r.checked=true;}
   S.stages.forEach(x=>{x.opts=Object.assign({},x.opts,{mode:'single',adv:1});x.picks=x.picks||{};x.perms=x.perms||{};if(x.champ===undefined)x.champ=null;});
   syncOpts();
+  setupOpen=false;
   rebuild();
   syncedText=$('names').value;
   // 예전 예시 이름이 그대로 저장돼 있으면 새 예시 이름(다섯 글자)으로 바꿔 준다 (결과는 유지)
@@ -1240,5 +2723,330 @@ $('pvSave').addEventListener('click',async()=>{
 });
 
 </script>
+<style id="v2theme">
+/* ===== v2 : MINI 4WD RACING x TOURNAMENT SYSTEM (dark) ===== */
+:root,:root *{color-scheme:dark}
+:root{--bg:#0a0e15;--card:#121926;--ink:#eaf0f8;--mute:#93a3bb;--line:#263145;--acc:#b8ff3a;--accsoft:rgba(184,255,58,.09);--win:#b8ff3a;--winink:#0a1200}
+body{background:radial-gradient(1200px 500px at 85% -10%,rgba(58,160,255,.10),transparent 60%),radial-gradient(900px 400px at 0% 0%,rgba(184,255,58,.06),transparent 55%),#0a0e15;color:var(--ink)}
+body::before{content:'';display:block;height:14px;background:repeating-conic-gradient(#f4f6fa 0 25%,#0a0e15 0 50%) 0 0/14px 14px;border-bottom:3px solid #ff3b3b}
+body.viewer::before{height:10px;background-size:10px 10px}
+
+/* header */
+h1{font-size:30px;font-weight:900;font-style:italic;letter-spacing:-.01em}
+h1::before{content:"MINI 4WD · TOURNAMENT";display:block;font-size:11px;font-style:normal;font-weight:800;letter-spacing:.3em;color:var(--acc);margin-bottom:2px}
+header p{color:var(--mute)}
+.lang button{background:#121926;border:1px solid #2b3850;color:var(--ink)}
+.lang button.on{background:var(--acc);border-color:var(--acc);color:#0a1200}
+.kmback{background:#0f2a46!important;border:2px solid #3aa0ff!important;color:#a9d7ff!important;border-radius:999px!important;padding:7px 16px!important}
+.kmback:hover{background:#133759!important}
+
+/* panels & inputs */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.panel h2{text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--mute)}
+textarea,input[type=text]{background:#0d131d;color:var(--ink);border:1px solid #2b3850}
+textarea:focus,input[type=text]:focus{outline:2px solid var(--acc);outline-offset:1px}
+.opt label{background:#0d131d;border:1px solid #2b3850;color:var(--ink)}
+.opt label small{color:var(--mute)}
+.opt label:has(input:checked){border-color:var(--acc);background:var(--accsoft);box-shadow:inset 3px 0 0 var(--acc)}
+button{background:#18212f;border:1px solid #2b3850;color:var(--ink)}
+button:hover:not(:disabled){border-color:#4a5f82}
+button.primary,#make{background:var(--acc)!important;border-color:var(--acc)!important;color:#0a1200!important;font-weight:800}
+.msg{color:#ff8a8a}
+
+/* registration */
+#addbar .panel{border:2px solid #3aa0ff!important;background:#0f1b2c;box-shadow:0 0 0 3px rgba(58,160,255,.12),0 10px 30px rgba(0,0,0,.35)}
+.addT{color:#cfe6ff}
+.addbtn{background:var(--acc)!important;color:#0a1200!important;border:3px solid #7fbf00!important;box-shadow:0 3px 0 #5d8f00!important}
+.addbtn:hover{background:#c9ff62!important}
+.resetbar{background:transparent!important;border:2px solid #ff6b6b!important;color:#ff9a9a!important}
+.resetbar.warn{background:#ff3b3b!important;color:#fff!important}
+
+/* tabs & toolbar */
+.tab{background:#18212f;color:var(--ink);border:1px solid #2b3850;font-weight:800}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#0a1200}
+.tab.pend{opacity:.35}
+.lockbtn{background:#18212f!important;color:var(--ink)!important;border-color:#4a5f82!important}
+.lockbtn.on{background:#3a1010!important;border-color:#ff3b3b!important;color:#ffb3b3!important}
+.viewbtn{background:#18212f!important;color:var(--acc)!important;border:2px solid var(--acc)!important}
+.zoomctl{background:#121926;border-color:#2b3850}
+.zoomctl button{color:var(--ink)}
+.zoomctl button.on{background:var(--acc);color:#0a1200}
+.fitbtn:not(.on):not(.printbtn):not(.sharebtn):not(.viewerbtn){background:#18212f!important;border:1px solid #2b3850!important;color:var(--ink)!important}
+.fitbtn.on{background:rgba(184,255,58,.14)!important;border-color:var(--acc)!important;color:var(--acc)!important}
+.sharebtn{background:#18212f!important;border:2px solid var(--acc)!important;color:var(--acc)!important}
+.printbtn{background:var(--acc)!important;border-color:#7fbf00!important;color:#0a1200!important;box-shadow:0 2px 0 #5d8f00!important}
+.tabs .tools .fitbtn.viewerbtn{background:#ff3b3b!important;border:2px solid #ff6b6b!important;color:#fff!important;font-weight:800;padding:6px 12px;font-size:13px}
+.notice{background:#1a2333;border:1px solid #2b3850;color:var(--ink)}
+.notice.lockn{background:#2a1313;border-color:#ff3b3b;color:#ffb3b3}
+.hint{color:var(--mute)}
+.settog{background:#18212f!important;border:2px solid var(--acc)!important;color:var(--acc)!important}
+
+/* bracket */
+.col>.ct{color:var(--ink)!important;font-style:italic;font-weight:900!important;border-bottom:3px solid var(--acc)!important;letter-spacing:.01em}
+.m{background:var(--card)!important;border:2px solid #2f3e57!important;box-shadow:0 8px 20px rgba(0,0,0,.4)!important;color:var(--ink)}
+.m .no{background:#1b2638!important;color:#9fb0c8!important;box-shadow:inset 4px 0 0 #ff3b3b;font-weight:800;letter-spacing:.1em;border-bottom:1px solid #2f3e57}
+.m .p+.p{border-top:1px solid #263145!important}
+.m .p{color:var(--ink)}
+.m .p:hover{background:#1b2638}
+.m .p.gr .ln{color:#7f90ab}
+.m .p.empty{color:#6c7a92}
+.m .p.win{background:var(--acc)!important;color:#0a1200!important;box-shadow:inset 5px 0 0 #5d8f00!important}
+.m .p.win:hover{background:var(--acc)!important}
+.m .p.gr.win .ln{color:#0a1200!important}
+.m .p.win .rk{background:#0a1200!important;color:var(--acc)!important}
+.m .p.sec{background:rgba(184,255,58,.16)!important;color:#d9ff8f!important}
+.m .p.gr.sec .ln{color:#d9ff8f!important}
+.m .p.lose{color:#6c7a92!important;opacity:.85}
+.m.bye{opacity:.6;border-style:dashed!important}
+.m.bye .no{background:#18212f!important}
+.m.rep{border-color:#ffb020!important}
+.m.rep .no{box-shadow:inset 4px 0 0 #ffb020}
+svg.cn path{stroke:var(--acc)!important;opacity:.45!important}
+
+/* final */
+.m.finalm{border:3px solid #ff3b3b!important;outline:2px solid rgba(255,212,59,.75)!important;outline-offset:3px;box-shadow:0 0 34px rgba(255,59,59,.45),0 8px 20px rgba(0,0,0,.5)!important}
+.m.finalm .no{background:linear-gradient(#ff4d4d,#d92b2b)!important;color:#fff!important;box-shadow:none;border-bottom:2px solid #7a0f0f}
+.m.finalm .p.win{background:#ffd43b!important;color:#1a1300!important;box-shadow:inset 5px 0 0 #c99a00!important}
+.m.finalm .p.gr.win .ln,.m.finalm .p.win .ln{color:#1a1300!important}
+.m.finalm .p.win .rk{background:#1a1300!important;color:#ffd43b!important}
+.m.finalm .p.sec{background:#cfd8e6!important;color:#0e1520!important}
+.m.finalm .p.gr.sec .ln{color:#0e1520!important}
+
+/* live match */
+.m.live{border-color:var(--acc)!important;animation:livepulse 1.6s ease-in-out infinite}
+.m.live .no::after{content:attr(data-live);margin-left:8px;color:var(--acc);font-size:11px;letter-spacing:.06em}
+/* next up */
+.m.next{border-color:#6f8f2a!important;border-style:solid}
+.m.next .no::after{content:attr(data-live);margin-left:8px;color:#d9ff8f;font-size:11px;letter-spacing:.06em;opacity:.85}
+@keyframes livepulse{0%,100%{box-shadow:0 0 0 2px rgba(184,255,58,.25),0 0 14px rgba(184,255,58,.25)}50%{box-shadow:0 0 0 4px rgba(184,255,58,.35),0 0 30px rgba(184,255,58,.5)}}
+
+/* champion + ranking */
+.champ{background:linear-gradient(135deg,#ffd43b,#ffb020)!important;color:#1a1300!important;font-weight:900;font-size:20px;border-radius:14px;box-shadow:0 0 30px rgba(255,212,59,.35)}
+.rank{background:var(--card);border-color:var(--line)}
+.rank li{border-top-color:#263145}
+.rank li b{color:var(--mute)}
+
+/* modals */
+.pwbox{background:#121926!important;color:var(--ink)!important;border:1px solid #2b3850}
+#shText{background:#0d131d;color:var(--ink);border-color:#2b3850}
+#shMsg{color:var(--acc)}
+#pwIn{background:#0d131d;color:var(--ink);border-color:#2b3850}
+
+/* bottom actions */
+.actions button{background:#18212f;color:var(--ink)}
+
+/* ===== viewer (TV) mode ===== */
+body.viewer header,body.viewer #setbar,body.viewer .setup,body.viewer #addbar,body.viewer .tools,body.viewer .hint,body.viewer .actions,body.viewer .notice{display:none!important}
+body.viewer #out{max-width:none;padding:6px 14px 20px}
+body.viewer .tabs{justify-content:center;margin-top:12px}
+body.viewer .scroll{overflow:hidden;cursor:default;display:flex;justify-content:center}
+body.viewer .board{width:max-content;flex:0 0 auto}
+body.viewer .rank{display:none}
+body.viewer .m .p{pointer-events:none}
+#vexit{position:fixed;top:22px;right:14px;z-index:90;background:rgba(18,25,38,.92)!important;border:1px solid #4a5f82!important;color:var(--ink)!important;border-radius:999px;padding:8px 16px;font-weight:800}
+#vexit[hidden]{display:none}
+
+@media (pointer:coarse){
+  .viewerbtn{padding:10px 14px}
+}
+
+/* ===== 지금 조 / 다음 조 (화면 가득) ===== */
+.tabs .tools .fitbtn.nowbtn{background:#ffd43b!important;border:2px solid #ffe27a!important;color:#1a1300!important;font-weight:800;padding:6px 12px;font-size:13px}
+#nowview{position:fixed;inset:0;z-index:95;background:radial-gradient(900px 500px at 80% 0%,rgba(184,255,58,.12),transparent 60%),#0a0e15;padding:56px 16px 16px;display:flex;flex-direction:column}
+#nowview[hidden]{display:none}
+#nowview::before{content:'';position:absolute;left:0;right:0;top:0;height:10px;background:repeating-conic-gradient(#f4f6fa 0 25%,#0a0e15 0 50%) 0 0/10px 10px;border-bottom:3px solid #ff3b3b}
+#nowexit{position:absolute;top:20px;right:14px;z-index:2;background:rgba(18,25,38,.92)!important;border:1px solid #4a5f82!important;color:var(--ink)!important;border-radius:999px;padding:8px 16px;font-weight:800}
+.nowgrid{flex:1;display:grid;gap:14px;grid-template-columns:1.35fr 1fr;min-height:0}
+@media (max-aspect-ratio:1/1){.nowgrid{grid-template-columns:1fr;grid-template-rows:1.35fr 1fr}}
+.nowp-box{display:flex;flex-direction:column;min-height:0;border-radius:20px;padding:16px 18px;background:#121926;border:3px solid #2f3e57}
+.nowp-box.live{border-color:var(--acc);box-shadow:0 0 0 3px rgba(184,255,58,.2),0 0 40px rgba(184,255,58,.25)}
+.nowp-box.nxt{opacity:.9}
+.nowp-box.fin{border-color:#ff3b3b;box-shadow:0 0 0 3px rgba(255,212,59,.5),0 0 40px rgba(255,59,59,.35)}
+.nowp-box.empty{align-items:center;justify-content:center;text-align:center}
+.nowtag{font-weight:900;letter-spacing:.1em;font-size:clamp(14px,2.2vmin,26px);color:var(--acc)}
+.nowp-box.nxt .nowtag{color:#d9ff8f;opacity:.85}
+.nowhd{font-size:clamp(16px,2.8vmin,32px);color:var(--mute);margin:2px 0 10px}
+.nowhd b{color:var(--ink)}
+.nowrows{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0}
+.nowrow{flex:1;display:flex;align-items:center;gap:16px;background:#0d131d;border:2px solid #2b3850;border-radius:14px;padding:6px 18px;min-height:0;overflow:hidden}
+.nowrow em{font-style:normal;font-weight:800;color:#7f90ab;font-size:clamp(14px,2.6vmin,30px);white-space:nowrap}
+.nowrow span{font-weight:900;font-size:clamp(28px,9vmin,120px);line-height:1.1;overflow-wrap:anywhere}
+.nowp-box.live .nowrow{cursor:pointer}
+.nowp-box.live .nowrow:active{background:var(--acc);color:#0a1200}
+.nowp-box.live .nowrow:active em{color:#0a1200}
+.nowp-box.nxt .nowrow span{font-size:clamp(22px,6.5vmin,84px)}
+.nowmsg{font-size:clamp(22px,5vmin,56px);font-weight:900}
+body.nowopen,body.viewer.nowopen{overflow:hidden}
+
+.lic{max-width:900px;margin:18px auto 28px;padding:0 16px;text-align:center;font-size:12px;line-height:1.6;color:#7f90ab}
+body.viewer .lic,body.nowopen .lic{display:none}
+@media print{.lic{display:none}}
+
+.m .p.gr .wdb{color:#7f90ab}
+.m .p.gr .wdb:hover{background:rgba(255,59,59,.2);color:#ff7a7a}
+.nowrow.wdn{opacity:.45}.nowrow.wdn span{text-decoration:line-through}
+body.viewer .wdb{display:none}
+/* ===== 탭 + 조별리그 ===== */
+.modebar{max-width:1100px;margin:12px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap}
+.modebar button{padding:11px 18px;font-weight:800;border-radius:12px;font-size:15px}
+.modebar button[aria-pressed=true]{background:var(--acc)!important;color:#0a1200!important;border-color:var(--acc)!important}
+body.mode-gl>.setup,body.mode-gl main>.setup,body.mode-gl #setbar,body.mode-gl #addbar,body.mode-gl #out,body.mode-gl .actions,body.mode-gl header>p,body.mode-gl #kmback~.x{display:none!important}
+#glapp{max-width:1100px;margin:0 auto;padding:0 16px 40px}
+#glapp[hidden]{display:none}
+#glapp .glintro{margin:10px 0 0;color:var(--mute);font-size:14px}
+#glapp .setup{padding:0;margin:12px 0}
+#glapp textarea{min-height:200px}
+#glapp .btns{align-items:center}
+#glapp .cnt{color:var(--mute);font-size:13px}
+#glapp button.warn{background:#b02a00;border-color:#b02a00;color:#fff}
+.glhint{margin:14px 0 0;color:var(--mute);font-size:13px}
+.glh{margin:22px 0 10px;font-size:18px}
+.glg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.glc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.glc h3{margin:0 0 8px;font-size:16px;color:var(--acc)}
+.glt{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:8px}
+.glt th{font-size:11px;color:var(--mute);font-weight:600;text-align:center;padding:4px}
+.glt td{padding:6px 4px;text-align:center;border-top:1px solid var(--line)}
+.glt td.nm{text-align:left;font-weight:700}
+.glt tr.q td{background:rgba(184,255,58,.12)}
+.qb{margin-left:6px;font-size:10px;background:var(--acc);color:#0a1200;border-radius:6px;padding:1px 5px}
+.glm{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;margin:6px 0}
+.glm>span{font-size:11px;color:var(--mute)}
+.glp{padding:9px 6px;text-align:center;border-radius:9px;font-weight:700;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px;overflow-wrap:anywhere}
+.glp.w{background:var(--win);color:var(--winink);border-color:var(--win);font-weight:800}
+.glp.l{opacity:.5;text-decoration:line-through}
+.gltie{background:rgba(255,212,59,.1);border:1px solid #ffd43b;border-radius:10px;padding:8px;margin:6px 0;font-size:13px}
+.gltb{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.glre{padding:8px 10px;font-size:12px}
+.glwait{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--mute);text-align:center}
+.glscroll{overflow-x:auto;padding-bottom:10px}
+.glboard{display:flex;gap:18px;align-items:stretch;min-width:min-content}
+.glcol{display:flex;flex-direction:column;width:190px;flex:0 0 190px;gap:8px}
+.glcol .gct{font-size:12px;color:var(--mute);text-align:center;font-weight:700}
+.glcol .gcm{display:flex;flex-direction:column;justify-content:space-around;gap:10px;flex:1}
+.gmc{border:1px solid var(--line);background:var(--card);border-radius:9px;overflow:hidden}
+.gmc .gno{font-size:11px;color:#fff;background:#ff3b3b;text-align:center;font-weight:800;padding:3px}
+.gmc .gp{padding:9px 8px;text-align:center;font-weight:700;border-top:1px solid var(--line);min-height:40px;font-size:15px;overflow-wrap:anywhere}
+.gmc .gp[data-gl]{cursor:pointer}
+.gmc .gp[data-gl]:hover{background:var(--accsoft)}
+.gmc .gp.win{background:var(--win);color:var(--winink);font-weight:800}
+.gmc .gp.lose{color:var(--mute);text-decoration:line-through;font-weight:600}
+.gmc .gp.empty{color:var(--mute);font-style:italic;font-weight:500;font-size:13px}
+.gmc>.gp:first-child{border-top:0}
+.gmc.bye{opacity:.55}
+.gmc.final{border:2px solid #ff3b3b;box-shadow:0 0 0 2px #ffd43b}
+@media (pointer:coarse){.glp{min-height:48px}.gmc .gp{min-height:48px}}
+@media print{.modebar{display:none}}
+
+.lang[hidden]{display:none!important}
+.langsel{margin-left:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;max-width:50vw}
+#lgapp{max-width:1100px;margin:0 auto;padding:0 16px 40px}
+#lgapp[hidden]{display:none}
+#lgapp .glintro{margin:10px 0 0;color:var(--mute);font-size:14px}
+#lgapp .setup{padding:0;margin:12px 0;grid-template-columns:1fr}
+#lgapp textarea{min-height:200px}
+#lgapp .btns{align-items:center}
+#lgapp .cnt{color:var(--mute);font-size:13px}
+#lgapp button.warn{background:#b02a00;border-color:#b02a00;color:#fff}
+#lgapp .glc{max-width:560px}
+html[lang=ar] p,html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] .hint,html[lang=ar] label,html[lang=ar] small,html[lang=ar] .notice,html[lang=ar] .champ,html[lang=ar] .glwait,html[lang=ar] textarea,html[lang=ar] .lic,html[lang=ar] .gltie{unicode-bidi:plaintext;text-align:start}
+body.nowopen .langsel{display:none}
+
+/* modebar: top, single row */
+.modebar{flex-wrap:nowrap!important;margin:10px auto 6px!important;gap:6px!important}
+.modebar button{flex:1 1 0;min-width:0;text-align:center;line-height:1.2}
+@media(max-width:600px){.modebar{padding:0 10px!important}.modebar button{padding:9px 3px!important;font-size:12.5px!important;border-radius:10px!important}}
+/* phone landscape: compact header so boards get the height */
+@media (orientation:landscape) and (max-height:520px){
+ header{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 12px;padding-top:4px!important;padding-bottom:4px!important}
+ header::before,header::after{display:none!important}
+ header>p{display:none!important}
+ header .kmback{margin:0!important;padding:6px 12px!important;font-size:13px!important}
+ header .top{flex:1 1 0;margin:0!important;min-width:0}
+ header h1{font-size:22px!important;margin:0!important}
+ .modebar{margin:6px auto 2px!important}.modebar button{padding:7px 8px!important;font-size:13px!important}
+ .langsel{padding:5px 10px!important}
+}
+
+.est{max-width:1100px;margin:18px auto 0;padding:12px 16px;border:1px dashed var(--line);border-radius:12px;color:var(--ink);font-size:15px;line-height:1.5;unicode-bidi:plaintext;text-align:start}
+.est:empty{display:none}.est b{color:var(--acc);margin-inline-end:6px}
+body.mode-gl #estT{display:none!important}
+body:not(.mode-gl) #estG,body:not(.mode-gl) #estL{display:none}
+body.viewer .est,.nowopen .est{display:none}
+@media print{.est{display:none}}
+
+.glp .ln{display:block;font-style:normal;font-size:11px;font-weight:800;color:var(--acc);margin-bottom:2px;letter-spacing:.2px}
+.glp.w .ln{color:#0a1200}
+.gp .ln{display:inline-block;font-style:normal;font-size:10.5px;font-weight:800;color:var(--acc);margin-inline-end:6px}
+.gp.win .ln{color:#0a1200}
+/* simplified toolbar: no % zoom buttons, no separate viewer button */
+.tools .zoom,.tools .zl,.tools [data-zoom],.viewerbtn{display:none!important}
+
+.advbox{margin-top:14px;border:1px dashed var(--line);border-radius:12px;padding:0 14px}
+.advbox>summary{cursor:pointer;padding:12px 0;font-weight:800;color:var(--mute);list-style:none}
+.advbox>summary::before{content:'▸ '}.advbox[open]>summary::before{content:'▾ '}
+.advbox[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+
+#pwchg{display:none!important}
+
+.glact{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.glact button{padding:9px 14px;font-weight:800}
+@media print{
+ :root{--bg:#fff;--card:#fff;--ink:#000;--mute:#444;--line:#999;--acc:#000}
+ body,body.mode-gl{background:#fff!important;color:#000!important}
+ body::before,body::after{display:none!important}
+ header,.setup,#glapp .setup,#lgapp .setup,.glact,.glhint,#kmback,.est,.lic,#modebar{display:none!important}
+ #glapp,#lgapp{color:#000}.glp,.gp,.glc,.gmc{background:#fff!important;color:#000!important;border-color:#888!important}
+ .glp.w,.gp.win{background:#ddd!important;color:#000!important;font-weight:800}.glp .ln,.gp .ln{color:#000!important}
+}
+
+@media print{body.mode-gl>#glapp:not([hidden]),body.mode-gl>#lgapp:not([hidden]){display:block!important}}
+body.viewer #lic2,body.nowopen #lic2{display:none}
+
+#timerview{position:fixed;inset:0;z-index:70;background:radial-gradient(ellipse at 50% 0,#10213a,#05080f 70%);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+#timerview[hidden]{display:none}
+#timerview .tmbody{width:100%;max-width:900px;text-align:center}
+#timerview .tmhead{font-size:clamp(22px,5vw,44px);font-weight:900;color:var(--ink)}
+#timerview .tmdig{font-size:clamp(84px,26vw,300px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1.05;margin:8px 0 14px;color:var(--ink);letter-spacing:-.02em}
+#timerview.tmrun .tmdig{color:var(--acc)}
+#timerview.tmdone .tmdig,#timerview.tmdone .tmhead{color:var(--acc);animation:tmblink 1s steps(2) infinite}
+@keyframes tmblink{50%{opacity:.25}}
+#timerview .tmpre,#timerview .tmctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+#timerview button{padding:14px 22px;font-size:clamp(16px,3.4vw,24px);font-weight:800;border-radius:14px;min-width:64px}
+#timerview #tmgo{background:var(--acc)!important;color:#0a1200!important;border-color:var(--acc)!important;min-width:150px}
+#timerview #tmclose{position:fixed;top:12px;right:12px;padding:10px 16px;font-size:15px;z-index:2}
+.timerbtn.on{background:var(--acc)!important;color:#0a1200!important}
+body.viewer #timerview{display:none}
+@media print{#timerview{display:none!important}}
+
+#tmbar{position:fixed;top:0;left:0;right:0;z-index:65;height:44px;border:0;border-radius:0;background:#d71920!important;color:#fff!important;font-size:18px;font-weight:900;text-align:center;letter-spacing:.2px;padding:0 12px;box-shadow:0 2px 10px #0008;cursor:pointer}
+#tmbar[hidden]{display:none}
+#tmbar.fin{animation:tmblink 1s steps(2) infinite}
+body.tmpin{padding-top:44px}
+#timerview.tmrun,#timerview.tmdone{background:radial-gradient(ellipse at 50% 0,#c2181f,#6d0a10 75%)}
+#timerview.tmrun .tmdig,#timerview.tmdone .tmdig,#timerview.tmrun .tmhead,#timerview.tmdone .tmhead{color:#fff}
+#timerview.tmrun button,#timerview.tmdone button{background:#00000040;color:#fff;border-color:#ffffff66}
+#timerview.tmrun #tmgo,#timerview.tmdone #tmgo{background:#fff!important;color:#b0121a!important;border-color:#fff!important}
+@media print{#tmbar{display:none!important}}
+#tmnov{margin-top:14px;color:#fff;font-size:15px;opacity:.9}
+#tmnov:empty{display:none}
+
+.gl3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.gl3 .glp{padding:8px 4px;font-size:14px}
+
+.glnone{grid-column:1/-1;padding:6px 10px!important;font-size:12px!important;font-weight:700;border-radius:8px;opacity:.85;white-space:nowrap}
+.glnone.on{background:#7a8aa3!important;color:#05080f!important;opacity:1}
+.glm{flex-wrap:wrap}.glm .glnone{flex:1 1 100%;margin:2px 0 0}
+.gl3 .glnone{margin:0;width:100%}
+.nowrow.nonerow{opacity:.75;justify-content:center;font-size:.55em}
+/* 설정 영역(보라 톤) / 대진표 영역(초록 톤) 구분 */
+.setup>.panel,.setup .panel{background:#141733!important;border:1px solid #3d4290!important;box-shadow:0 0 0 3px rgba(110,120,255,.08),0 10px 30px rgba(0,0,0,.35)!important}
+.setup .panel h2{color:#a9b0ff!important}
+#out{background:linear-gradient(180deg,rgba(184,255,58,.07),rgba(184,255,58,.02) 120px);border:1px solid rgba(184,255,58,.22);border-top:3px solid var(--acc);border-radius:14px;padding:10px 8px 16px;margin-top:10px}
+#out:empty{display:none}
+body.viewer #out{background:none;border:0;border-radius:0}
+@media print{#out{background:none!important;border:0!important}.setup .panel{background:#fff!important;border-color:#999!important;box-shadow:none!important}}
+
+</style>
 </body>
 </html>
