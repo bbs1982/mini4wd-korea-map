@@ -90,6 +90,7 @@ main{max-width:1240px;margin:auto;padding:16px}
 .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-inline-end:4px;color:#fff}
 .t-c{background:var(--red)}.t-s{background:var(--blue2)}.t-k{background:#1f8a4c}.t-f{background:#d97a00}
 .ok{background:#0a8a3a}
+.needchk{background:#b07a00;white-space:nowrap}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .sp{justify-content:space-between}
 select{min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:6px 10px}
@@ -579,6 +580,9 @@ T.fr=Object.assign({},T.en,{sub:'Circuits, boutiques et courses Mini 4WD dans le
 const CMN={ko:'코스 메이커',ja:'コースメーカー',zh:'赛道编辑器','zh-TW':'賽道編輯器','zh-HK':'賽道編輯器',it:'Creatore circuiti',es:'Creador de circuitos',fr:'Créateur de circuit'};Object.keys(T).forEach(k=>{T[k].tCourse=CMN[k]||'Course maker'});
 /* 대진표 탭 이름 (번역 없는 언어는 영어) */
 const BKN={ko:'대진표 메이커',ja:'対戦表メーカー',zh:'对阵表制作','zh-TW':'對戰表製作','zh-HK':'對戰表製作',it:'Creatore tabellone',es:'Creador de cuadros',fr:'Créateur de tableau'};Object.keys(T).forEach(k=>{T[k].tBracket=BKN[k]||'Bracket maker'});
+/* 확인 필요 표시 (전 언어): 공식 출처 확인 곳은 표시 없이, 확인 전인 곳만 작게 표시 */
+const CHKT={ko:['확인 필요','공식 출처 확인'],en:['Needs checking','Checked from official source'],ja:['要確認','公式情報で確認'],zh:['待确认','已按官方来源确认'],'zh-TW':['待確認','已依官方來源確認'],'zh-HK':['待確認','已依官方來源確認'],th:['ต้องตรวจสอบ','ตรวจสอบจากแหล่งทางการ'],id:['Perlu dicek','Dicek dari sumber resmi'],vi:['Cần kiểm tra','Đã kiểm tra từ nguồn chính thức'],km:['ត្រូវពិនិត្យ','បានពិនិត្យពីប្រភពផ្លូវការ'],ar:['يحتاج إلى تحقق','تم التحقق من مصدر رسمي'],tl:['Kailangang suriin','Nasuri mula sa opisyal na source'],ms:['Perlu disemak','Disemak daripada sumber rasmi'],it:['Da verificare','Verificato da fonte ufficiale'],es:['Por verificar','Verificado en fuente oficial'],fr:['À vérifier','Vérifié via source officielle']};
+Object.keys(T).forEach(k=>{const v=CHKT[k]||CHKT.en;T[k].needChk=v[0];T[k].offChk=v[1]});
 /* 전국경기달력 안내 (13개 언어) */
 const CALOWN={ja:['オーナー様、このカレンダーへの大会掲載方法','運営者認証後に掲載できます。','定期レースを入力すると毎週表示されます。','Naverミニカブームカフェの告知を確認して転記した日程も、このカレンダーに共有されます。'],zh:['店主，如何把比赛放上此日历','运营者认证后即可发布。','输入定期比赛后将每周显示。','经确认并转录的Naver Mini Kaboom Cafe公告日程也会共享到此日历。'],'zh-TW':['店主，如何把比賽放上此行事曆','營運者認證後即可發布。','輸入定期比賽後將每週顯示。','經確認並轉錄的Naver Mini Kaboom Cafe公告行程也會共享到此行事曆。'],'zh-HK':['店主，如何把比賽放上此行事曆','營運者認證後即可發布。','輸入定期比賽後將每週顯示。','經確認並轉錄的Naver Mini Kaboom Cafe公告行程也會共享到此行事曆。'],th:['เจ้าของสนาม วิธีลงแข่งในปฏิทินนี้','ลงได้หลังยืนยันผู้ดูแล','แข่งประจำจะแสดงทุกสัปดาห์','ตารางจากประกาศ Naver Mini Kaboom Cafe ที่ตรวจสอบและคัดลอกมาจะแชร์ในปฏิทินนี้ด้วย'],id:['Pemilik, cara memasukkan lomba ke kalender ini','Bisa posting setelah verifikasi operator.','Lomba rutin ditampilkan setiap minggu.','Jadwal dari pengumuman Naver Mini Kaboom Cafe yang diperiksa dan disalin juga dibagikan di kalender ini.'],vi:['Chủ sân, cách đưa giải lên lịch này','Có thể đăng sau khi xác minh chủ sân.','Giải định kỳ hiển thị mỗi tuần.','Lịch từ thông báo Naver Mini Kaboom Cafe đã kiểm tra và sao chép cũng được chia sẻ trên lịch này.'],km:['ម្ចាស់ របៀបដាក់ការប្រកួតក្នុងប្រតិទិននេះ','អាចដាក់បានបន្ទាប់ពីផ្ទៀងផ្ទាត់។','ការប្រកួតទៀងទាត់បង្ហាញរាល់សប្តាហ៍។','កាលវិភាគពីការប្រកាស Naver Mini Kaboom Cafe ដែលបានពិនិត្យ និងចម្លង ក៏ចែករំលែកនៅទីនេះដែរ។'],ar:['للمالك: كيفية إضافة سباق إلى هذا التقويم','يمكنك النشر بعد التحقق من المشغّل.','تظهر السباقات المنتظمة كل أسبوع.','تُشارك أيضًا في هذا التقويم الجداول المدققة والمنسوخة من إعلانات Naver Mini Kaboom Cafe.'],tl:['May-ari, paano ilagay ang karera sa kalendaryong ito','Maaaring mag-post pagkatapos ng operator verification.','Ang regular na karera ay ipinapakita linggu-linggo.','Ibinabahagi rin dito ang iskedyul mula sa anunsyo ng Naver Mini Kaboom Cafe na na-check at nakopya.'],ms:['Pemilik, cara masukkan perlumbaan ke kalendar ini','Boleh siar selepas pengesahan operator.','Perlumbaan tetap dipaparkan setiap minggu.','Jadual daripada pengumuman Naver Mini Kaboom Cafe yang disemak dan disalin juga dikongsi di sini.']};
 Object.keys(CALOWN).forEach(k=>{if(T[k])Object.assign(T[k],{calOwnT:CALOWN[k][0],calOwn1:CALOWN[k][1],calOwn2:CALOWN[k][2],calOwn3:CALOWN[k][3]})});
@@ -780,6 +784,10 @@ const nm=p=>st.lang==='ko'?p.n:(p.ne||p.n);
 const verified=id=>claims.some(c=>c.pid===id&&c.st==='ok');
 const tags=p=>(p.ts||[p.t]).map(x=>`<span class="tag t-${esc(x)}">${esc(t(x))}</span>`).join('');
 const dtags=p=>(p.ts||[p.t]).map(x=>`<span class="tag t-${esc(x)}">${esc(st.lang==='ko'&&x==='c'?'트랙':t(x))}</span>`).join('');
+/* 판단 기준: m·d·i에 확인 필요/미확인/근사 등 표기, 기사·판매 사이트 등 약한 출처만 있는 곳, 네이버 상태 이상. 방문 전 안내 문구는 제외 */
+const needChk=p=>{if(p.nv&&p.nv!=='AVAILABLE')return true;let x=[p.m,p.d,p.i].filter(Boolean).join(' ');x=x.replace(/[^.。]*방문 전[^.。]*확인 필요[^.。]*[.。]?/g,'');if(/확인\s*필요|미확인|확인 전|재확인|근사|추정/.test(x))return true;return /(?:shopee\.|tokopedia\.|findglocal\.|glartent\.|thenewageparents\.|thesmartlocal\.|cityguide\.|happeningnext\.|stayhappening\.|globuya\.|autocar\.com\.ph|tribune\.net\.ph|unlinews\.|sinarharian\.|meta\.ai)/i.test(p.u||'')&&!(p.src||[]).some(v=>v==='official'||v==='tamiya')};
+const needTag=p=>needChk(p)?`<span class="tag needchk">⚠ ${esc(t('needChk'))}</span>`:'';
+const offChk=p=>!needChk(p)&&(p.src||[]).some(v=>v==='official'||v==='tamiya');
 const isNew=p=>p.c>0&&Date.now()-p.c<45*864e5;
 const revOf=id=>reviews.filter(r=>r.pid===id);
 const avg=id=>{const r=revOf(id);return r.length?(r.reduce((a,x)=>a+x.s,0)/r.length).toFixed(1):null};
@@ -959,7 +967,7 @@ let ps=(LM.sel?visible(true).filter(p=>LM.sel.includes(p.id)):visible()).map(p=>
 if(LM.sel&&!ps.length)lmClearSel()/* 선택은 목록에만 적용, 지도 핀은 그대로 */
 const bn=$('selBanner');if(LM.sel){bn.hidden=false;bn.innerHTML=`<span>${esc(lx(6).replace('{n}',ps.length))}</span><button type="button" class="btn ghost" data-selclear="1">${esc(lx(7))}</button>`}else{bn.hidden=true;bn.innerHTML=''}
 $('baseNote').textContent=`${t('from')}: ${st.base.gps?t('myLoc'):BASES[st.base.i||0][st.lang==='ko'?0:1]} · ${ps.length}`;
-$('list').innerHTML=ps.length?ps.map(p=>{const o=openNow(p),fv=favs.includes(p.id);return `<div class="item"><button class="main" data-p="${p.id}">${thumb(p)}<div><h3>${esc(nm(p))}</h3>${tags(p)}${qualTags(p)}${rt.has(p.id)?`<span class="tag" style="background:#ffd200;color:#1a1400">${t('today')}</span>`:''}${isNew(p)?`<span class="tag k-open">${t('newT')}</span>`:''}${verified(p.id)?`<span class="tag ok">${t('ver')}</span>`:''}${avg(p.id)?`<small style="color:#f5a000;font-weight:700">★ ${avg(p.id)} · ${t('revCnt')(revOf(p.id).length)}</small>`:''}${(()=>{const th=todayHours(p);return th?`<small>${th.open===null?'':`<span class="${th.open?'open':'closed'}">${th.open?t('open'):t('closed')}</span> · `}${esc(th.text)}</small>`:''})()}${st.lang==='ko'&&p.d?`<small>${esc(p.d)}</small>`:''}<small>${esc(st.lang==='ko'?p.a:(p.ae||p.a))}</small></div></button>
+$('list').innerHTML=ps.length?ps.map(p=>{const o=openNow(p),fv=favs.includes(p.id);return `<div class="item"><button class="main" data-p="${p.id}">${thumb(p)}<div><h3>${esc(nm(p))}</h3>${tags(p)}${needTag(p)}${qualTags(p)}${rt.has(p.id)?`<span class="tag" style="background:#ffd200;color:#1a1400">${t('today')}</span>`:''}${isNew(p)?`<span class="tag k-open">${t('newT')}</span>`:''}${verified(p.id)?`<span class="tag ok">${t('ver')}</span>`:''}${avg(p.id)?`<small style="color:#f5a000;font-weight:700">★ ${avg(p.id)} · ${t('revCnt')(revOf(p.id).length)}</small>`:''}${(()=>{const th=todayHours(p);return th?`<small>${th.open===null?'':`<span class="${th.open?'open':'closed'}">${th.open?t('open'):t('closed')}</span> · `}${esc(th.text)}</small>`:''})()}${st.lang==='ko'&&p.d?`<small>${esc(p.d)}</small>`:''}<small>${esc(st.lang==='ko'?p.a:(p.ae||p.a))}</small></div></button>
 <div class="acts"><button class="star" data-fav="${p.id}" aria-pressed="${fv}" aria-label="${t('fav')}">${fv?'★':'☆'}</button>${LM.map?`<button class="star lm-go" type="button" data-mapgo="${p.id}" aria-label="${esc(lx(3))}" title="${esc(lx(3))}">📍</button>`:''}<a class="km" href="${gDir(p)}" target="_blank" rel="noopener">${p.km<10?p.km.toFixed(1):Math.round(p.km)}km<small>${t('route')}</small></a></div><button class="repbtn" type="button" data-repcard="${p.id}" aria-label="${t('repGo')}: ${esc(nm(p))}">⚠ <span class="repword">${t('repS')}</span></button></div>`}).join(''):`<p class="empty">${P.some(p=>(p.cc||'KR')===st.cc)?t('noResult'):mt(3)}</p>`;
 }
 
@@ -972,7 +980,7 @@ $('sTitle').textContent=nm(p);
 $('sBody').innerHTML=`
 <div class="gal" tabindex="0">${(p.ph||[]).length?p.ph.map(src=>`<div class="ph"><img src="${esc(src)}" alt=""></div>`).join(''):`<div class="ph">${art(p,0)}</div>`}</div>
 ${(p.ph||[]).length?'':`<p class="src" style="margin:-8px 0 0">${t('noPh')}</p>`}
-<div class="row sp"><div class="row">${dtags(p)}${v?`<span class="tag ok">${t('ver')}</span>`:''}${(()=>{const th=todayHours(p);return th&&th.open!==null?`<span class="${th.open?'open':'closed'}">${th.open?t('open'):t('closed')}</span>`:''})()}</div>
+<div class="row sp"><div class="row">${dtags(p)}${needTag(p)}${v?`<span class="tag ok">${t('ver')}</span>`:''}${(()=>{const th=todayHours(p);return th&&th.open!==null?`<span class="${th.open?'open':'closed'}">${th.open?t('open'):t('closed')}</span>`:''})()}</div>
 <div class="row"><button class="repbtn srep" type="button" data-repgo="1" aria-label="${t('repGo')}" aria-controls="repBox" aria-expanded="false">⚠ ${t('repS')}</button><button class="star" data-fav="${id}" aria-pressed="${fv}" aria-label="${t('fav')}">${fv?'★':'☆'}</button><button class="btn ghost" data-share="${id}">${t('share')}</button></div></div>
 <div><button class="repbtn srep" type="button" data-repgo="1" aria-controls="repBox" aria-expanded="false">⚠ ${t('repNone')}</button></div>
 ${st.lang==='en'?`<p style="margin:0;color:var(--mut)">${esc(p.n)}</p>`:''}
@@ -992,7 +1000,7 @@ ${p.u?`<div><h3>${t('links')}</h3><a href="${esc(safeUrl(p.u))}" target="_blank"
 <div><h3>${t('up')}</h3>${ev.length?ev.slice(0,6).map(evRow).join(''):`<p class="empty">${t('noEv')}</p>`}</div>
 ${pcCalBlock(id)}
 ${revBlock(id)}
-<p class="src">${p.by?t('ownEd')+' '+esc(p.upd)+' · ':''}${t('chk')} ${esc(p.chk||SRC.chk)}${p.nv?' · '+(p.nv==='AVAILABLE'?t('stOk'):t('stWarn')):''}</p>
+<p class="src">${p.by?t('ownEd')+' '+esc(p.upd)+' · ':''}${offChk(p)?t('offChk'):t('chk')} ${esc(p.chk||SRC.chk)}${p.nv?' · '+(p.nv==='AVAILABLE'?t('stOk'):t('stWarn')):''}</p>
 <details class="panel" id="repBox"><summary style="font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center">${t('repB')}</summary>
 <p class="src" style="margin:10px 0 0">${t('repGo')}: ${esc(nm(p))}</p><form class="form" id="repForm" data-id="${id}" style="margin-top:10px"><label>${t('repWhy')}<select id="rWhy">${Object.entries(t('rs')).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label>
 <label>${t('repMemo')}<textarea id="rMemo" maxlength="1000"></textarea></label><button class="btn red" type="submit" id="repSendBtn">${t('repSend')}</button></form></details>
