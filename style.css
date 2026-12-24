@@ -10,6 +10,8 @@ h1,h2,h3{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;
 a{color:var(--blue2)}
 header{background:var(--blue);color:#fff;padding:18px 16px 40px;position:relative;overflow:hidden}
 header .in{max-width:1240px;margin:auto;position:relative;z-index:1}
+.logo-plate{opacity:1;width:fit-content;max-width:96%;margin:0 auto 10px;padding:10px 18px;background:#04113d;border:1px solid rgba(255,255,255,.28);border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.28);text-align:center;line-height:0}
+.logo-plate img{display:block}
 header h1{font-size:clamp(28px,7vw,48px);padding-inline-end:110px;text-wrap:balance;word-break:keep-all}
 header h1 b{color:var(--yel);font-weight:400}
 header p{margin:6px 0 14px;opacity:.85;font-size:15px}
