@@ -5106,6 +5106,479 @@
 "ts": [
 "c"
 ]
+},
+{
+"id": "ph-apex-glory",
+"n": "Apex Glory Hobby Shop",
+"d": "미니사구 코스 있음",
+"t": "c",
+"r": "Mandaluyong",
+"a": "Level 1, Pavilion Mall, Greenfield District, Mandaluyong City, Philippines",
+"lat": 14.580055,
+"lng": 121.053235,
+"m": "공식 사이트와 장소에서 미니카 판매·트랙 운영 확인 (2026-12-24).",
+"u": "https://www.apexgloryhobbyshop.com/",
+"c": 1798038000000,
+"up": 1798038000000,
+"src": [
+"official"
+],
+"ne": "Apex Glory Hobby Shop",
+"ae": "Level 1, Pavilion Mall, Greenfield District, Mandaluyong City, Philippines",
+"g": [
+"pt"
+],
+"cc": "PH",
+"chk": "2026-12-24",
+"ts": [
+"c",
+"s"
+]
+},
+{
+"id": "ph-tamiya-underground",
+"n": "Tamiya Underground PH",
+"d": "미니사구 코스 있음",
+"t": "c",
+"r": "Quezon City",
+"a": "Q Plaza Commercial Bldg, Congressional Avenue cor. Mindanao Ave, Quezon City, Philippines",
+"lat": 14.667726,
+"lng": 121.032839,
+"m": "공식 사이트 갤러리에서 대형 트랙 확인 (2026-12-24).",
+"u": "https://tamiyaundergroundph.com/gallery/",
+"c": 1798038000000,
+"up": 1798038000000,
+"src": [
+"official"
+],
+"ne": "Tamiya Underground PH",
+"ae": "Q Plaza Commercial Bldg, Congressional Avenue cor. Mindanao Ave, Quezon City, Philippines",
+"g": [
+"pt"
+],
+"cc": "PH",
+"chk": "2026-12-24",
+"ts": [
+"c",
+"s"
+]
+},
+{
+"id": "ph-esn-tamiya-garage",
+"n": "ESN Tamiya Garage",
+"d": "미니사구 코스 있음",
+"t": "c",
+"r": "Lipa City",
+"a": "Autokid Lipa, Marawoy, Lipa City, Batangas, Philippines",
+"lat": 13.96622,
+"lng": 121.16642,
+"m": "2026-11-28 새 장소 오픈 공지에서 미니카 레이싱 확인, 상설 여부 확인 필요 (2026-12-24). 좌표 근사값.",
+"u": "https://www.glartent.com/PH/Lipa-City/637345232796620/ESN-Tamiya-Garage",
+"c": 1798038000000,
+"up": 1798038000000,
+"src": [],
+"ne": "ESN Tamiya Garage",
+"ae": "Autokid Lipa, Marawoy, Lipa City, Batangas, Philippines",
+"g": [
+"pt"
+],
+"cc": "PH",
+"chk": "2026-12-24",
+"ts": [
+"c",
+"s"
+]
+},
+{
+"id": "ph-kwik-hobby",
+"n": "The Kwik Hobby Shop",
+"d": "미니사구 코스 있음",
+"t": "s",
+"r": "Malolos",
+"a": "2nd Level, Xentro Mall, Malolos, Bulacan, Philippines",
+"lat": 14.857749,
+"lng": 120.811912,
+"m": "미니카 레이스 공동 주최와 판매 확인, 상설 서킷 미확인 (2026-12-24).",
+"u": "https://www.unlinews.org/7130/tamiya-mini-4wd-race-at-sm-center-pulilan/",
+"c": 1798038000000,
+"up": 1798038000000,
+"src": [],
+"ne": "The Kwik Hobby Shop",
+"ae": "2nd Level, Xentro Mall, Malolos, Bulacan, Philippines",
+"g": [
+"pt"
+],
+"cc": "PH",
+"chk": "2026-12-24",
+"ts": [
+"s",
+"c"
+]
+},
+{
+"id": "ph-elevendegreesn",
+"n": "ElevendegreesN Tamiya Shop",
+"d": "타미야 미니카 판매",
+"t": "s",
+"r": "Bacolod City",
+"a": "Cameroli Avenue, Brgy. 34, Bacolod City, Philippines",
+"lat": 10.664321,
+"lng": 122.937178,
+"m": "타미야 키트·부품 판매와 레이스 개최 확인 (2026-12-24).",
+"u": "https://shopee.ph/elevendegreesn",
+"c": 1798038000000,
+"up": 1798038000000,
+"src": [],
+"ne": "ElevendegreesN Tamiya Shop",
+"ae": "Cameroli Avenue, Brgy. 34, Bacolod City, Philippines",
+"g": [
+"pt"
+],
+"cc": "PH",
+"chk": "2026-12-24",
+"ts": [
+"s"
+]
+},
+{
+"id": "ph-blade-timog",
+"n": "Blade Auto Center Timog",
+"d": "타미야 미니카 판매",
+"t": "s",
+"r": "Quezon City",
+"a": "Ground Floor, 108 Timog Ave., Diliman, Quezon City, Philippines",
+"lat": 14.633612,
+"lng": 121.040629,
+"m": "공식 매장 목록과 미니카 판매 보도 확인, 현재 재고 확인 필요 (2026-12-24).",
+"u": "https://blade.ph/pages/store-locator",
+"c": 1798038000000,
+"up": 1798038000000,
+"src": [
+"official"
+],
+"ne": "Blade Auto Center Timog",
+"ae": "Ground Floor, 108 Timog Ave., Diliman, Quezon City, Philippines",
+"g": [
+"pt"
+],
+"cc": "PH",
+"chk": "2026-12-24",
+"ts": [
+"s"
+]
+},
+{
+"id": "ph-blade-cebu",
+"n": "Blade Auto Center SM City Cebu",
+"d": "타미야 미니카 판매",
+"t": "s",
+"r": "Cebu City",
+"a": "Lower Ground Floor, SM City Cebu, North Reclamation Area, Mabolo, Cebu City, Philippines",
+"lat": 10.31266,
+"lng": 123.91924,
+"m": "공식 매장 목록과 미니카 판매 보도 확인, 현재 재고 확인 필요 (2026-12-24).",
+"u": "https://blade.ph/pages/store-locator",
+"c": 1798038000000,
+"up": 1798038000000,
+"src": [
+"official"
+],
+"ne": "Blade Auto Center SM City Cebu",
+"ae": "Lower Ground Floor, SM City Cebu, North Reclamation Area, Mabolo, Cebu City, Philippines",
+"g": [
+"pt"
+],
+"cc": "PH",
+"chk": "2026-12-24",
+"ts": [
+"s"
+]
+},
+{
+"id": "tw-mini4wd-school",
+"n": "四驅博士學校",
+"d": "미니사구 코스 있음",
+"t": "c",
+"r": "新北市",
+"a": "新北市板橋區重慶路260號6樓",
+"lat": 25.000668,
+"lng": 121.462897,
+"m": "자체 사이트에서 전문점·대형 궤도·대회 확인 (2026-12-24).",
+"u": "https://sites.google.com/view/taiwanmini4wd",
+"c": 1798038000000,
+"up": 1798038000000,
+"src": [],
+"ne": "四驅博士學校",
+"ae": "新北市板橋區重慶路260號6樓",
+"g": [
+"pt"
+],
+"cc": "TW",
+"chk": "2026-12-24",
+"ts": [
+"c",
+"s"
+]
+},
+{
+"id": "tw-supersonic-yangming",
+"n": "超音速陽明 TAMIYA田宮四驅車專賣店",
+"d": "미니사구 코스 있음",
+"t": "c",
+"r": "新北市",
+"a": "新北市新莊區後港一路28巷10號1F",
+"lat": 25.025282,
+"lng": 121.425563,
+"m": "자체 공지에서 전문점·삼궤도 제공 확인 (2026-12-24).",
+"u": "https://www.ruten.com.tw/item/22648248896199/",
+"c": 1798038000000,
+"up": 1798038000000,
+"src": [],
+"ne": "超音速陽明 TAMIYA田宮四驅車專賣店",
+"ae": "新北市新莊區後港一路28巷10號1F",
+"g": [
+"pt"
+],
+"cc": "TW",
+"chk": "2026-12-24",
+"ts": [
+"c",
+"s"
+]
+},
+{
+"id": "tw-51qu",
+"n": "Mini4wd 51驅 迷你四驅車專賣店",
+"d": "미니사구 코스 있음",
+"t": "c",
+"r": "台北市",
+"a": "台北市文山區木柵路二段109巷25弄14號",
+"lat": 24.990357,
+"lng": 121.562682,
+"m": "전문점 설명과 대회 달력 개최 확인 (2026-12-24).",
+"u": "https://scalesolutions.work/mini4wd-races/",
+"c": 1798038000000,
+"up": 1798038000000,
+"src": [],
+"ne": "Mini4wd 51驅 迷你四驅車專賣店",
+"ae": "台北市文山區木柵路二段109巷25弄14號",
+"g": [
+"pt"
+],
+"cc": "TW",
+"chk": "2026-12-24",
+"ts": [
+"c",
+"s"
+]
+},
+{
+"id": "tw-songshan",
+"n": "松山驅 四驅車實驗室",
+"d": "미니사구 코스 있음",
+"t": "c",
+"r": "台北市",
+"a": "台北市松山區基隆路一段8號11樓",
+"lat": 25.050662,
+"lng": 121.569894,
+"m": "자체 사이트 궤도 체험과 대회 개최 확인 (2026-12-24).",
+"u": "https://songshanmini4wd.netlify.app/",
+"c": 1798038000000,
+"up": 1798038000000,
+"src": [],
+"ne": "松山驅 四驅車實驗室",
+"ae": "台北市松山區基隆路一段8號11樓",
+"g": [
+"pt"
+],
+"cc": "TW",
+"chk": "2026-12-24",
+"ts": [
+"c",
+"s"
+]
+},
+{
+"id": "tw-antivelocity",
+"n": "AntiVelocity 反速度娛樂基地",
+"d": "미니사구 코스 있음",
+"t": "c",
+"r": "新北市",
+"a": "新北市汐止區福德一路254號 B1",
+"lat": 25.064872,
+"lng": 121.633357,
+"m": "자체 설명과 대회 달력 월례전 확인 (2026-12-24).",
+"u": "https://antivelocitytw.odoo.com/",
+"c": 1798038000000,
+"up": 1798038000000,
+"src": [],
+"ne": "AntiVelocity 反速度娛樂基地",
+"ae": "新北市汐止區福德一路254號 B1",
+"g": [
+"pt"
+],
+"cc": "TW",
+"chk": "2026-12-24",
+"ts": [
+"c",
+"s"
+]
+},
+{
+"id": "tw-motor-dream",
+"n": "驅夢領域 Motor Dreamer Zone",
+"d": "미니사구 코스 있음",
+"t": "c",
+"r": "桃園市",
+"a": "桃園市新興路186號2樓",
+"lat": 24.953284,
+"lng": 121.22715,
+"m": "자체 설명에서 전문점·오궤도 확인 (2026-12-24).",
+"u": "https://scalesolutions.work/mini4wd-races/",
+"c": 1798038000000,
+"up": 1798038000000,
+"src": [],
+"ne": "驅夢領域 Motor Dreamer Zone",
+"ae": "桃園市新興路186號2樓",
+"g": [
+"pt"
+],
+"cc": "TW",
+"chk": "2026-12-24",
+"ts": [
+"c",
+"s"
+]
+},
+{
+"id": "tw-sds",
+"n": "SDS STUDIO 席德斯國際",
+"d": "미니사구 코스 있음",
+"t": "c",
+"r": "桃園市",
+"a": "桃園市經國一路92號4樓",
+"lat": 25.029225,
+"lng": 121.299749,
+"m": "자체 사이트에서 타미야 판매·대형 오궤도·대회 확인 (2026-12-24).",
+"u": "https://www.sds-mini4wd.com/",
+"c": 1798038000000,
+"up": 1798038000000,
+"src": [],
+"ne": "SDS STUDIO 席德斯國際",
+"ae": "桃園市經國一路92號4樓",
+"g": [
+"pt"
+],
+"cc": "TW",
+"chk": "2026-12-24",
+"ts": [
+"c",
+"s"
+]
+},
+{
+"id": "tw-thunderbird",
+"n": "雷鳥模型 太平店",
+"d": "미니사구 코스 있음",
+"t": "c",
+"r": "台中市",
+"a": "台中市中山路四段100-1號",
+"lat": 24.148507,
+"lng": 120.705789,
+"m": "타미야 취급 설명과 대회 개최 확인 (2026-12-24).",
+"u": "https://scalesolutions.work/mini4wd-races/",
+"c": 1798038000000,
+"up": 1798038000000,
+"src": [],
+"ne": "雷鳥模型 太平店",
+"ae": "台中市中山路四段100-1號",
+"g": [
+"pt"
+],
+"cc": "TW",
+"chk": "2026-12-24",
+"ts": [
+"c",
+"s"
+]
+},
+{
+"id": "tw-infinity-soul",
+"n": "無限魂玩具社 Infinity Soul Toy Store",
+"d": "미니사구 코스 있음",
+"t": "c",
+"r": "台中市",
+"a": "台中市東明路175巷27弄5號",
+"lat": 24.112506,
+"lng": 120.685201,
+"m": "타미야 판매 설명과 대회 개최 확인, 상설 여부 확인 필요 (2026-12-24).",
+"u": "https://www.instagram.com/infinitysoultoy",
+"c": 1798038000000,
+"up": 1798038000000,
+"src": [],
+"ne": "無限魂玩具社 Infinity Soul Toy Store",
+"ae": "台中市東明路175巷27弄5號",
+"g": [
+"pt"
+],
+"cc": "TW",
+"chk": "2026-12-24",
+"ts": [
+"c",
+"s"
+]
+},
+{
+"id": "tw-jiayi-maniac",
+"n": "四驅狂人",
+"d": "미니사구 코스 있음",
+"t": "c",
+"r": "嘉義市",
+"a": "嘉義市新生路547號2樓",
+"lat": 23.491812,
+"lng": 120.458084,
+"m": "대회 달력 월례전·연말전 개최 확인 (2026-12-24).",
+"u": "https://scalesolutions.work/mini4wd-races/",
+"c": 1798038000000,
+"up": 1798038000000,
+"src": [],
+"ne": "四驅狂人",
+"ae": "嘉義市新生路547號2樓",
+"g": [
+"pt"
+],
+"cc": "TW",
+"chk": "2026-12-24",
+"ts": [
+"c",
+"s"
+]
+},
+{
+"id": "tw-extreme-kaohsiung",
+"n": "極致田宮四驅車",
+"d": "미니사구 코스 있음",
+"t": "c",
+"r": "高雄市",
+"a": "高雄市樹德路75號",
+"lat": 22.760919,
+"lng": 120.304386,
+"m": "대회 달력 월례전 개최 확인 (2026-12-24).",
+"u": "https://www.facebook.com/EXTMERE",
+"c": 1798038000000,
+"up": 1798038000000,
+"src": [],
+"ne": "極致田宮四驅車",
+"ae": "高雄市樹德路75號",
+"g": [
+"pt"
+],
+"cc": "TW",
+"chk": "2026-12-24",
+"ts": [
+"c",
+"s"
+]
 }
 ],
 "races": [
