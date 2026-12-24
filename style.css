@@ -208,3 +208,10 @@ body.big{overflow:hidden}
 body.big[data-big=course] #v-course,body.big[data-big=bracket] #v-bracket{position:fixed;inset:0;z-index:3000;background:#f7f6f3}
 body.big #courseFrame,body.big #bracketFrame{height:100dvh;min-height:0}
 #v-course .bigBtn{bottom:56px}
+
+/* 폰을 돌려 가로가 돼도 세로보기 폭으로 가운데 정렬 (세로보기 가능) */
+@media (orientation:landscape) and (max-height:540px){
+ body{max-width:560px;margin-inline:auto;box-shadow:0 0 0 1px var(--line),0 0 40px rgba(0,0,0,.25)}
+ nav.tabs{max-width:560px;margin-inline:auto}
+ header .in,main{max-width:560px}
+}
