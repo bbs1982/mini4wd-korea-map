@@ -166,8 +166,8 @@
 <button class="btn red" type="submit" data-t="tipSend"></button>
 </form>
 </section>
-<section class="view" id="v-course"><iframe id="courseFrame" title="Mini 4WD Course Maker" data-src="course.html" allow="fullscreen" loading="lazy"></iframe></section>
-<section class="view" id="v-bracket"><iframe id="bracketFrame" title="Mini 4WD Bracket" data-src="bracket.html" allow="fullscreen" loading="lazy"></iframe></section>
+<section class="view" id="v-course"><button type="button" class="bigBtn" data-big="course" aria-pressed="false">크게 보기</button><iframe id="courseFrame" title="Mini 4WD Course Maker" data-src="course.html" allow="fullscreen" loading="lazy"></iframe></section>
+<section class="view" id="v-bracket"><button type="button" class="bigBtn" data-big="bracket" aria-pressed="false">크게 보기</button><iframe id="bracketFrame" title="Mini 4WD Bracket" data-src="bracket.html" allow="fullscreen" loading="lazy"></iframe></section>
 
 <section class="view" id="v-team">
 <h2 class="sec" data-t="teamT"></h2>
@@ -484,6 +484,8 @@ function bdHash(){const h=bdView==='detail'&&bdPost?'#team/post/'+bdPost:bdView=
 const st={cc:'KR',pf:'all',sort:'new',pq:'',team:'',f:'all',q:'',region:'all',v:'map',ym:null,day:null,nf:'all',lang:(()=>{const saved=load('mc-lang',null);if(saved&&T[saved])return saved;const ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']);for(const raw of ls){const l=String(raw||'').toLowerCase();if(l.startsWith('zh-tw')||l.startsWith('zh-hant'))return'zh-TW';if(l.startsWith('zh-hk')||l.startsWith('zh-mo'))return'zh-HK';const base=l.split('-')[0];if(base==='fil')return'tl';if(T[base])return base}return'en'})(),base:(b=>b&&b.gps&&!(Number.isFinite(b.lat)&&Number.isFinite(b.lng))?{i:0}:b)(load('mc-base2',{i:0}))};
 const REP_I18N={ja:'実際に存在しない場所は報告してください。',zh:'如果这个地方实际不存在，请举报。','zh-TW':'如果這個地方實際不存在，請回報。','zh-HK':'如果這個地方實際不存在，請回報。',th:'หากสถานที่นี้ไม่มีอยู่จริง โปรดแจ้งให้เราทราบ',id:'Jika tempat ini sebenarnya tidak ada, mohon laporkan.',vi:'Nếu địa điểm này thực tế không tồn tại, vui lòng báo cáo.',km:'ប្រសិនបើទីកន្លែងនេះមិនមានពិតប្រាកដទេ សូមរាយការណ៍។',ar:'إذا لم يكن هذا المكان موجودًا فعليًا، فيرجى الإبلاغ عنه.',tl:'Kung wala talaga ang lugar na ito, pakireport po.',ms:'Jika tempat ini sebenarnya tidak wujud, sila laporkan.'};
 Object.keys(REP_I18N).forEach(k=>{if(T[k])T[k].repNone=REP_I18N[k]});
+const BIG_I18N={ko:{bigOn:'크게 보기',bigOff:'작게 보기'},en:{bigOn:'Full screen',bigOff:'Exit full screen'},ja:{bigOn:'全画面表示',bigOff:'全画面を終了'},zh:{bigOn:'全屏查看',bigOff:'退出全屏'},'zh-TW':{bigOn:'全螢幕檢視',bigOff:'結束全螢幕'},'zh-HK':{bigOn:'全螢幕檢視',bigOff:'結束全螢幕'},th:{bigOn:'ดูแบบเต็มจอ',bigOff:'ออกจากเต็มจอ'},id:{bigOn:'Layar penuh',bigOff:'Keluar layar penuh'},vi:{bigOn:'Xem toàn màn hình',bigOff:'Thoát toàn màn hình'},km:{bigOn:'មើលពេញអេក្រង់',bigOff:'ចេញពីពេញអេក្រង់'},ar:{bigOn:'عرض بملء الشاشة',bigOff:'الخروج من ملء الشاشة'},tl:{bigOn:'Buong screen',bigOff:'Isara ang buong screen'},ms:{bigOn:'Skrin penuh',bigOff:'Keluar skrin penuh'}};
+Object.keys(BIG_I18N).forEach(k=>{if(T[k])Object.assign(T[k],BIG_I18N[k])});
 const L=()=>T[st.lang];
 const t=k=>{const v=L()[k];return v===undefined?T.en[k]:v};
 
@@ -1035,7 +1037,11 @@ function drawStats(){const el=$('stats');if(!el)return;const vis=P.filter(p=>!hi
 el.innerHTML=`<div class="row sp"><b>${t('statNation')} ${vis.length}${t('statPlaces')}</b><span class="src">${top.map(([r,n])=>esc(regName(r))+' '+n).join(' · ')}</span></div><div class="src" style="margin-top:6px">${t('statWeek')} ${wk.length}${wk.length?' · '+wk.slice(0,3).map(e=>esc(e.d.slice(5))+' '+esc(e.ti||'')).join(' / '):''}</div><div class="src">${t('statNew')}: ${nw.map(p=>esc(nm(p))).join(' · ')}</div>`}
 function all(){texts();drawStats();drawTeam();drawFilters();drawMap();drawList();drawCal();drawNews();drawOwner();drawAdmin()}
 const VIEWS=['map','cal','news','course','bracket','team','owner','admin'];
-function show(v){if(v==='course'||v==='bracket'){const f=document.getElementById(v+'Frame');if(f&&!f.getAttribute('src'))f.setAttribute('src',f.dataset.src)}document.getElementById('siteHeader').style.display=v==='map'?'':'none';if(v==='admin'&&!isAdmin())v='map';st.v=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav.tabs button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(location.hash.slice(1)!==v&&!(v==='team'&&location.hash.startsWith('#team/')))history.replaceState(null,'','#'+v);scrollTo(0,0)}
+function setBig(v){document.body.classList.toggle('big',!!v);document.body.dataset.big=v||'';document.querySelectorAll('.bigBtn').forEach(b=>{const on=!!v&&b.dataset.big===v;b.textContent=on?t('bigOff'):t('bigOn');b.setAttribute('aria-pressed',on?'true':'false')})}
+document.querySelectorAll('.bigBtn').forEach(b=>b.onclick=()=>setBig(document.body.dataset.big===b.dataset.big?'':b.dataset.big));
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('big'))setBig('')});
+setBig('');
+function show(v){setBig('');if(v==='course'||v==='bracket'){const f=document.getElementById(v+'Frame');if(f&&!f.getAttribute('src'))f.setAttribute('src',f.dataset.src)}document.getElementById('siteHeader').style.display=v==='map'?'':'none';if(v==='admin'&&!isAdmin())v='map';st.v=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav.tabs button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(location.hash.slice(1)!==v&&!(v==='team'&&location.hash.startsWith('#team/')))history.replaceState(null,'','#'+v);scrollTo(0,0)}
 
 $('base').onchange=e=>{lmClearSel();const v=e.target.value;st.base=v==='gps'?st.base:{i:+v};save('mc-base2',st.base);texts();drawMap();drawList()};
 $('q').addEventListener('input',e=>{lmClearSel();st.q=e.target.value.trim();drawMap();drawList()});
@@ -1049,7 +1055,7 @@ const fail=e=>{clearTimeout(to);toast(t(e&&e.code===1?'gpsDenied':'gpsFail'));do
 try{navigator.geolocation.getCurrentPosition(p=>{clearTimeout(to);const{latitude:lat,longitude:lng}=p.coords;lmClearSel();st.base={gps:1,lat,lng};save('mc-base2',st.base);texts();drawMap();drawList();toast(t(LM.map||onMap(lat,lng)?'gpsOk':'gpsOut'));done&&done(true)},fail,{timeout:7000,maximumAge:300000})}catch(e){fail()}}
 $('gps').onclick=()=>locate();
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&LM.map&&st.q){e.target.blur();lmResults()}});
-document.addEventListener('change',e=>{if(e.target.id!=='langSel')return;st.lang=e.target.value;save('mc-lang',st.lang);trOn.clear();all()});
+document.addEventListener('change',e=>{if(e.target.id!=='langSel')return;st.lang=e.target.value;save('mc-lang',st.lang);trOn.clear();all();setBig(document.body.dataset.big||'')});
 const n0=new Date();st.ym=[n0.getFullYear(),n0.getMonth()];
 $('prev').onclick=()=>{st.day=null;st.ym=st.ym[1]?[st.ym[0],st.ym[1]-1]:[st.ym[0]-1,11];drawCal()};
 $('next').onclick=()=>{st.day=null;st.ym=st.ym[1]<11?[st.ym[0],st.ym[1]+1]:[st.ym[0]+1,0];drawCal()};

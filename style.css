@@ -200,3 +200,11 @@ header #hSlo{font-size:16px!important;margin:0 0 4px!important}
 #pcImg .pcNote{font-size:15px;font-weight:700}
 #pcImg img{width:100%;height:auto;display:block}
 @media print{#pcImg{display:none!important}}
+
+/* 코스 메이커·대진표 탭: 크게 보기 (화면 전체를 그 도구가 씀) */
+#v-course,#v-bracket{position:relative}
+.bigBtn{position:absolute;right:10px;bottom:14px;z-index:5;padding:7px 12px;border:1px solid rgba(0,0,0,.25);border-radius:999px;background:rgba(255,255,255,.94);color:#17302b;font-weight:700;font-size:13px;line-height:1.2;box-shadow:0 2px 8px rgba(0,0,0,.2);cursor:pointer}
+body.big{overflow:hidden}
+body.big[data-big=course] #v-course,body.big[data-big=bracket] #v-bracket{position:fixed;inset:0;z-index:3000;background:#f7f6f3}
+body.big #courseFrame,body.big #bracketFrame{height:100dvh;min-height:0}
+#v-course .bigBtn{bottom:56px}
