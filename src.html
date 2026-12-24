@@ -151,7 +151,7 @@
 <div class="panel" id="stats" style="margin-bottom:12px"></div>
 <div class="chips" id="filters"></div>
 <div class="grid two">
-<div class="panel"><div class="country-row"><span class="country-flag-wrap"><img id="countryFlag" alt="" width="24" height="16"><select id="country"></select></span><select id="region" aria-label="지역"></select></div><div class="searchbar"><input id="q" type="search" autocomplete="off"></div><div id="lmWrap" hidden><div id="lmap"></div><div class="lm-tools"><button class="btn ghost" type="button" id="lmMove" aria-pressed="false" hidden></button><button class="btn ghost" type="button" id="lmLoc"></button><button class="btn ghost" type="button" id="lmAll"></button></div><p class="src lm-legend" id="lmLegend"></p><p class="src" id="lmNote"></p></div><svg id="map" viewBox="0 0 400 620" role="img"></svg><div class="map-ref"><p data-t="mapRef"></p><button class="btn ghost" type="button" data-mapreport="1" data-t="mapRefBtn"></button></div></div>
+<div class="panel"><div class="country-row"><span class="country-flag-wrap" id="countryWrap"><button id="country" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="countryMenu"><img id="countryFlag" alt="" width="24" height="16"><span id="countryName"></span><span class="country-chevron" aria-hidden="true">▾</span></button><span id="countryMenu" role="listbox" hidden></span></span><select id="region" aria-label="지역"></select></div><div class="searchbar"><input id="q" type="search" autocomplete="off"></div><div id="lmWrap" hidden><div id="lmap"></div><div class="lm-tools"><button class="btn ghost" type="button" id="lmMove" aria-pressed="false" hidden></button><button class="btn ghost" type="button" id="lmLoc"></button><button class="btn ghost" type="button" id="lmAll"></button></div><p class="src lm-legend" id="lmLegend"></p><p class="src" id="lmNote"></p></div><svg id="map" viewBox="0 0 400 620" role="img"></svg><div class="map-ref"><p data-t="mapRef"></p><button class="btn ghost" type="button" data-mapreport="1" data-t="mapRefBtn"></button></div></div>
 <div>
 <div class="row sp" style="margin-bottom:10px">
 <h2 class="sec" style="margin:0" data-t="near"></h2>
@@ -730,7 +730,7 @@ const mt=i=>(MAPT[st.lang]||MAPT.en).split('|')[i];
 function ccName(c){if(c[0]==='CN'){if(st.lang==='ko')return'중국';if(st.lang==='zh-TW'||st.lang==='zh-HK')return'中國'}try{return new Intl.DisplayNames([st.lang],{type:'region'}).of(c[0])}catch(e){return c[2]}}
 function lmTexts(){
 $('country').setAttribute('aria-label',t('ctry'));
-const pcFlag=matchMedia('(min-width:1024px)').matches;$('country').innerHTML=COUNTRIES.filter(c=>c[0]!=='XX').map(c=>`<option value="${c[0]}">${pcFlag?'':c[1]+' '}${esc(ccName(c))} (${P.filter(x=>!hidden.includes(x.id)&&(x.cc||'KR')===c[0]).length})</option>`).join('');$('country').value=st.cc;const cf=$('countryFlag');if(cf)cf.src=FLAG_IMG[st.cc]||'';
+const countryCount=c=>P.filter(x=>!hidden.includes(x.id)&&(x.cc||'KR')===c[0]).length;const selectedCountry=COUNTRIES.find(c=>c[0]===st.cc)||COUNTRIES[0];$('countryName').textContent=`${ccName(selectedCountry)} (${countryCount(selectedCountry)})`;$('countryFlag').src=FLAG_IMG[selectedCountry[0]]||'';$('countryMenu').innerHTML=COUNTRIES.filter(c=>c[0]!=='XX').map(c=>`<button class="country-option" type="button" role="option" data-cc="${c[0]}" aria-selected="${c[0]===st.cc}"><img src="${FLAG_IMG[c[0]]||''}" alt="" width="24" height="16"><span>${esc(ccName(c))} (${countryCount(c)})</span></button>`).join('');$('countryMenu').hidden=true;$('country').setAttribute('aria-expanded','false');
 $('lmNote').textContent=mt(1);$('lmLoc').textContent='◎ '+lx(0);$('lmAll').textContent=lx(1);
 const lg=v=>esc(v.split('·')[0].trim().split(' ')[0]);$('lmLegend').innerHTML=['c','s'].map(k=>`<span><i style="background:${COL[k]}"></i>${lg(t(k))}</span>`).join('')+`<span><b>★</b>${lg(t('tamiyaChip'))}</span>`+['k','f'].map(k=>`<span><i style="background:${COL[k]}"></i>${lg(t(k))}</span>`).join('');$('lmMove').textContent=mt(5);['lmMove','lmLoc','lmAll'].forEach(id=>{$(id).title=$(id).textContent});$('ppLink').textContent=mt(8);const tl=$('termsLink');if(tl){tl.textContent=t('termsLink');tl.href='terms.html?lang='+encodeURIComponent(st.lang)}
 const zi=document.querySelector('#lmap .leaflet-control-zoom-in'),zo=document.querySelector('#lmap .leaflet-control-zoom-out');
@@ -1145,8 +1145,19 @@ function show(v){setBig('');if(v==='course'||v==='bracket'){const f=document.get
 $('base').onchange=e=>{lmClearSel();const v=e.target.value;st.base=v==='gps'?st.base:{i:+v};save('mc-base2',st.base);texts();drawMap();drawList()};
 $('q').addEventListener('input',e=>{lmClearSel();st.q=e.target.value.trim();drawMap();drawList()});
 $('region').onchange=e=>{lmClearSel();st.region=e.target.value;drawMap();drawList()};
-matchMedia('(min-width:1024px)').addEventListener?.('change',()=>texts());
-$('country').onchange=e=>{lmClearSel();st.cc=e.target.value;st.region='all';texts();drawMap();drawList();if(LM.map)lmGo()};
+const closeCountryMenu=(focus=false)=>{$('countryMenu').hidden=true;$('country').setAttribute('aria-expanded','false');if(focus)$('country').focus()};
+const openCountryMenu=()=>{$('countryMenu').hidden=false;$('country').setAttribute('aria-expanded','true');const selected=$('countryMenu').querySelector('[aria-selected="true"]');if(selected)selected.scrollIntoView({block:'nearest'})};
+$('country').onclick=()=>$('countryMenu').hidden?openCountryMenu():closeCountryMenu();
+$('countryMenu').onclick=e=>{const option=e.target.closest('[data-cc]');if(!option)return;const cc=option.dataset.cc;closeCountryMenu(true);if(cc===st.cc)return;lmClearSel();st.cc=cc;st.region='all';texts();drawMap();drawList();if(LM.map)lmGo()};
+$('countryWrap').addEventListener('keydown',e=>{const options=[...$('countryMenu').querySelectorAll('[data-cc]')];const index=options.indexOf(document.activeElement);
+if(e.key==='Escape'&&!$('countryMenu').hidden){e.preventDefault();closeCountryMenu(true);return}
+if((e.key==='ArrowDown'||e.key==='ArrowUp')&&$('countryMenu').hidden){e.preventDefault();openCountryMenu();(options.find(o=>o.getAttribute('aria-selected')==='true')||options[0])?.focus();return}
+if(index<0)return;
+if(e.key==='ArrowDown'){e.preventDefault();options[Math.min(index+1,options.length-1)].focus()}
+else if(e.key==='ArrowUp'){e.preventDefault();options[Math.max(index-1,0)].focus()}
+else if(e.key==='Home'){e.preventDefault();options[0].focus()}
+else if(e.key==='End'){e.preventDefault();options[options.length-1].focus()}});
+document.addEventListener('click',e=>{if(!$('countryWrap').contains(e.target))closeCountryMenu()});
 function locate(done){
 if(!navigator.geolocation){toast(t('gpsNo'));done&&done(false);return}
 toast(t('gpsWait'));
