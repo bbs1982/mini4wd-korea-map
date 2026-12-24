@@ -15,7 +15,7 @@
 "a": "인천 미추홀구 소성로 238",
 "lat": 37.43889,
 "lng": 126.67394,
-"m": "주말 어린이레이스참가비무료 및 투닝레이스/ 스테이션챌린지 ,TMAC예선, TMWC예선",
+"m": "주말 어린이레이스 및 투닝레이스/ 스테이션챌린지 ,TMAC예선, TMWC예선",
 "sid": "1924856298",
 "u": "https://tamiya.co.kr/bbs/board.php?bo_table=club_race",
 "c": 1767520664000,
@@ -39,12 +39,12 @@
 {
 "w": 6,
 "tm": "",
-"ti": "어린이 레이스 (무료)"
+"ti": "어린이 레이스"
 },
 {
 "w": 0,
 "tm": "",
-"ti": "어린이 레이스 (무료)"
+"ti": "어린이 레이스"
 }
 ],
 "off": [
@@ -6148,7 +6148,7 @@
 "a": "238/31 Moo 8, Khon San, Chaiyaphum 36180, Thailand",
 "lat": 16.593997,
 "lng": 101.925848,
-"m": "무료 경기장 표기 확인, 좌표 근사 (2026-12-24).",
+"m": "경기장 표기 확인, 좌표 근사 (2026-12-24).",
 "u": "https://www.facebook.com/virusmini4wd/",
 "c": 1798038000000,
 "up": 1798038000000,
@@ -6508,7 +6508,7 @@
 "a": "A-1-27 Eve Suite, Jalan PJU 1A/41, Ara Damansara, 47301 Petaling Jaya, Selangor, Malaysia",
 "lat": 3.11,
 "lng": 101.58,
-"m": "공식 사이트에서 무료 상설 트랙과 주소 확인, 좌표 근사 (2026-12-24).",
+"m": "공식 사이트에서 상설 트랙과 주소 확인, 좌표 근사 (2026-12-24).",
 "u": "https://monkeemods.com/blog/tamiya-mini-4wd-track-malaysia-monkee-mods",
 "c": 1798038000000,
 "up": 1798038000000,
