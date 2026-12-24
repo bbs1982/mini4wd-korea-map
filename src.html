@@ -113,10 +113,9 @@
 <main>
 <section class="view on" id="v-map">
 <div class="panel" id="stats" style="margin-bottom:12px"></div>
-<div class="searchbar"><input id="q" type="search" autocomplete="off"><select id="region" aria-label="지역"></select></div>
 <div class="chips" id="filters"></div>
 <div class="grid two">
-<div class="panel"><div class="country-row"><select id="country"></select><button class="btn ghost" type="button" id="lmAll"></button></div><div id="lmWrap" hidden><div id="lmap"></div><div class="lm-tools"><button class="btn ghost" type="button" id="lmMove" aria-pressed="false" hidden></button><button class="btn ghost" type="button" id="lmLoc"></button></div><p class="src lm-legend" id="lmLegend"></p><p class="src" id="lmNote"></p></div><svg id="map" viewBox="0 0 400 620" role="img"></svg></div>
+<div class="panel"><div class="country-row"><select id="country"></select><select id="region" aria-label="지역"></select></div><div class="searchbar"><input id="q" type="search" autocomplete="off"></div><div id="lmWrap" hidden><div id="lmap"></div><div class="lm-tools"><button class="btn ghost" type="button" id="lmMove" aria-pressed="false" hidden></button><button class="btn ghost" type="button" id="lmLoc"></button><button class="btn ghost" type="button" id="lmAll"></button></div><p class="src lm-legend" id="lmLegend"></p><p class="src" id="lmNote"></p></div><svg id="map" viewBox="0 0 400 620" role="img"></svg></div>
 <div>
 <div class="row sp" style="margin-bottom:10px">
 <h2 class="sec" style="margin:0" data-t="near"></h2>
@@ -631,7 +630,7 @@ ms:'Lihat peta terperinci|Pada peta terperinci, alamat IP dan kawasan peta yang 
 km:'មើលផែនទីលម្អិត|នៅលើផែនទីលម្អិត អាសយដ្ឋាន IP និងតំបន់ផែនទីដែលអ្នកមើល នឹងត្រូវផ្ញើទៅម៉ាស៊ីនមេ OpenStreetMap|ផែនទីមូលដ្ឋាន|មិនទាន់មានទីតាំងចុះបញ្ជី|មិនអាចផ្ទុកផែនទីបានទេ|ផ្លាស់ទីផែនទី|ពង្រីក|បង្រួម|គោលការណ៍ឯកជនភាព|មិនអាចផ្ទុកផែនទីលម្អិតបានទេ ដូច្នេះបានត្រឡប់ទៅផែនទីមូលដ្ឋាន',
 ar:'عرض الخريطة التفصيلية|في الخريطة التفصيلية، يتم إرسال عنوان IP ومنطقة الخريطة المعروضة إلى خوادم OpenStreetMap|الخريطة الأساسية|لا توجد أماكن مسجلة|تعذر تحميل الخريطة|تحريك الخريطة|تكبير|تصغير|سياسة الخصوصية|تعذر تحميل الخريطة التفصيلية، لذا تم الرجوع إلى الخريطة الأساسية'};
 const mt=i=>(MAPT[st.lang]||MAPT.en).split('|')[i];
-function ccName(c){try{return new Intl.DisplayNames([st.lang],{type:'region'}).of(c[0])}catch(e){return c[2]}}
+function ccName(c){if(c[0]==='CN'){if(st.lang==='ko')return'중국';if(st.lang==='zh-TW'||st.lang==='zh-HK')return'中國'}try{return new Intl.DisplayNames([st.lang],{type:'region'}).of(c[0])}catch(e){return c[2]}}
 function lmTexts(){
 $('country').setAttribute('aria-label',t('ctry'));
 $('country').innerHTML=COUNTRIES.filter(c=>c[0]!=='XX').map(c=>`<option value="${c[0]}">${c[1]} ${esc(ccName(c))} (${P.filter(x=>!hidden.includes(x.id)&&(x.cc||'KR')===c[0]).length})</option>`).join('');$('country').value=st.cc;
