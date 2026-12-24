@@ -1,6 +1,6 @@
 // 서비스 워커: 네트워크 우선, 실패하면 캐시로 오프라인 폴백.
 // 홈 화면 설치(PWA)를 위해 필요합니다. 버전을 올리면 옛 캐시가 정리됩니다.
-const CACHE = 'mini4wd-map-v67';
+const CACHE = 'mini4wd-map-v68';
 const CORE = ['./', 'index.html', 'terms.html', 'privacy.html', 'backend-config.js', 'manifest.webmanifest',
   'favicon.svg', 'icon-maskable.svg', 'apple-touch-icon.svg', 'icon-192.svg', 'icon-512.svg', 'kaboom-logo-header.svg', 'og-v2.svg',
   'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'vendor/geo/world.json'];

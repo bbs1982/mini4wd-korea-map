@@ -168,7 +168,9 @@ header #hSlo{font-size:16px!important;margin:0 0 4px!important}
 /* 세계 지도 */
 .country-row{display:flex;gap:6px;margin-bottom:8px}
 .country-row select{min-height:48px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card);font-weight:700}
-.country-row #country{flex:0 1 48%;min-width:0;width:auto}
+.country-flag-wrap{position:relative;flex:0 1 48%;min-width:0;display:flex}
+.country-row #country{flex:1;min-width:0;width:100%}
+#countryFlag{display:none}
 .country-row #region{flex:1;min-width:0;width:auto}
 #lmWrap{position:relative;z-index:0;isolation:isolate}
 #lmap{height:min(58vh,560px);min-height:320px;background:var(--sea);border-radius:12px}
@@ -258,9 +260,11 @@ body.big #courseFrame,body.big #bracketFrame{height:100dvh;min-height:0}
  #v-map .grid.two>.panel:first-child{position:sticky;top:76px}
  #lmap{height:clamp(320px,calc(100vh - 340px),900px)}
  nav.tabs{max-width:1600px;margin-inline:auto}
+ #countryFlag{display:block;position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);width:24px;height:16px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);pointer-events:none;z-index:1}
+ .country-row #country{padding-inline-start:42px}
 }
 @media(min-width:1440px){
  #v-map .country-row{float:left;width:46%;margin-inline-end:8px}
  #v-map .searchbar{overflow:hidden}
- #v-map .country-row #country{flex:0 1 52%}
+ #v-map .country-flag-wrap{flex:0 1 52%}
 }
