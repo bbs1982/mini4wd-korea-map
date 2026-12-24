@@ -116,7 +116,7 @@
 <div class="searchbar"><input id="q" type="search" autocomplete="off"><select id="region" aria-label="지역"></select></div>
 <div class="chips" id="filters"></div>
 <div class="grid two">
-<div class="panel"><select id="country"></select><div id="lmWrap" hidden><div id="lmap"></div><div class="lm-tools"><button class="btn ghost" type="button" id="lmMove" aria-pressed="false" hidden></button><button class="btn ghost" type="button" id="lmDetail"></button><button class="btn ghost" type="button" id="lmLoc"></button><button class="btn ghost" type="button" id="lmAll"></button></div><p class="src lm-legend" id="lmLegend"></p><p class="src" id="lmNote"></p></div><svg id="map" viewBox="0 0 400 620" role="img"></svg></div>
+<div class="panel"><select id="country"></select><div id="lmWrap" hidden><div id="lmap"></div><div class="lm-tools"><button class="btn ghost" type="button" id="lmMove" aria-pressed="false" hidden></button><button class="btn ghost" type="button" id="lmLoc"></button><button class="btn ghost" type="button" id="lmAll"></button></div><p class="src lm-legend" id="lmLegend"></p><p class="src" id="lmNote"></p></div><svg id="map" viewBox="0 0 400 620" role="img"></svg></div>
 <div>
 <div class="row sp" style="margin-bottom:10px">
 <h2 class="sec" style="margin:0" data-t="near"></h2>
@@ -635,8 +635,8 @@ function ccName(c){try{return new Intl.DisplayNames([st.lang],{type:'region'}).o
 function lmTexts(){
 $('country').setAttribute('aria-label',t('ctry'));
 $('country').innerHTML=COUNTRIES.filter(c=>c[0]!=='XX').map(c=>`<option value="${c[0]}">${c[1]} ${esc(ccName(c))} (${P.filter(x=>!hidden.includes(x.id)&&(x.cc||'KR')===c[0]).length})</option>`).join('');$('country').value=st.cc;
-$('lmDetail').textContent=LM.tile?mt(2):mt(0);$('lmNote').textContent=mt(1);$('lmLoc').textContent='◎ '+lx(0);$('lmAll').textContent=lx(1);
-const lg=v=>esc(v.split('·')[0].trim().split(' ')[0]);$('lmLegend').innerHTML=['c','s'].map(k=>`<span><i style="background:${COL[k]}"></i>${lg(t(k))}</span>`).join('')+`<span><b>★</b>${lg(t('tamiyaChip'))}</span>`+['k','f'].map(k=>`<span><i style="background:${COL[k]}"></i>${lg(t(k))}</span>`).join('');$('lmMove').textContent=mt(5);['lmMove','lmDetail','lmLoc','lmAll'].forEach(id=>{$(id).title=$(id).textContent});$('ppLink').textContent=mt(8);
+$('lmNote').textContent=mt(1);$('lmLoc').textContent='◎ '+lx(0);$('lmAll').textContent=lx(1);
+const lg=v=>esc(v.split('·')[0].trim().split(' ')[0]);$('lmLegend').innerHTML=['c','s'].map(k=>`<span><i style="background:${COL[k]}"></i>${lg(t(k))}</span>`).join('')+`<span><b>★</b>${lg(t('tamiyaChip'))}</span>`+['k','f'].map(k=>`<span><i style="background:${COL[k]}"></i>${lg(t(k))}</span>`).join('');$('lmMove').textContent=mt(5);['lmMove','lmLoc','lmAll'].forEach(id=>{$(id).title=$(id).textContent});$('ppLink').textContent=mt(8);
 const zi=document.querySelector('#lmap .leaflet-control-zoom-in'),zo=document.querySelector('#lmap .leaflet-control-zoom-out');
 [[zi,6],[zo,7]].forEach(([e,i])=>{if(e){e.title=mt(i);e.setAttribute('aria-label',mt(i))}})}
 function lmColor(v){const e=$('lmWrap');e.style.color=`var(${v})`;const c=getComputedStyle(e).color;e.style.color='';return c}
@@ -709,7 +709,6 @@ map.on('zoomend',lmDraw);map.on('dragend',()=>{LM.atMe=false});
 $('lmAll').onclick=()=>{lmGo();lmDraw()};
 $('lmLoc').onclick=()=>locate(ok=>{if(!ok){if(!st.base.gps)return;toast(lx(5))}lmToMe()});
 $('lmMove').hidden=true;$('lmMove').setAttribute('aria-pressed','true');$('lmMove').onclick=()=>lmDrag(!map.dragging.enabled());
-$('lmDetail').onclick=lmToggle;
 map.on('click',()=>map.scrollWheelZoom.enable());map.on('mouseout',()=>map.scrollWheelZoom.disable());
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>LM.land.setStyle(lmLandStyle()));
 new ResizeObserver(lmFit).observe($('lmap'));
