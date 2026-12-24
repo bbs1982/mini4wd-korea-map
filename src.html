@@ -116,7 +116,7 @@
 <div class="searchbar"><input id="q" type="search" autocomplete="off"><select id="region" aria-label="지역"></select></div>
 <div class="chips" id="filters"></div>
 <div class="grid two">
-<div class="panel"><select id="country"></select><div id="lmWrap" hidden><div id="lmap"></div><div class="lm-tools"><button class="btn ghost" type="button" id="lmMove" aria-pressed="false" hidden></button><button class="btn ghost" type="button" id="lmLoc"></button><button class="btn ghost" type="button" id="lmAll"></button></div><p class="src lm-legend" id="lmLegend"></p><p class="src" id="lmNote"></p></div><svg id="map" viewBox="0 0 400 620" role="img"></svg></div>
+<div class="panel"><div class="country-row"><select id="country"></select><button class="btn ghost" type="button" id="lmAll"></button></div><div id="lmWrap" hidden><div id="lmap"></div><div class="lm-tools"><button class="btn ghost" type="button" id="lmMove" aria-pressed="false" hidden></button><button class="btn ghost" type="button" id="lmLoc"></button></div><p class="src lm-legend" id="lmLegend"></p><p class="src" id="lmNote"></p></div><svg id="map" viewBox="0 0 400 620" role="img"></svg></div>
 <div>
 <div class="row sp" style="margin-bottom:10px">
 <h2 class="sec" style="margin:0" data-t="near"></h2>
@@ -706,7 +706,7 @@ map.attributionControl.setPrefix('Leaflet');
 LM.land=L_.geoJSON(geo,{interactive:false,renderer:L_.canvas({padding:.5}),style:lmLandStyle}).addTo(map);
 LM.pins=L_.layerGroup().addTo(map);LM.map=map;
 map.on('zoomend',lmDraw);map.on('dragend',()=>{LM.atMe=false});
-$('lmAll').onclick=()=>{lmGo();lmDraw()};
+$('lmAll').onclick=()=>{if(!LM.map)return;lmGo();lmDraw()};
 $('lmLoc').onclick=()=>locate(ok=>{if(!ok){if(!st.base.gps)return;toast(lx(5))}lmToMe()});
 $('lmMove').hidden=true;$('lmMove').setAttribute('aria-pressed','true');$('lmMove').onclick=()=>lmDrag(!map.dragging.enabled());
 map.on('click',()=>map.scrollWheelZoom.enable());map.on('mouseout',()=>map.scrollWheelZoom.disable());

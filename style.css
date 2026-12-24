@@ -163,7 +163,9 @@ header #hSlo{font-size:16px!important;margin:0 0 4px!important}
 }
 
 /* 세계 지도 */
-#country{width:100%;margin-bottom:8px}
+.country-row{display:flex;gap:6px;margin-bottom:8px}
+.country-row #country{flex:1;min-width:0;width:auto}
+#lmAll{flex:none;padding:8px 12px;font-size:13px;white-space:nowrap}
 #lmWrap{position:relative;z-index:0;isolation:isolate}
 #lmap{height:min(58vh,560px);min-height:320px;background:var(--sea);border-radius:12px}
 #lmap .lm-pin{background:none;border:0}
