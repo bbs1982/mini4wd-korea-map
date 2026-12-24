@@ -221,3 +221,23 @@ body.big #courseFrame,body.big #bracketFrame{height:100dvh;min-height:0}
 .map-ref{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:12px;display:grid;gap:10px}
 .map-ref p{margin:0;font-size:13px;line-height:1.55;color:var(--mut)}
 .map-ref .btn{justify-self:start;min-height:44px}
+
+
+/* 약관·가입 동의창 */
+.consent-dlg{border:0;border-radius:20px;padding:0;width:min(92vw,620px);max-height:88dvh;color:var(--ink);background:var(--card);box-shadow:0 18px 60px rgba(0,0,0,.35)}
+.consent-dlg::backdrop{background:rgba(5,10,30,.58)}
+.consent-box{padding:22px;display:grid;gap:14px;overflow:auto;max-height:88dvh}
+.consent-box h2{font-size:25px;margin:0}
+.consent-box p{margin:0}
+.consent-social{display:grid;gap:8px;border:1px solid var(--line);border-radius:14px;padding:12px}
+.consent-social p{font-weight:800}
+.consent-social label,.consent-list label{display:flex;align-items:flex-start;gap:10px;min-height:44px;line-height:1.55;cursor:pointer}
+.consent-social input,.consent-list input{width:22px;height:22px;flex:none;margin-top:2px}
+.consent-country{border-inline-start:4px solid var(--yel);background:light-dark(#fff8d6,#2a2410);padding:10px 12px;border-radius:8px;line-height:1.55}
+.consent-list{display:grid;gap:10px}
+.consent-links{font-weight:700}
+.consent-actions{justify-content:flex-end;flex-wrap:wrap}
+.consent-actions .btn{min-width:112px}
+.consent-actions .btn:disabled{opacity:.45;cursor:not-allowed}
+#signForm fieldset:disabled{opacity:.58}
+@media(max-width:420px){.consent-box{padding:18px}.consent-actions .btn{flex:1}}
