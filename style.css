@@ -244,3 +244,23 @@ body.big #courseFrame,body.big #bracketFrame{height:100dvh;min-height:0}
 .consent-actions .btn:disabled{opacity:.45;cursor:not-allowed}
 #signForm fieldset:disabled{opacity:.58}
 @media(max-width:420px){.consent-box{padding:18px}.consent-actions .btn{flex:1}}
+
+/* PC 디자인 개선 (1024px 이상만, 모바일 무변경) */
+@media(min-width:1024px){
+ main,header .in{max-width:1600px}
+ header{padding:8px 16px 20px}
+ .logo-plate{margin-bottom:4px;padding:5px 14px}
+ .logo-plate img{height:64px!important}
+ header h1{font-size:24px;text-align:center;padding-inline-end:0}
+ .hdr-tiles{margin:6px auto 0;max-width:640px}
+ .hdr-tile{min-height:54px}
+ #v-map .grid.two{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}
+ #v-map .grid.two>.panel:first-child{position:sticky;top:76px}
+ #lmap{height:clamp(320px,calc(100vh - 340px),900px)}
+ nav.tabs{max-width:1600px;margin-inline:auto}
+}
+@media(min-width:1440px){
+ #v-map .country-row{float:left;width:46%;margin-inline-end:8px}
+ #v-map .searchbar{overflow:hidden}
+ #v-map .country-row #country{flex:0 1 52%}
+}
