@@ -5560,13 +5560,13 @@
 {
 "id": "hk-tamiya-yau-ma-tei",
 "n": "Tamiya Plamodel Factory HK",
-"d": "미니사구 코스 있음",
+"d": "미니사구 판매점 (상설 코스 확인 필요)",
 "t": "c",
 "r": "Kowloon",
 "a": "G/F, 7-8 Tung Fong Street, Yau Ma Tei, Kowloon, Hong Kong",
 "lat": 22.31366,
 "lng": 114.171182,
-"m": "공식 관광 안내에서 매장과 Mini 4WD 트랙 취급 확인 (2026-12-24).",
+"m": "매장·부품 판매 확인, 상설 코스 확인 필요 (2026-12-24).",
 "u": "https://www.discoverhongkong.com/fr/travel-guide/qts/shops-results/shops-details.id64603.tamiya-plamodel-factory.html",
 "c": 1798038000000,
 "up": 1798038000000,
@@ -5577,7 +5577,6 @@
 "cc": "HK",
 "chk": "2026-12-24",
 "ts": [
-"c",
 "s"
 ]
 },
@@ -5633,13 +5632,13 @@
 {
 "id": "hk-fook-le-sham-shui-po",
 "n": "福利模型 Fook Le Model (深水埗)",
-"d": "미니사구 판매점",
+"d": "미니사구 판매 확인 필요",
 "t": "s",
 "r": "Kowloon",
 "a": "G/F, 66A Un Chau Street, Sham Shui Po, Kowloon, Hong Kong",
 "lat": 22.332912,
 "lng": 114.162614,
-"m": "판매 확인, 서킷 확인 필요 (2026-12-24).",
+"m": "공식 소개에서 주소만 확인, Tamiya Mini 4WD 판매·서킷 확인 필요 (2026-12-24).",
 "u": "https://fooklemodel.com/about-us/",
 "c": 1798038000000,
 "up": 1798038000000,
@@ -5651,20 +5650,18 @@
 "g": [],
 "cc": "HK",
 "chk": "2026-12-24",
-"ts": [
-"s"
-]
+"ts": []
 },
 {
 "id": "hk-fook-le-lai-chi-kok",
 "n": "福利模型 Fook Le Model (荔枝角)",
-"d": "미니사구 판매점",
+"d": "미니사구 판매 확인 필요",
 "t": "s",
 "r": "Kowloon",
 "a": "Room G, 1/F, Tsat Fat Factory Building, 483 Castle Peak Road, Lai Chi Kok, Kowloon, Hong Kong",
 "lat": 22.337,
 "lng": 114.148,
-"m": "판매 확인, 서킷 확인 필요. 좌표 근사 (2026-12-24).",
+"m": "공식 소개에서 주소만 확인, Tamiya Mini 4WD 판매·서킷 확인 필요 (2026-12-24).",
 "u": "https://fooklemodel.com/about-us/",
 "c": 1798038000000,
 "up": 1798038000000,
@@ -5676,9 +5673,7 @@
 "g": [],
 "cc": "HK",
 "chk": "2026-12-24",
-"ts": [
-"s"
-]
+"ts": []
 },
 {
 "id": "hk-chico-hobby",
@@ -5690,7 +5685,7 @@
 "lat": 22.312891,
 "lng": 114.223106,
 "m": "판매 확인, 서킷 확인 필요 (2026-12-24).",
-"u": "https://chicohobby.com/",
+"u": "https://chicohobby.com/collections/mini-4wd-motor-upgrade",
 "c": 1798038000000,
 "up": 1798038000000,
 "src": [
@@ -5715,7 +5710,7 @@
 "lat": 22.320432,
 "lng": 114.171429,
 "m": "Tamiya Mini 4WD 판매 확인, 서킷 확인 필요 (2026-12-24).",
-"u": "http://www.twinnermodel.com/",
+"u": "https://twinnermodel.com/en-eu/products/4950344150694",
 "c": 1798038000000,
 "up": 1798038000000,
 "src": [
@@ -5784,13 +5779,13 @@
 {
 "id": "hk-modojo",
 "n": "魔道場 Modojo Mini4WD Speedway",
-"d": "미니사구 판매 확인 필요",
+"d": "미니사구 코스·대회 장소 (현 주소 확인 필요)",
 "t": "c",
 "r": "Kowloon",
 "a": "Room 1902, 1155 Canton Road, Kowloon, Hong Kong",
 "lat": 22.322135,
 "lng": 114.1664,
-"m": "공식 페이스북에서 서킷과 주소 확인, 판매 확인 필요 (2026-12-24).",
+"m": "서킷 운영 단서 확인, 현 주소·상설 여부 확인 필요 (2026-12-24).",
 "u": "https://www.facebook.com/MODOJOmini4wd",
 "c": 1798038000000,
 "up": 1798038000000,
@@ -5928,8 +5923,8 @@
 "a": "17mu Camp Park, Gutian 2nd Road, Qiaokou District, Wuhan, China",
 "lat": 30.59,
 "lng": 114.22,
-"m": "트랙과 개장 대회 단서 확인, 정부 원문·번지 주소 확인 필요. 좌표 근사 (2026-12-24).",
-"u": "https://www.bilibili.com/en/video/BV1nMTF6pEyE/",
+"m": "트랙 개장 단서 확인, 공식 근거·번지 주소 확인 필요. 좌표 근사 (2026-12-24).",
+"u": "https://www.bilibili.com/en/video/BV1UhLS6FE3p/",
 "c": 1798038000000,
 "up": 1798038000000,
 "src": [],
@@ -6051,13 +6046,13 @@
 {
 "id": "th-tamiya-zeer-rangsit",
 "n": "Tamiya Plamodel Factory Zeer Rangsit",
-"d": "미니사구 코스 있음",
+"d": "미니사구 판매점 (상설 코스 확인 필요)",
 "t": "c",
 "r": "Pathum Thani",
 "a": "99 Moo 8, Room SN006, 2F, Zeer Rangsit, Lam Luk Ka, Pathum Thani 12130, Thailand",
 "lat": 13.96,
 "lng": 100.62,
-"m": "대회 개최지 확인, 좌표 근사 (2026-12-24).",
+"m": "대회 개최지·판매 확인, 상설 코스 확인 필요. 좌표 근사 (2026-12-24).",
 "u": "https://www.facebook.com/TamiyaZeerRangsit/",
 "c": 1798038000000,
 "up": 1798038000000,
@@ -6068,7 +6063,6 @@
 "cc": "TH",
 "chk": "2026-12-24",
 "ts": [
-"c",
 "s"
 ]
 },
@@ -6148,12 +6142,12 @@
 {
 "id": "th-virusmini4wd",
 "n": "VirusMini4WD",
-"d": "미니사구 코스 있음",
+"d": "미니사구 코스·판매점",
 "t": "c",
 "r": "Chaiyaphum",
 "a": "238/31 Moo 8, Khon San, Chaiyaphum 36180, Thailand",
-"lat": 16.38,
-"lng": 101.92,
+"lat": 16.593997,
+"lng": 101.925848,
 "m": "무료 경기장 표기 확인, 좌표 근사 (2026-12-24).",
 "u": "https://www.facebook.com/virusmini4wd/",
 "c": 1798038000000,
@@ -6165,7 +6159,8 @@
 "cc": "TH",
 "chk": "2026-12-24",
 "ts": [
-"c"
+"c",
+"s"
 ]
 },
 {
@@ -6244,25 +6239,27 @@
 ]
 },
 {
-"id": "th-overdrive-riverside",
-"n": "Overdrive Riverside mini4wd",
-"d": "미니사구 대회 개최 장소 (상설 코스 아님·확인 필요)",
-"t": "c",
+"id": "th-tamiya-thaniya",
+"n": "Tamiya Shop Thaniya Plaza",
+"d": "미니사구 판매점 (상설 코스 확인 필요)",
+"t": "s",
 "r": "Bangkok",
-"a": "1F Event Hall, Riverside Plaza, 257/6 Charoen Nakorn Road, Samrae, Thonburi, Bangkok 10600, Thailand",
-"lat": 13.71,
-"lng": 100.49,
-"m": "대회·이벤트 개최 장소, 상설 확인 필요. 좌표 근사 (2026-12-24).",
-"u": "https://www.riverside-plaza.com/event/overdrive-riverside-mini4wd/",
+"a": "4F Thaniya Plaza, 52 Silom Road, Bang Rak, Bangkok 10500, Thailand",
+"lat": 13.728,
+"lng": 100.534,
+"m": "판매점 확인, 상설 코스 확인 필요. 좌표 근사 (2026-12-24).",
+"u": "https://www.facebook.com/tamiyashop.thaniya",
 "c": 1798038000000,
 "up": 1798038000000,
 "src": [],
-"ne": "Overdrive Riverside mini4wd",
-"ae": "1F Event Hall, Riverside Plaza, 257/6 Charoen Nakorn Road, Samrae, Thonburi, Bangkok 10600, Thailand",
+"ne": "Tamiya Shop Thaniya Plaza",
+"ae": "4F Thaniya Plaza, 52 Silom Road, Bang Rak, Bangkok 10500, Thailand",
 "g": [],
 "cc": "TH",
 "chk": "2026-12-24",
-"ts": []
+"ts": [
+"s"
+]
 },
 {
 "id": "id-dolphin-tamiya",
@@ -6291,13 +6288,13 @@
 {
 "id": "id-jordan-toys-qbig",
 "n": "JT Jordan Toys QBIG BSD",
-"d": "미니사구 코스 있음",
+"d": "미니사구 판매점 (상설 코스 확인 필요)",
 "t": "c",
 "r": "Banten",
 "a": "QBIG, Jl. BSD Raya Utama, Pagedangan, Tangerang, Banten, Indonesia",
 "lat": -6.29,
 "lng": 106.65,
-"m": "레이스 트랙 제공 확인, 층수·좌표 근사 (2026-12-24).",
+"m": "판매 확인, QBIG 상설 트랙 확인 필요. 좌표 근사 (2026-12-24).",
 "u": "https://www.tokopedia.com/jordantoys",
 "c": 1798038000000,
 "up": 1798038000000,
@@ -6308,7 +6305,6 @@
 "cc": "ID",
 "chk": "2026-12-24",
 "ts": [
-"c",
 "s"
 ]
 },
@@ -6479,23 +6475,23 @@
 ]
 },
 {
-"id": "id-momenbahagia",
-"n": "MomenBahagia",
-"d": "미니사구 판매점",
+"id": "id-tq-rc-hobbies",
+"n": "TQ R/C Hobbies",
+"d": "미니사구 판매점 (상설 코스 확인 필요)",
 "t": "s",
 "r": "Jakarta",
-"a": "Jl. Kebon Mangga III No.10, Cipulir, Kebayoran Lama, Jakarta Selatan 12230, Indonesia",
-"lat": -6.236551,
-"lng": 106.777741,
-"m": "공식 사이트에서 Tamiya Mini 4WD 상품과 주소 확인, 서킷 확인 필요 (2026-12-24).",
-"u": "https://www.momenbahagia.com/product/tamiya-mini-4wd-original-dcr-02-18650/",
+"a": "Mall FX Sudirman Unit F3 No.20, Jl. Pintu Satu Senayan, Jakarta 10270, Indonesia",
+"lat": -6.225,
+"lng": 106.802,
+"m": "자체 사이트에서 주소·Tamiya 제품군 확인, 상설 트랙 확인 필요. 좌표 근사 (2026-12-24).",
+"u": "http://www.tqrchobbies.com/",
 "c": 1798038000000,
 "up": 1798038000000,
 "src": [
 "official"
 ],
-"ne": "MomenBahagia",
-"ae": "Jl. Kebon Mangga III No.10, Cipulir, Kebayoran Lama, Jakarta Selatan 12230, Indonesia",
+"ne": "TQ R/C Hobbies",
+"ae": "Mall FX Sudirman Unit F3 No.20, Jl. Pintu Satu Senayan, Jakarta 10270, Indonesia",
 "g": [],
 "cc": "ID",
 "chk": "2026-12-24",
@@ -6532,13 +6528,13 @@
 {
 "id": "my-360-prohobby",
 "n": "360 ProHobby Tamiya Mini4wd Malaysia",
-"d": "미니사구 코스·대회 장소",
+"d": "미니사구 코스·대회 장소 (상설 개방 확인 필요)",
 "t": "c",
 "r": "Selangor",
 "a": "23-3, Jalan PJU 8/5D, Damansara Perdana, Petaling Jaya 47820, Malaysia",
 "lat": 3.17,
 "lng": 101.61,
-"m": "대회·실내 FunRace 확인, 상설 개방 확인 필요. 좌표 근사 (2026-12-24).",
+"m": "대회·실내 레이스 확인, 상설 개방 확인 필요. 좌표 근사 (2026-12-24).",
 "u": "https://www.facebook.com/847164978651737/",
 "c": 1798038000000,
 "up": 1798038000000,
@@ -6548,10 +6544,7 @@
 "g": [],
 "cc": "MY",
 "chk": "2026-12-24",
-"ts": [
-"c",
-"s"
-]
+"ts": []
 },
 {
 "id": "my-lalaport-bbcc",
@@ -6708,13 +6701,13 @@
 {
 "id": "my-dys-hobby-sunway",
 "n": "Tamiya Dys Hobby Sunway",
-"d": "미니사구 코스·대회 장소",
+"d": "미니사구 판매점 (상설 코스 확인 필요)",
 "t": "c",
 "r": "Selangor",
 "a": "First Floor, 1, Jalan PJS 8/12, Petaling Jaya, Selangor, Malaysia",
 "lat": 3.079458,
 "lng": 101.61036,
-"m": "부품 판매와 레이스·시주행 단서 확인, 본문 재확인 필요 (2026-12-24).",
+"m": "부품 판매 단서 확인, 상설 코스 확인 필요 (2026-12-24).",
 "u": "https://www.facebook.com/dyshobbysunway",
 "c": 1798038000000,
 "up": 1798038000000,
@@ -6727,7 +6720,6 @@
 "cc": "MY",
 "chk": "2026-12-24",
 "ts": [
-"c",
 "s"
 ]
 },
