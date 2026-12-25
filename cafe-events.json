@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "events": [
     {
-      "date": "2026-12-24",
-      "place": "퍼즈팩토리",
-      "time": "21:30",
-      "title": "OPEN NIGHT RACE (오픈클래스)",
-      "url": "https://cafe.naver.com/mn4wd/272543"
+      "date": "2026-12-25",
+      "time": "13:00",
+      "title": "금요일 레이스 안내",
+      "place": "고양경기장",
+      "url": "https://cafe.naver.com/mn4wd/272653"
     },
     {
       "date": "2026-12-25",
@@ -73,13 +73,6 @@
     },
     {
       "date": "2026-12-25",
-      "time": "",
-      "title": "금요일 레이스 안내",
-      "place": "고양경기장",
-      "url": "https://cafe.naver.com/f-e/cafes/14154176/articles/272627"
-    },
-    {
-      "date": "2026-12-25",
       "place": "마산 경기장",
       "time": "",
       "title": "크리스마스 레이스",
@@ -91,6 +84,13 @@
       "time": "",
       "title": "CHRISTMAS EVENT RACE",
       "url": "https://cafe.naver.com/mn4wd/272553"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "",
+      "title": "크리스마스 + 연말 레이스",
+      "place": "샤프트경기장",
+      "url": "https://cafe.naver.com/mn4wd/272588"
     },
     {
       "date": "2026-12-25",
@@ -119,6 +119,27 @@
       "time": "16:30",
       "title": "B-MAX",
       "url": "https://m.cafe.naver.com/ca-fe/web/cafes/14154176/articles/272571"
+    },
+    {
+      "date": "2026-12-26",
+      "time": "",
+      "title": "주말 토요일 M2B",
+      "place": "아테네경기장",
+      "url": "https://cafe.naver.com/mn4wd/272652"
+    },
+    {
+      "date": "2026-12-26",
+      "time": "",
+      "title": "Bmax+M2 클래스",
+      "place": "언더독 아지트",
+      "url": "https://cafe.naver.com/mn4wd/272628"
+    },
+    {
+      "date": "2026-12-26",
+      "time": "",
+      "title": "이벤트경기 M2 클래스",
+      "place": "타미야 마리오점",
+      "url": "https://cafe.naver.com/mn4wd/272611"
     },
     {
       "date": "2026-12-27",
@@ -157,10 +178,31 @@
     },
     {
       "date": "2026-12-27",
+      "time": "",
+      "title": "일요일 B-MAX FMA/FM/S2",
+      "place": "아테네경기장",
+      "url": "https://cafe.naver.com/mn4wd/272652"
+    },
+    {
+      "date": "2026-12-27",
       "place": "타미야 마리오점",
       "time": "",
       "title": "마지막 일요일 이벤트경기 오픈(OPEN) 클래스",
       "url": "https://cafe.naver.com/mn4wd/272573"
+    },
+    {
+      "date": "2026-12-27",
+      "time": "",
+      "title": "이벤트경기 M2 클래스",
+      "place": "타미야 마리오점",
+      "url": "https://cafe.naver.com/mn4wd/272627"
+    },
+    {
+      "date": "2026-12-27",
+      "time": "",
+      "title": "M1·M2B·M2",
+      "place": "퍼즈팩토리",
+      "url": "https://cafe.naver.com/mn4wd/272646"
     }
   ]
 }
