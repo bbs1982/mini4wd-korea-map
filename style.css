@@ -10,8 +10,8 @@ h1,h2,h3{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;
 a{color:var(--blue2)}
 header{background:var(--blue);color:#fff;padding:14px 16px 36px;position:relative;overflow:hidden}
 header .in{max-width:1240px;margin:auto;position:relative;z-index:1}
-.logo-plate{opacity:1;width:fit-content;max-width:96%;margin:0 auto 8px;padding:8px 16px;background:#fff;border:1px solid rgba(255,255,255,.28);border-radius:18px;box-shadow:0 3px 10px rgba(0,0,0,.22);text-align:center;line-height:0}
-.logo-plate img{display:block}
+.logo-plate{opacity:1;width:min(92%,420px);margin:0 auto 8px;padding:8px 14px;background:#fff;border:1px solid rgba(4,17,61,.14);border-radius:18px;box-shadow:0 3px 10px rgba(0,0,0,.22);text-align:center;line-height:0}
+.logo-plate img{display:block;width:100%;height:auto;aspect-ratio:1086/362;object-fit:contain;margin:0 auto}
 header h1{font-size:clamp(28px,7vw,48px);padding-inline-end:110px;text-wrap:balance;word-break:keep-all}
 header h1 b{color:var(--yel);font-weight:400}
 header p{margin:4px 0 10px;opacity:.85;font-size:15px}
@@ -155,7 +155,7 @@ a.tag{color:#fff;text-decoration:underline}
 @media(min-width:900px){
 div:has(>#langSel){height:0;padding:0 12px!important;position:relative;z-index:2;transform:translateY(10px)}
 header{padding:10px 16px 22px}
-header .in>p:first-child{margin:0 0 2px!important;font-size:18px!important;text-align:center}
+header .in>p:first-child:not(.logo-plate){margin:0 0 2px!important;font-size:18px!important;text-align:center}
 header h1{font-size:28px}
 header #hSub,header #hWhy{display:none}
 header #hSlo{font-size:16px!important;margin:0 0 4px!important}
@@ -265,8 +265,8 @@ body.big #courseFrame,body.big #bracketFrame{height:100dvh;min-height:0}
 @media(min-width:1024px){
  main,header .in{max-width:1600px}
  header{padding:8px 16px 20px}
- .logo-plate{margin-bottom:4px;padding:5px 14px}
- .logo-plate img{height:64px!important}
+ .logo-plate{width:300px;margin-bottom:4px;padding:5px 12px}
+ .logo-plate img{height:auto!important}
  header h1{font-size:24px;text-align:center;padding-inline-end:0}
  .hdr-tiles{margin:6px auto 0;max-width:640px}
  .hdr-tile{min-height:54px}
