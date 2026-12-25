@@ -170,12 +170,18 @@ header #hSlo{font-size:16px!important;margin:0 0 4px!important}
 .country-row select{min-height:48px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card);font-weight:700}
 .country-flag-wrap{position:relative;flex:0 1 48%;min-width:0;display:flex;z-index:30}
 .country-row #country{flex:1;min-width:0;width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card);font-weight:700;display:flex;align-items:center;gap:8px;text-align:start}
-#countryFlag,.country-option img{display:block;width:24px;height:16px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);flex:none}
-#countryName{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#countryFlag,#sCountryFlag,.country-option img{display:block;width:24px;height:16px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);flex:none}
+#countryName,#sCountryName{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .country-chevron{flex:none;color:var(--mut)}
-#countryMenu{position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:min(280px,calc(100vw - 64px));max-width:calc(100vw - 64px);max-height:min(60vh,440px);overflow:auto;background:var(--card);border:2px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(5,10,40,.24);padding:6px;z-index:1200}
-#countryMenu[hidden]{display:none}
-.country-option{width:100%;min-height:44px;border:0;border-radius:9px;padding:8px 10px;background:transparent;color:inherit;display:flex;align-items:center;gap:9px;text-align:start;font-weight:600}
+#countryMenu,#sCountryMenu{position:absolute;top:calc(100% + 6px);inset-inline-start:0;max-height:min(60dvh,440px);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;background:var(--card);border:2px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(5,10,40,.24);padding:6px;z-index:1200}
+#countryMenu{min-width:min(280px,calc(100vw - 64px));max-width:calc(100vw - 64px)}
+#sCountryMenu{inset-inline-end:0;width:100%;max-height:min(50dvh,360px)}
+#countryMenu[hidden],#sCountryMenu[hidden]{display:none}
+.country-option{width:100%;min-height:44px;border:0;border-radius:9px;padding:8px 10px;background:transparent;color:inherit;display:flex;align-items:center;gap:9px;text-align:start;font-weight:600;touch-action:pan-y}
+.country-option .country-emoji{width:24px;flex:none;text-align:center}
+.signup-country-field{display:grid;gap:4px;font-weight:700;font-size:14px}
+.signup-country-wrap{position:relative;display:flex;z-index:30}
+#sCountryBtn{flex:1;min-width:0;width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card);font-weight:700;display:flex;align-items:center;gap:8px;text-align:start}
 .country-option:hover,.country-option:focus-visible{background:var(--line)}
 .country-option[aria-selected=true]{background:light-dark(#e8edff,#24305e);font-weight:800}
 .country-option span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
