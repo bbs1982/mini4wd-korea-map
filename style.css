@@ -280,3 +280,4 @@ body.big #courseFrame,body.big #bracketFrame{height:100dvh;min-height:0}
  #v-map .searchbar{overflow:hidden}
  #v-map .country-flag-wrap{flex:0 1 52%}
 }
+.logo-plate{background:#04113d;border-color:rgba(255,255,255,.28)}
