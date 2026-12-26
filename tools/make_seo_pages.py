@@ -12,7 +12,7 @@ def page(title,desc,canonical,body):
 <body>{body}<hr><p><a href="{BASE}/">카붐맵 Kaboom Map 세계 타미야 미니카 경기장·매장 지도</a></p></body></html>"""
 def main():
     d=json.loads((ROOT/'data.json').read_text())
-    urls=[BASE+'/']
+    urls=[BASE+'/',BASE+'/ko/tools/course-maker.html',BASE+'/ko/tools/bracket-maker.html']
     for cc,cname in [('KR','한국'),('JP','일본')]:
         places=[p for p in d['places'] if p.get('cc')==cc]
         good=[p for p in places if (p.get('d') or p.get('m') or p.get('u'))]
