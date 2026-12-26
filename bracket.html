@@ -253,10 +253,10 @@ body.locked .p[data-id]{cursor:not-allowed}
 <nav id="modebar" class="modebar" aria-label="mode"><button type="button" data-mode="t" aria-pressed="true" data-gt="modeT"></button><button type="button" data-mode="g" aria-pressed="false" data-gt="modeG"></button><button type="button" data-mode="l" aria-pressed="false" data-gt="modeL"></button></nav>
 
 <header>
-<a id="kmback" class="kmback" href="https://bbs1982.github.io/mini4wd-korea-map/" target="_blank" rel="noopener" data-i18n="kmBack"></a>
+<div class="kmrow"><a id="kmback" class="kmback" href="https://bbs1982.github.io/mini4wd-korea-map/" target="_blank" rel="noopener" data-i18n="kmBack"></a><select id="langsel" class="langsel" aria-label="Language"><option value="ko">🇰🇷 한국어</option><option value="en">🇺🇸 English</option><option value="ja">🇯🇵 日本語</option><option value="tw">🇹🇼 繁體中文</option><option value="zh">🇨🇳 简体中文</option><option value="th">🇹🇭 ไทย</option><option value="id">🇮🇩 Indonesia</option><option value="fil">🇵🇭 Filipino</option><option value="ms">🇲🇾 Bahasa Melayu</option><option value="vi">🇻🇳 Tiếng Việt</option><option value="km">🇰🇭 ខ្មែរ</option><option value="ar">🇸🇦 العربية</option></select>
+</div>
 <div class="top">
 <h1 data-i18n="title"></h1>
-<select id="langsel" class="langsel" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="tw">繁體中文</option><option value="zh">简体中文</option><option value="th">ไทย</option><option value="id">Indonesia</option><option value="fil">Filipino</option><option value="ms">Bahasa Melayu</option><option value="vi">Tiếng Việt</option><option value="km">ខ្មែរ</option><option value="ar">العربية</option></select>
 <div class="lang" role="group" aria-label="Language" hidden>
 <button type="button" data-lang="ko">한국어</button>
 <button type="button" data-lang="ja">日本語</button>
@@ -265,6 +265,15 @@ body.locked .p[data-id]{cursor:not-allowed}
 </div>
 <p data-i18n="intro"></p>
 </header>
+<div id="addbar" hidden style="max-width:1100px;margin:0 auto 10px;padding:0 16px">
+<div class="panel" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+<strong class="addT" data-i18n="addT"></strong>
+<input id="addname" type="text" maxlength="30" autocomplete="off">
+<button id="add" type="button" class="addbtn" data-i18n="add"></button>
+<button id="undoadd" type="button" hidden data-i18n="undo"></button>
+<button id="resetbar" type="button" class="resetbar" data-i18n="resetBar" style="margin-left:auto"></button>
+<span id="addmsg" class="hint" style="margin:0" data-i18n="addHint"></span>
+</div></div>
 <div id="setbar" hidden style="max-width:1100px;margin:6px auto 0;padding:0 16px"><button id="settog" type="button" class="settog"></button></div>
 <section class="setup">
 <div class="panel">
@@ -288,7 +297,7 @@ body.locked .p[data-id]{cursor:not-allowed}
 <label><input type="radio" name="adv" value="2"><span data-i18n="adv2"></span><small data-i18n="adv2S"></small></label>
 </div>
 </div>
-<details class="advbox"><summary id="advsum">Advanced</summary>
+<details class="advbox" open><summary id="advsum">Advanced</summary>
 <h2 data-i18n="rsH"></h2>
 <div class="opt">
 <label><input type="radio" name="rs" value="fixed" checked><span data-i18n="fixed"></span><small data-i18n="fixedS"></small></label>
@@ -298,6 +307,11 @@ body.locked .p[data-id]{cursor:not-allowed}
 <div class="opt">
 <label><input type="radio" name="rp" value="off" checked><span data-i18n="rpOff"></span><small data-i18n="rpOffS"></small></label>
 <label><input type="radio" name="rp" value="on"><span data-i18n="rpOn"></span><small data-i18n="rpOnS"></small></label>
+</div>
+<h2 data-i18n="byH"></h2>
+<div class="opt">
+<label><input type="radio" name="by" value="on" checked><span data-i18n="byOn"></span><small data-i18n="byOnS"></small></label>
+<label><input type="radio" name="by" value="off"><span data-i18n="byOff"></span><small data-i18n="byOffS"></small></label>
 </div>
 </details>
 </div>
@@ -313,21 +327,13 @@ body.locked .p[data-id]{cursor:not-allowed}
 </div>
 </div>
 </section>
-<div id="addbar" hidden style="max-width:1100px;margin:0 auto 10px;padding:0 16px">
-<div class="panel" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-<strong class="addT" data-i18n="addT"></strong>
-<input id="addname" type="text" maxlength="30" autocomplete="off">
-<button id="add" type="button" class="addbtn" data-i18n="add"></button>
-<button id="undoadd" type="button" hidden data-i18n="undo"></button>
-<button id="resetbar" type="button" class="resetbar" data-i18n="resetBar" style="margin-left:auto"></button>
-<span id="addmsg" class="hint" style="margin:0" data-i18n="addHint"></span>
-</div></div>
 <div id="out"></div>
 <section class="actions">
 <div class="act" hidden><button id="apply" type="button" disabled></button><small data-i18n="applyD"></small></div>
 <div class="act" hidden><button id="sample" type="button" data-i18n="sample"></button><small data-i18n="sampleD"></small></div>
 <div class="act"><button id="clear" type="button" disabled data-i18n="clear"></button><small data-i18n="clearD"></small></div>
 <div class="act"><button id="resetall" type="button" disabled data-i18n="resetAll"></button><small data-i18n="resetAllD"></small></div>
+<div class="act" id="wdcard"><input id="wdin" list="wdlist" autocomplete="off" spellcheck="false"><datalist id="wdlist"></datalist><button id="wdgo" type="button" disabled data-i18n="wdGo"></button><small id="wdmsg"></small></div>
 <div class="act"><button id="pwchg" type="button" data-i18n="pwChange"></button><small data-i18n="pwChangeD"></small></div>
 </section>
 <section id="glapp" hidden>
@@ -368,7 +374,7 @@ body.locked .p[data-id]{cursor:not-allowed}
 <div id="estL" class="est"></div>
 </section>
 <div id="sharemodal" hidden><div class="pwbox shbox"><div id="shTitle"></div><textarea id="shText" readonly rows="12"></textarea><div id="shMsg"></div><div class="pwbtns"><button type="button" class="primary" id="shCopy"></button><button type="button" id="shSend" hidden></button><button type="button" id="shClose"></button></div></div></div>
-<div id="pwmodal" hidden><div class="pwbox"><div id="pwTitle"></div><input id="pwIn" type="password" autocomplete="off" maxlength="40"><div id="pwMsg"></div><div class="pwbtns"><button type="button" class="primary" id="pwOk" data-i18n="pwOk"></button><button type="button" id="pwNo" data-i18n="pwNo"></button></div></div></div>
+<div id="pwmodal" hidden><div class="pwbox"><div id="pwTitle"></div><div id="pwHint"></div><input id="pwIn" type="password" autocomplete="off" maxlength="40"><div id="pwMsg"></div><div class="pwbtns"><button type="button" class="primary" id="pwOk" data-i18n="pwOk"></button><button type="button" id="pwNo" data-i18n="pwNo"></button></div></div></div>
 <div id="printview" hidden>
 <style id="pcss"></style>
 <div class="pv-tools">
@@ -465,8 +471,9 @@ function parseNames(text){
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 
 // ---- 싱글 방식: 한 경기에 g명, 상위 adv명이 다음 라운드로 (선택: 패자부활전) ----
+let NB=false; // no byes: with 2 per match, an odd count makes one 3-player match instead of a lone player
 function evenSizes(R,g){
-  const G=Math.ceil(R/g),base=Math.floor(R/G),extra=R%G,sizes=[];
+  const G=(NB&&g===2&&R>=2)?Math.floor(R/2):Math.ceil(R/g),base=Math.floor(R/G),extra=R%G,sizes=[];
   for(let i=0;i<G;i++) sizes.push(i>=G-extra?base+1:base);
   return sizes;
 }
@@ -497,7 +504,8 @@ function interleave(a,b){
 }
 const asArr=v=>Array.isArray(v)?v:(v===undefined?[]:[v]);
 let WD=new Set();
-function buildG(N,g,reshuffle,picks,perms,rep,order,adv){
+function buildG(N,g,reshuffle,picks,perms,rep,order,adv,nb){
+  NB=!!nb;
   // 한 조에서 클릭한 사람은 모두 다음 라운드로 올라간다(1명 이상). 결승만 1·2·3등 순위를 매긴다.
   const st={kind:'g',N,g,adv:1,reshuffle,plan:[],rounds:[],champ:null};
   const arrange=(list,key)=>{
@@ -579,17 +587,17 @@ ko:{
  intro:'참가자를 한 줄에 한 명씩 적고 방식을 고르세요. 한 라운드가 끝나 우승자가 나오면, 그 사람을 뺀 나머지끼리 다음 라운드가 자동으로 만들어집니다 (최대 6라운드).',
  playersH:'참가자 (한 줄에 한 명)', playersPh:'예)\n김민수\n이서준\n박지호\n...',
  modeH:'방식', modeSingle:'싱글 엘리미네이션', modeSingleS:'한 번 지면 탈락', modeDouble:'더블 엘리미네이션', modeDoubleS:'두 번 지면 탈락',
- gH:'한 경기에 몇 명씩?', g2:'2명', g2S:'1대1', g3:'3명', g3S:'세 명이 한 경기',
+ gH:'한 경기에 몇 명씩?', g2:'두 명', g2S:'1대1', g3:'세 명', g3S:'세 명이 한 경기',
  advH:'3명 경기에서 몇 명이 올라가나요?', adv1:'1등만', adv1S:'나머지 둘은 탈락', adv2:'1·2등', adv2S:'3등만 탈락',
- rsH:'이긴 사람끼리 다음 라운드', fixed:'짜인 대로', fixedS:'대진표 순서 그대로', shuffle:'매번 섞기', shuffleS:'라운드가 끝나면 추첨',
- rpH:'패자부활전', rpOff:'없음', rpOffS:'지면 바로 탈락', rpOn:'있음', rpOnS:'1라운드 진 사람끼리 다시 겨뤄서 이긴 사람이 2라운드로',
+ rsH:'승리 후 매칭', fixed:'순차', fixedS:'이긴 순서 그대로 다음 경기로 이어져요', shuffle:'랜덤', shuffleS:'라운드가 끝날 때마다 새로 추첨해요',
+ byH:'부전승', byOn:'O', byOnS:'인원이 안 맞으면 일부는 싸우지 않고 올라가요', byOff:'X', byOffS:'인원이 안 맞으면 3명짜리 경기를 만들어요', rpH:'패자부활전', rpOff:'없음', rpOffS:'지면 바로 탈락', rpOn:'있음', rpOnS:'1라운드 진 사람끼리 다시 겨뤄서 이긴 사람이 2라운드로',
  dnote:'더블 엘리미네이션은 1대1, 짜인 대로만 되고, 패자부활전은 패자조가 대신합니다.',
  seatH:'첫 라운드 자리 배치', random:'무작위', randomS:'섞어서 배치', order:'입력 순서', orderS:'위에 적은 순서대로',
  make:'대진표 만들기', makeD:'위에 적은 이름으로 처음부터 새로 만듭니다. (이미 한 결과는 사라져요)',
  apply:'방식 바꿔 실행', applyDiff:n=>`바뀐 방식으로 ${n}라운드 실행`, applyD:'참가자는 그대로 두고, 아래 방식만 바꿔서 지금 보는 라운드를 다시 짭니다.',
  sample:'예시 이름 넣기', sampleD:'연습용 이름 8개를 이름 칸에 채워 줍니다.',
  clear:'이번 라운드 결과 지우기', clearD:'지금 보는 라운드에서 누른 승자만 지우고, 같은 참가자로 다시 시작합니다.',
- resetAll:'전체 새로고침', resetAllD:'모든 라운드와 결과를 지우고 대회를 처음부터 다시 시작합니다.', resetAllConfirm:'정말 처음부터? 한 번 더 누르세요',
+ resetAll:'라운드 초기화', resetAllD:'길게 눌러서 라운드를 초기화합니다.', resetAllConfirm:'정말 처음부터? 한 번 더 누르세요',
  add:'접수하기 ↵', addT:'대회 접수하기', undo:'변경 되돌리기', addPh:'이름이나 닉네임', addHint:'이름이나 닉네임을 적고 접수하기(또는 엔터)를 누르면 대진표에 바로 들어가요.',
  errMin:'참가자를 두 명 이상 적어 주세요.', errMax:'참가자는 최대 64명까지 가능합니다.', keepMin:'참가자가 두 명 이상 있어야 해서, 대진표는 그대로 두었어요.',
  pRename:n=>`이름 ${n}명 수정`, pAdd:n=>`${n}명 추가`, pRemove:n=>`${n}명 제외`, sep:', ', applied:' 반영됨',
@@ -598,14 +606,14 @@ ko:{
  champChanged:(k,n)=>`${k}라운드 우승자가 바뀌어서 그 뒤 ${n}개 라운드가 지워졌어요.`,
  autoNext:(k,name,rest)=>`${k}라운드 우승 ${name} → ${k+1}라운드는 ${name}님을 뺀 ${rest}명으로 자동으로 짰어요. 위쪽 탭에서 볼 수 있어요.`,
  clearedLater:(k,n)=>`${k}라운드 결과를 지우면서 그 뒤 ${n}개 라운드도 같이 지워졌어요.`, resetDone:'대회 전체를 처음부터 다시 시작했어요.',
- round:n=>`${n}라운드`, matchNo:n=>`경기 ${n}`, heat:n=>`${n}조`, lane:n=>`${n}레인`, semi:'준결승', bye:'부전승', wait:'대기 중', draw:'추첨 대기', reshuffleBtn:'다시 섞기', repLabel:'패자부활전',
+ round:n=>`${n}라운드`, matchNo:n=>`경기 ${n}`, heat:n=>`${n}조`, lane:n=>`${n}레인`, semi:'준결승', bye:'부전승', wait:'대기 중', draw:'랜덤 매칭', reshuffleBtn:'다시 섞기', repLabel:'패자부활전',
  rOf:n=>`${n}강`, final:'결승', wbR:n=>`승자조 ${n}R`, wbF:'승자조 결승', lbR:n=>`패자조 ${n}R`, lbF:'패자조 결승', gf:'그랜드 파이널', gf2:'결승 재대결',
  secW:'승자조', secL:'패자조', secF:'결승', gfHint:'패자조에서 올라온 쪽이 그랜드 파이널에서 이기면, 승자조 쪽도 한 번 졌을 뿐이라 한 번 더 붙습니다.',
  hint:(n,c)=>`${n}라운드 · 참가 ${c}명. 이긴 사람 이름을 누르면 다음 경기로 올라갑니다. 두 명 이상 눌러도 모두 올라가요. 다시 누르면 취소됩니다. 부전승은 자동으로 올라갑니다.`,
  hintAdv:' 3명 경기는 1등, 2등 순서로 두 명을 눌러 주세요. (3등은 탈락)',
  champ:(n,name)=>`🏆 ${n}라운드 우승: ${name}`, rankH:'우승자 게시판', rankRow:n=>`${n}라운드 우승`, inProg:'진행 중',
  footMax:(m,r)=>`${m}라운드까지 모두 끝났어요.`+(r?` (남은 ${r}명)`:''), footLast:name=>`마지막으로 남은 사람: ${name}`, footDone:'모든 참가자의 순서가 정해졌어요.',
- clearNames:'이름 전부 지우기', clearNamesConfirm:'한 번 더 누르면 모두 지워져요', wdBtn:'기권', wdBack:'기권 취소', wdLab:'기권', trH:'총 몇 라운드까지 할까요?', trD:'정한 라운드 수만큼 모든 라운드가 처음부터 미리 짜여요. 앞 라운드 우승자가 정해지면 그 사람은 뒤 라운드에서 자동으로 빠져요.', trN:n=>`${n}라운드`, pendTab:'참가자가 부족해서 열 수 없어요', champOut:(k,name)=>`${k}라운드 우승 ${name}님은 뒤 라운드에서 빠졌어요.`, champBack:(k,name)=>`${k}라운드 우승이 취소돼서 ${name}님이 뒤 라운드에 다시 들어갔어요.`, viewH:'가로', viewV:'세로', viewTip:'누르면 가로 ↔ 세로로 바뀌어요', pwSetT:'잠금을 풀 때 쓸 비밀번호를 정해 주세요', pwAskT:'잠금을 풀 비밀번호를 입력하세요', pwNewT:'새 비밀번호를 입력하세요', pwOk:'확인', pwNo:'취소', pwWrong:'비밀번호가 맞지 않아요.', pwEmpty:'한 글자 이상 입력해 주세요.', pwChange:'비밀번호 바꾸기', pwChangeD:'잠금을 풀 때 쓰는 비밀번호', lockOn:'🔓 잠그기', lockOff:'🔒 잠김 · 풀기', lockNote:'🔒 잠금 중이에요. 접수(이름 추가)만 할 수 있고, 진행 방식과 승리 표시는 바꿀 수 없어요.', lockNoRemove:'잠금 중에는 이름 추가(접수)만 할 수 있어요. 지우거나 바꾼 이름은 되돌렸어요.', pwSaved:'비밀번호를 저장했어요.', victory:'승리', print:'출력', printSave:'인쇄용 파일 저장', printNow:'바로 인쇄', printClose:'대진표로 돌아가기', printHint:'대진표만 인쇄용으로 보여 드려요. 이 창에서 인쇄가 안 되면 "인쇄용 파일 저장"으로 받은 파일을 열어서 인쇄하세요. (Ctrl+P, 맥은 ⌘P)', printHint2:()=>'인쇄 버튼을 누르거나 Ctrl+P (맥은 ⌘P)를 누르세요. 용지는 A4 '+(vert?'세로':'가로')+'가 가장 잘 맞아요.', printFile:n=>`대진표 ${n}라운드.html`, printSaved:'파일을 저장했어요. 저장한 파일을 열어서 인쇄하세요.', printNoDl:'이 화면에서는 파일 저장을 쓸 수 없어요. "바로 인쇄"를 눌러 보거나 Ctrl+P (맥은 ⌘P)를 눌러 주세요.', printFail:'파일을 저장하지 못했어요.', fit:'한 화면에 맞추기', zoomL:'확대', viewBtn:'📺 관람 화면', viewExit:'✕ 나가기', liveTag:'● 진행 중', nextTag:'다음', nowBtn:'🏁 지금 조', nowLive:'● 지금', nowNext:'다음 조', nowNone:'지금 할 조가 없어요', nowExit:'✕ 닫기', nowDoneT:'이번 라운드가 끝났어요', lic:'© 2026 Mini Boss · 미니4WD 대회 운영에는 자유롭게 사용할 수 있습니다. 허락 없이 판매하거나 다시 배포할 수 없고, 이 표시는 지우지 마세요.', setOpen:'⚙ 설정 열기 ▼', setClose:'⚙ 설정 접기 ▲', kmBack:'← 카붐맵으로 돌아가기', share:'공유하기', shareTitle:'대진표 공유', shareCopy:'복사하기', shareClose:'닫기', shareCopied:'복사했어요. 붙여넣어서 보내세요.', shareManual:'자동 복사가 안 돼요. 글자 칸을 길게 눌러 전체 선택한 뒤 복사하세요.', shareHead:n=>`토너먼트 대진표 · ${n}라운드`, shareWin:'승리', shareChamp:'우승',  resetBar:'초기화', resetBarConfirm:'한 번 더 누르면 초기화', resetBarD:'결과를 모두 지우고 처음부터 다시 시작해요 (이름은 그대로)',  finalHeat:'결승전', count:n=>`참가 ${n}명`, rank:i=>`${i}등`,
+ clearNames:'이름 전부 지우기 (길게 누르기)', clearNamesConfirm:'한 번 더 누르면 모두 지워져요', wdBtn:'기권', wdGo:'중간 기권 처리', wdPh:'기권자 이름 입력', wdNone:'이름을 찾지 못했어요', wdDone:n=>`${n} 님을 기권 처리했어요`, wdBack:'기권 취소', wdLab:'기권', trH:'총 몇 라운드까지 할까요?', trD:'정한 라운드 수만큼 모든 라운드가 처음부터 미리 짜여요. 앞 라운드 우승자가 정해지면 그 사람은 뒤 라운드에서 자동으로 빠져요.', trN:n=>`${n}라운드`, pendTab:'참가자가 부족해서 열 수 없어요', champOut:(k,name)=>`${k}라운드 우승 ${name}님은 뒤 라운드에서 빠졌어요.`, champBack:(k,name)=>`${k}라운드 우승이 취소돼서 ${name}님이 뒤 라운드에 다시 들어갔어요.`, viewH:'가로', viewV:'세로', viewTip:'누르면 가로 ↔ 세로로 바뀌어요', pwSetT:'잠금을 풀 때 쓸 비밀번호를 정해 주세요', pwForget:'번호를 잊었을 시 1초 내에 4번 마우스 왼 좌클릭하면 풀립니다.', pwAskT:'잠금을 풀 비밀번호를 입력하세요', pwNewT:'새 비밀번호를 입력하세요', pwOk:'확인', pwNo:'취소', pwWrong:'비밀번호가 맞지 않아요.', pwEmpty:'한 글자 이상 입력해 주세요.', pwChange:'비밀번호 바꾸기', pwChangeD:'잠금을 풀 때 쓰는 비밀번호', lockOn:'🔓 잠그기', lockOff:'🔒 잠김 · 풀기', lockNote:'🔒 잠금 중이에요. 접수(이름 추가)만 할 수 있고, 진행 방식과 승리 표시는 바꿀 수 없어요.', lockNoRemove:'잠금 중에는 이름 추가(접수)만 할 수 있어요. 지우거나 바꾼 이름은 되돌렸어요.', pwSaved:'비밀번호를 저장했어요.', victory:'승리', print:'출력', printSave:'인쇄용 파일 저장', printNow:'바로 인쇄', printClose:'대진표로 돌아가기', printHint:'대진표만 인쇄용으로 보여 드려요. 이 창에서 인쇄가 안 되면 "인쇄용 파일 저장"으로 받은 파일을 열어서 인쇄하세요. (Ctrl+P, 맥은 ⌘P)', printHint2:()=>'인쇄 버튼을 누르거나 Ctrl+P (맥은 ⌘P)를 누르세요. 용지는 A4 '+(vert?'세로':'가로')+'가 가장 잘 맞아요.', printFile:n=>`대진표 ${n}라운드.html`, printSaved:'파일을 저장했어요. 저장한 파일을 열어서 인쇄하세요.', printNoDl:'이 화면에서는 파일 저장을 쓸 수 없어요. "바로 인쇄"를 눌러 보거나 Ctrl+P (맥은 ⌘P)를 눌러 주세요.', printFail:'파일을 저장하지 못했어요.', fit:'한 화면에 맞추기', zoomL:'확대', viewBtn:'📺 관람 화면', viewExit:'✕ 나가기', liveTag:'● 진행 중', nextTag:'다음 대결', nowBtn:'🏁 지금 조', nowLive:'● 지금', nowNext:'다음 조', nowNone:'지금 할 조가 없어요', nowExit:'✕ 닫기', nowDoneT:'이번 라운드가 끝났어요', lic:'© 2026 Mini Boss · 미니4WD 대회 운영에는 자유롭게 사용할 수 있습니다. 허락 없이 판매하거나 다시 배포할 수 없고, 이 표시는 지우지 마세요.', setOpen:'⚙ 설정 열기 ▼', setClose:'⚙ 설정 접기 ▲', kmBack:'← 카붐맵으로 돌아가기', share:'공유하기', shareTitle:'프로그램 공유', shareProg:'미니4WD 대진표 만들기 · 카붐맵', fnH:'기능 버튼', nfH:'비기능 버튼', rmH:'전부 이탈 재대결', rmOn:'O', rmOff:'X', rmNote:'※ 전부 이탈 재대결을 합니다', dmH:'데스매치', dmNote:'※ 데스매치가 있습니다', shareCopy:'복사하기', shareClose:'닫기', shareCopied:'복사했어요. 붙여넣어서 보내세요.', shareManual:'자동 복사가 안 돼요. 글자 칸을 길게 눌러 전체 선택한 뒤 복사하세요.', shareHead:n=>`토너먼트 대진표 · ${n}라운드`, shareWin:'승리', shareChamp:'우승',  resetBar:'초기화', resetBarConfirm:'한 번 더 누르면 초기화', resetBarD:'결과를 모두 지우고 처음부터 다시 시작해요 (이름은 그대로)',  finalHeat:'결승전', count:n=>`참가 ${n}명`, rank:i=>`${i}등`,
  sampleNames:['은평하리보','서울번개호','부산돌격대','대구질풍호','인천총알이','광주번쩍이','대전로켓단','울산미니카','수원날쌘돌','제주바람돌','성남빠른발','고양터보맨','용인질주왕','창원번개손','청주무적호','전주날다람','천안굴러라','안산쌩쌩이','남양주총알','화성슈퍼카','평택빠름이','포항불꽃돌','김해쏜살이','파주번개맨','구미돌진호','원주바람개','아산초록이','제천날렵이','여수파랑새','목포돌풍이']
 },
 ja:{
@@ -616,14 +624,14 @@ ja:{
  gH:'1試合に何人？', g2:'2人', g2S:'1対1', g3:'3人', g3S:'3人で1試合',
  advH:'3人の試合で何人が勝ち上がる？', adv1:'1位のみ', adv1S:'残り2人は敗退', adv2:'1位・2位', adv2S:'3位だけ敗退',
  rsH:'勝者同士の次のラウンド', fixed:'組み合わせのまま', fixedS:'表の順番どおり', shuffle:'毎回シャッフル', shuffleS:'ラウンド終了ごとに抽選',
- rpH:'敗者復活戦', rpOff:'なし', rpOffS:'負けたら即敗退', rpOn:'あり', rpOnS:'1回戦の敗者同士で再戦し、勝者が2回戦へ',
+ byH:'不戦勝', byOn:'O', byOnS:'人数が合わないと、一部は戦わずに勝ち上がります', byOff:'X', byOffS:'人数が合わないときは3人の試合を作ります', rpH:'敗者復活戦', rpOff:'なし', rpOffS:'負けたら即敗退', rpOn:'あり', rpOnS:'1回戦の敗者同士で再戦し、勝者が2回戦へ',
  dnote:'ダブルエリミネーションは1対1・組み合わせのままのみです。敗者復活は敗者側ブラケットが兼ねています。',
  seatH:'1回戦の配置', random:'ランダム', randomS:'シャッフルして配置', order:'入力順', orderS:'入力した順番どおり',
  make:'対戦表を作成', makeD:'上の名前で最初から作り直します。（入力済みの結果は消えます）',
  apply:'方式を変えて実行', applyDiff:n=>`変更した方式でラウンド${n}を実行`, applyD:'参加者はそのままで、下の方式だけ変えて、表示中のラウンドを作り直します。',
  sample:'例の名前を入れる', sampleD:'練習用の名前8人分を名前欄に入れます。',
  clear:'このラウンドの結果を消す', clearD:'表示中のラウンドで選んだ勝者だけを消して、同じ参加者でやり直します。',
- resetAll:'大会全体をリセット', resetAllD:'すべてのラウンドと結果を消して、大会を最初からやり直します。', resetAllConfirm:'本当にリセット？もう一度押してください',
+ resetAll:'ラウンドリセット', resetAllD:'長押しでラウンドをリセットします。', resetAllConfirm:'本当にリセット？もう一度押してください',
  add:'受付する ↵', addT:'大会受付', undo:'変更を元に戻す', addPh:'名前またはニックネーム', addHint:'名前またはニックネームを入力して「受付する」（またはEnter）を押すと、すぐに対戦表に入ります。',
  errMin:'参加者を2人以上入力してください。', errMax:'参加者は最大64人までです。', keepMin:'参加者が2人以上必要なため、対戦表はそのままにしました。',
  pRename:n=>`名前${n}人を修正`, pAdd:n=>`${n}人追加`, pRemove:n=>`${n}人除外`, sep:'、', applied:'を反映しました',
@@ -632,14 +640,14 @@ ja:{
  champChanged:(k,n)=>`ラウンド${k}の優勝者が変わったため、以降の${n}ラウンドを削除しました。`,
  autoNext:(k,name,rest)=>`ラウンド${k}優勝：${name} → ラウンド${k+1}は${name}さんを除いた${rest}人で自動作成しました。上のタブで見られます。`,
  clearedLater:(k,n)=>`ラウンド${k}の結果を消したため、以降の${n}ラウンドも削除しました。`, resetDone:'大会全体を最初からやり直しました。',
- round:n=>`ラウンド${n}`, matchNo:n=>`試合${n}`, heat:n=>`${n}組`, lane:n=>`${n}レーン`, semi:'準決勝', bye:'不戦勝', wait:'待機中', draw:'抽選待ち', reshuffleBtn:'再シャッフル', repLabel:'敗者復活戦',
+ round:n=>`ラウンド${n}`, matchNo:n=>`試合${n}`, heat:n=>`${n}組`, lane:n=>`${n}レーン`, semi:'準決勝', bye:'不戦勝', wait:'待機中', draw:'ランダムマッチ', reshuffleBtn:'再シャッフル', repLabel:'敗者復活戦',
  rOf:n=>`ベスト${n}`, final:'決勝', wbR:n=>`勝者側 ${n}回戦`, wbF:'勝者側 決勝', lbR:n=>`敗者側 ${n}回戦`, lbF:'敗者側 決勝', gf:'グランドファイナル', gf2:'決勝再戦',
  secW:'勝者側', secL:'敗者側', secF:'決勝', gfHint:'敗者側から上がってきた方がグランドファイナルに勝った場合、勝者側も1敗しただけなので、もう一度対戦します。',
  hint:(n,c)=>`ラウンド${n} · 参加${c}人。勝った人の名前を押すと次の試合に進みます。2人以上押しても全員進みます。もう一度押すと取り消せます。不戦勝は自動で進みます。`,
  hintAdv:' 3人の試合は、1位・2位の順に2人を押してください。（3位は敗退）',
  champ:(n,name)=>`🏆 ラウンド${n}優勝：${name}`, rankH:'優勝者ボード', rankRow:n=>`ラウンド${n}優勝`, inProg:'進行中',
  footMax:(m,r)=>`${m}ラウンドまですべて終了しました。`+(r?`（残り${r}人）`:''), footLast:name=>`最後に残った人：${name}`, footDone:'全員の順位が決まりました。',
- clearNames:'名前を全部消す', clearNamesConfirm:'もう一度押すと全部消えます', wdBtn:'棄権', wdBack:'棄権を取り消す', wdLab:'棄権', trH:'全部で何ラウンド？', trD:'決めたラウンド数ぶん、全ラウンドを最初から組みます。前のラウンドの優勝者が決まると、その人は後のラウンドから自動で外れます。', trN:n=>`${n}ラウンド`, pendTab:'参加者が足りず開けません', champOut:(k,name)=>`ラウンド${k}の優勝者 ${name} は後のラウンドから外れました。`, champBack:(k,name)=>`ラウンド${k}の優勝が取り消され、${name} が後のラウンドに戻りました。`, viewH:'横', viewV:'縦', viewTip:'押すと横 ↔ 縦に切り替わります', pwSetT:'ロック解除に使うパスワードを決めてください', pwAskT:'解除のパスワードを入力してください', pwNewT:'新しいパスワードを入力してください', pwOk:'OK', pwNo:'キャンセル', pwWrong:'パスワードが違います。', pwEmpty:'1文字以上入力してください。', pwChange:'パスワード変更', pwChangeD:'ロック解除に使うパスワード', lockOn:'🔓 ロック', lockOff:'🔒 ロック中 · 解除', lockNote:'🔒 ロック中です。受付（名前の追加）のみ可能で、進行方法と勝敗は変更できません。', lockNoRemove:'ロック中は名前の追加（受付）のみ可能です。削除・変更した名前は元に戻しました。', pwSaved:'パスワードを保存しました。', victory:'勝利', print:'印刷', printSave:'印刷用ファイルを保存', printNow:'今すぐ印刷', printClose:'対戦表に戻る', printHint:'対戦表だけを印刷用に表示しています。この画面で印刷できない場合は「印刷用ファイルを保存」で保存したファイルを開いて印刷してください。（Ctrl+P、Macは⌘P）', printHint2:()=>'印刷ボタンまたはCtrl+P（Macは⌘P）を押してください。用紙はA4'+(vert?'縦':'横')+'が最適です。', printFile:n=>`対戦表 ラウンド${n}.html`, printSaved:'ファイルを保存しました。保存したファイルを開いて印刷してください。', printNoDl:'この画面ではファイル保存を使えません。「今すぐ印刷」またはCtrl+P（Macは⌘P）をお試しください。', printFail:'ファイルを保存できませんでした。', fit:'画面に合わせる', zoomL:'拡大', viewBtn:'📺 観戦画面', viewExit:'✕ 閉じる', liveTag:'● 進行中', nextTag:'次', nowBtn:'🏁 いまの組', nowLive:'● 今', nowNext:'次の組', nowNone:'進行中の組はありません', nowExit:'✕ 閉じる', nowDoneT:'このラウンドは終了しました', lic:'© 2026 Mini Boss · ミニ四駆の大会運営には自由にご利用いただけます。無断での販売・再配布はできません。この表示は削除しないでください。', setOpen:'⚙ 設定を開く ▼', setClose:'⚙ 設定を閉じる ▲', kmBack:'← カブームマップに戻る', share:'共有', shareTitle:'対戦表を共有', shareCopy:'コピー', shareClose:'閉じる', shareCopied:'コピーしました。貼り付けて送ってください。', shareManual:'自動コピーできません。文字欄を長押しして全選択し、コピーしてください。', shareHead:n=>`トーナメント対戦表 · ラウンド${n}`, shareWin:'勝利', shareChamp:'優勝',  resetBar:'リセット', resetBarConfirm:'もう一度押すとリセット', resetBarD:'結果をすべて消して最初からやり直します（名前はそのまま）',  finalHeat:'決勝戦', count:n=>`参加 ${n}人`, rank:i=>`${i}位`,
+ clearNames:'名前を全部消す（長押し）', clearNamesConfirm:'もう一度押すと全部消えます', wdBtn:'棄権', wdGo:'途中棄権にする', wdPh:'棄権する人の名前', wdNone:'名前が見つかりません', wdDone:n=>`${n} を棄権にしました`, wdBack:'棄権を取り消す', wdLab:'棄権', trH:'全部で何ラウンド？', trD:'決めたラウンド数ぶん、全ラウンドを最初から組みます。前のラウンドの優勝者が決まると、その人は後のラウンドから自動で外れます。', trN:n=>`${n}ラウンド`, pendTab:'参加者が足りず開けません', champOut:(k,name)=>`ラウンド${k}の優勝者 ${name} は後のラウンドから外れました。`, champBack:(k,name)=>`ラウンド${k}の優勝が取り消され、${name} が後のラウンドに戻りました。`, viewH:'横', viewV:'縦', viewTip:'押すと横 ↔ 縦に切り替わります', pwSetT:'ロック解除に使うパスワードを決めてください', pwForget:'番号を忘れたときは、1秒以内に左クリックを4回するとロックが解除されます。', pwAskT:'解除のパスワードを入力してください', pwNewT:'新しいパスワードを入力してください', pwOk:'OK', pwNo:'キャンセル', pwWrong:'パスワードが違います。', pwEmpty:'1文字以上入力してください。', pwChange:'パスワード変更', pwChangeD:'ロック解除に使うパスワード', lockOn:'🔓 ロック', lockOff:'🔒 ロック中 · 解除', lockNote:'🔒 ロック中です。受付（名前の追加）のみ可能で、進行方法と勝敗は変更できません。', lockNoRemove:'ロック中は名前の追加（受付）のみ可能です。削除・変更した名前は元に戻しました。', pwSaved:'パスワードを保存しました。', victory:'勝利', print:'印刷', printSave:'印刷用ファイルを保存', printNow:'今すぐ印刷', printClose:'対戦表に戻る', printHint:'対戦表だけを印刷用に表示しています。この画面で印刷できない場合は「印刷用ファイルを保存」で保存したファイルを開いて印刷してください。（Ctrl+P、Macは⌘P）', printHint2:()=>'印刷ボタンまたはCtrl+P（Macは⌘P）を押してください。用紙はA4'+(vert?'縦':'横')+'が最適です。', printFile:n=>`対戦表 ラウンド${n}.html`, printSaved:'ファイルを保存しました。保存したファイルを開いて印刷してください。', printNoDl:'この画面ではファイル保存を使えません。「今すぐ印刷」またはCtrl+P（Macは⌘P）をお試しください。', printFail:'ファイルを保存できませんでした。', fit:'画面に合わせる', zoomL:'拡大', viewBtn:'📺 観戦画面', viewExit:'✕ 閉じる', liveTag:'● 進行中', nextTag:'次の対戦', nowBtn:'🏁 いまの組', nowLive:'● 今', nowNext:'次の組', nowNone:'進行中の組はありません', nowExit:'✕ 閉じる', nowDoneT:'このラウンドは終了しました', lic:'© 2026 Mini Boss · ミニ四駆の大会運営には自由にご利用いただけます。無断での販売・再配布はできません。この表示は削除しないでください。', setOpen:'⚙ 設定を開く ▼', setClose:'⚙ 設定を閉じる ▲', kmBack:'← カブームマップに戻る', share:'共有', shareTitle:'プログラムを共有', shareProg:'ミニ四駆 対戦表メーカー · Kaboom Map', fnH:'機能ボタン', nfH:'非機能ボタン', rmH:'途中離脱時の再戦', rmOn:'O', rmOff:'X', rmNote:'※ 途中離脱した場合は再戦します', dmH:'デスマッチ', dmNote:'※ デスマッチがあります', shareCopy:'コピー', shareClose:'閉じる', shareCopied:'コピーしました。貼り付けて送ってください。', shareManual:'自動コピーできません。文字欄を長押しして全選択し、コピーしてください。', shareHead:n=>`トーナメント対戦表 · ラウンド${n}`, shareWin:'勝利', shareChamp:'優勝',  resetBar:'リセット', resetBarConfirm:'もう一度押すとリセット', resetBarD:'結果をすべて消して最初からやり直します（名前はそのまま）',  finalHeat:'決勝戦', count:n=>`参加 ${n}人`, rank:i=>`${i}位`,
  sampleNames:['田中 太郎','佐藤 花子','鈴木 一郎','高橋 美咲','伊藤 健太','渡辺 結衣','山本 大輔','中村 彩']
 },
 en:{
@@ -650,14 +658,14 @@ en:{
  gH:'Players per match', g2:'2 players', g2S:'1 vs 1', g3:'3 players', g3S:'Three in one match',
  advH:'How many advance from a 3-player match?', adv1:'1st only', adv1S:'The other two are out', adv2:'1st and 2nd', adv2S:'Only 3rd is out',
  rsH:'Next round for winners', fixed:'As bracketed', fixedS:'Keep the bracket order', shuffle:'Reshuffle', shuffleS:'Redraw after each round',
- rpH:'Repechage', rpOff:'Off', rpOffS:'Lose and you are out', rpOn:'On', rpOnS:'First-round losers play again; winners rejoin round 2',
+ byH:'Byes', byOn:'O', byOnS:'If the count does not fit, some players advance without playing', byOff:'X', byOffS:'If the count does not fit, a 3-player match is made instead', rpH:'Repechage', rpOff:'Off', rpOffS:'Lose and you are out', rpOn:'On', rpOnS:'First-round losers play again; winners rejoin round 2',
  dnote:'Double elimination is 1 vs 1 and as-bracketed only. The losers bracket already works as a repechage.',
  seatH:'First-round seating', random:'Random', randomS:'Shuffled', order:'Input order', orderS:'In the order typed',
  make:'Create bracket', makeD:'Builds everything from scratch using the names above. (Results already entered are lost.)',
  apply:'Apply format', applyDiff:n=>`Run Round ${n} with the new format`, applyD:'Keeps the participants and rebuilds the round you are viewing with the format chosen below.',
  sample:'Fill sample names', sampleD:'Puts 8 practice names into the names box.',
  clear:'Clear this round\'s results', clearD:'Removes the winners you picked in the round you are viewing and starts it again with the same players.',
- resetAll:'Reset whole event', resetAllD:'Clears every round and result and restarts the event from the beginning.', resetAllConfirm:'Really start over? Tap again',
+ resetAll:'Reset rounds', resetAllD:'Press and hold to reset the rounds.', resetAllConfirm:'Really start over? Tap again',
  add:'Register ↵', addT:'Event registration', undo:'Undo change', addPh:'Name or nickname', addHint:'Type a name or nickname and press Register (or Enter): it goes into the bracket right away.',
  errMin:'Please enter at least two participants.', errMax:'Up to 64 participants are supported.', keepMin:'At least two participants are needed, so the bracket was left as is.',
  pRename:n=>`${n} renamed`, pAdd:n=>`${n} added`, pRemove:n=>`${n} removed`, sep:', ', applied:' — applied',
@@ -666,14 +674,14 @@ en:{
  champChanged:(k,n)=>`The winner of Round ${k} changed, so the ${n} later round(s) were removed.`,
  autoNext:(k,name,rest)=>`Round ${k} winner: ${name} → Round ${k+1} was built automatically from the other ${rest} players. See the tabs above.`,
  clearedLater:(k,n)=>`Clearing Round ${k} also removed the ${n} later round(s).`, resetDone:'The whole event was reset.',
- round:n=>`Round ${n}`, matchNo:n=>`Match ${n}`, heat:n=>`Heat ${n}`, lane:n=>`Lane ${n}`, semi:'Semifinal', bye:'Bye', wait:'Waiting', draw:'Awaiting draw', reshuffleBtn:'Reshuffle', repLabel:'Repechage',
+ round:n=>`Round ${n}`, matchNo:n=>`Match ${n}`, heat:n=>`Heat ${n}`, lane:n=>`Lane ${n}`, semi:'Semifinal', bye:'Bye', wait:'Waiting', draw:'Random match', reshuffleBtn:'Reshuffle', repLabel:'Repechage',
  rOf:n=>`Round of ${n}`, final:'Final', wbR:n=>`Winners R${n}`, wbF:'Winners final', lbR:n=>`Losers R${n}`, lbF:'Losers final', gf:'Grand final', gf2:'Grand final reset',
  secW:'Winners bracket', secL:'Losers bracket', secF:'Finals', gfHint:'If the losers-bracket finalist wins the grand final, the other side has lost only once, so they play one more match.',
  hint:(n,c)=>`Round ${n} · ${c} players. Tap a winner\'s name to advance them; tap more than one and all advance. Tap again to undo. Byes advance automatically.`,
  hintAdv:' In 3-player matches, tap two players: 1st first, then 2nd. (3rd is out)',
  champ:(n,name)=>`🏆 Round ${n} winner: ${name}`, rankH:'Winners board', rankRow:n=>`Round ${n} winner`, inProg:'In progress',
  footMax:(m,r)=>`All ${m} rounds are finished.`+(r?` (${r} left)`:''), footLast:name=>`Last one remaining: ${name}`, footDone:'Everyone\'s placing is decided.',
- clearNames:'Clear all names', clearNamesConfirm:'Press again to clear everything', wdBtn:'Withdraw', wdBack:'Undo withdraw', wdLab:'OUT', trH:'Total rounds', trD:'All rounds are set up from the start. Once a round has a winner, that person is removed from the later rounds automatically.', trN:n=>`${n} round${n===1?'':'s'}`, pendTab:'Not enough players to open this round', champOut:(k,name)=>`Round ${k} winner ${name} was removed from the later rounds.`, champBack:(k,name)=>`Round ${k} winner was cleared, so ${name} is back in the later rounds.`, viewH:'Horizontal', viewV:'Vertical', viewTip:'Click to switch horizontal ↔ vertical', pwSetT:'Choose a password to unlock with', pwAskT:'Enter the password to unlock', pwNewT:'Enter a new password', pwOk:'OK', pwNo:'Cancel', pwWrong:'Wrong password.', pwEmpty:'Please enter at least one character.', pwChange:'Change password', pwChangeD:'Password used to unlock', lockOn:'🔓 Lock', lockOff:'🔒 Locked · Unlock', lockNote:'🔒 Locked. You can only register new players; the format and winners cannot be changed.', lockNoRemove:'While locked you can only add names. Removed or edited names were restored.', pwSaved:'Password saved.', victory:'Win', print:'Print', printSave:'Save printable file', printNow:'Print now', printClose:'Back to bracket', printHint:'Only the bracket is shown, laid out for printing. If printing does not work in this window, save the printable file and open it to print. (Ctrl+P, ⌘P on Mac)', printHint2:()=>'Press the Print button or Ctrl+P (⌘P on Mac). A4 '+(vert?'portrait':'landscape')+' fits best.', printFile:n=>`Bracket Round ${n}.html`, printSaved:'File saved. Open it to print.', printNoDl:'Saving files is not available in this view. Try Print now, or press Ctrl+P (⌘P on Mac).', printFail:'Could not save the file.', fit:'Fit to screen', zoomL:'Zoom', viewBtn:'📺 Viewer', viewExit:'✕ Exit', liveTag:'● LIVE', nextTag:'NEXT', nowBtn:'🏁 Now & Next', nowLive:'● NOW', nowNext:'NEXT HEAT', nowNone:'No heat to run right now', nowExit:'✕ Close', nowDoneT:'This round is finished', lic:'© 2026 Mini Boss · Free to use for running Mini 4WD events. No selling or redistributing without permission. Please keep this notice.', setOpen:'⚙ Open settings ▼', setClose:'⚙ Close settings ▲', kmBack:'← Back to Kaboom Map', share:'Share', shareTitle:'Share bracket', shareCopy:'Copy', shareClose:'Close', shareCopied:'Copied. Paste it to send.', shareManual:'Could not copy automatically. Long-press the text, select all, then copy.', shareHead:n=>`Tournament bracket · Round ${n}`, shareWin:'Win', shareChamp:'Champion',  resetBar:'Reset', resetBarConfirm:'Press again to reset', resetBarD:'Clears all results and restarts (names are kept)',  finalHeat:'Final', count:n=>`${n} player${n===1?'':'s'}`, rank:i=>['','1st','2nd','3rd'][i]||`${i}th`,
+ clearNames:'Clear all names (hold)', clearNamesConfirm:'Press again to clear everything', wdBtn:'Withdraw', wdGo:'Mark withdrawn', wdPh:'Name of who withdrew', wdNone:'Name not found', wdDone:n=>`${n} marked as withdrawn`, wdBack:'Undo withdraw', wdLab:'OUT', trH:'Total rounds', trD:'All rounds are set up from the start. Once a round has a winner, that person is removed from the later rounds automatically.', trN:n=>`${n} round${n===1?'':'s'}`, pendTab:'Not enough players to open this round', champOut:(k,name)=>`Round ${k} winner ${name} was removed from the later rounds.`, champBack:(k,name)=>`Round ${k} winner was cleared, so ${name} is back in the later rounds.`, viewH:'Horizontal', viewV:'Vertical', viewTip:'Click to switch horizontal ↔ vertical', pwSetT:'Choose a password to unlock with', pwForget:'If you forget the number, click the left mouse button 4 times within 1 second to unlock.', pwAskT:'Enter the password to unlock', pwNewT:'Enter a new password', pwOk:'OK', pwNo:'Cancel', pwWrong:'Wrong password.', pwEmpty:'Please enter at least one character.', pwChange:'Change password', pwChangeD:'Password used to unlock', lockOn:'🔓 Lock', lockOff:'🔒 Locked · Unlock', lockNote:'🔒 Locked. You can only register new players; the format and winners cannot be changed.', lockNoRemove:'While locked you can only add names. Removed or edited names were restored.', pwSaved:'Password saved.', victory:'Win', print:'Print', printSave:'Save printable file', printNow:'Print now', printClose:'Back to bracket', printHint:'Only the bracket is shown, laid out for printing. If printing does not work in this window, save the printable file and open it to print. (Ctrl+P, ⌘P on Mac)', printHint2:()=>'Press the Print button or Ctrl+P (⌘P on Mac). A4 '+(vert?'portrait':'landscape')+' fits best.', printFile:n=>`Bracket Round ${n}.html`, printSaved:'File saved. Open it to print.', printNoDl:'Saving files is not available in this view. Try Print now, or press Ctrl+P (⌘P on Mac).', printFail:'Could not save the file.', fit:'Fit to screen', zoomL:'Zoom', viewBtn:'📺 Viewer', viewExit:'✕ Exit', liveTag:'● LIVE', nextTag:'NEXT MATCH', nowBtn:'🏁 Now & Next', nowLive:'● NOW', nowNext:'NEXT HEAT', nowNone:'No heat to run right now', nowExit:'✕ Close', nowDoneT:'This round is finished', lic:'© 2026 Mini Boss · Free to use for running Mini 4WD events. No selling or redistributing without permission. Please keep this notice.', setOpen:'⚙ Open settings ▼', setClose:'⚙ Close settings ▲', kmBack:'← Back to Kaboom Map', share:'Share', shareTitle:'Share the program', shareProg:'Mini 4WD Bracket Maker · Kaboom Map', fnH:'Function buttons', nfH:'Non-function buttons', rmH:'Rematch if someone drops out', rmOn:'O', rmOff:'X', rmNote:'* If someone drops out midway, the match is replayed', dmH:'Death match', dmNote:'* A death match will be held', shareCopy:'Copy', shareClose:'Close', shareCopied:'Copied. Paste it to send.', shareManual:'Could not copy automatically. Long-press the text, select all, then copy.', shareHead:n=>`Tournament bracket · Round ${n}`, shareWin:'Win', shareChamp:'Champion',  resetBar:'Reset', resetBarConfirm:'Press again to reset', resetBarD:'Clears all results and restarts (names are kept)',  finalHeat:'Final', count:n=>`${n} player${n===1?'':'s'}`, rank:i=>['','1st','2nd','3rd'][i]||`${i}th`,
  sampleNames:['Alex','Ben','Chris','Dana','Eli','Fay','Gus','Hana']
 },
 zh:{
@@ -684,7 +692,7 @@ zh:{
  gH:'每场几人', g2:'2人', g2S:'1对1', g3:'3人', g3S:'三人一场',
  advH:'三人一场时几人晋级？', adv1:'仅第1名', adv1S:'其余两人淘汰', adv2:'第1、2名', adv2S:'仅第3名淘汰',
  rsH:'胜者进入下一轮', fixed:'按对阵表', fixedS:'保持对阵表顺序', shuffle:'重新抽签', shuffleS:'每轮结束后重抽',
- rpH:'复活赛', rpOff:'关闭', rpOffS:'输了就淘汰', rpOn:'开启', rpOnS:'首轮落败者再比一次，胜者回到第2轮',
+ byH:'轮空', byOn:'O',rmOn:'O', byOnS:'人数不合时，部分选手不用比赛直接晋级', byOff:'X',rmOff:'X', byOffS:'人数不合时，改为安排3人一场', rpH:'复活赛', rpOff:'关闭', rpOffS:'输了就淘汰', rpOn:'开启', rpOnS:'首轮落败者再比一次，胜者回到第2轮',
  dnote:'双败淘汰仅支持1对1和按对阵表。败者组本身就相当于复活赛。',
  seatH:'首轮座位', random:'随机', randomS:'打乱顺序', order:'输入顺序', orderS:'按输入的顺序',
  make:'生成对阵表', makeD:'用上面的名字从头生成。（已录入的结果会丢失。）',
@@ -720,7 +728,7 @@ tw:{
  gH:'每場幾人', g2:'2人', g2S:'1對1', g3:'3人', g3S:'三人一場',
  advH:'三人一場時幾人晉級？', adv1:'僅第1名', adv1S:'其餘兩人淘汰', adv2:'第1、2名', adv2S:'僅第3名淘汰',
  rsH:'勝者進入下一輪', fixed:'按對陣表', fixedS:'保持對陣表順序', shuffle:'重新抽籤', shuffleS:'每輪結束後重抽',
- rpH:'復活賽', rpOff:'關閉', rpOffS:'輸了就淘汰', rpOn:'開啟', rpOnS:'首輪落敗者再比一次，勝者回到第2輪',
+ byH:'輪空', byOn:'O',rmOn:'O', byOnS:'人數不合時，部分選手不用比賽直接晉級', byOff:'X',rmOff:'X', byOffS:'人數不合時，改為安排3人一場', rpH:'復活賽', rpOff:'關閉', rpOffS:'輸了就淘汰', rpOn:'開啟', rpOnS:'首輪落敗者再比一次，勝者回到第2輪',
  dnote:'雙敗淘汰僅支援1對1和按對陣表。敗者組本身就相當於復活賽。',
  seatH:'首輪座位', random:'隨機', randomS:'打亂順序', order:'輸入順序', orderS:'按輸入的順序',
  make:'生成對陣表', makeD:'用上面的名字從頭生成。（已錄入的結果會丟失。）',
@@ -756,7 +764,7 @@ th:{
  gH:'จำนวนผู้เล่นต่อแมตช์', g2:'2 คน', g2S:'1 ต่อ 1', g3:'3 คน', g3S:'สามคนต่อหนึ่งแมตช์',
  advH:'แมตช์ 3 คน ผ่านเข้ารอบกี่คน?', adv1:'อันดับ 1 เท่านั้น', adv1S:'อีกสองคนตกรอบ', adv2:'อันดับ 1 และ 2', adv2S:'เฉพาะอันดับ 3 ตกรอบ',
  rsH:'รอบถัดไปของผู้ชนะ', fixed:'ตามสาย', fixedS:'คงลำดับตามสาย', shuffle:'สุ่มใหม่', shuffleS:'จับสลากใหม่ทุกรอบ',
- rpH:'รอบชิงกลับ', rpOff:'ปิด', rpOffS:'แพ้แล้วตกรอบ', rpOn:'เปิด', rpOnS:'ผู้แพ้รอบแรกแข่งอีกครั้ง ผู้ชนะกลับเข้ารอบที่ 2',
+ byH:'บาย', byOn:'O',rmOn:'O', byOnS:'ถ้าจำนวนคนไม่ลงตัว บางคนจะได้ผ่านเข้ารอบโดยไม่ต้องแข่ง', byOff:'X',rmOff:'X', byOffS:'ถ้าจำนวนคนไม่ลงตัว จะจัดแข่ง 3 คนแทน', rpH:'รอบชิงกลับ', rpOff:'ปิด', rpOffS:'แพ้แล้วตกรอบ', rpOn:'เปิด', rpOnS:'ผู้แพ้รอบแรกแข่งอีกครั้ง ผู้ชนะกลับเข้ารอบที่ 2',
  dnote:'แพ้สองครั้งคัดออกใช้ได้เฉพาะ 1 ต่อ 1 และตามสาย สายผู้แพ้ทำหน้าที่เป็นรอบชิงกลับอยู่แล้ว',
  seatH:'การจัดที่นั่งรอบแรก', random:'สุ่ม', randomS:'สลับลำดับ', order:'ตามลำดับที่พิมพ์', orderS:'ตามลำดับที่ใส่',
  make:'สร้างสาย', makeD:'สร้างใหม่ทั้งหมดจากชื่อด้านบน (ผลที่ใส่ไว้แล้วจะหายไป)',
@@ -792,7 +800,7 @@ id:{
  gH:'Pemain per pertandingan', g2:'2 pemain', g2S:'1 lawan 1', g3:'3 pemain', g3S:'Tiga orang sekali main',
  advH:'Berapa yang lolos dari pertandingan 3 pemain?', adv1:'Juara 1 saja', adv1S:'Dua lainnya gugur', adv2:'Juara 1 dan 2', adv2S:'Hanya juara 3 yang gugur',
  rsH:'Babak berikutnya untuk pemenang', fixed:'Sesuai bagan', fixedS:'Urutan bagan tetap', shuffle:'Acak ulang', shuffleS:'Diundi lagi tiap babak',
- rpH:'Repechage', rpOff:'Mati', rpOffS:'Kalah berarti gugur', rpOn:'Hidup', rpOnS:'Yang kalah di babak 1 main lagi; pemenangnya kembali di babak 2',
+ byH:'Bye', byOn:'O',rmOn:'O', byOnS:'Jika jumlah tidak pas, sebagian peserta lolos tanpa bertanding', byOff:'X',rmOff:'X', byOffS:'Jika jumlah tidak pas, dibuat pertandingan 3 peserta', rpH:'Repechage', rpOff:'Mati', rpOffS:'Kalah berarti gugur', rpOn:'Hidup', rpOnS:'Yang kalah di babak 1 main lagi; pemenangnya kembali di babak 2',
  dnote:'Gugur ganda hanya 1 lawan 1 dan sesuai bagan. Bagan yang kalah sudah berfungsi sebagai repechage.',
  seatH:'Penempatan babak pertama', random:'Acak', randomS:'Diacak', order:'Urutan input', orderS:'Sesuai urutan ketikan',
  make:'Buat bagan', makeD:'Membuat semuanya dari awal dengan nama di atas. (Hasil yang sudah dimasukkan hilang.)',
@@ -828,7 +836,7 @@ fil:{
  gH:'Ilang manlalaro kada laban', g2:'2 manlalaro', g2S:'1 laban sa 1', g3:'3 manlalaro', g3S:'Tatlo sa isang laban',
  advH:'Ilan ang uusad mula sa laban na may 3 manlalaro?', adv1:'1st lang', adv1S:'Out ang dalawa pa', adv2:'1st at 2nd', adv2S:'3rd lang ang out',
  rsH:'Susunod na round para sa mga nanalo', fixed:'Ayon sa bracket', fixedS:'Panatilihin ang ayos ng bracket', shuffle:'I-shuffle ulit', shuffleS:'Bunot ulit pagkatapos ng bawat round',
- rpH:'Repechage', rpOff:'Naka-off', rpOffS:'Kapag natalo, out na', rpOn:'Naka-on', rpOnS:'Maglalaro ulit ang natalo sa unang round; babalik sa round 2 ang mananalo',
+ byH:'Bye', byOn:'O',rmOn:'O', byOnS:'Kung hindi tugma ang bilang, may ilang aabante nang hindi lalaro', byOff:'X',rmOff:'X', byOffS:'Kung hindi tugma ang bilang, gagawa ng laro ng 3 manlalaro', rpH:'Repechage', rpOff:'Naka-off', rpOffS:'Kapag natalo, out na', rpOn:'Naka-on', rpOnS:'Maglalaro ulit ang natalo sa unang round; babalik sa round 2 ang mananalo',
  dnote:'Ang double elimination ay 1 laban sa 1 at ayon sa bracket lang. Ang losers bracket ay gumagana nang repechage.',
  seatH:'Ayos sa unang round', random:'Random', randomS:'Hinalo', order:'Ayon sa pagkakasulat', orderS:'Ayon sa pagkakasunod na tinype',
  make:'Gumawa ng bracket', makeD:'Gagawin ang lahat mula sa simula gamit ang mga pangalan sa itaas. (Mawawala ang mga resultang naipasok na.)',
@@ -864,7 +872,7 @@ ms:{
  gH:'Pemain setiap perlawanan', g2:'2 pemain', g2S:'1 lawan 1', g3:'3 pemain', g3S:'Tiga orang sekali lumba',
  advH:'Berapa orang layak daripada perlawanan 3 pemain?', adv1:'Tempat pertama sahaja', adv1S:'Dua lagi tersingkir', adv2:'Tempat pertama dan kedua', adv2S:'Hanya tempat ketiga tersingkir',
  rsH:'Pusingan seterusnya untuk pemenang', fixed:'Ikut carta', fixedS:'Kekalkan susunan carta', shuffle:'Kocok semula', shuffleS:'Undi semula setiap pusingan',
- rpH:'Repechage', rpOff:'Mati', rpOffS:'Kalah bermakna tersingkir', rpOn:'Hidup', rpOnS:'Yang kalah pusingan 1 bertanding semula; pemenang kembali ke pusingan 2',
+ byH:'Bye', byOn:'O',rmOn:'O', byOnS:'Jika bilangan tidak padan, sebahagian peserta maju tanpa bertanding', byOff:'X',rmOff:'X', byOffS:'Jika bilangan tidak padan, perlawanan 3 peserta dibuat', rpH:'Repechage', rpOff:'Mati', rpOffS:'Kalah bermakna tersingkir', rpOn:'Hidup', rpOnS:'Yang kalah pusingan 1 bertanding semula; pemenang kembali ke pusingan 2',
  dnote:'Kalah keluar berganda hanya 1 lawan 1 dan ikut carta. Carta yang kalah sudah berfungsi sebagai repechage.',
  seatH:'Susunan pusingan pertama', random:'Rawak', randomS:'Dikocok', order:'Ikut input', orderS:'Ikut susunan yang ditaip',
  make:'Buat carta', makeD:'Membina semuanya dari awal dengan nama di atas. (Keputusan yang sudah dimasukkan akan hilang.)',
@@ -900,7 +908,7 @@ vi:{
  gH:'Số người mỗi trận', g2:'2 người', g2S:'1 đấu 1', g3:'3 người', g3S:'Ba người một trận',
  advH:'Trận 3 người thì mấy người đi tiếp?', adv1:'Chỉ hạng nhất', adv1S:'Hai người còn lại bị loại', adv2:'Hạng nhất và nhì', adv2S:'Chỉ hạng ba bị loại',
  rsH:'Vòng sau của người thắng', fixed:'Theo sơ đồ', fixedS:'Giữ thứ tự sơ đồ', shuffle:'Xáo lại', shuffleS:'Bốc thăm lại sau mỗi vòng',
- rpH:'Vòng vớt', rpOff:'Tắt', rpOffS:'Thua là bị loại', rpOn:'Bật', rpOnS:'Người thua vòng 1 đấu lại; người thắng trở lại vòng 2',
+ byH:'Miễn đấu', byOn:'O',rmOn:'O', byOnS:'Nếu số người không khớp, một số người đi tiếp mà không phải đấu', byOff:'X',rmOff:'X', byOffS:'Nếu số người không khớp, sẽ tạo trận 3 người', rpH:'Vòng vớt', rpOff:'Tắt', rpOffS:'Thua là bị loại', rpOn:'Bật', rpOnS:'Người thua vòng 1 đấu lại; người thắng trở lại vòng 2',
  dnote:'Loại kép chỉ có 1 đấu 1 và theo sơ đồ. Nhánh thua đã đóng vai trò vòng vớt.',
  seatH:'Xếp chỗ vòng đầu', random:'Ngẫu nhiên', randomS:'Xáo trộn', order:'Theo thứ tự nhập', orderS:'Theo thứ tự đã gõ',
  make:'Tạo sơ đồ', makeD:'Tạo lại toàn bộ từ đầu bằng các tên ở trên. (Kết quả đã nhập sẽ mất.)',
@@ -936,7 +944,7 @@ km:{
  gH:'ចំនួនអ្នកលេងក្នុងមួយការប្រកួត', g2:'២ នាក់', g2S:'១ ទល់នឹង ១', g3:'៣ នាក់', g3S:'បីនាក់ក្នុងមួយការប្រកួត',
  advH:'ការប្រកួត ៣ នាក់ មានប៉ុន្មាននាក់ឡើងទៅមុខ?', adv1:'លេខ ១ តែប៉ុណ្ណោះ', adv1S:'ពីរនាក់ទៀតចេញ', adv2:'លេខ ១ និងលេខ ២', adv2S:'មានតែលេខ ៣ ទេដែលចេញ',
  rsH:'ជុំបន្ទាប់សម្រាប់អ្នកឈ្នះ', fixed:'តាមតារាង', fixedS:'រក្សាលំដាប់តារាង', shuffle:'ច្របល់ឡើងវិញ', shuffleS:'ចាប់ឆ្នោតឡើងវិញរៀងរាល់ជុំ',
- rpH:'ជុំសង្គ្រោះ', rpOff:'បិទ', rpOffS:'ចាញ់គឺចេញ', rpOn:'បើក', rpOnS:'អ្នកចាញ់ជុំទី ១ លេងម្តងទៀត អ្នកឈ្នះត្រឡប់ទៅជុំទី ២',
+ byH:'ឆ្លងវគ្គដោយមិនប្រកួត', byOn:'O',rmOn:'O', byOnS:'បើចំនួនមិនស្មើ អ្នកខ្លះឆ្លងវគ្គដោយមិនត្រូវប្រកួត', byOff:'X',rmOff:'X', byOffS:'បើចំនួនមិនស្មើ នឹងបង្កើតការប្រកួត ៣ នាក់', rpH:'ជុំសង្គ្រោះ', rpOff:'បិទ', rpOffS:'ចាញ់គឺចេញ', rpOn:'បើក', rpOnS:'អ្នកចាញ់ជុំទី ១ លេងម្តងទៀត អ្នកឈ្នះត្រឡប់ទៅជុំទី ២',
  dnote:'ចាញ់ពីរដងចេញ មានតែ ១ ទល់នឹង ១ និងតាមតារាងប៉ុណ្ណោះ។ សាខាអ្នកចាញ់ដើរតួជាជុំសង្គ្រោះរួចហើយ។',
  seatH:'ការរៀបជុំទី ១', random:'ចៃដន្យ', randomS:'ច្របល់', order:'តាមលំដាប់បញ្ចូល', orderS:'តាមលំដាប់ដែលបានវាយ',
  make:'បង្កើតតារាង', makeD:'បង្កើតទាំងអស់ពីដំបូងដោយប្រើឈ្មោះខាងលើ។ (លទ្ធផលដែលបានបញ្ចូលនឹងបាត់។)',
@@ -972,7 +980,7 @@ ar:{
  gH:'عدد اللاعبين في المباراة', g2:'لاعبان', g2S:'1 ضد 1', g3:'3 لاعبين', g3S:'ثلاثة في مباراة واحدة',
  advH:'كم يتأهل من مباراة 3 لاعبين؟', adv1:'الأول فقط', adv1S:'يخرج الاثنان الآخران', adv2:'الأول والثاني', adv2S:'يخرج الثالث فقط',
  rsH:'الجولة التالية للفائزين', fixed:'حسب الجدول', fixedS:'الإبقاء على ترتيب الجدول', shuffle:'إعادة الخلط', shuffleS:'سحب جديد بعد كل جولة',
- rpH:'جولة الإنقاذ', rpOff:'إيقاف', rpOffS:'الخاسر يخرج', rpOn:'تشغيل', rpOnS:'خاسرو الجولة الأولى يلعبون مجددًا، والفائز يعود في الجولة 2',
+ byH:'إعفاء', byOn:'O',rmOn:'O', byOnS:'إذا لم يتطابق العدد، يتأهل بعض اللاعبين دون لعب', byOff:'X',rmOff:'X', byOffS:'إذا لم يتطابق العدد، تُنشأ مباراة من 3 لاعبين', rpH:'جولة الإنقاذ', rpOff:'إيقاف', rpOffS:'الخاسر يخرج', rpOn:'تشغيل', rpOnS:'خاسرو الجولة الأولى يلعبون مجددًا، والفائز يعود في الجولة 2',
  dnote:'خروج المغلوب المزدوج لا يدعم إلا 1 ضد 1 وحسب الجدول. جدول الخاسرين يعمل أصلًا كجولة إنقاذ.',
  seatH:'ترتيب الجولة الأولى', random:'عشوائي', randomS:'مخلوط', order:'حسب الإدخال', orderS:'بترتيب الكتابة',
  make:'إنشاء الجدول', makeD:'يُنشأ كل شيء من البداية بالأسماء أعلاه. (النتائج المدخلة ستضيع.)',
@@ -1011,6 +1019,9 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXST=6;
 let locked=false;try{locked=localStorage.getItem('bracket-lock')==='1';}catch(e){}
+let RPR=[];
+const NF={rm:false,dm:false};try{NF.rm=localStorage.getItem('bracket-rematch')==='1';NF.dm=localStorage.getItem('bracket-deathmatch')==='1';}catch(e){}
+function nfSet(k,v){NF[k]=!!v;try{localStorage.setItem(k==='rm'?'bracket-rematch':'bracket-deathmatch',NF[k]?'1':'0');}catch(e){}try{render();}catch(e){}}
 let S={names:[],gone:[],stages:[],cur:0,total:3}, st=null, notice='', undoData=null, syncedText='', syncT=null, armT=null, armed=false;
 const radio=n=>document.querySelector(`[name=${n}]:checked`).value;
 const cs=()=>S.stages[S.cur];
@@ -1023,13 +1034,14 @@ function syncOpts(){
   $('advopts').hidden=true;
   updateApply();
 }
-function optsNow(){
+function optsNow(k){
   const g=+radio('g');
-  return {mode:'single',g,adv:1,reshuffle:radio('rs')==='shuffle',rep:radio('rp')==='on'};
+  if(k===undefined) k=S.stages.length?S.cur:0;
+  return {mode:'single',g,adv:1,reshuffle:radio('rs')==='shuffle',rep:!!RPR[k],nb:radio('by')==='off'};
 }
-function ser(){return {names:S.names,gone:S.gone,cur:S.cur,total:S.total,wd:S.wd||[],stages:S.stages.map(x=>({order:x.order,opts:x.opts,seed:x.seed,picks:x.picks,perms:x.perms,champ:x.champ}))};}
+function ser(){return {names:S.names,gone:S.gone,cur:S.cur,total:S.total,wd:S.wd||[],rpr:RPR.slice(),stages:S.stages.map(x=>({order:x.order,opts:x.opts,seed:x.seed,picks:x.picks,perms:x.perms,champ:x.champ}))};}
 function save(){
-  const data={text:$('names').value,seed:radio('seed'),g:radio('g'),adv:radio('adv'),rs:radio('rs'),rp:radio('rp'),cleared:!S.stages.length&&!$('names').value.trim(),S:ser()};
+  const data={text:$('names').value,seed:radio('seed'),g:radio('g'),adv:radio('adv'),rs:radio('rs'),rp:radio('rp'),by:radio('by'),cleared:!S.stages.length&&!$('names').value.trim(),S:ser()};
   try{localStorage.setItem('bracket-v2',JSON.stringify(data));}catch(e){}
   try{window.claude?.hot?.snapshot(()=>data);}catch(e){}
 }
@@ -1053,7 +1065,7 @@ function setNames(v){$('names').value=v;updateGutter();}
 // ---- 라운드(단계) 계산 ----
 function calcStage(sg){
   const o=sg.opts,N=sg.order.length;
-  if(o.mode==='single') return buildG(N,o.g,o.reshuffle,sg.picks,sg.perms,o.rep,sg.order,o.adv||1);
+  if(o.mode==='single') return buildG(N,o.g,o.reshuffle,sg.picks,sg.perms,o.rep,sg.order,o.adv||1,!!o.nb);
   const s=build(N,'double',sg.order);applyPicks(s,sg.picks);return s;
 }
 function remaining(){
@@ -1064,7 +1076,7 @@ function recalc(){
   WD=new Set(S.wd||[]);
   const msgs=[], R=Math.min(Math.max(S.total||1,1),MAXST);
   // 미리 정한 라운드 수까지 모든 라운드를 처음부터 만든다 (앞 라운드 우승자는 뒤에서 빠질 예정이라 k명씩 줄어든다고 보고 계산)
-  const mk=()=>{const o=optsNow(),seed=radio('seed'),ids=aliveIds();return {order:seed==='random'?shuffle(ids):ids,opts:o,seed,picks:{},perms:{},champ:null};};
+  const mk=()=>{const o=optsNow(S.stages.length),seed=radio('seed'),ids=aliveIds();return {order:seed==='random'?shuffle(ids):ids,opts:o,seed,picks:{},perms:{},champ:null};};
   while(S.stages.length<R&&aliveIds().length-S.stages.length>=2) S.stages.push(mk());
   while(S.stages.length>R&&S.stages.length>1&&Object.keys(S.stages[S.stages.length-1].picks).length===0) S.stages.pop();
   const champs=[];
@@ -1105,7 +1117,12 @@ function recalc(){
   st=S.stages[S.cur].st;
   return msgs.join(' ');
 }
-function rebuild(){notice=recalc();render();save();}
+function rebuild(){
+  const wx=window.scrollX,wy=window.scrollY,sp=[...document.querySelectorAll('#out .scroll')].map(e=>[e.scrollLeft,e.scrollTop]);
+  notice=recalc();render();save();
+  const back=()=>{window.scrollTo(wx,wy);document.querySelectorAll('#out .scroll').forEach((e,i)=>{if(sp[i]){e.scrollLeft=sp[i][0];e.scrollTop=sp[i][1];}});};
+  back();requestAnimationFrame(back);setTimeout(back,120);
+}
 
 // ---- 그리기 ----
 function matchHTML(id){
@@ -1139,7 +1156,7 @@ function groupHTML(gr,r,num){
       const ub=`<button type="button" class="wdb back" data-wd="${v}" title="${t('wdBack')}" aria-label="${t('wdBack')}">↩</button>`;
       return `<div class="p gr wdn"><em class="ln">${t('wdLab')}</em><span>${esc(nm(v))}</span>${ub}</div>`;
     }
-    const badge=cls===''?`<button type="button" class="wdb" data-wd="${v}" title="${t('wdBtn')}" aria-label="${t('wdBtn')}">✕</button>`:'<i></i>';
+    const badge='<i></i>';
     return `<div class="p gr ${cls}" data-id="${gr.id}" data-player="${v}" role="button" tabindex="0">${lane}<span>${esc(nm(v))}</span>${badge}</div>`;
   }).join('');
   return `<div class="m ${gr.rep?'rep':''} ${gr.final?'finalm':''}" data-gid="${gr.id}"><div class="no">${gr.rep?t('repLabel')+' ':''}${gr.final?t('finalHeat'):t('heat',num)}</div>${rows}</div>`;
@@ -1208,7 +1225,7 @@ function fitBoard(){fitBoard0();drawLines();markLive();renderNow();}
 /* ===== 조별리그 + 토너먼트 탭 ===== */
 const GT={
 ko:{modeT:'🏆 토너먼트',modeG:'⚽ 조별리그 + 토너먼트',intro:'먼저 조별 리그로 모두 서로 한 번씩 겨룬 뒤, 각 조 상위 선수만 토너먼트로 올라가요. 한 번 졌다고 바로 끝나지 않아요.',
-plH:'참가자 (한 줄에 한 명)',plPh:'이름을 한 줄에 하나씩 적어 주세요',make:'대진표 만들기',makeAgain:'결과가 지워져요. 한 번 더 누르세요',clear:'이름 전부 지우기',clearC:'한 번 더 누르면 모두 지워져요',
+plH:'참가자 (한 줄에 한 명)',plPh:'이름을 한 줄에 하나씩 적어 주세요',make:'대진표 만들기',makeAgain:'결과가 지워져요. 한 번 더 누르세요',clear:'이름 전부 지우기 (길게 누르기)',clearC:'한 번 더 누르면 모두 지워져요',
 cnt:n=>`참가 ${n}명`,gsH:'조당 인원',gsN:n=>`${n}명씩`,advH:'조별 통과',adv1:'1위만',adv2:'1·2위',seedH:'조 배치',seedR:'무작위',seedI:'입력 순서대로',
 errMin:'이름이 2명 이상 필요해요.',errMax:'최대 64명까지예요.',grpH:'조별 리그',grp:i=>`${String.fromCharCode(65+i)}조`,
 cName:'이름',cGames:'경기',cW:'승',cL:'패',cPts:'승점',qual:'진출',
@@ -1217,7 +1234,7 @@ wait:n=>`조별 경기가 모두 끝나면 토너먼트가 만들어져요. (남
 koH:'토너먼트',rFinal:'결승',rSemi:'준결승',rN:n=>`${n}강`,matchFinal:'결승전',bye:'부전승',pend:'대기 중',
 champ:n=>`🏆 우승 ${n}`,second:n=>`🥈 준우승 ${n}`,third:n=>`🥉 공동 3위 ${n}`,vs:'vs',hint:'이긴 사람 이름을 누르세요. 다시 누르면 취소돼요.'},
 ja:{modeT:'🏆 トーナメント',modeG:'⚽ グループリーグ＋トーナメント',intro:'まずグループで総当たり戦を行い、各グループの上位だけがトーナメントに進みます。1回負けてもすぐには終わりません。',
-plH:'参加者（1行に1人）',plPh:'名前を1行に1人ずつ書いてください',make:'対戦表を作る',makeAgain:'結果が消えます。もう一度押してください',clear:'名前を全部消す',clearC:'もう一度押すと全部消えます',
+plH:'参加者（1行に1人）',plPh:'名前を1行に1人ずつ書いてください',make:'対戦表を作る',makeAgain:'結果が消えます。もう一度押してください',clear:'名前を全部消す（長押し）',clearC:'もう一度押すと全部消えます',
 cnt:n=>`参加 ${n}人`,gsH:'1組の人数',gsN:n=>`${n}人ずつ`,advH:'グループ通過',adv1:'1位のみ',adv2:'1・2位',seedH:'組分け',seedR:'ランダム',seedI:'入力順',
 errMin:'名前が2人以上必要です。',errMax:'最大64人までです。',grpH:'グループリーグ',grp:i=>`${String.fromCharCode(65+i)}組`,
 cName:'名前',cGames:'試合',cW:'勝',cL:'敗',cPts:'勝点',qual:'通過',
@@ -1226,7 +1243,7 @@ wait:n=>`グループの試合がすべて終わるとトーナメントがで�
 koH:'トーナメント',rFinal:'決勝',rSemi:'準決勝',rN:n=>`${n}強`,matchFinal:'決勝戦',bye:'不戦勝',pend:'待機中',
 champ:n=>`🏆 優勝 ${n}`,second:n=>`🥈 準優勝 ${n}`,third:n=>`🥉 3位タイ ${n}`,vs:'vs',hint:'勝った人の名前を押してください。もう一度押すと取り消せます。'},
 en:{modeT:'🏆 Tournament',modeG:'⚽ Group stage + knockout',intro:'Everyone races everyone in their group first. Only the top players of each group move on to the knockout bracket, so one loss does not end your day.',
-plH:'Players (one per line)',plPh:'One name per line',make:'Make bracket',makeAgain:'Results will be erased. Press again',clear:'Clear all names',clearC:'Press again to clear everything',
+plH:'Players (one per line)',plPh:'One name per line',make:'Make bracket',makeAgain:'Results will be erased. Press again',clear:'Clear all names (hold)',clearC:'Press again to clear everything',
 cnt:n=>`${n} players`,gsH:'Group size',gsN:n=>`${n} each`,advH:'Advance from group',adv1:'Top 1',adv2:'Top 2',seedH:'Group draw',seedR:'Random',seedI:'Input order',
 errMin:'At least 2 names are needed.',errMax:'Up to 64 players.',grpH:'Group stage',grp:i=>`Group ${String.fromCharCode(65+i)}`,
 cName:'Name',cGames:'P',cW:'W',cL:'L',cPts:'Pts',qual:'Q',
@@ -1795,8 +1812,9 @@ function estUpdate(){
       if(o.mode==='double'){set('estT',s.d?s.d(2*(n-1),2*(n-1)+1):'');}
       else{
         let tot=0,first=0,rem=n,r=0;
-        while(rem>=2&&r<MAXST){
-          const st=buildG(rem,o.g,o.reshuffle,{},{},o.rep);
+        const RT=Math.min(MAXST,(S.stages&&S.stages.length?S.total:+radio('tr'))||3);
+        while(rem>=2&&r<RT){
+          const st=buildG(rem,o.g,o.reshuffle,{},{},!!RPR[r],undefined,1,!!o.nb);
           let h=0;st.rounds.forEach(rd=>rd.forEach(g=>{if(g.slots.length>=2)h++;}));
           if(r===0)first=h;tot+=h;rem--;r++;
         }
@@ -1918,7 +1936,7 @@ function glShareText(){
 }
 function glShareOpen(){
   document.getElementById('shTitle').textContent=t('shareTitle');document.getElementById('shCopy').textContent=t('shareCopy');document.getElementById('shClose').textContent=t('shareClose');
-  document.getElementById('shMsg').textContent='';document.getElementById('shText').value=glShareText();
+  document.getElementById('shMsg').textContent='';document.getElementById('shText').value=progShareText();
   const sb=document.getElementById('shSend');sb.hidden=!navigator.share;sb.textContent=t('share');
   document.getElementById('sharemodal').hidden=false;
 }
@@ -2182,7 +2200,7 @@ function markLive(){
   const id=cur.dataset.gid;
   if(liveId&&id!==liveId&&!viewer){
     const r=cur.getBoundingClientRect();
-    if(r.top<60||r.bottom>window.innerHeight-20||r.left<0||r.right>window.innerWidth){try{cur.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});}catch(_){}}
+    
   }
   liveId=id;
 }
@@ -2229,7 +2247,7 @@ function updateApply(){
   b.disabled=!has;c.disabled=!has;r.disabled=!has;
   if(!has){b.classList.remove('primary');b.textContent=t('apply');applyLockUI();return;}
   const o=optsNow(),sg=cs();
-  const diff=o.mode!==sg.opts.mode||radio('seed')!==sg.seed||o.g!==sg.opts.g||o.adv!==(sg.opts.adv||1)||o.reshuffle!==sg.opts.reshuffle||o.rep!==sg.opts.rep;
+  const diff=o.mode!==sg.opts.mode||radio('seed')!==sg.seed||o.g!==sg.opts.g||o.adv!==(sg.opts.adv||1)||o.reshuffle!==sg.opts.reshuffle||o.rep!==sg.opts.rep||!!o.nb!==!!sg.opts.nb;
   b.classList.toggle('primary',diff);
   b.textContent=diff?t('applyDiff',S.cur+1):t('apply');
   applyLockUI();
@@ -2246,7 +2264,7 @@ function render(){
   if(locked) h+=`<div class="notice lockn">${esc(t('lockNote'))}</div>`;
   if(st.champ!==null) h+=`<div class="champ">${esc(t('champ',S.cur+1,nm(st.champ)))}</div>`;
   const adv2=false;
-  h+=`<div class="hint">${esc(t('hint',S.cur+1,cs().order.length)+(adv2?t('hintAdv'):''))}</div>`;
+  h+=`<div class="hint">${esc(t('hint',S.cur+1,cs().order.length)+(adv2?t('hintAdv'):''))}</div>`+(NF.rm?`<div class="hint rmnote">${esc(t('rmNote'))}</div>`:'')+(NF.dm?`<div class="hint rmnote">${esc(t('dmNote'))}</div>`:'');
   if(st.kind==='g'){
     h+=renderG();
   }else{
@@ -2281,7 +2299,7 @@ function applyOpts(){
     sg.order=seed==='random'?shuffle(sg.order):sg.order.slice().sort((a,b)=>a-b);
     sg.picks={};
   }
-  if(o.mode!==sg.opts.mode||o.g!==sg.opts.g||o.adv!==(sg.opts.adv||1)) sg.picks={};
+  if(o.mode!==sg.opts.mode||o.g!==sg.opts.g||o.adv!==(sg.opts.adv||1)||!!o.nb!==!!sg.opts.nb) sg.picks={};
   sg.perms={};sg.opts=o;sg.seed=seed;
   rebuild();
   const dropped=before-totalPicks();
@@ -2303,7 +2321,7 @@ function make(){
   if(names.length>64){msg.textContent=t('errMax');return false;}
   msg.textContent='';
   const seed=radio('seed'),ids=names.map((_,i)=>i);
-  S={names,gone:[],cur:0,total:+radio('tr'),stages:[{order:seed==='random'?shuffle(ids):ids,opts:optsNow(),seed,picks:{},perms:{},champ:null}]};
+  S={names,gone:[],cur:0,total:+radio('tr'),stages:[{order:seed==='random'?shuffle(ids):ids,opts:optsNow(0),seed,picks:{},perms:{},champ:null}]};
   undoData=null;syncedText=$('names').value;$('addmsg').textContent=t('addHint');$('undoadd').hidden=true;
   setupOpen=false;
   rebuild();
@@ -2417,6 +2435,7 @@ function getPw(){try{return localStorage.getItem('bracket-pw');}catch(e){return 
 function pwOpen(mode,cb){
   pwMode=mode;pwCb=cb;
   $('pwTitle').textContent=t(mode==='set'?'pwSetT':mode==='new'?'pwNewT':'pwAskT');
+  {const ph=$('pwHint');if(ph){ph.textContent=mode==='ask'?'':((T[lang].pwForget!==undefined?T[lang]:T.en).pwForget||'');}}
   $('pwIn').value='';$('pwMsg').textContent='';$('pwmodal').hidden=false;
   setTimeout(()=>{try{$('pwIn').focus();}catch(e){}},30);
 }
@@ -2432,6 +2451,7 @@ function pwSubmit(){
   const cb=pwCb;pwClose();
   if(cb) cb(); else {notice=t('pwSaved');render();}
 }
+let lkT=[],lkTm=0;
 function setLock(v){locked=v;try{localStorage.setItem('bracket-lock',v?'1':'0');}catch(e){}if(v)disarm();notice='';render();}
 function toggleLock(){
   // 잠글 때마다 번호를 새로 정하고, 풀 때 그 번호를 입력해요(일회용). 풀리면 번호는 지워져요.
@@ -2442,7 +2462,7 @@ function toggleLock(){
   pwOpen('set',()=>setLock(true));
 }
 function applyLockUI(){
-  document.querySelectorAll('[name=seed],[name=g],[name=adv],[name=rs],[name=rp],[name=tr]').forEach(e=>{e.disabled=locked;});
+  document.querySelectorAll('[name=seed],[name=g],[name=adv],[name=rs],[name=rp],[name=by],[name=tr]').forEach(e=>{e.disabled=locked;});
   $('make').disabled=locked;
   $('resetbar').disabled=locked;
   $('clearnames').disabled=locked;
@@ -2477,7 +2497,7 @@ $('pwNo').addEventListener('click',pwClose);
 $('pwIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();pwSubmit();}else if(e.key==='Escape'){pwClose();}});
 $('names').addEventListener('input',()=>{updateGutter();save();if(S.stages.length)queueSync();});
 $('names').addEventListener('scroll',()=>{$('gut').scrollTop=$('names').scrollTop;});
-document.querySelectorAll('[name=seed],[name=g],[name=adv],[name=rs],[name=rp]').forEach(e=>e.addEventListener('change',()=>{syncOpts();if(S.stages.length)applyOpts();else save();}));
+document.querySelectorAll('[name=seed],[name=g],[name=adv],[name=rs],[name=rp],[name=by]').forEach(e=>e.addEventListener('change',()=>{syncOpts();if(S.stages.length)applyOpts();else save();}));
 document.querySelectorAll('[name=tr]').forEach(e=>e.addEventListener('change',()=>{S.total=+radio('tr');if(S.stages.length)rebuild();else save();}));
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{
   lang=b.dataset.lang;
@@ -2499,7 +2519,15 @@ $('out').addEventListener('click',e=>{
   if(e.target.closest('[data-viewer]')){setViewer(true);return;}
   if(e.target.closest('[data-share]')){openShare();return;}
   if(e.target.closest('[data-print]')){openPrint();return;}
-  if(e.target.closest('[data-lock]')){toggleLock();return;}
+  if(e.target.closest('[data-lock]')){
+    // locked: the first tap waits a moment (to see if more taps follow); 4 quick taps within 1 second unlock without the number
+    if(locked){
+      const n=performance.now();lkT=lkT.filter(x=>n-x<1000);lkT.push(n);clearTimeout(lkTm);
+      if(lkT.length>=4){lkT=[];try{localStorage.removeItem('bracket-pw');}catch(_){}pwClose();setLock(false);return;}
+      lkTm=setTimeout(()=>{lkT=[];toggleLock();},450);return;
+    }
+    toggleLock();return;
+  }
   {const ob=e.target.closest('[data-orient]');if(ob){vert=!vert;try{localStorage.setItem('bracket-orient',vert?'v':'h');}catch(_){}render();return;}}
   const zb=e.target.closest('[data-zoom]');
   if(zb){zm=+zb.dataset.zoom;try{localStorage.setItem('bracket-zoom',String(zm));}catch(_){}render();return;}
@@ -2518,12 +2546,13 @@ function start(d){
   if(!d||!d.S){try{d=JSON.parse(localStorage.getItem('bracket-v2')||'null');}catch(e){d=null;}}
   if(!d||!d.S||!d.S.stages||!d.S.stages.length){if(!$('names').value.trim()&&!(d&&d.cleared)) setNames(T[lang].sampleNames.join('\n'));return;}
   setNames(d.text||'');
-  for(const [n,v] of [['seed',d.seed],['g',d.g],['adv',d.adv],['rs',d.rs],['rp',d.rp]]){
+  for(const [n,v] of [['seed',d.seed],['g',d.g],['adv',d.adv],['rs',d.rs],['rp',d.rp],['by',d.by]]){
     const r=document.querySelector(`[name=${n}][value="${v}"]`); if(r) r.checked=true;
   }
   S=d.S;S.gone=S.gone||[];S.wd=S.wd||[];S.cur=S.cur||0;S.total=S.total||Math.max(3,S.stages.length);
   {const r=document.querySelector(`[name=tr][value="${S.total}"]`);if(r)r.checked=true;}
   S.stages.forEach(x=>{x.opts=Object.assign({},x.opts,{mode:'single',adv:1});x.picks=x.picks||{};x.perms=x.perms||{};if(x.champ===undefined)x.champ=null;});
+  RPR=Array.isArray(S.rpr)?S.rpr.slice():S.stages.map(x=>!!(x.opts&&x.opts.rep));
   syncOpts();
   setupOpen=false;
   rebuild();
@@ -2663,7 +2692,9 @@ function getDl(){
   if(!dlp) dlp=(window.claude&&window.claude.use)?Promise.resolve(window.claude.use('downloads')).catch(()=>null):Promise.resolve(null);
   return dlp;
 }
-function shareText(){
+const KM_URL='https://bbs1982.github.io/mini4wd-korea-map/';
+function progShareText(){const v=(T[lang].shareProg!==undefined?T[lang]:T.en).shareProg;return v+'\n'+KM_URL;}
+function shareTextOld(){
   const mainIdx=st.plan.map((p,i)=>p.rep?-1:i).filter(i=>i>=0);
   const finalIdx=mainIdx[mainIdx.length-1], semiIdx=mainIdx.length>=2?mainIdx[mainIdx.length-2]:-1;
   const L=[t('shareHead',S.cur+1),''];
@@ -2683,9 +2714,8 @@ function shareText(){
   return L.join('\n').trim();
 }
 function openShare(){
-  if(!S.stages.length||!st||st.kind!=='g') return;
   $('shTitle').textContent=t('shareTitle');$('shCopy').textContent=t('shareCopy');$('shClose').textContent=t('shareClose');
-  $('shMsg').textContent='';$('shText').value=shareText();
+  $('shMsg').textContent='';$('shText').value=progShareText();
   const sb=$('shSend');sb.hidden=!navigator.share;sb.textContent=t('share');
   $('sharemodal').hidden=false;
 }
@@ -2721,6 +2751,34 @@ $('pvSave').addEventListener('click',async()=>{
   try{await dl.save({filename:t('printFile',S.cur+1),data:standaloneHTML()});msg.textContent=t('printSaved');}
   catch(err){const c=err&&err.code;msg.textContent=(c==='declined')?'':(c==='host_unavailable'||c==='unavailable')?t('printNoDl'):t('printFail');}
 });
+
+/* mid-round withdrawal by typing a name */
+function wdActive(){if(!S.stages.length||!cs())return [];return cs().order.filter(v=>!WD.has(v)&&!(S.gone||[]).includes(v)&&nm(v)!==undefined);}
+function wdFill(){const dl=$('wdlist');if(!dl)return;const h=wdActive().map(v=>`<option value="${esc(nm(v))}">`).join('');if(dl.innerHTML!==h)dl.innerHTML=h;}
+function wdGoClick(){
+  const m=$('wdmsg');if(locked||!S.stages.length)return;
+  const q=$('wdin').value.trim().toLowerCase();if(!q)return;
+  const v=wdActive().find(x=>String(nm(x)).trim().toLowerCase()===q);
+  if(v===undefined){m.textContent=t('wdNone');return;}
+  wdToggle(v);$('wdin').value='';m.textContent=t('wdDone',nm(v));
+}
+(function(){
+  const go=$('wdgo'),inp=$('wdin');if(!go||!inp)return;
+  go.addEventListener('click',wdGoClick);
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();wdGoClick();}});
+  inp.addEventListener('focus',wdFill);
+  function sync(){inp.placeholder=t('wdPh');const off=locked||!S.stages.length;go.disabled=off;inp.disabled=off;wdFill();}
+  sync();setInterval(sync,400);
+})();
+
+/* per-round repechage: one button per round */
+function rprToggle(k){
+  if(locked)return;
+  RPR[k]=!RPR[k];
+  const sg=S.stages[k];
+  if(sg){sg.opts=Object.assign({},sg.opts,{rep:RPR[k]});sg.perms={};rebuild();}
+  else{try{save();}catch(e){}}
+}
 
 </script>
 <style id="v2theme">
@@ -2790,6 +2848,7 @@ button.primary,#make{background:var(--acc)!important;border-color:var(--acc)!imp
 .m .p:hover{background:#1b2638}
 .m .p.gr .ln{color:#7f90ab}
 .m .p.empty{color:#6c7a92}
+.m .p.empty span,.m .p.gr.empty span{color:#46526a!important;opacity:.75;font-weight:500}
 .m .p.win{background:var(--acc)!important;color:#0a1200!important;box-shadow:inset 5px 0 0 #5d8f00!important}
 .m .p.win:hover{background:var(--acc)!important}
 .m .p.gr.win .ln{color:#0a1200!important}
@@ -2813,10 +2872,10 @@ svg.cn path{stroke:var(--acc)!important;opacity:.45!important}
 .m.finalm .p.gr.sec .ln{color:#0e1520!important}
 
 /* live match */
-.m.live{border-color:var(--acc)!important;animation:livepulse 1.6s ease-in-out infinite}
+.m.live{border-width:7px!important;border-color:var(--acc)!important;animation:livepulse 1.6s ease-in-out infinite}
 .m.live .no::after{content:attr(data-live);margin-left:8px;color:var(--acc);font-size:11px;letter-spacing:.06em}
 /* next up */
-.m.next{border-color:#6f8f2a!important;border-style:solid}
+.m.next{border-width:5px!important;border-color:#8cc02a!important;border-style:solid}
 .m.next .no::after{content:attr(data-live);margin-left:8px;color:#d9ff8f;font-size:11px;letter-spacing:.06em;opacity:.85}
 @keyframes livepulse{0%,100%{box-shadow:0 0 0 2px rgba(184,255,58,.25),0 0 14px rgba(184,255,58,.25)}50%{box-shadow:0 0 0 4px rgba(184,255,58,.35),0 0 30px rgba(184,255,58,.5)}}
 
@@ -2859,12 +2918,12 @@ body.viewer .m .p{pointer-events:none}
 .nowgrid{flex:1;display:grid;gap:14px;grid-template-columns:1.35fr 1fr;min-height:0}
 @media (max-aspect-ratio:1/1){.nowgrid{grid-template-columns:1fr;grid-template-rows:1.35fr 1fr}}
 .nowp-box{display:flex;flex-direction:column;min-height:0;border-radius:20px;padding:16px 18px;background:#121926;border:3px solid #2f3e57}
-.nowp-box.live{border-color:var(--acc);box-shadow:0 0 0 3px rgba(184,255,58,.2),0 0 40px rgba(184,255,58,.25)}
-.nowp-box.nxt{opacity:.9}
+.nowp-box.live{border-width:22px;border-color:var(--acc);box-shadow:0 0 0 3px rgba(184,255,58,.2),0 0 40px rgba(184,255,58,.25)}
+.nowp-box.nxt{opacity:1;border-width:16px;border-color:#9bd12f;background:#16202f}
 .nowp-box.fin{border-color:#ff3b3b;box-shadow:0 0 0 3px rgba(255,212,59,.5),0 0 40px rgba(255,59,59,.35)}
 .nowp-box.empty{align-items:center;justify-content:center;text-align:center}
 .nowtag{font-weight:900;letter-spacing:.1em;font-size:clamp(14px,2.2vmin,26px);color:var(--acc)}
-.nowp-box.nxt .nowtag{color:#d9ff8f;opacity:.85}
+.nowp-box.nxt .nowtag{color:#e6ffb0;opacity:1}
 .nowhd{font-size:clamp(16px,2.8vmin,32px);color:var(--mute);margin:2px 0 10px}
 .nowhd b{color:var(--ink)}
 .nowrows{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0}
@@ -3046,7 +3105,203 @@ body.tmpin{padding-top:44px}
 #out:empty{display:none}
 body.viewer #out{background:none;border:0;border-radius:0}
 @media print{#out{background:none!important;border:0!important}.setup .panel{background:#fff!important;border-color:#999!important;box-shadow:none!important}}
+#resetbar{display:none!important}
+.kmrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.kmrow .kmback{margin:0!important}
+.kmrow .langsel{margin-left:0!important}
+#clearnames{opacity:.5}#clearnames:disabled{opacity:.3}
+#cnt{display:none!important}.mk{flex-wrap:nowrap!important;gap:8px}.mk button{white-space:nowrap}#clearnames{font-size:13px!important;padding:8px 10px!important}
+.mkd{display:none!important}
+h2[data-i18n=playersH]{display:none!important}
+.gut{font-size:18px!important;line-height:24px!important;font-weight:800!important;color:var(--acc)!important;min-width:46px!important;background:#0d1522!important}.gut .nx{opacity:.3!important}
+.ta textarea{min-height:0!important;max-height:220px!important;resize:none!important;overflow-y:auto!important;padding-bottom:10px!important}
+.ta .gut{max-height:220px!important;overflow:hidden!important}
+.gut{padding-bottom:10px!important}
+.ta #nlbtn{flex:0 0 auto;align-self:flex-start;margin:8px 8px 0 0;width:44px;height:36px;border-radius:10px;border:2px solid var(--acc);background:var(--acc);color:#0a1200;font-size:20px;font-weight:900;cursor:pointer;padding:0}
+.ta #nlbtn:disabled{opacity:.4}
+#setprint.advtgl{font-size:13px!important;padding:5px 10px!important;min-width:0!important;width:fit-content!important;margin:8px 0 0 auto!important;border-radius:8px!important}
+.board.vert{align-items:center!important}
+.board.vert .col{align-items:center!important;width:100%!important}
+.board.vert .col>.ct{text-align:center!important}
+.board.vert .cm{justify-content:center!important;width:100%!important}
+.board.vert .col.many .cm{justify-content:flex-start!important}
 
 </style>
+<style id="advtgl">.advhide{display:none!important}#rprRow,.rprow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.rprb{font-size:16px;font-weight:700;padding:9px 14px;border-radius:10px;border:2px solid #2f3e57;background:#121926;color:var(--mute);cursor:pointer}.rprb.on{background:var(--acc);border-color:var(--acc);color:#0a1200}.rprow[data-n]{display:grid!important;grid-template-columns:repeat(6,minmax(0,58px));gap:6px}.rprb.sq{width:100%;height:auto;aspect-ratio:1;min-width:0;padding:0;font-size:clamp(20px,6.5vw,30px);font-weight:900;border-radius:14px}#rsbyRow{display:flex;gap:12px;align-items:flex-start}#rsbyRow .rscol{flex:1 1 0;min-width:0}#rsbyRow .advtgl{width:100%!important;min-width:0!important;font-size:15px!important;padding:10px 10px!important}#nfH{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.04em;color:#fff;background:#4a5a78;border-radius:999px;padding:3px 12px;margin:14px 0 10px}.rmnote{color:var(--acc)!important;font-weight:700}#fnH{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.04em;color:#0a1200;background:var(--acc);border-radius:999px;padding:3px 12px;margin:0 0 10px}.rprb:disabled{opacity:.5;cursor:default}.panel h2{font-size:16px!important;letter-spacing:.02em!important;text-transform:none!important;color:var(--ink)!important;font-weight:700!important}.advtgl{font-size:17px!important;padding:11px 14px!important;width:fit-content!important;min-width:200px;max-width:min(100%,320px)!important}.advtgl small{font-size:14px!important}.actions{grid-template-columns:repeat(2,minmax(0,190px))!important;justify-items:start!important;justify-content:start!important;max-width:none!important;margin:10px 0 24px 0!important;padding:0 8px!important}#resetall{font-size:12px!important;padding:4px 6px!important}#wdcard{padding:5px 6px!important;gap:3px!important}#wdin{width:100%;box-sizing:border-box;font-size:13px;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:#0b1220;color:var(--ink)}#wdcard button{font-size:12px!important;padding:4px 6px!important}#wdmsg{font-size:10px!important}.act:has(#resetall){padding:5px 6px!important;gap:2px!important;text-align:center}.act:has(#resetall) small{font-size:10px!important}#pwHint{font-size:12px;line-height:1.4;color:#666;margin-top:-4px}#pwHint:empty{display:none}#resetall,#clearnames{position:relative;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#resetall::before,#clearnames::before{content:'';position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:rgba(255,80,60,.6);pointer-events:none}.act:has(#clear){display:none!important}.act:has(#pwchg){display:none!important}.advbox{border:0!important;padding:0!important;margin:0!important}.advbox>summary{display:none!important}h2[data-i18n=seatH],h2[data-i18n=seatH]+.opt{display:none!important}.advtgl{display:block;width:100%;text-align:left;border:1px solid var(--acc);background:var(--accsoft);color:var(--ink);border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:700;margin:0 0 10px}.advtgl small{display:block;font-weight:400;color:var(--mute);font-size:12px;margin-top:2px}.advtgl:disabled{opacity:.5;cursor:default}</style>
+<script>
+(function(){
+ var box=document;
+ ['rs','by'].forEach(function(n){
+  var ins=box.querySelectorAll('input[name='+n+']');if(ins.length<2)return;
+  var opt=ins[0].closest('.opt');if(!opt)return;
+  var b=document.createElement('button');b.type='button';b.className='advtgl';b.dataset.g=n;
+  opt.parentNode.insertBefore(b,opt);opt.classList.add('advhide');
+  b.addEventListener('click',function(){
+   if(b.disabled)return;
+   var cur=box.querySelector('input[name='+n+']:checked'),all=[].slice.call(ins),other=all[(all.indexOf(cur)+1)%all.length];
+   other.checked=true;other.dispatchEvent(new Event('change',{bubbles:true}));draw();
+  });
+ });
+var numRows=[];
+ ['g','tr'].forEach(function(nm){var ins=[].slice.call(box.querySelectorAll('input[name='+nm+']'));if(ins.length<2)return;var o=ins[0].closest('.opt');if(!o)return;o.classList.add('advhide');var row=document.createElement('div');row.className='rprow';row.dataset.n=nm;o.parentNode.insertBefore(row,o);ins.forEach(function(r){var b=document.createElement('button');b.type='button';b.className='rprb sq';b.addEventListener('click',function(){if(r.disabled)return;r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));drawG()});b._r=r;row.appendChild(b)});numRows.push(row)});
+ function drawG(){numRows.forEach(function(row){[].forEach.call(row.children,function(b){var r=b._r,tx=String(r.value);if(b.textContent!==tx)b.textContent=tx;b.classList.toggle('on',r.checked);b.disabled=r.disabled;b.setAttribute('aria-pressed',r.checked?'true':'false')})})}
+(function(){var rh=box.querySelector('h2[data-i18n=rsH]'),rb=box.querySelector('.advtgl[data-g=rs]'),bh=box.querySelector('h2[data-i18n=byH]');if(rh&&rb&&bh){var bb=box.querySelector('.advtgl[data-g=by]');var wrap=document.createElement('div');wrap.id='rsbyRow';var c1=document.createElement('div'),c2=document.createElement('div');c1.className=c2.className='rscol';bh.parentNode.insertBefore(wrap,bh);c1.appendChild(rh);c1.appendChild(rb);c2.appendChild(bh);if(bb)c2.appendChild(bb);wrap.appendChild(c1);wrap.appendChild(c2);}})();
+(function(){var g=document.getElementById('gopts');if(g){var f=document.createElement('div');f.id='fnH';g.insertBefore(f,g.firstChild);}})();
+(function(){var e=document.getElementById('estT'),g=document.getElementById('gopts');if(e&&g){var pn=g.closest('.panel')||g.parentNode;pn.appendChild(e);e.style.margin='6px 0 0';}})();
+(function(){var e=document.getElementById('estT');if(!e)return;var par=e.parentNode;
+  var pill=document.createElement('div');pill.id='nfH';par.insertBefore(pill,e);
+  [['rm','rmH'],['dm','dmH']].forEach(function(it){var h=document.createElement('h2');h.id=it[1];var b=document.createElement('button');b.type='button';b.className='advtgl nfb';b.id=it[0]+'Btn';b.dataset.k=it[0];
+   b.addEventListener('click',function(){try{nfSet(it[0],!NF[it[0]])}catch(x){}draw()});par.insertBefore(h,e);par.insertBefore(b,e);});})();
+ var rpOpt=box.querySelector('input[name=rp]');if(rpOpt){var ro=rpOpt.closest('.opt');if(ro)ro.classList.add('advhide');}
+ var rpH=box.querySelector('h2[data-i18n=rpH]'),rpRow=null;
+ if(rpH){rpRow=document.createElement('div');rpRow.id='rprRow';rpRow.className='rprow';rpRow.dataset.n='rp';rpH.parentNode.insertBefore(rpRow,rpH.nextSibling);}
+ (function(){var gH=box.querySelector('h2[data-i18n=gH]'),trH=box.querySelector('h2[data-i18n=trH]'),trB=box.querySelector('.rprow[data-n=tr]'),trD=box.querySelector('small[data-i18n=trD]');
+  if(gH&&trH&&trB){var par=gH.parentNode;par.insertBefore(trH,gH);par.insertBefore(trB,gH);if(trD){trD.style.display='none';}}})();
+ function drawRpr(){
+  if(!rpRow)return;
+  var n=1;try{n=(S.stages.length?S.total:+document.querySelector('input[name=tr]:checked').value)||1}catch(e){}
+  if(rpRow.children.length!==n){rpRow.textContent='';for(var k=0;k<n;k++){(function(k){var b=document.createElement('button');b.type='button';b.className='rprb sq';b.dataset.k=k;b.addEventListener('click',function(){try{rprToggle(k)}catch(e){}drawRpr()});rpRow.appendChild(b)})(k)}}
+  [].forEach.call(rpRow.children,function(b,k){var on=!!RPR[k];b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',on);b.disabled=!!locked;var tx=String(k+1);if(b.textContent!==tx)b.textContent=tx;});
+ }
+ function draw(){
+  drawRpr();drawG();(function(){var L=(T[lang].rmH!==undefined?T[lang]:T.en),p=document.getElementById('nfH');if(!p)return;if(p.textContent!==L.nfH)p.textContent=L.nfH;[['rm','rmH'],['dm','dmH']].forEach(function(it){var h=document.getElementById(it[1]),b=document.getElementById(it[0]+'Btn');if(!h||!b)return;if(h.textContent!==L[it[1]])h.textContent=L[it[1]];var tx=(NF[it[0]]?L.rmOn:L.rmOff);if(b.textContent!==tx)b.textContent=tx;});})();var fh=document.getElementById('fnH');if(fh){var tx=(T[lang].fnH!==undefined?T[lang]:T.en).fnH;if(fh.textContent!==tx)fh.textContent=tx;}
+  box.querySelectorAll('.advtgl').forEach(function(b){
+   var n=b.dataset.g,cur=box.querySelector('input[name='+n+']:checked');if(!cur)return;
+   var l=cur.closest('label'),a=l.querySelector('span'),sm=l.querySelector('small');
+   var only=(n==='g'),t1=(a?a.textContent:'')+(only||n==='by'?'':' \u21c4'),t2='',key=t1+'|'+t2;
+   b.disabled=cur.disabled;
+   if(b.dataset.k===key)return;
+   b.dataset.k=key;b.textContent='';
+   var s1=document.createElement('span');s1.textContent=t1;var s2=document.createElement('small');s2.textContent=t2;
+   b.appendChild(s1);if(t2)b.appendChild(s2);
+  });
+ }
+ function forceRandom(){try{if(!S.stages.length){var r=document.querySelector('input[name=seed][value=random]');if(r&&!r.checked)r.checked=true}}catch(e){}}
+ forceRandom();setTimeout(forceRandom,500);
+ /* round reset: press and hold for 2 seconds, a gauge fills, then the rounds are reset */
+ [['resetall',function(){resetAll();resetAll();}],['clearnames',function(){clearNamesClick();clearNamesClick();}]].forEach(function(cfg){
+  var rb=document.getElementById(cfg[0]);if(!rb)return;
+  var raf=0,t0=0,HOLD=2000,fired=false;
+  function setP(p){rb.style.setProperty('--p',p+'%')}
+  function stop(){cancelAnimationFrame(raf);raf=0;if(!fired)setP(0)}
+  function step(now){
+   var p=Math.min(100,(now-t0)/HOLD*100);setP(p);
+   if(p>=100){raf=0;fired=true;try{cfg[1]()}catch(e){}setTimeout(function(){fired=false;setP(0)},250);return}
+   raf=requestAnimationFrame(step);
+  }
+  rb.addEventListener('pointerdown',function(e){if(rb.disabled||raf)return;fired=false;t0=performance.now();raf=requestAnimationFrame(step)});
+  ['pointerup','pointercancel','pointerleave'].forEach(function(n){rb.addEventListener(n,stop)});
+  rb.addEventListener('contextmenu',function(e){e.preventDefault()});
+  rb.addEventListener('click',function(e){e.stopImmediatePropagation();e.preventDefault()},true);
+ });
+ draw();setInterval(function(){draw();forceRandom()},400);
+})();
+</script>
+<style id="flagdd">.kmrow{flex:0 0 100%}#langsel{display:none!important}.fdd{position:relative;display:inline-block}.fdd>button{display:flex;align-items:center;gap:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.fdd img{width:24px;height:16px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.25);display:block;flex:none}.fdd .menu{position:absolute;left:0;top:calc(100% + 4px);z-index:60;background:#0f1724;border:1px solid var(--line);border-radius:10px;padding:4px;min-width:190px;box-shadow:0 10px 28px rgba(0,0,0,.6)}.fdd .menu[hidden]{display:none}.fdd .menu button{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:0;color:var(--ink);font:inherit;font-size:15px;font-weight:700;padding:8px 10px;border-radius:8px;cursor:pointer;text-align:left}.fdd .menu button:hover,.fdd .menu button.on{background:#1b2638}body.nowopen .fdd{display:none}</style>
+<script>(function(){var FL={"ko": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmZmIi8+PGcgdHJhbnNmb3JtPSJyb3RhdGUoLTMzLjcgMTUgMTApIj48cGF0aCBmaWxsPSIjY2QyZTNhIiBkPSJNMTAgMTBBNSA1IDAgMCAxIDIwIDEwQTIuNSAyLjUgMCAwIDEgMTUgMTBBMi41IDIuNSAwIDAgMCAxMCAxMFoiLz48cGF0aCBmaWxsPSIjMDA0N2EwIiBkPSJNMjAgMTBBNSA1IDAgMCAxIDEwIDEwQTIuNSAyLjUgMCAwIDEgMTUgMTBBMi41IDIuNSAwIDAgMCAyMCAxMFoiLz48L2c+PGcgZmlsbD0iIzAwMCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNi44MCA0LjUwKSByb3RhdGUoLTIzNi4xNSkiPjxyZWN0IHg9Ii0yIiB5PSItMS4zOCIgd2lkdGg9IjQiIGhlaWdodD0iLjU1Ii8+PHJlY3QgeD0iLTIiIHk9Ii0wLjI4IiB3aWR0aD0iNCIgaGVpZ2h0PSIuNTUiLz48cmVjdCB4PSItMiIgeT0iMC44MyIgd2lkdGg9IjQiIGhlaWdodD0iLjU1Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIzLjIwIDE1LjUwKSByb3RhdGUoLTU2LjE1KSI+PHJlY3QgeD0iLTIiIHk9Ii0xLjM4IiB3aWR0aD0iMS42NSIgaGVpZ2h0PSIuNTUiLz48cmVjdCB4PSIuMzUiIHk9Ii0xLjM4IiB3aWR0aD0iMS42NSIgaGVpZ2h0PSIuNTUiLz48cmVjdCB4PSItMiIgeT0iLTAuMjgiIHdpZHRoPSIxLjY1IiBoZWlnaHQ9Ii41NSIvPjxyZWN0IHg9Ii4zNSIgeT0iLTAuMjgiIHdpZHRoPSIxLjY1IiBoZWlnaHQ9Ii41NSIvPjxyZWN0IHg9Ii0yIiB5PSIwLjgzIiB3aWR0aD0iMS42NSIgaGVpZ2h0PSIuNTUiLz48cmVjdCB4PSIuMzUiIHk9IjAuODMiIHdpZHRoPSIxLjY1IiBoZWlnaHQ9Ii41NSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMy4yMCA0LjUwKSByb3RhdGUoLTEyMy44NSkiPjxyZWN0IHg9Ii0yIiB5PSItMS4zOCIgd2lkdGg9IjEuNjUiIGhlaWdodD0iLjU1Ii8+PHJlY3QgeD0iLjM1IiB5PSItMS4zOCIgd2lkdGg9IjEuNjUiIGhlaWdodD0iLjU1Ii8+PHJlY3QgeD0iLTIiIHk9Ii0wLjI4IiB3aWR0aD0iNCIgaGVpZ2h0PSIuNTUiLz48cmVjdCB4PSItMiIgeT0iMC44MyIgd2lkdGg9IjEuNjUiIGhlaWdodD0iLjU1Ii8+PHJlY3QgeD0iLjM1IiB5PSIwLjgzIiB3aWR0aD0iMS42NSIgaGVpZ2h0PSIuNTUiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNi44MCAxNS41MCkgcm90YXRlKDU2LjE1KSI+PHJlY3QgeD0iLTIiIHk9Ii0xLjM4IiB3aWR0aD0iNCIgaGVpZ2h0PSIuNTUiLz48cmVjdCB4PSItMiIgeT0iLTAuMjgiIHdpZHRoPSIxLjY1IiBoZWlnaHQ9Ii41NSIvPjxyZWN0IHg9Ii4zNSIgeT0iLTAuMjgiIHdpZHRoPSIxLjY1IiBoZWlnaHQ9Ii41NSIvPjxyZWN0IHg9Ii0yIiB5PSIwLjgzIiB3aWR0aD0iNCIgaGVpZ2h0PSIuNTUiLz48L2c+PC9nPjwvc3ZnPg==", "en": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmZmIi8+PGcgZmlsbD0iI2IyMjIzNCI+PHJlY3QgeT0iMC4wMDAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIxLjUzOCIvPjxyZWN0IHk9IjMuMDc3IiB3aWR0aD0iMzAiIGhlaWdodD0iMS41MzgiLz48cmVjdCB5PSI2LjE1NCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjEuNTM4Ii8+PHJlY3QgeT0iOS4yMzEiIHdpZHRoPSIzMCIgaGVpZ2h0PSIxLjUzOCIvPjxyZWN0IHk9IjEyLjMwOCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjEuNTM4Ii8+PHJlY3QgeT0iMTUuMzg1IiB3aWR0aD0iMzAiIGhlaWdodD0iMS41MzgiLz48cmVjdCB5PSIxOC40NjIiIHdpZHRoPSIzMCIgaGVpZ2h0PSIxLjUzOCIvPjwvZz48cmVjdCB3aWR0aD0iMTIuNCIgaGVpZ2h0PSIxMC43NyIgZmlsbD0iIzNjM2I2ZSIvPjxnIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjEuMDAiIGN5PSIwLjc1IiByPSIuMzgiLz48Y2lyY2xlIGN4PSIzLjAwIiBjeT0iMC43NSIgcj0iLjM4Ii8+PGNpcmNsZSBjeD0iNS4wMCIgY3k9IjAuNzUiIHI9Ii4zOCIvPjxjaXJjbGUgY3g9IjcuMDAiIGN5PSIwLjc1IiByPSIuMzgiLz48Y2lyY2xlIGN4PSI5LjAwIiBjeT0iMC43NSIgcj0iLjM4Ii8+PGNpcmNsZSBjeD0iMTEuMDAiIGN5PSIwLjc1IiByPSIuMzgiLz48Y2lyY2xlIGN4PSIyLjAwIiBjeT0iMS45MCIgcj0iLjM4Ii8+PGNpcmNsZSBjeD0iNC4wMCIgY3k9IjEuOTAiIHI9Ii4zOCIvPjxjaXJjbGUgY3g9IjYuMDAiIGN5PSIxLjkwIiByPSIuMzgiLz48Y2lyY2xlIGN4PSI4LjAwIiBjeT0iMS45MCIgcj0iLjM4Ii8+PGNpcmNsZSBjeD0iMTAuMDAiIGN5PSIxLjkwIiByPSIuMzgiLz48Y2lyY2xlIGN4PSIxLjAwIiBjeT0iMy4wNSIgcj0iLjM4Ii8+PGNpcmNsZSBjeD0iMy4wMCIgY3k9IjMuMDUiIHI9Ii4zOCIvPjxjaXJjbGUgY3g9IjUuMDAiIGN5PSIzLjA1IiByPSIuMzgiLz48Y2lyY2xlIGN4PSI3LjAwIiBjeT0iMy4wNSIgcj0iLjM4Ii8+PGNpcmNsZSBjeD0iOS4wMCIgY3k9IjMuMDUiIHI9Ii4zOCIvPjxjaXJjbGUgY3g9IjExLjAwIiBjeT0iMy4wNSIgcj0iLjM4Ii8+PGNpcmNsZSBjeD0iMi4wMCIgY3k9IjQuMjAiIHI9Ii4zOCIvPjxjaXJjbGUgY3g9IjQuMDAiIGN5PSI0LjIwIiByPSIuMzgiLz48Y2lyY2xlIGN4PSI2LjAwIiBjeT0iNC4yMCIgcj0iLjM4Ii8+PGNpcmNsZSBjeD0iOC4wMCIgY3k9IjQuMjAiIHI9Ii4zOCIvPjxjaXJjbGUgY3g9IjEwLjAwIiBjeT0iNC4yMCIgcj0iLjM4Ii8+PGNpcmNsZSBjeD0iMS4wMCIgY3k9IjUuMzUiIHI9Ii4zOCIvPjxjaXJjbGUgY3g9IjMuMDAiIGN5PSI1LjM1IiByPSIuMzgiLz48Y2lyY2xlIGN4PSI1LjAwIiBjeT0iNS4zNSIgcj0iLjM4Ii8+PGNpcmNsZSBjeD0iNy4wMCIgY3k9IjUuMzUiIHI9Ii4zOCIvPjxjaXJjbGUgY3g9IjkuMDAiIGN5PSI1LjM1IiByPSIuMzgiLz48Y2lyY2xlIGN4PSIxMS4wMCIgY3k9IjUuMzUiIHI9Ii4zOCIvPjxjaXJjbGUgY3g9IjIuMDAiIGN5PSI2LjUwIiByPSIuMzgiLz48Y2lyY2xlIGN4PSI0LjAwIiBjeT0iNi41MCIgcj0iLjM4Ii8+PGNpcmNsZSBjeD0iNi4wMCIgY3k9IjYuNTAiIHI9Ii4zOCIvPjxjaXJjbGUgY3g9IjguMDAiIGN5PSI2LjUwIiByPSIuMzgiLz48Y2lyY2xlIGN4PSIxMC4wMCIgY3k9IjYuNTAiIHI9Ii4zOCIvPjxjaXJjbGUgY3g9IjEuMDAiIGN5PSI3LjY1IiByPSIuMzgiLz48Y2lyY2xlIGN4PSIzLjAwIiBjeT0iNy42NSIgcj0iLjM4Ii8+PGNpcmNsZSBjeD0iNS4wMCIgY3k9IjcuNjUiIHI9Ii4zOCIvPjxjaXJjbGUgY3g9IjcuMDAiIGN5PSI3LjY1IiByPSIuMzgiLz48Y2lyY2xlIGN4PSI5LjAwIiBjeT0iNy42NSIgcj0iLjM4Ii8+PGNpcmNsZSBjeD0iMTEuMDAiIGN5PSI3LjY1IiByPSIuMzgiLz48Y2lyY2xlIGN4PSIyLjAwIiBjeT0iOC44MCIgcj0iLjM4Ii8+PGNpcmNsZSBjeD0iNC4wMCIgY3k9IjguODAiIHI9Ii4zOCIvPjxjaXJjbGUgY3g9IjYuMDAiIGN5PSI4LjgwIiByPSIuMzgiLz48Y2lyY2xlIGN4PSI4LjAwIiBjeT0iOC44MCIgcj0iLjM4Ii8+PGNpcmNsZSBjeD0iMTAuMDAiIGN5PSI4LjgwIiByPSIuMzgiLz48Y2lyY2xlIGN4PSIxLjAwIiBjeT0iOS45NSIgcj0iLjM4Ii8+PGNpcmNsZSBjeD0iMy4wMCIgY3k9IjkuOTUiIHI9Ii4zOCIvPjxjaXJjbGUgY3g9IjUuMDAiIGN5PSI5Ljk1IiByPSIuMzgiLz48Y2lyY2xlIGN4PSI3LjAwIiBjeT0iOS45NSIgcj0iLjM4Ii8+PGNpcmNsZSBjeD0iOS4wMCIgY3k9IjkuOTUiIHI9Ii4zOCIvPjxjaXJjbGUgY3g9IjExLjAwIiBjeT0iOS45NSIgcj0iLjM4Ii8+PC9nPjwvc3ZnPg==", "ja": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMTUiIGN5PSIxMCIgcj0iNiIgZmlsbD0iI2JjMDAyZCIvPjwvc3ZnPg==", "tw": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmUwMDAwIi8+PHJlY3Qgd2lkdGg9IjE1IiBoZWlnaHQ9IjEwIiBmaWxsPSIjMDAwMDk1Ii8+PGcgZmlsbD0iI2ZmZiI+PHBvbHlnb24gcG9pbnRzPSI3LjUwLDEuMTAgOC4yOCwyLjEwIDkuNDUsMS42MiA5LjYyLDIuODggMTAuODgsMy4wNSAxMC40MCw0LjIyIDExLjQwLDUuMDAgMTAuNDAsNS43OCAxMC44OCw2Ljk1IDkuNjIsNy4xMiA5LjQ1LDguMzggOC4yOCw3LjkwIDcuNTAsOC45MCA2LjcyLDcuOTAgNS41NSw4LjM4IDUuMzgsNy4xMiA0LjEyLDYuOTUgNC42MCw1Ljc4IDMuNjAsNS4wMCA0LjYwLDQuMjIgNC4xMiwzLjA1IDUuMzgsMi44OCA1LjU1LDEuNjIgNi43MiwyLjEwIi8+PC9nPjxjaXJjbGUgY3g9IjcuNSIgY3k9IjUiIHI9IjIuNTUiIGZpbGw9IiMwMDAwOTUiLz48Y2lyY2xlIGN4PSI3LjUiIGN5PSI1IiByPSIyLjEiIGZpbGw9IiNmZmYiLz48L3N2Zz4=", "zh": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZGUyOTEwIi8+PGcgZmlsbD0iI2ZmZGUwMCI+PHBvbHlnb24gcG9pbnRzPSI1LjAwLDIuMDAgNS42Nyw0LjA3IDcuODUsNC4wNyA2LjA5LDUuMzUgNi43Niw3LjQzIDUuMDAsNi4xNSAzLjI0LDcuNDMgMy45MSw1LjM1IDIuMTUsNC4wNyA0LjMzLDQuMDciLz48cG9seWdvbiBwb2ludHM9IjkuMTQsMi41MSA5LjYyLDEuOTcgOS4yNSwxLjM0IDkuOTEsMS42MyAxMC4zOSwxLjA4IDEwLjMzLDEuODAgMTEuMDAsMi4wOSAxMC4yOSwyLjI1IDEwLjIyLDIuOTcgOS44NSwyLjM1Ii8+PHBvbHlnb24gcG9pbnRzPSIxMS4wMSw0LjE0IDExLjY2LDMuODIgMTEuNTYsMy4xMCAxMi4wNywzLjYyIDEyLjcyLDMuMzAgMTIuMzgsMy45NSAxMi44OCw0LjQ3IDEyLjE3LDQuMzQgMTEuODMsNC45OSAxMS43Myw0LjI3Ii8+PHBvbHlnb24gcG9pbnRzPSIxMS4wNCw2LjczIDExLjc2LDYuNzAgMTEuOTYsNi4wMCAxMi4yMSw2LjY4IDEyLjk0LDYuNjYgMTIuMzcsNy4xMCAxMi42Miw3Ljc5IDEyLjAxLDcuMzggMTEuNDQsNy44MyAxMS42NCw3LjEzIi8+PHBvbHlnb24gcG9pbnRzPSI5LjIyLDguMzggOS45MCw4LjYzIDEwLjM1LDguMDYgMTAuMzIsOC43OSAxMS4wMCw5LjA1IDEwLjMwLDkuMjQgMTAuMjYsOS45NiA5Ljg3LDkuMzYgOS4xNiw5LjU1IDkuNjIsOC45OCIvPjwvZz48L3N2Zz4=", "th": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjYTUxOTMxIi8+PHJlY3QgeT0iMy4zMyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjEzLjM0IiBmaWxsPSIjZjRmNWY4Ii8+PHJlY3QgeT0iNi42NyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjYiIGZpbGw9IiMyZDJhNGEiLz48L3N2Zz4=", "id": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTcwMDExIi8+PHJlY3QgeT0iMTAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIxMCIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==", "fil": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjEwIiBmaWxsPSIjMDAzOGE4Ii8+PHJlY3QgeT0iMTAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIxMCIgZmlsbD0iI2NlMTEyNiIvPjxwYXRoIGQ9Ik0wIDBMMTcuMyAxMCAwIDIweiIgZmlsbD0iI2ZmZiIvPjxnIGZpbGw9IiNmY2QxMTYiPjxjaXJjbGUgY3g9IjUiIGN5PSIxMCIgcj0iMS45Ii8+PHBvbHlnb24gcG9pbnRzPSI1LjAwLDYuNDAgNS43Myw4LjI0IDcuNTUsNy40NSA2Ljc2LDkuMjcgOC42MCwxMC4wMCA2Ljc2LDEwLjczIDcuNTUsMTIuNTUgNS43MywxMS43NiA1LjAwLDEzLjYwIDQuMjcsMTEuNzYgMi40NSwxMi41NSAzLjI0LDEwLjczIDEuNDAsMTAuMDAgMy4yNCw5LjI3IDIuNDUsNy40NSA0LjI3LDguMjQiLz48cG9seWdvbiBwb2ludHM9IjEuNDAsMi4xMCAxLjY1LDIuODYgMi40NSwyLjg2IDEuODAsMy4zMyAyLjA1LDQuMDkgMS40MCwzLjYyIDAuNzUsNC4wOSAxLjAwLDMuMzMgMC4zNSwyLjg2IDEuMTUsMi44NiIvPjxwb2x5Z29uIHBvaW50cz0iMS40MCwxNS43MCAxLjY1LDE2LjQ2IDIuNDUsMTYuNDYgMS44MCwxNi45MyAyLjA1LDE3LjY5IDEuNDAsMTcuMjIgMC43NSwxNy42OSAxLjAwLDE2LjkzIDAuMzUsMTYuNDYgMS4xNSwxNi40NiIvPjxwb2x5Z29uIHBvaW50cz0iMTEuNDAsOC45MCAxMS42NSw5LjY2IDEyLjQ1LDkuNjYgMTEuODAsMTAuMTMgMTIuMDUsMTAuODkgMTEuNDAsMTAuNDIgMTAuNzUsMTAuODkgMTEuMDAsMTAuMTMgMTAuMzUsOS42NiAxMS4xNSw5LjY2Ii8+PC9nPjwvc3ZnPg==", "ms": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmZmIi8+PGcgZmlsbD0iI2NjMDAwMSI+PHJlY3QgeT0iMC4wMDAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIxLjQyOSIvPjxyZWN0IHk9IjIuODU3IiB3aWR0aD0iMzAiIGhlaWdodD0iMS40MjkiLz48cmVjdCB5PSI1LjcxNCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjEuNDI5Ii8+PHJlY3QgeT0iOC41NzEiIHdpZHRoPSIzMCIgaGVpZ2h0PSIxLjQyOSIvPjxyZWN0IHk9IjExLjQyOSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjEuNDI5Ii8+PHJlY3QgeT0iMTQuMjg2IiB3aWR0aD0iMzAiIGhlaWdodD0iMS40MjkiLz48cmVjdCB5PSIxNy4xNDMiIHdpZHRoPSIzMCIgaGVpZ2h0PSIxLjQyOSIvPjwvZz48cmVjdCB3aWR0aD0iMTUiIGhlaWdodD0iMTAuNyIgZmlsbD0iIzAxMDA2NiIvPjxjaXJjbGUgY3g9IjUuOSIgY3k9IjUuMzUiIHI9IjMuMSIgZmlsbD0iI2ZjMCIvPjxjaXJjbGUgY3g9IjYuOSIgY3k9IjUuMzUiIHI9IjIuNTUiIGZpbGw9IiMwMTAwNjYiLz48ZyBmaWxsPSIjZmMwIj48cG9seWdvbiBwb2ludHM9IjEwLjYwLDIuMjUgMTAuOTYsMy43OSAxMS45NSwyLjU2IDExLjYwLDQuMTAgMTMuMDIsMy40MiAxMi4wNCw0LjY2IDEzLjYyLDQuNjYgMTIuMjAsNS4zNSAxMy42Miw2LjA0IDEyLjA0LDYuMDQgMTMuMDIsNy4yOCAxMS42MCw2LjYwIDExLjk1LDguMTQgMTAuOTYsNi45MSAxMC42MCw4LjQ1IDEwLjI0LDYuOTEgOS4yNSw4LjE0IDkuNjAsNi42MCA4LjE4LDcuMjggOS4xNiw2LjA0IDcuNTgsNi4wNCA5LjAwLDUuMzUgNy41OCw0LjY2IDkuMTYsNC42NiA4LjE4LDMuNDIgOS42MCw0LjEwIDkuMjUsMi41NiAxMC4yNCwzLjc5Ii8+PC9nPjwvc3ZnPg==", "vi": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZGEyNTFkIi8+PGcgZmlsbD0iI2ZmMCI+PHBvbHlnb24gcG9pbnRzPSIxNS4wMCw0LjYwIDE2LjM1LDguNzUgMjAuNzEsOC43NSAxNy4xOCwxMS4zMSAxOC41MywxNS40NSAxNS4wMCwxMi44OSAxMS40NywxNS40NSAxMi44MiwxMS4zMSA5LjI5LDguNzUgMTMuNjUsOC43NSIvPjwvZz48L3N2Zz4=", "km": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjMDMyZWExIi8+PHJlY3QgeT0iNSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjEwIiBmaWxsPSIjZTAwMDI1Ii8+PGcgZmlsbD0iI2ZmZiI+PHJlY3QgeD0iOC41IiB5PSIxMi4zIiB3aWR0aD0iMTMiIGhlaWdodD0iMS4xIi8+PHJlY3QgeD0iMTAuMyIgeT0iMTAuMyIgd2lkdGg9IjkuNCIgaGVpZ2h0PSIyLjEiLz48cGF0aCBkPSJNMTMuNCAxMC4zVjcuNmwuOC0uNy44LTIgLjggMiAuOC43djIuN3oiLz48cGF0aCBkPSJNMTAuMyAxMC4zVjguNGwuOS0yLjIuOSAyLjJ2MS45ek0xNy45IDEwLjNWOC40bC45LTIuMi45IDIuMnYxLjl6Ii8+PC9nPjwvc3ZnPg==", "ar": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjMDA2YzM1Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9Ii45IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik03IDcuNmMxLTIuMiAyLTIuMiAzIDBzMiAyLjIgMyAwIDItMi4yIDMgMCAyIDIuMiAzIDAiLz48cGF0aCBkPSJNOSA1LjJoLjAxTTE0IDUuNGguMDFNMTkgNS4yaC4wMSIvPjwvZz48cmVjdCB4PSI2LjUiIHk9IjEyLjYiIHdpZHRoPSIxNiIgaGVpZ2h0PSIuOSIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjIxLjUiIHk9IjExLjYiIHdpZHRoPSIuOCIgaGVpZ2h0PSIyLjkiIHJ4PSIuMyIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik02LjUgMTMuMDVsLTEuMi40NSAxLjIuNDV6IiBmaWxsPSIjZmZmIi8+PC9zdmc+"},names={};var sel=document.getElementById('langsel');if(!sel)return;
+[].forEach.call(sel.options,function(o){names[o.value]=o.textContent.replace(/^\S+\s/,'');});
+var w=document.createElement('div');w.className='fdd';var b=document.createElement('button');b.type='button';var m=document.createElement('div');m.className='menu';m.hidden=true;
+Object.keys(names).forEach(function(c){var it=document.createElement('button');it.type='button';it.dataset.c=c;it.innerHTML='<img alt="" src="'+FL[c]+'"><span></span>';it.lastChild.textContent=names[c];it.addEventListener('click',function(){sel.value=c;sel.dispatchEvent(new Event('change',{bubbles:true}));m.hidden=true;sync();});m.appendChild(it);});
+w.appendChild(b);w.appendChild(m);sel.parentNode.insertBefore(w,sel.nextSibling);
+function sync(){var c=sel.value||'ko';var h='<img alt="" src="'+FL[c]+'"><span></span> <span>▾</span>';if(b.dataset.c!==c){b.dataset.c=c;b.innerHTML='<img alt="" src="'+FL[c]+'"><span></span><span>▾</span>';b.children[1].textContent=names[c];[].forEach.call(m.children,function(x){x.classList.toggle('on',x.dataset.c===c)});}}
+b.addEventListener('click',function(e){e.stopPropagation();m.hidden=!m.hidden;});document.addEventListener('click',function(){m.hidden=true;});
+sync();setInterval(sync,400);})();</script>
+<script>(function(){var ta=document.getElementById('names');if(!ta)return;ta.rows=1;
+function fit(){ta.style.height='auto';var h=ta.scrollHeight;if(h<44)h=44;ta.style.height=h+'px';}
+var b=document.createElement('button');b.type='button';b.id='nlbtn';b.textContent='\u21b5';b.setAttribute('aria-label','Enter');
+ta.parentNode.appendChild(b);
+b.addEventListener('click',function(){if(b.disabled)return;var v=ta.value;if(v&&!/\n$/.test(v))ta.value=v+'\n';else if(!v){ta.focus();return;}ta.dispatchEvent(new Event('input',{bubbles:true}));fit();ta.focus();try{ta.setSelectionRange(ta.value.length,ta.value.length)}catch(e){}});
+ta.addEventListener('input',fit);var last=-1;setInterval(function(){if(ta.value.length!==last){last=ta.value.length;fit();}b.disabled=!!ta.disabled||(typeof locked!=='undefined'&&locked)},300);fit();})();</script>
+<script>(function(){
+var defs=[{id:'rs',get:function(){return true},btn:function(){return document.querySelector('.advtgl[data-g=rs]')},txt:function(ob){return (ob.textContent||'').replace(/\s*\u21c4\s*/g,'').trim()}},
+{id:'by',get:function(){var r=document.querySelector('input[name=by]:checked');return !r||r.value==='on'},btn:function(){return document.querySelector('.advtgl[data-g=by]')}},
+{id:'rm',get:function(){try{return !!NF.rm}catch(e){return false}},btn:function(){return document.getElementById('rmBtn')}},
+{id:'dm',get:function(){try{return !!NF.dm}catch(e){return false}},btn:function(){return document.getElementById('dmBtn')}}];
+var rows=[];
+function build(){defs.forEach(function(d){if(d.row)return;var b=d.btn();if(!b)return;b.classList.add('advhide');
+ var row=document.createElement('div');row.className='rprow oxrow';
+ var x=document.createElement('button');x.type='button';x.className='rprb sq';x.addEventListener('click',function(){var ob=d.btn();if(!ob||ob.disabled)return;ob.click();sync();});row.appendChild(x);
+ b.parentNode.insertBefore(row,b.nextSibling);d.row=row;});}
+function sync(){defs.forEach(function(d){if(!d.row)return;var on=d.get(),ob=d.btn();[].forEach.call(d.row.children,function(x){var tx=d.txt?(ob?d.txt(ob):''):(on?'O':'X');if(x.textContent!==tx){x.textContent=tx;if(d.txt){x.style.fontSize=tx.length<=3?'clamp(14px,4.6vw,20px)':'11px';x.style.lineHeight='1.15';x.style.padding='2px';x.style.overflowWrap='anywhere';}}x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false');x.disabled=!!(ob&&ob.disabled);});});}
+var done=false;function arrange(){if(done)return;if(!defs.every(function(d){return d.row}))return;var e=document.getElementById('estT');if(!e||!e.parentNode)return;
+ var titles={rs:document.querySelector('h2[data-i18n=rsH]'),by:document.querySelector('h2[data-i18n=byH]'),rm:document.getElementById('rmH'),dm:document.getElementById('dmH')};if(!titles.rs||!titles.by||!titles.rm||!titles.dm)return;
+ var box=document.createElement('div');box.id='ox3';
+ ['rs','by','dm','rm'].forEach(function(k){var d=defs.filter(function(x){return x.id===k})[0];var c=document.createElement('div');c.className='ox3c';c.appendChild(titles[k]);c.appendChild(d.row);box.appendChild(c);});
+ e.parentNode.insertBefore(box,e);var rb=document.getElementById('rsbyRow');if(rb)rb.style.display='block';done=true;}
+build();arrange();sync();setInterval(function(){build();arrange();sync();},300);})();</script>
+<style id="oxst">#fnH,#nfH{display:none!important}#ox3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;align-items:start;margin:6px 0 12px}#ox3 .ox3c{flex:1 1 0;min-width:0}#ox3 h2{margin:0 0 8px!important;font-size:14px!important;line-height:1.25}#ox3 .oxrow{grid-template-columns:minmax(0,1fr)!important;margin:0!important;max-width:58px}#ox3 .oxrow .rprb.sq{font-size:clamp(16px,5vw,26px)}.oxrow{display:grid!important;grid-template-columns:minmax(0,58px)!important;gap:6px!important;margin:0 0 12px!important}.oxrow .rprb.sq{font-size:clamp(20px,6.5vw,28px)}</style>
+<script>(function(){var b=null;function mk(){if(b)return true;var e=document.getElementById('estT');if(!e||!e.parentNode)return false;b=document.createElement('button');b.type='button';b.id='setprint';b.className='advtgl';b.style.cssText='display:block;margin:2px 0 8px auto;min-width:0;width:fit-content;text-align:center;font-size:13px;padding:5px 10px;border-radius:8px';
+ b.addEventListener('click',function(){try{if(!b.disabled)openPrint()}catch(x){}});e.parentNode.insertBefore(b,e.nextSibling);return true}
+function sync(){if(!mk())return;var tx='\ud83d\udda8 '+((T[lang]&&T[lang].print!==undefined?T[lang]:T.en).print);if(b.textContent!==tx)b.textContent=tx;var has=false;try{has=S.stages.length>0}catch(x){}b.disabled=!has;}
+sync();setInterval(sync,400)})();</script>
+<script>
+window.fakeCount=function(ta){return ta.value.split('\n').filter(function(x){return x.trim()}).length};
+window.fakeNext=function(ta){var c=fakeCount(ta);return c>=100?10:Math.floor(c/10)*10+10};
+window.fakeLabel=function(ta){var n=fakeNext(ta);return lang==='ko'?'\uac00\uc0c1 \uc774\ub984 '+n+'\uba85':lang==='ja'?'\u30c0\u30df\u30fc\u540d '+n+'\u4eba':'Sample names '+n};
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+window.fakeName=function(){var len=3+Math.floor(Math.random()*3),o='';
+ if(lang==='ko'){var K='\uac00\ub098\ub2e4\ub77c\ub9c8\ubc14\uc0ac\uc544\uc790\ucc28\uce74\ud0c0\ud30c\ud558\uc11c\ubbfc\uc900\ub3c4\ud604\ud638\uc9c0\uc6b0\uc740\uc218\ud76c\ub9ac\ube5b\ub298\uc194\ubc14\ub78c\ubc88\uac1c\ub3cc\uc9c8\uc8fc\ud0c0\ubcf4\uc2a4\ud53c\ub4dc\ub098\ub798\ub85c\ucf13\ucd1d\uc54c\ub0a0\uc30d\uc4f1\ucd08\ub85d\ud30c\ub791'.split('');for(var i=0;i<len;i++)o+=rnd(K);return o}
+ if(lang==='ja'){var J='\u3042\u3044\u3046\u3048\u304a\u304b\u304d\u304f\u3051\u3053\u3055\u3057\u3059\u305b\u305d\u305f\u3061\u3064\u3066\u3068\u306a\u306b\u306c\u306d\u306e\u306f\u3072\u3075\u3078\u307b\u307e\u307f\u3080\u3081\u3082\u3084\u3086\u3088\u3089\u308a\u308b\u308c\u308d'.split('');for(var i=0;i<len;i++)o+=rnd(J);return o}
+ var C='bcdfghjklmnprstvwz'.split(''),V='aeiou'.split('');for(var i=0;i<len+1;i++)o+=(i%2?rnd(V):rnd(C));o=o.slice(0,len+1);return o.charAt(0).toUpperCase()+o.slice(1)};
+window.fakeFill=function(ta){var cur=ta.value.split('\n').filter(function(x){return x.trim()}),n=fakeNext(ta);if(cur.length>=100)cur=[];var set={};cur.forEach(function(x){set[x]=1});var guard=0;while(cur.length<n&&guard++<5000){var nm=fakeName();if(!set[nm]){set[nm]=1;cur.push(nm)}}ta.value=cur.join('\n');ta.dispatchEvent(new Event('input',{bubbles:true}))};
+(function(){var mk=document.querySelector('.mk'),mb=document.getElementById('make'),cl=document.getElementById('clearnames'),sm=document.getElementById('sample');if(!mk||!mb||!cl||!sm)return;
+var L={ko:'\uac00\uc0c1 \uc774\ub984 \ub123\uae30',ja:'\u30c0\u30df\u30fc\u540d\u3092\u5165\u308c\u308b',en:'Fill sample names'};
+var b=document.createElement('button');b.type='button';b.id='fakebtn';b.className='fakebtn';mb.parentNode.insertBefore(b,mb.nextSibling);
+var br=document.createElement('span');br.className='mkbr';mb.parentNode.insertBefore(br,cl);
+b.addEventListener('click',function(){if(b.disabled)return;fakeFill(document.getElementById('names'));});
+function sync(){var ta=document.getElementById('names');var tx=fakeLabel(ta);if(b.textContent!==tx)b.textContent=tx;b.disabled=!!(typeof locked!=='undefined'&&locked);}
+sync();setInterval(sync,400)})();
+</script>
+<style id="fakest">.mk{flex-wrap:wrap!important}.mkbr{flex:0 0 100%;height:0}.fakebtn{background:#18212f;border:2px solid var(--acc);color:var(--acc);border-radius:10px;font-weight:800;font-size:15px;padding:9px 14px;cursor:pointer;white-space:nowrap}.fakebtn:disabled{opacity:.4;cursor:default}#clearnames{margin-top:4px}</style>
+<script>(function(){
+var L={ko:'\uac00\uc0c1 \uc774\ub984 \ub123\uae30',ja:'\u30c0\u30df\u30fc\u540d\u3092\u5165\u308c\u308b',en:'Fill sample names'};
+function setup(c){var ta=document.getElementById(c.ta),mk=document.getElementById(c.mk),cl=document.getElementById(c.cl);if(!ta||!mk||!cl)return;
+ ta.rows=1;var wrap=document.createElement('div');wrap.className='ta';var gut=document.createElement('div');gut.className='gut';gut.setAttribute('aria-hidden','true');
+ ta.parentNode.insertBefore(wrap,ta);wrap.appendChild(gut);wrap.appendChild(ta);
+ var nl=document.createElement('button');nl.type='button';nl.className='nlb';nl.textContent='\u21b5';wrap.appendChild(nl);
+ function gutter(){var lines=ta.value.split('\n'),last=-1,n=0,html='';lines.forEach(function(l,i){if(l.trim())last=i});lines.forEach(function(l,i){if(l.trim()){n++;html+='<div>'+n+'</div>'}else if(i===last+1){html+='<div class="nx">'+(n+1)+'</div>'}else html+='<div>&nbsp;</div>'});gut.innerHTML=html}
+ function fit(){ta.style.height='auto';var h=ta.scrollHeight;if(h<44)h=44;ta.style.height=h+'px';gutter();gut.scrollTop=ta.scrollTop}
+ ta.addEventListener('scroll',function(){gut.scrollTop=ta.scrollTop});ta.addEventListener('input',fit);var last=-1;setInterval(function(){if(ta.value.length!==last){last=ta.value.length;fit()}nl.disabled=!!(typeof locked!=='undefined'&&locked)},300);fit();
+ nl.addEventListener('click',function(){if(nl.disabled)return;var v=ta.value;if(!v){ta.focus();return}if(!/\n$/.test(v))ta.value=v+'\n';ta.dispatchEvent(new Event('input',{bubbles:true}));fit();ta.focus();try{ta.setSelectionRange(ta.value.length,ta.value.length)}catch(e){}});
+ var b=document.createElement('button');b.type='button';b.className='fakebtn';mk.parentNode.insertBefore(b,mk.nextSibling);
+ var br=document.createElement('span');br.className='mkbr';cl.parentNode.insertBefore(br,cl);
+ b.addEventListener('click',function(){if(b.disabled)return;fakeFill(ta);fit()});
+ setInterval(function(){var tx=fakeLabel(ta);if(b.textContent!==tx)b.textContent=tx;b.disabled=!!(typeof locked!=='undefined'&&locked)},400);
+ var raf=0,t0=0,HOLD=2000,fired=false;function setP(p){cl.style.setProperty('--p',p+'%')}
+ function stop(){cancelAnimationFrame(raf);raf=0;if(!fired)setP(0)}
+ function step(now){var p=Math.min(100,(now-t0)/HOLD*100);setP(p);if(p>=100){raf=0;fired=true;try{window[c.fn]();window[c.fn]()}catch(e){}setTimeout(function(){fired=false;setP(0);fit()},250);return}raf=requestAnimationFrame(step)}
+ cl.addEventListener('pointerdown',function(e){if(cl.disabled||raf)return;fired=false;t0=performance.now();raf=requestAnimationFrame(step)});
+ ['pointerup','pointercancel','pointerleave'].forEach(function(n){cl.addEventListener(n,stop)});
+ cl.addEventListener('contextmenu',function(e){e.preventDefault()});
+ cl.addEventListener('click',function(e){e.stopImmediatePropagation();e.preventDefault()},true);
+}
+setup({ta:'glnames',mk:'glmake',cl:'glclear',fn:'glClear'});setup({ta:'lgnames',mk:'lgmake',cl:'lgclear',fn:'lgClear'});
+})();</script>
+<style id="glbst">#glapp .btns,#lgapp .btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#glcnt,#lgcnt{display:none!important}#glapp h2[data-gt=plH],#lgapp h2[data-gt=plH]{display:none!important}#glclear,#lgclear{opacity:.5;position:relative;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-size:13px!important;padding:8px 10px!important}#glclear::before,#lgclear::before{content:'';position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:rgba(255,80,60,.6);pointer-events:none}
+.ta .nlb{flex:0 0 auto;align-self:flex-start;margin:8px 8px 0 0;width:44px;height:36px;border-radius:10px;border:2px solid var(--acc);background:var(--acc);color:#0a1200;font-size:20px;font-weight:900;cursor:pointer;padding:0}.ta .nlb:disabled{opacity:.4}#glapp .ta textarea,#lgapp .ta textarea{min-height:0!important;resize:none!important;overflow-y:hidden!important;padding-bottom:10px!important;border:0!important;background:transparent!important;margin:0!important}</style>
+<style>.ta{display:none!important}
+.npg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0;padding:8px;background:#0d1522;border:1px solid #2a3a55;border-radius:12px}
+.npc{position:relative;display:flex;align-items:center;background:#111b2c;border:1px solid #2a3a55;border-radius:8px;min-width:0}
+.npc:focus-within{border-color:var(--acc)}
+.npc b{flex:0 0 auto;min-width:28px;text-align:center;font-size:15px;font-weight:800;color:var(--acc)}
+.npc.e b{opacity:.3}
+.npc input{flex:1 1 auto;min-width:0;width:100%;background:transparent;border:0;outline:0;color:#e8eefc;font-size:16px;line-height:30px;padding:2px 4px;font-family:inherit}
+.npc .npe{display:none;flex:0 0 auto;width:30px;height:30px;margin:2px;border:0;border-radius:6px;background:var(--acc);color:#0b1220;font-size:16px;font-weight:800;padding:0}
+.npc:focus-within .npe{display:block}
+.npg.dis .npc{opacity:.6}</style>
+<script>(function(){['names','glnames','lgnames'].forEach(function(id){var ta=document.getElementById(id);if(!ta)return;var anchor=ta.closest('.ta')||ta;var g=document.createElement('div');g.className='npg';anchor.parentNode.insertBefore(g,anchor.nextSibling);var last=null;
+function vals(){return[].map.call(g.querySelectorAll('input'),function(x){return x.value})}
+function cell(v){var d=document.createElement('div');d.className='npc';var n=document.createElement('b');var i=document.createElement('input');i.type='text';i.value=v;i.setAttribute('enterkeyhint','next');i.autocomplete='off';i.spellcheck=false;var e=document.createElement('button');e.type='button';e.className='npe';e.textContent='\u21b5';d.appendChild(n);d.appendChild(i);d.appendChild(e);return d}
+function num(){[].forEach.call(g.children,function(d,k){d.firstChild.textContent=k+1;d.classList.toggle('e',!d.children[1].value.trim())})}
+function build(){var arr=ta.value.split('\n').map(function(x){return x.trim()}).filter(Boolean);g.innerHTML='';arr.concat(['']).forEach(function(v){g.appendChild(cell(v))});num();last=ta.value}
+function push(){var a=vals();while(a.length&&!a[a.length-1].trim())a.pop();var v=a.join('\n');if(v!==ta.value){ta.value=v;last=v;ta.dispatchEvent(new Event('input',{bubbles:true}))}else last=v;var ins=g.querySelectorAll('input');if(ins[ins.length-1].value.trim())g.appendChild(cell(''));num()}
+function idx(el){return[].indexOf.call(g.querySelectorAll('input'),el)}
+g.addEventListener('input',function(e){if(e.target.tagName==='INPUT')push()});
+g.addEventListener('keydown',function(e){if(e.target.tagName!=='INPUT')return;var ins=g.querySelectorAll('input'),k=idx(e.target);if(e.key==='Enter'){e.preventDefault();if(ins[k+1])ins[k+1].focus()}else if(e.key==='Backspace'&&!e.target.value&&k>0&&k<ins.length-1){e.preventDefault();g.removeChild(g.children[k]);g.querySelectorAll('input')[k-1].focus();push()}});
+g.addEventListener('click',function(e){if(e.target.className==='npe'){var ins=g.querySelectorAll('input'),k=idx(e.target.previousSibling);if(ins[k+1])ins[k+1].focus()}});
+g.addEventListener('focusout',function(e){setTimeout(function(){if(!g.contains(document.activeElement)&&last===ta.value){var a=vals();if(a.some(function(x,k){return!x.trim()&&k<a.length-1}))build()}},50)});
+build();setInterval(function(){var foc=g.contains(document.activeElement);if(ta.value!==last&&!(foc&&0)){build()}var dis=!!(ta.disabled||(typeof locked!=='undefined'&&locked));g.classList.toggle('dis',dis);[].forEach.call(g.querySelectorAll('input'),function(x){if(x.disabled!==dis)x.disabled=dis})},300)})})();</script>
+<script>(function(){var o=document.getElementById('out');if(!o)return;function mark(){o.querySelectorAll('.board.vert .col').forEach(function(c){var n=c.querySelectorAll('.cm .m').length;c.classList.toggle('many',n>=8)})}
+new MutationObserver(mark).observe(o,{childList:true,subtree:true});mark()})();</script>
 </body>
 </html>
