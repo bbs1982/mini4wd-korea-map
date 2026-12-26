@@ -1,103 +1,12 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "events": [
     {
-      "date": "2026-12-25",
-      "time": "13:00",
-      "title": "금요일 레이스 안내",
-      "place": "고양경기장",
-      "url": "https://cafe.naver.com/mn4wd/272653"
-    },
-    {
-      "date": "2026-12-25",
-      "place": "일산49몰",
+      "date": "2026-12-26",
       "time": "14:00",
-      "title": "기본킷",
-      "url": "https://m.cafe.naver.com/ca-fe/web/cafes/14154176/articles/272571"
-    },
-    {
-      "date": "2026-12-25",
-      "place": "강릉 MAKE",
-      "time": "16:00",
-      "title": "크리스마스 대회 M3 (MAKE가 산타다)",
-      "url": "https://cafe.naver.com/f-e/cafes/14154176/articles/272518"
-    },
-    {
-      "date": "2026-12-25",
-      "place": "수원VXR경기장",
-      "time": "16:00",
-      "title": "크리스마스이벤트 라이트레이스(M3스피드)",
-      "url": "https://cafe.naver.com/f-e/cafes/14154176/articles/272506"
-    },
-    {
-      "date": "2026-12-25",
-      "place": "인천SN경기장",
-      "time": "16:00",
-      "title": "크리스마스 레이스 M3",
-      "url": "https://cafe.naver.com/f-e/cafes/14154176/articles/272438"
-    },
-    {
-      "date": "2026-12-25",
-      "place": "일산49몰",
-      "time": "16:30",
-      "title": "비기너 M2B",
-      "url": "https://m.cafe.naver.com/ca-fe/web/cafes/14154176/articles/272571"
-    },
-    {
-      "date": "2026-12-25",
-      "place": "인천SN경기장",
-      "time": "17:30",
-      "title": "크리스마스 레이스 M2",
-      "url": "https://cafe.naver.com/f-e/cafes/14154176/articles/272438"
-    },
-    {
-      "date": "2026-12-25",
-      "place": "퍼즈팩토리",
-      "time": "18:30",
-      "title": "M2B 랜덤팀전",
-      "url": "https://cafe.naver.com/mn4wd/272543"
-    },
-    {
-      "date": "2026-12-25",
-      "place": "수원VXR경기장",
-      "time": "21:00",
-      "title": "티켓레이스 M1 스톡 팀전",
-      "url": "https://cafe.naver.com/mn4wd/272582"
-    },
-    {
-      "date": "2026-12-25",
-      "time": "",
-      "title": "크리스마스 경기",
-      "place": "MH 대구 미니카 경기장",
-      "url": "https://cafe.naver.com/f-e/cafes/14154176/articles/272544"
-    },
-    {
-      "date": "2026-12-25",
-      "place": "마산 경기장",
-      "time": "",
-      "title": "크리스마스 레이스",
-      "url": "https://cafe.naver.com/mn4wd/272547"
-    },
-    {
-      "date": "2026-12-25",
-      "place": "메모리아",
-      "time": "",
-      "title": "CHRISTMAS EVENT RACE",
-      "url": "https://cafe.naver.com/mn4wd/272553"
-    },
-    {
-      "date": "2026-12-25",
-      "time": "",
-      "title": "크리스마스 + 연말 레이스",
-      "place": "샤프트경기장",
-      "url": "https://cafe.naver.com/mn4wd/272588"
-    },
-    {
-      "date": "2026-12-25",
-      "place": "타미야 마리오점",
-      "time": "",
-      "title": "모두가하는 산타레이스",
-      "url": "https://cafe.naver.com/f-e/cafes/14154176/articles/272451"
+      "title": "토박이 레이싱 M2B",
+      "place": "양천 빅박스 경기장",
+      "url": "https://cafe.naver.com/mn4wd/272664"
     },
     {
       "date": "2026-12-26",
@@ -115,10 +24,31 @@
     },
     {
       "date": "2026-12-26",
+      "time": "16:00",
+      "title": "토박이 레이싱 M3",
+      "place": "양천 빅박스 경기장",
+      "url": "https://cafe.naver.com/mn4wd/272664"
+    },
+    {
+      "date": "2026-12-26",
       "place": "일산49몰",
       "time": "16:30",
       "title": "B-MAX",
       "url": "https://m.cafe.naver.com/ca-fe/web/cafes/14154176/articles/272571"
+    },
+    {
+      "date": "2026-12-26",
+      "time": "20:00",
+      "title": "정기레이스 오픈클래스",
+      "place": "수원VXR경기장",
+      "url": "https://cafe.naver.com/mn4wd/272676"
+    },
+    {
+      "date": "2026-12-26",
+      "time": "",
+      "title": "토요일 레이스 및 송년의 밤 안내",
+      "place": "고양경기장",
+      "url": "https://cafe.naver.com/mn4wd/272684"
     },
     {
       "date": "2026-12-26",
@@ -171,13 +101,6 @@
     },
     {
       "date": "2026-12-27",
-      "place": "수원VXR경기장",
-      "time": "",
-      "title": "VXR 2026 감사제이벤트 레이스",
-      "url": "https://cafe.naver.com/f-e/cafes/14154176/articles/272506"
-    },
-    {
-      "date": "2026-12-27",
       "time": "",
       "title": "일요일 B-MAX FMA/FM/S2",
       "place": "아테네경기장",
@@ -189,20 +112,6 @@
       "time": "",
       "title": "마지막 일요일 이벤트경기 오픈(OPEN) 클래스",
       "url": "https://cafe.naver.com/mn4wd/272573"
-    },
-    {
-      "date": "2026-12-27",
-      "time": "",
-      "title": "이벤트경기 M2 클래스",
-      "place": "타미야 마리오점",
-      "url": "https://cafe.naver.com/mn4wd/272627"
-    },
-    {
-      "date": "2026-12-27",
-      "time": "",
-      "title": "M1·M2B·M2",
-      "place": "퍼즈팩토리",
-      "url": "https://cafe.naver.com/mn4wd/272646"
     }
   ]
 }
