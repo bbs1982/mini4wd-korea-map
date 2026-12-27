@@ -1,76 +1,5 @@
 {
-  "updated": "2026-12-26",
   "events": [
-    {
-      "date": "2026-12-26",
-      "time": "14:00",
-      "title": "토박이 레이싱 M2B",
-      "place": "양천 빅박스 경기장",
-      "url": "https://cafe.naver.com/mn4wd/272664"
-    },
-    {
-      "date": "2026-12-26",
-      "place": "일산49몰",
-      "time": "14:00",
-      "title": "M3 기본킷",
-      "url": "https://m.cafe.naver.com/ca-fe/web/cafes/14154176/articles/272571"
-    },
-    {
-      "date": "2026-12-26",
-      "place": "퍼즈팩토리",
-      "time": "14:00",
-      "title": "M2 개인전",
-      "url": "https://cafe.naver.com/mn4wd/272543"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "16:00",
-      "title": "토박이 레이싱 M3",
-      "place": "양천 빅박스 경기장",
-      "url": "https://cafe.naver.com/mn4wd/272664"
-    },
-    {
-      "date": "2026-12-26",
-      "place": "일산49몰",
-      "time": "16:30",
-      "title": "B-MAX",
-      "url": "https://m.cafe.naver.com/ca-fe/web/cafes/14154176/articles/272571"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "20:00",
-      "title": "정기레이스 오픈클래스",
-      "place": "수원VXR경기장",
-      "url": "https://cafe.naver.com/mn4wd/272676"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "",
-      "title": "토요일 레이스 및 송년의 밤 안내",
-      "place": "고양경기장",
-      "url": "https://cafe.naver.com/mn4wd/272684"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "",
-      "title": "주말 토요일 M2B",
-      "place": "아테네경기장",
-      "url": "https://cafe.naver.com/mn4wd/272652"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "",
-      "title": "Bmax+M2 클래스",
-      "place": "언더독 아지트",
-      "url": "https://cafe.naver.com/mn4wd/272628"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "",
-      "title": "이벤트경기 M2 클래스",
-      "place": "타미야 마리오점",
-      "url": "https://cafe.naver.com/mn4wd/272611"
-    },
     {
       "date": "2026-12-27",
       "place": "퍼즈팩토리",
@@ -101,9 +30,9 @@
     },
     {
       "date": "2026-12-27",
+      "place": "아테네경기장",
       "time": "",
       "title": "일요일 B-MAX FMA/FM/S2",
-      "place": "아테네경기장",
       "url": "https://cafe.naver.com/mn4wd/272652"
     },
     {
@@ -112,6 +41,14 @@
       "time": "",
       "title": "마지막 일요일 이벤트경기 오픈(OPEN) 클래스",
       "url": "https://cafe.naver.com/mn4wd/272573"
+    },
+    {
+      "date": "2026-12-27",
+      "place": "고양경기장",
+      "time": "",
+      "title": "일요일 레이스",
+      "url": "https://cafe.naver.com/f-e/cafes/14154176/articles/272711?menuid=67"
     }
-  ]
+  ],
+  "updated": "2026-12-27"
 }
