@@ -48,8 +48,6 @@ button{font:inherit;color:inherit}
 <style>
 .wrap{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 70px)}
 .pal{padding:14px;border-right:1px solid var(--line);background:var(--panel);overflow:auto}
-.pal h2{margin:14px 0 6px;font-size:13px;font-weight:700;color:var(--muted)}
-.pal h2:first-child{margin-top:0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .pc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:8px 4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--paper);cursor:pointer;font-size:12px;line-height:1.3;text-align:center}
 .pc:hover{border-color:var(--accent)}
@@ -76,10 +74,9 @@ button{font:inherit;color:inherit}
 .map svg{display:block;overflow:visible;touch-action:none;margin:var(--py,0px) var(--px,0px)}
 .map [data-i]{cursor:grab}
 .map[data-tool=delete] [data-i]{cursor:crosshair}
-#bFx{min-width:0;padding:4px 9px;font-size:12px;line-height:1.3}#bFx[aria-pressed=false]{color:var(--muted);background:transparent;border-style:dashed}#bTMove{min-width:9.5em}.bar #bTMove[data-mode=delete]{background:#b3261e;color:#fff;border-color:#b3261e;font-weight:700}
+#bFx{min-width:0;padding:4px 9px;font-size:12px;line-height:1.3}#bFx[aria-pressed=false]{color:var(--muted);background:transparent;border-style:dashed}
 .map[data-tool=delete]{outline:3px solid #b3261e;outline-offset:-3px}
 #toast{position:fixed;left:50%;top:76px;transform:translateX(-50%) translateY(-12px);max-width:min(92vw,420px);padding:9px 14px;border-radius:8px;background:var(--ink);color:var(--panel);font-size:13px;line-height:1.4;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}#toast.on{opacity:1;transform:translateX(-50%)}
-.empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:8px 14px;border-radius:6px;background:rgba(23,48,43,.82);color:#fff;font-size:14px;pointer-events:none;text-align:center;max-width:80%}
 .stats{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px 14px;border-top:1px solid var(--line);background:var(--panel);font-size:14px}
 .tally{position:sticky;bottom:0;z-index:5;padding:3px 10px;border-top:1px solid var(--line);background:var(--panel);font-size:11px;line-height:1.35;opacity:.96}.tally .tt{display:flex;justify-content:space-between;font-weight:800}.tally .tr{display:flex;justify-content:space-between}.tally .tr b{font-weight:700}@media print{.tally{display:none}}.tally .tr b{font-weight:800}
 .sizebar{padding:8px 14px;border-top:1px solid var(--line);background:var(--panel);font-size:14px}.sizebar label{display:inline-flex;align-items:center;gap:6px}.sizebar input{width:56px;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:inherit;font:inherit}
@@ -100,8 +97,7 @@ button{font:inherit;color:inherit}
     <div class="sizebar" id="sizebar">
       <label><span id="lBoard"></span><input id="bw" type="number" min="1" max="10" step="0.5"> × <input id="bh" type="number" min="1" max="10" step="0.5"> m <button id="bApply" type="button"></button></label><span class="mv" role="group" id="mvG"><span id="lMove"></span><button id="bML" data-mv="-10,0">←</button><button id="bMU" data-mv="0,-10">↑</button><button id="bMD" data-mv="0,10">↓</button><button id="bMR" data-mv="10,0">→</button></span>
     </div>
-    <div class="map" id="map"><svg id="svg"></svg><p class="empty" id="empty"></p></div>
-    <div class="tally" id="tally" hidden></div>
+    <div class="map" id="map"><svg id="svg"></svg><div class="tally" id="tally" hidden></div></div>
     <div class="stats" id="stats">
       <span><span id="lPieces"></span> <b id="vPieces"></b></span>
       <span><span id="lLen"></span> <b id="vLen"></b> <small id="vLap"></small></span>
@@ -125,7 +121,7 @@ body:has(.lang [data-lang=ko][aria-pressed=true]) .lic .ko,body:has(.lang [data-
 (function(){
   var mq=window.matchMedia('(max-width:760px)');
   function place(){
-    var hd=document.getElementById('hdrAct'),bar=document.getElementById('bar'),z=document.getElementById('bZout');
+    var hd=document.getElementById('hdrAct'),bar=document.getElementById('bar'),z=document.getElementById('bFit');
     if(!hd||!bar)return;
     ['bSave','bShare','bPrint'].forEach(function(id){
       var b=document.getElementById(id);if(!b)return;
@@ -146,13 +142,6 @@ body:has(.lang [data-lang=ko][aria-pressed=true]) .lic .ko,body:has(.lang [data-
     document.addEventListener('click',function(e){if(lg.classList.contains('open')&&!(e.target.closest&&e.target.closest('#langList'))){lg.classList.remove('open');lb.setAttribute('aria-expanded','false')}});
     lg.querySelectorAll('[data-lang]').forEach(function(b){new MutationObserver(cur).observe(b,{attributes:true,attributeFilter:['aria-pressed']});b.addEventListener('click',function(){lg.classList.remove('open');lb.setAttribute('aria-expanded','false');setTimeout(cur,0)})});
     cur();setTimeout(cur,300);
-  }
-  /* the Delete button is a switch: while it is on, every part you tap disappears (same mode as the build/delete button) */
-  var del=document.getElementById('bDel'),tm=document.getElementById('bTMove'),mp=document.getElementById('map');
-  if(del&&tm&&mp){
-    del.addEventListener('click',function(e){e.stopImmediatePropagation();e.preventDefault();tm.click()},true);
-    var sync=function(){var on=mp.dataset.tool==='delete';del.setAttribute('aria-pressed',on?'true':'false')};
-    new MutationObserver(sync).observe(mp,{attributes:true,attributeFilter:['data-tool']});sync();
   }
 })();
 </script>
@@ -230,6 +219,12 @@ body:has(.lang [data-lang=ko][aria-pressed=true]) .lic .ko,body:has(.lang [data-
 .shsep{border-top:1px solid var(--line);margin:14px 0 10px}.shlab{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
 .shm{min-height:18px;margin:8px 0 0;font-size:13px;color:var(--mat)}
 @media (pointer:coarse){.ov .shgo,.shrow2 input{min-height:44px}.ov .shx{min-width:44px;min-height:44px}}
+/* board size and arrows on one row; the parts list inside the board area; the locked view */
+#sizebar #bApply{background:var(--panel);color:var(--ink)}
+#sizebar{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}#sizebar label,#sizebar .mv{flex:none}@media (max-width:520px){#sizebar{gap:4px 6px;font-size:12px}#sizebar input{width:38px}#sizebar .mv button{min-width:28px;padding:2px 4px}#sizebar button{padding:2px 6px}}
+.map .tally{position:sticky;left:0;bottom:-24px;width:100%;box-sizing:border-box;margin:6px 0 -24px;border:1px solid var(--line);border-radius:6px}
+.map{overflow-anchor:none}
+.map .tally{font-size:5.5px;line-height:1.3;padding:2px 8px;gap:0 8px}.map.lock{flex-direction:column}.map.lock svg{flex:none}.map.lock .tally{position:static;flex:none;align-self:stretch;margin:0;border-radius:0}
 </style>
 <div class="ov" id="shOv" hidden role="dialog" aria-modal="true" aria-labelledby="shT"><div class="box shbox"><div class="shhead"><b id="shT"></b><button id="shX" class="shx" aria-label="close">&times;</button></div>
 <div class="shgrid"><button id="shImg" class="shopt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10.5" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 17"/></svg><b id="shImgT"></b><small id="shImgH"></small></button>
@@ -249,7 +244,6 @@ const VE='vector-effect="non-scaling-stroke"';
 
 // seg: ['s',length] straight | ['a',radius,angle,sign] arc (+1 = right turn) | ['w',length,amplitude] wave
 // l = the piece length (m) that the reference adds to "Track length" (sum over all lanes)
-const A=(id,o)=>o;
 const DEFS={
  Str1:{n:3,lab:'straight',l:1.62,seg:[['s',54]]},
  Cor1R:{n:3,lab:'corner45',l:1.27,seg:[['a',54,45,1]],dir:'R'},Cor1L:{n:3,lab:'corner45',l:1.27,seg:[['a',54,45,-1]],dir:'L'},
@@ -276,9 +270,9 @@ const DEFS={
 };
 // rainbow changer: lane crossings on the two straight legs
 DEFS.Lan2R.cross=DEFS.Lan2L.cross=[[54,108],[277.65,331.65]];
-const GROUPS={
- 3:[['g_s',['Str1']],['g_c',['Cor1R','Cor1L']],['g_x',['Lan1','Chi1','Str2','Bri1','Ban1','Bri2','Lan2L']]],
- 5:[['g_s',['Str3','Str4','Str5','Str6']],['g_c',['Cor2R','Cor2L','Cor3R','Cor3L','Cor4R','Cor4L','Cor5R','Cor5L']],['g_x',['Lan4','Lan3R','Lan3L','Chi2','Bri3','Bri4','Ban2']]]
+const PALETTE={
+ 3:['Str1','Cor1R','Cor1L','Lan1','Chi1','Str2','Bri1','Ban1','Bri2','Lan2L'],
+ 5:['Str3','Str4','Str5','Str6','Cor2R','Cor2L','Cor3R','Cor3L','Cor4R','Cor4L','Cor5R','Cor5L','Lan4','Lan3R','Lan3L','Chi2','Bri3','Bri4','Ban2']
 };
 const MIR={};Object.keys(DEFS).forEach(k=>{if(DEFS[k].dir){MIR[k]=k.slice(0,-1)+(DEFS[k].dir==='R'?'L':'R')}});
 // clicking a piece turns it 180 degrees: curves swap hand, one-way parts are laid the other way round (same part, same length)
@@ -298,40 +292,37 @@ DEFS.CutP3={n:3,lab:'cut',l:0,seg:[['s',34]],deco:'ct',cutmm:0};DEFS.CutP5={n:5,
 
 const I18N={
 ko:{back:'← 카붐맵',title:'미니4WD 코스 메이커',sub:'부품을 눌러 코스를 이어 붙이세요. 광고 없이 브라우저에서만 동작합니다.',
- L_cut:'자른 직선',cutName:'자른 직선',cutHint:'직선 1칸({n} cm)보다 짧게 · mm',cutBad:'{a}~{b} mm 사이로 입력하세요',g_s:'직선',g_c:'코너',g_x:'특수 구간',dirR:'우',dirL:'좌',
+ L_cut:'자른 직선',cutName:'자른 직선',cutHint:'직선 1칸({n} cm)보다 짧게 · mm',cutBad:'{a}~{b} mm 사이로 입력하세요',dirR:'우',dirL:'좌',
  L_straight:'직선',L_start:'스타트',L_corner45:'45° 코너',L_corner90:'90° 코너',L_lane:'레인 체인저',L_rainbow:'레인보우 체인저',L_wave:'웨이브',L_slope:'슬로프',L_jump:'메롱',L_bank:'뱅크',
  L_str14:'직선 ¼',L_str12:'직선 ½',L_str34:'직선 ¾',L_digital:'디지털 커브',L_r2100:'R2100 커브',L_burning:'버닝 체인저',L_slope12:'슬로프 ½',
- undo:'되돌리기',redo:'다시 실행',del:'삭제',rot:'시작 방향 회전',flipH:'좌우 반전',flipV:'상하 반전',move:'트랙 이동 (10 cm)',tMove:'만들기 모드 (Q)',save:'저장',buzz:'진동 테스트',apply:'적용',print:'출력',printH:'인쇄 창이 뜨지 않으면 이미지를 길게 눌러 저장한 뒤, 사진 앱에서 인쇄하세요.',imgH:'이미지를 길게 누르거나 오른쪽 클릭해서 저장하세요.',imgErr:'이미지를 만들지 못했습니다. 화면 캡처를 이용해 주세요.',close:'닫기',tDel:'지우기 모드 (W)',tSwitch:'누르면 만들기 ⇄ 지우기가 바뀌어요',lane3:'3레인',lane5:'5레인',
- share:'공유하기',shareT:'코스 공유',shImgH:'보드 그림 그대로 보내요',shLinkH:'받은 사람이 같은 코스를 열어 고쳐요',shImg:'이미지 공유',shLink:'링크 공유',shCopy:'복사',shCopied:'복사했어요',shOpenT:'받은 코스 열기',shPh:'링크나 코드를 붙여넣기',shOpen:'열기',shBad:'열 수 없는 링크나 코드예요',shShared:'공유했어요',clear:'모두 지우기',reset:'초기화',random:'랜덤 생성',zin:'확대',zout:'축소',fit:'화면에 맞추기',
+ undo:'뒤로',redo:'앞으로',del:'삭제',flipH:'좌우 반전',flipV:'상하 반전',move:'트랙 이동 (10 cm)',save:'세이브',apply:'적용',print:'출력',printH:'인쇄 창이 뜨지 않으면 이미지를 길게 눌러 저장한 뒤, 사진 앱에서 인쇄하세요.',imgH:'이미지를 길게 누르거나 오른쪽 클릭해서 저장하세요.',imgErr:'이미지를 만들지 못했습니다. 화면 캡처를 이용해 주세요.',close:'닫기',lane3:'3레인',lane5:'5레인',
+ share:'공유',shareT:'내 코스 보내기',shImgH:'사진으로 보내요. 받는 사람은 보기만 해요',shLinkH:'링크로 보내요. 받는 사람이 열어서 고칠 수 있어요',shImg:'사진으로 보내기',shLink:'링크로 보내기',shCopy:'링크 복사',shCopied:'복사했어요',shOpenT:'받은 코스 열기',shPh:'링크나 코드를 붙여넣기',shOpen:'열기',shBad:'열 수 없는 링크나 코드예요',shShared:'공유했어요',reset:'전부 지우기',random:'랜덤 생성',
  pieces:'부품',len:'트랙 길이',lap:'레인 1개 평균 {v} m',size:'차지하는 크기',board:'보드',inside:'보드 안에 들어갑니다',outside:'보드 밖으로 나갑니다',
- empty:'부품을 눌러 코스를 시작하세요. 초록 화살표를 끌면 시작 위치를 옮길 수 있습니다.',
- boardLen:'트랙 길이',fxOn:'효과 ON',fxOff:'효과 OFF',fxTip:'조각을 들어 올릴 때의 효과, 불꽃, 딱 소리를 켜거나 끕니다',noFit:'이 스타트 자리에서는 코스를 만들 수 없어요. 스타트 위치를 바꿔 주세요.',pillar:'받침대',
+ boardLen:'트랙 길이',fxOn:'효과 ON',fxOff:'효과 OFF',fxTip:'조각을 들어 올릴 때의 효과, 불꽃, 딱 소리를 켜거나 끕니다',making:'만드는 중…',noRoom:'보드가 작아서 랜덤 코스를 만들지 못했어요. 보드를 4 × 2 m 이상으로 키워 주세요.',noFit:'이 스타트 자리에서는 코스를 만들 수 없어요. 스타트 위치를 바꿔 주세요.',pillar:'받침대',
  note:'격자 한 칸은 1 m입니다. 트랙 길이는 부품마다 정해진 길이를 모든 레인 기준으로 합한 값입니다(3레인이면 3바퀴 분). 3레인 폭 36 cm, 5레인 폭 60 cm입니다.'},
 ja:{back:'← カブームマップ',title:'ミニ四駆 コースメーカー',sub:'パーツをタップしてコースをつなげます。広告なし、ブラウザだけで動きます。',
- L_cut:'カット直線',cutName:'カット直線',cutHint:'直線1本({n} cm)より短く · mm',cutBad:'{a}〜{b} mm で入力してください',g_s:'ストレート',g_c:'コーナー',g_x:'セクション',dirR:'右',dirL:'左',
+ L_cut:'カット直線',cutName:'カット直線',cutHint:'直線1本({n} cm)より短く · mm',cutBad:'{a}〜{b} mm で入力してください',dirR:'右',dirL:'左',
  L_straight:'ストレート',L_start:'スタート',L_corner45:'45°コーナー',L_corner90:'90°コーナー',L_lane:'レーンチェンジャー',L_rainbow:'レインボーチェンジャー',L_wave:'ウェーブ',L_slope:'スロープ',L_jump:'ジャンプ',L_bank:'バンク',
  L_str14:'ストレート ¼',L_str12:'ストレート ½',L_str34:'ストレート ¾',L_digital:'デジタルカーブ',L_r2100:'R2100カーブ',L_burning:'バーニングチェンジャー',L_slope12:'スロープ ½',
- undo:'元に戻す',redo:'やり直す',del:'削除',rot:'スタート向き',flipH:'左右反転',flipV:'上下反転',move:'コース移動 (10 cm)',tMove:'作成モード (Q)',save:'保存',buzz:'振動テスト',apply:'適用',print:'印刷',printH:'印刷画面が出ない場合は、画像を長押しして保存し、写真アプリから印刷してください。',imgH:'画像を長押し、または右クリックして保存してください。',imgErr:'画像を作成できませんでした。スクリーンショットをご利用ください。',close:'閉じる',tDel:'削除モード (W)',tSwitch:'押すと 作成 ⇄ 削除 が切り替わります',lane3:'3レーン',lane5:'5レーン',
- share:'共有',shareT:'コースを共有',shImgH:'盤面を画像のまま送る',shLinkH:'相手が同じコースを開いて編集',shImg:'画像を共有',shLink:'リンクを共有',shCopy:'コピー',shCopied:'コピーしました',shOpenT:'受け取ったコースを開く',shPh:'リンクまたはコードを貼り付け',shOpen:'開く',shBad:'開けないリンクまたはコードです',shShared:'共有しました',clear:'すべて消す',reset:'初期化',random:'ランダム作成',zin:'拡大',zout:'縮小',fit:'画面に合わせる',
+ undo:'元に戻す',redo:'やり直す',del:'削除',flipH:'左右反転',flipV:'上下反転',move:'コース移動 (10 cm)',save:'保存',apply:'適用',print:'印刷',printH:'印刷画面が出ない場合は、画像を長押しして保存し、写真アプリから印刷してください。',imgH:'画像を長押し、または右クリックして保存してください。',imgErr:'画像を作成できませんでした。スクリーンショットをご利用ください。',close:'閉じる',lane3:'3レーン',lane5:'5レーン',
+ share:'共有',shareT:'コースを共有',shImgH:'盤面を画像のまま送る',shLinkH:'相手が同じコースを開いて編集',shImg:'画像を共有',shLink:'リンクを共有',shCopy:'コピー',shCopied:'コピーしました',shOpenT:'受け取ったコースを開く',shPh:'リンクまたはコードを貼り付け',shOpen:'開く',shBad:'開けないリンクまたはコードです',shShared:'共有しました',reset:'初期化',random:'ランダム作成',
  pieces:'パーツ',len:'トラック長',lap:'1レーン平均 {v} m',size:'必要な広さ',board:'ボード',inside:'ボードに収まります',outside:'ボードからはみ出します',
- empty:'パーツをタップしてコースを始めましょう。緑の矢印をドラッグするとスタート位置を動かせます。',
- boardLen:'トラック長',fxOn:'エフェクト ON',fxOff:'エフェクト OFF',fxTip:'持ち上げ・火花・カチッという音のオン/オフ',noFit:'このスタート位置ではコースを作れません。スタートの位置を変えてください。',pillar:'支柱',
+ boardLen:'トラック長',fxOn:'エフェクト ON',fxOff:'エフェクト OFF',fxTip:'持ち上げ・火花・カチッという音のオン/オフ',making:'作成中…',noRoom:'ボードが小さくてランダムコースを作れませんでした。ボードを 4 × 2 m 以上にしてください。',noFit:'このスタート位置ではコースを作れません。スタートの位置を変えてください。',pillar:'支柱',
  note:'マス目1つが1 mです。トラック長は各パーツに決まった長さを全レーン分で合計した値です(3レーンなら3周分)。幅は3レーン36 cm、5レーン60 cmです。'},
 en:{back:'← Kaboom Map',title:'Mini 4WD Course Maker',sub:'Tap a piece to extend the course. No ads, and it runs entirely in your browser.',
- L_cut:'Cut straight',cutName:'Cut straight',cutHint:'Shorter than one straight ({n} cm) · mm',cutBad:'Enter {a} to {b} mm',g_s:'Straights',g_c:'Corners',g_x:'Special sections',dirR:'right',dirL:'left',
+ L_cut:'Cut straight',cutName:'Cut straight',cutHint:'Shorter than one straight ({n} cm) · mm',cutBad:'Enter {a} to {b} mm',dirR:'right',dirL:'left',
  L_straight:'Straight',L_start:'Start',L_corner45:'45° corner',L_corner90:'90° corner',L_lane:'Lane changer',L_rainbow:'Rainbow changer',L_wave:'Wave',L_slope:'Slope',L_jump:'Jump',L_bank:'Bank',
  L_str14:'Straight ¼',L_str12:'Straight ½',L_str34:'Straight ¾',L_digital:'Digital curve',L_r2100:'R2100 curve',L_burning:'Burning changer',L_slope12:'Slope ½',
- undo:'Undo',redo:'Redo',del:'Delete',rot:'Rotate start',flipH:'Flip left-right',flipV:'Flip up-down',move:'Move track (10 cm)',tMove:'Build mode (Q)',save:'Save',buzz:'Vibration test',apply:'Apply',print:'Print',printH:'If no print dialog opens, press and hold the image to save it, then print it from your photos app.',imgH:'Press and hold the image, or right-click it, to save.',imgErr:'Could not create the image. Please use a screenshot.',close:'Close',tDel:'Delete mode (W)',tSwitch:'Click to switch between build and delete',lane3:'3-lane',lane5:'5-lane',
- share:'Share',shareT:'Share course',shImgH:'Send the board as a picture',shLinkH:'Opens the same course to edit',shImg:'Share image',shLink:'Share link',shCopy:'Copy',shCopied:'Copied',shOpenT:'Open a shared course',shPh:'Paste a link or code',shOpen:'Open',shBad:'That link or code can not be opened',shShared:'Shared',clear:'Clear all',reset:'Reset',random:'Random',zin:'Zoom in',zout:'Zoom out',fit:'Fit to screen',
+ undo:'Undo',redo:'Redo',del:'Delete',flipH:'Flip left-right',flipV:'Flip up-down',move:'Move track (10 cm)',save:'Save',apply:'Apply',print:'Print',printH:'If no print dialog opens, press and hold the image to save it, then print it from your photos app.',imgH:'Press and hold the image, or right-click it, to save.',imgErr:'Could not create the image. Please use a screenshot.',close:'Close',lane3:'3-lane',lane5:'5-lane',
+ share:'Share',shareT:'Share course',shImgH:'Send the board as a picture',shLinkH:'Opens the same course to edit',shImg:'Share image',shLink:'Share link',shCopy:'Copy',shCopied:'Copied',shOpenT:'Open a shared course',shPh:'Paste a link or code',shOpen:'Open',shBad:'That link or code can not be opened',shShared:'Shared',reset:'Reset',random:'Random',
  pieces:'Pieces',len:'Track length',lap:'average per lane {v} m',size:'Footprint',board:'Board',inside:'Fits on the board',outside:'Runs off the board',
- empty:'Tap a piece to start the course. Drag the green arrow to move the start.',
- boardLen:'Track length',fxOn:'Effects ON',fxOff:'Effects OFF',fxTip:'Switch the lift, sparks and click sound on or off',noFit:'A course can not be made from this start. Please change the start position.',pillar:'Supports',
+ boardLen:'Track length',fxOn:'Effects ON',fxOff:'Effects OFF',fxTip:'Switch the lift, sparks and click sound on or off',making:'Working…',noRoom:'The board is too small for a random course. Please make it 4 × 2 m or bigger.',noFit:'A course can not be made from this start. Please change the start position.',pillar:'Supports',
  note:'One grid square is 1 m. Track length adds each piece\'s set length across all lanes (3 laps on a 3-lane track). Width is 36 cm for 3 lanes and 60 cm for 5 lanes.'}
 };
 
 let lang='ko',zoomV=2;const ZMIN=.4,ZMAX=6;
 let viewLock=false;try{viewLock=localStorage.getItem('m4wd_lock')==='1'}catch(_){} // screen lock: the board is fitted to the view and stays put, only the parts move
-let state={lanes:3,pieces:[],free:[],savedFree:{3:[],5:[]},saved:{3:[],5:[]},start:{x:100,y:100,a:0},bw:6,bh:4},sel=-1,undoS=[],redoS=[];
+let state={lanes:3,pieces:[],free:[],savedFree:{3:[],5:[]},saved:{3:[],5:[]},start:{x:100,y:100,a:0},bw:8,bh:5},sel=-1,undoS=[],redoS=[];
 const $=id=>document.getElementById(id);
 const t=k=>(I18N[lang][k]??I18N.en[k]??k);
 const pname=id=>{const d=DEFS[id];return t('L_'+d.lab)+(d.dir&&d.lab!=='rainbow'?' '+t(d.dir==='R'?'dirR':'dirL'):'')};
@@ -406,7 +397,7 @@ function build(id,pose){
   const line=(a,b,stroke,w)=>S(pathD([a,b]),{stroke,w});
   const polyline=(pp,stroke,w)=>S(pathD(pp),{stroke,w});
   const offs=[];for(let k=1;k<N;k++)offs.push((k/N-.5)*W);
-  const shape=(poly,fill,edge,hi)=>{
+  const shape=(poly,fill,edge)=>{
     const dd=pathD(poly,true);allPts=allPts.concat(poly);outline+=dd;
     svg+=S(dd,{fill,stroke:edge,w:1.1});
   };
@@ -480,24 +471,6 @@ function build(id,pose){
       svg+=S(pathD(bu.concat(bl2.slice().reverse()),true),{fill:CREAM.fill});
       svg+=polyline(bu,CREAM.div,2)+polyline(bl2,CREAM.div,2);
       }
-    }else if(d.deco==='lc'){
-      const gray=rid==='Lan1',half=LW/2;
-      const [s0,s1]=gray?[54,108]:[75,175];
-      const band=(sa,sb,fa,fb,fn)=>{const up=[],lo=[],n=Math.max(8,Math.ceil((sb-sa)/4));for(let i=0;i<=n;i++){const s=sa+(sb-sa)*i/n;const o=fn(s);up.push(P(s,o-half));lo.push(P(s,o+half))}return{up,lo}};
-      // straight dividers outside the crossing
-      offs.forEach((o,i)=>{const outer=(i===0||i===N-2);if(!outer){svg+=polyline(off(o),sty.div,2);return}svg+=polyline(sub(0,s0,o),sty.div,2);svg+=polyline(sub(s1,total,o),sty.div,2)});
-      // the crossing lane, top lane to bottom lane
-      const aa=gray?12:2*LW,cr=band(s0,s1,0,0,s=>-aa+2*aa*smooth((s-s0)/(s1-s0)));
-      svg+=S(pathD(cr.up.concat(cr.lo.reverse()),true),{fill:CREAM.fill});
-      svg+=polyline(cr.up,'#9f9b98',1.2)+polyline(cr.lo.slice().reverse(),'#9f9b98',1.2);
-      if(gray){
-        const a0=39,a1=124,gf=s=>s<=a0?12:s>=a1?-12:12-24*smooth((s-a0)/(a1-a0));
-        const gb=band(0,total,0,0,gf);
-        const gg=gradient([[0,'#f0ebe6'],[a0/total*.99,'#cecac6'],[a0/total,'#c0bcb8'],[a1/total,'#c0bcb8'],[a1/total+.01,'#d7d1ce'],[1,'#f6f1ec']],P(0,0),P(total,0));
-        svg+=S(pathD(gb.up.concat(gb.lo.reverse()),true),{fill:gg});
-        const mid=band(a0,a1,0,0,gf);svg+=polyline(mid.up,'#9f9b98',1.4)+polyline(mid.lo,'#9f9b98',1.4);
-        svg+=line(P(a0,gf(a0)-6),P(a0,gf(a0)+6),'#8f8b87',2.2)+line(P(a1,gf(a1)-6),P(a1,gf(a1)+6),'#8f8b87',2.2);
-      }
     }else{
       dividers();
       if(d.deco==='ct'&&d.cutmm){ // the length in cm, written on the piece; short pieces get it across so it fits
@@ -525,13 +498,12 @@ function pieceSvg(b,extra){return `<g ${extra||''}><defs>${b.defs}</defs>${b.svg
 // a slope up lifts the track off the board until the next slope down: those pieces are in the air, so other track may pass underneath
 // floors: every slope UP climbs one floor and every DOWN comes back one; the pieces in between sit on floor 1 (shown "2") or floor 2 (shown "3")
 function levOf(ids,cyc){
-  const n=ids.length,L=new Array(n).fill(0),kind=i=>{const d=DEFS[ids[i]];return d&&d.deco==='sl'?(d.rev?'D':'U'):0},st=[],seen=new Set();let un=0;
+  const n=ids.length,L=new Array(n).fill(0),kind=i=>{const d=DEFS[ids[i]];return d&&d.deco==='sl'?(d.rev?'D':'U'):0},st=[],seen=new Set();
   for(let q=0;q<(cyc?2*n:n);q++){const i=q%n,k=kind(i);
     if(k==='U')st.push(q);
     else if(k==='D'&&st.length){const u=st.pop();if(q-u<n){const key=(u%n)+'-'+(q%n);if(!seen.has(key)){seen.add(key);for(let r=u+1;r<q;r++)L[r%n]++}}}}
   return L;
 }
-let ELSET=new Set();
 // a loose piece lying on top of another piece (the track or a loose piece laid before it) takes the raised-floor tint
 const OVC=document.createElement('canvas').getContext('2d');
 const bbOf=b=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const q of b.pts){if(q.x<x0)x0=q.x;if(q.x>x1)x1=q.x;if(q.y<y0)y0=q.y;if(q.y>y1)y1=q.y}return{x0,y0,x1,y1}};
@@ -557,7 +529,7 @@ function compute(){
 function buildPalette(){
   const pal=$('pal');pal.innerHTML='';
   { // one plain list: straights, corners and special parts together, no section headings
-    const keys=GROUPS[state.lanes].flatMap(g=>g[1]);
+    const keys=PALETTE[state.lanes];
     const box=document.createElement('div');box.className='grid';
     keys.forEach(id=>{
       const b=build(id,{x:0,y:0,a:0});
@@ -567,15 +539,14 @@ function buildPalette(){
       box.appendChild(btn);
     });
     // a straight cut to length: black piece + a box for the length in mm (shorter than one straight)
-    const un=state.lanes,cell=document.createElement('div');cell.className='cutcell';
-    const pv=build('CutP'+un,{x:0,y:0,a:0});let a0=1e9,b0=1e9,a1=-1e9,b1=-1e9;pv.pts.forEach(q=>{a0=Math.min(a0,q.x);b0=Math.min(b0,q.y);a1=Math.max(a1,q.x);b1=Math.max(b1,q.y)});
-    cell.innerHTML=`<button class="pc cutb" type="button" id="cutAdd"><svg viewBox="${a0-3} ${b0-3} ${a1-a0+6} ${b1-b0+6}" aria-hidden="true">${pieceSvg(pv)}</svg><span data-cutname></span></button><div class="cutin"><input id="cutmm" type="number" inputmode="numeric" step="1" min="${CUTMIN}" max="${CUTMAX[un]}" placeholder="mm" aria-label="mm"><small data-cuthint></small></div>`;
+    const cell=document.createElement('div');cell.className='cutcell';
+    const pv=build('CutP'+state.lanes,{x:0,y:0,a:0});let a0=1e9,b0=1e9,a1=-1e9,b1=-1e9;pv.pts.forEach(q=>{a0=Math.min(a0,q.x);b0=Math.min(b0,q.y);a1=Math.max(a1,q.x);b1=Math.max(b1,q.y)});
+    cell.innerHTML=`<button class="pc cutb" type="button" id="cutAdd"><svg viewBox="${a0-3} ${b0-3} ${a1-a0+6} ${b1-b0+6}" aria-hidden="true">${pieceSvg(pv)}</svg><span data-cutname></span></button><div class="cutin"><input id="cutmm" type="number" inputmode="numeric" step="1" min="${CUTMIN}" max="${CUTMAX[state.lanes]}" placeholder="mm" aria-label="mm"><small data-cuthint></small></div>`;
     box.appendChild(cell);
     pal.appendChild(box);
   }
   pal.querySelectorAll('[data-name]').forEach(e=>e.textContent=pname(e.dataset.name));
   pal.querySelectorAll('[data-cutname]').forEach(e=>e.textContent=t('cutName'));pal.querySelectorAll('[data-cuthint]').forEach(e=>e.textContent=t('cutHint').replace('{n}',CUTUNIT[state.lanes]));
-  pal.querySelectorAll('h2').forEach(e=>e.textContent=t(e.dataset.k));
 }
 
 // ---------- render ----------
@@ -589,17 +560,18 @@ function render(){
   for(let m=1;m<state.bw;m++)s+=`<text x="${m*100+3}" y="${fs+2}" font-size="${fs}" fill="#3a4643" fill-opacity=".9">${m} m</text>`;
   for(let m=1;m<state.bh;m++)s+=`<text x="3" y="${m*100-3}" font-size="${fs}" fill="#3a4643" fill-opacity=".9">${m} m</text>`;
   s+=`<rect width="${Wc}" height="${Hc}" fill="none" stroke="#7d8a86" stroke-width="2" ${VE}/>`;
-  const dA=((end.a-state.start.a)%360+360)%360,closed=chain.length>3&&Math.hypot(end.x-state.start.x,end.y-state.start.y)<1.5&&(dA<1||dA>359),LV=levOf(state.pieces,closed),EL=new Set();LV.forEach((v,i)=>{if(v>0)EL.add(i)});ELSET=EL;
+  const dA=((end.a-state.start.a)%360+360)%360,closed=chain.length>3&&Math.hypot(end.x-state.start.x,end.y-state.start.y)<1.5&&(dA<1||dA>359),LV=levOf(state.pieces,closed),EL=new Set();LV.forEach((v,i)=>{if(v>0)EL.add(i)});
   chain.forEach((b,i)=>{if(!EL.has(i))s+=pieceSvg(b,`data-i="${i}"`)});
-  chain.forEach((b,i)=>{if(EL.has(i))s+=`<g filter="url(#${DEFS[state.pieces[i]].deco==='sl'?'sred':/^Cor/.test(state.pieces[i])?'drk':'gry'}${LV[i]>1?'2':''})">`+pieceSvg(b,`data-i="${i}"`)+`</g>`});
-  chain.forEach((b,i)=>{if(EL.has(i)&&b.mid&&DEFS[b.id]&&DEFS[b.id].deco!=='sl'&&!DEFS[b.id].ghost)s+=`<text x="${b.mid.x.toFixed(1)}" y="${(b.mid.y+4.5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" fill-opacity=".8" stroke="rgba(0,0,0,.18)" stroke-width="1.6" paint-order="stroke" pointer-events="none" style="font-family:system-ui,sans-serif">${LV[i]>1?3:2}</text>`});
+  // raised parts are drawn from the lowest floor up (2nd floor first, 3rd floor last), each with its own number, so a 3rd-floor track always lies over a 2nd-floor one
+  [...chain.keys()].filter(i=>EL.has(i)).sort((a,c)=>LV[a]-LV[c]||a-c).forEach(i=>{const b=chain[i];s+=`<g filter="url(#${DEFS[state.pieces[i]].deco==='sl'?'sred':/^Cor/.test(state.pieces[i])?'drk':'gry'}${LV[i]>1?'2':''})">`+pieceSvg(b,`data-i="${i}"`)+`</g>`;
+    if(b.mid&&DEFS[b.id]&&DEFS[b.id].deco!=='sl'&&!DEFS[b.id].ghost)s+=`<text x="${b.mid.x.toFixed(1)}" y="${(b.mid.y+4.5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" fill-opacity=".8" stroke="rgba(0,0,0,.18)" stroke-width="1.6" paint-order="stroke" pointer-events="none" style="font-family:system-ui,sans-serif">${LV[i]>1?3:2}</text>`});
   const FO=freeOver(chain,free);
   // supports (받침대): one per cell of a piece on the 2nd floor, two per cell on the 3rd; a lane changer is 3 cells, a rainbow changer 7, every other piece 1
   const cellsOf=id=>{const d=DEFS[id];return d.lab==='lane'?(d.n===3?3:4):d.lab==='rainbow'?7:d.lab==='burning'?3:1};
   let pillars=0;chain.forEach((b,i)=>{const d=DEFS[state.pieces[i]];if(LV[i]>0&&d&&!d.ghost)pillars+=cellsOf(state.pieces[i])*(LV[i]>1?2:1)});free.forEach((b,k)=>{if(FO.has(k))pillars+=cellsOf(state.free[k].id)});
   free.forEach((b,k)=>{const p=pieceSvg(b,`data-f="${k}"`);s+=FO.has(k)&&!(drag&&drag.k==='carry'&&drag.fi===k)?`<g filter="url(#${DEFS[state.free[k].id].deco==='sl'?'sred':/^Cor/.test(state.free[k].id)?'drk':'gry'})">`+p+`</g>`:p});
   if(sel>=0&&chain[sel])s+=`<path d="${chain[sel].outline}" fill="none" stroke="#ef6a1a" stroke-width="3" pointer-events="none" data-ui="1" ${VE}/>`;
-  const ip=sel>=0&&chain[sel]?chain[sel].end:end,sc=state.start,tri=(p,pts,fill)=>{const c=Math.cos(rad(p.a)),n=Math.sin(rad(p.a));return `<polygon points="${pts.map(q=>(p.x+q[0]*c-q[1]*n).toFixed(1)+','+(p.y+q[0]*n+q[1]*c).toFixed(1)).join(' ')}" fill="${fill}" stroke="#17302b" stroke-width="1" ${VE} pointer-events="none" data-ui="1"/>`};
+  const ip=sel>=0&&chain[sel]?chain[sel].end:end,tri=(p,pts,fill)=>{const c=Math.cos(rad(p.a)),n=Math.sin(rad(p.a));return `<polygon points="${pts.map(q=>(p.x+q[0]*c-q[1]*n).toFixed(1)+','+(p.y+q[0]*n+q[1]*c).toFixed(1)).join(' ')}" fill="${fill}" stroke="#17302b" stroke-width="1" ${VE} pointer-events="none" data-ui="1"/>`};
   if(chain.length)s+=tri(ip,[[0,-6],[10,0],[0,6]],'#ef6a1a'); // no arrow on an empty board
   { // the orange arrow belongs to its piece: pressing near it presses that piece (long press picks it up)
     let ai=sel>=0&&chain[sel]?sel:-1;if(ai<0)for(let q=chain.length-1;q>=0;q--)if(!DEFS[chain[q].id].ghost){ai=q;break}
@@ -624,20 +596,20 @@ function render(){
   const tl=$('tally');tl.hidden=!any;
   if(any){let h=`<div class="tt"><span>${t('boardLen')}</span><span>${total.toFixed(2)} m</span></div>`;tally.forEach((n,lab)=>{h+=`<div class="tr"><span>${t('L_'+lab)}</span><b>×${n}</b></div>`});if(pillars)h+=`<div class="tr"><span>${t('pillar')}</span><b>×${pillars}</b></div>`;tl.innerHTML=h}
 
+  lockH();
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   chain.concat(free).forEach(b=>{b.pts.forEach(p=>{x0=Math.min(x0,p.x);y0=Math.min(y0,p.y);x1=Math.max(x1,p.x);y1=Math.max(y1,p.y)})});
   $('vPieces').textContent=chain.filter(b=>!DEFS[b.id].ghost).length+free.length;
   $('vLen').textContent=total.toFixed(2)+' m';
   if(flashT){const g=document.querySelector('#svg '+flashT);flashT=null;if(g){g.classList.remove('fl');void g.getBoundingClientRect();g.classList.add('fl')}}
   $('vLap').textContent=any?'('+t('lap').replace('{v}',(total/state.lanes).toFixed(2))+')':'';
-  $('empty').hidden=true;
   if(any){
     $('vSize').textContent=((x1-x0)/100).toFixed(2)+' × '+((y1-y0)/100).toFixed(2)+' m';
     const inside=x0>=0&&y0>=0&&x1<=Wc&&y1<=Hc;
     $('vFit').textContent=inside?'✓ '+t('inside'):'! '+t('outside');$('vFit').className=inside?'ok':'bad';
   }else{$('vSize').textContent='–';$('vFit').textContent='';$('vFit').className=''}
   const has=any;
-  $('bUndo').disabled=!undoS.length;$('bRedo').disabled=!redoS.length;$('bDel').disabled=!has;$('bFlipH').disabled=!has;$('bFlipV').disabled=!has;
+  $('bUndo').disabled=!undoS.length;$('bRedo').disabled=!redoS.length;$('bDel').disabled=!has&&tool!=='delete';$('bFlipH').disabled=!has;$('bFlipV').disabled=!has;
   $('bLane').textContent=t('lane'+state.lanes)+' ⇄ '+t('lane'+(state.lanes===3?5:3));
   $('bw').value=state.bw;$('bh').value=state.bh;
   try{localStorage.setItem('m4wd.layout2',JSON.stringify(state))}catch(e){}
@@ -647,9 +619,9 @@ function render(){
 // ---------- language ----------
 function applyLang(){
   document.documentElement.lang=lang;document.title=t('title');
-  $('ttl').innerHTML='';$('ttl').append(t('title')+' ');{const v=document.createElement('small');v.className='ver';v.textContent='v1.7';$('ttl').appendChild(v)}$('ttl').insertAdjacentHTML('beforeend','<svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Mini Boss"><defs><linearGradient id="lgBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3c7a66"/><stop offset="1" stop-color="#17352d"/></linearGradient><linearGradient id="lgCar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a3c"/><stop offset="1" stop-color="#e5560f"/></linearGradient></defs><rect x="1.5" y="1.5" width="45" height="45" rx="12" fill="url(#lgBg)" stroke="#0f241e" stroke-width="1.5"/><path d="M16 15H32a8 8 0 0 1 0 16H16a8 8 0 0 1 0-16Z" fill="none" stroke="#f3f6f4" stroke-width="5.5" stroke-linejoin="round"/><path d="M16 15H32a8 8 0 0 1 0 16H16a8 8 0 0 1 0-16Z" fill="none" stroke="#2d5a4c" stroke-width="2" stroke-dasharray="2.2 2.6"/><g transform="translate(9 8) rotate(-8 8 4)"><path d="M-1 2.5h-5M-1 5.5h-7M-1 8.5h-4" stroke="#ffd9b0" stroke-width="1.4" stroke-linecap="round"/><rect x="0" y="0" width="16" height="10" rx="4" fill="url(#lgCar)" stroke="#9c3a08" stroke-width="1"/><rect x="6" y="1.8" width="5" height="6.4" rx="2" fill="#fff3e6"/><circle cx="3.4" cy="10" r="2.2" fill="#22302c"/><circle cx="12.6" cy="10" r="2.2" fill="#22302c"/></g><path d="M33 36l6-4.5v9z" fill="#ffd43b"/></svg>');$('sub').textContent=t('sub');$('back').textContent=t('back');
+  $('ttl').innerHTML='';$('ttl').append(t('title')+' ');{const v=document.createElement('small');v.className='ver';v.textContent='v1.19';$('ttl').appendChild(v)}$('ttl').insertAdjacentHTML('beforeend','<svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Mini Boss"><defs><linearGradient id="lgBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3c7a66"/><stop offset="1" stop-color="#17352d"/></linearGradient><linearGradient id="lgCar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a3c"/><stop offset="1" stop-color="#e5560f"/></linearGradient></defs><rect x="1.5" y="1.5" width="45" height="45" rx="12" fill="url(#lgBg)" stroke="#0f241e" stroke-width="1.5"/><path d="M16 15H32a8 8 0 0 1 0 16H16a8 8 0 0 1 0-16Z" fill="none" stroke="#f3f6f4" stroke-width="5.5" stroke-linejoin="round"/><path d="M16 15H32a8 8 0 0 1 0 16H16a8 8 0 0 1 0-16Z" fill="none" stroke="#2d5a4c" stroke-width="2" stroke-dasharray="2.2 2.6"/><g transform="translate(9 8) rotate(-8 8 4)"><path d="M-1 2.5h-5M-1 5.5h-7M-1 8.5h-4" stroke="#ffd9b0" stroke-width="1.4" stroke-linecap="round"/><rect x="0" y="0" width="16" height="10" rx="4" fill="url(#lgCar)" stroke="#9c3a08" stroke-width="1"/><rect x="6" y="1.8" width="5" height="6.4" rx="2" fill="#fff3e6"/><circle cx="3.4" cy="10" r="2.2" fill="#22302c"/><circle cx="12.6" cy="10" r="2.2" fill="#22302c"/></g><path d="M33 36l6-4.5v9z" fill="#ffd43b"/></svg>');$('sub').textContent=t('sub');$('back').textContent=t('back');
   setTool(tool);setFx();
-  $('bApply').textContent=t('apply');$('bReset').textContent=t('reset');$('bRandom').textContent=t('random');$('bUndo').textContent=t('undo');$('bRedo').textContent=t('redo');$('bDel').textContent=t('del');$('bFlipH').textContent=t('flipH');$('bFlipV').textContent=t('flipV');$('lMove').textContent=t('move');$('mvG').setAttribute('aria-label',t('move'));setIcon('bSave','save');shText();setIcon('bPrint','print');$('ovX').textContent=t('close');
+  $('bApply').textContent=t('apply');$('bReset').textContent=t('reset');$('bRandom').textContent=t('random');$('bUndo').textContent=t('undo');$('bRedo').textContent=t('redo');$('bDel').textContent=t('del');$('bFlipH').textContent=t('flipH');$('bFlipV').textContent=t('flipV');$('lMove').textContent='';$('mvG').setAttribute('aria-label',t('move'));setIcon('bSave','save');shText();setIcon('bPrint','print');$('ovX').textContent=t('close');
   setFit();
   $('lPieces').textContent=t('pieces');$('lLen').textContent=t('len');$('lSize').textContent=t('size');$('lBoard').textContent=t('board');$('note').textContent=t('note');
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
@@ -662,14 +634,14 @@ const snap=()=>JSON.stringify({lanes:state.lanes,pieces:state.pieces,free:state.
 function push(){undoS.push(snap());redoS=[]}
 function restore(j){const o=JSON.parse(j),lanesChanged=o.lanes!==state.lanes;state={lanes:o.lanes,pieces:o.pieces,free:o.free||[],savedFree:o.savedFree||{3:[],5:[]},saved:o.saved,start:o.start,bw:o.bw,bh:o.bh};sel=Math.min(sel,state.pieces.length-1);if(lanesChanged)buildPalette()}
 // sound: a short wooden "tock", like a stone set down on a go or janggi board. Made with the Web Audio API, so there are no files to load.
-let AC=null,NB=null,sndOn=true;
+let AC=null,NB=null;
 // effects (lift, sparks, click sound) can be switched off with one small button; the choice is remembered on this device when the browser allows it
 let fxOn=true;try{fxOn=localStorage.getItem('m4wd_fx')!=='0'}catch(_){}
 const LF=v=>fxOn?v:1; // scale of a lifted piece
 
 const audio=()=>{try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==='suspended'){const r=AC.resume();if(r&&r.catch)r.catch(()=>{})}return AC}catch(_){return null}};
 function tock(strong){
-  if(!sndOn||!fxOn)return;const ac=audio();if(!ac)return;
+  if(!fxOn)return;const ac=audio();if(!ac)return;
   try{
     const t=ac.currentTime,out=ac.createGain();out.gain.value=strong?.85:.5;out.connect(ac.destination);
     // the thump of the wood: a quick falling sine
@@ -682,7 +654,12 @@ function tock(strong){
     const o2=ac.createOscillator(),g2=ac.createGain();o2.type='triangle';o2.frequency.setValueAtTime(strong?520:440,t);o2.frequency.exponentialRampToValueAtTime(300,t+.05);g2.gain.setValueAtTime(.25,t);g2.gain.exponentialRampToValueAtTime(.0001,t+.06);o2.connect(g2);g2.connect(out);o2.start(t);o2.stop(t+.07);
   }catch(_){}
 }
-window.addEventListener('pointerdown',()=>{if(sndOn)audio()}); // phones only let sound start after a touch
+function pop(){ // delete: a short dry tick, higher and shorter than the set-down tock
+  if(!fxOn)return;const ac=audio();if(!ac)return;
+  try{const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(380,t+.035);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.045);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.05)}catch(_){}
+}
+window.addEventListener('pointerdown',()=>{if(fxOn)audio()}); // phones only let sound start after a touch
 // short haptic tick: Vibration API where it exists (Android); iPhone Safari has none, so a hidden switch toggle gives its light tap
 const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(_){}};
 let flashT=null; // what to flash after the next render: a short glow shows that a piece attached
@@ -717,19 +694,6 @@ function loupeUpdate(){
   loupeTo(cx-w/2,cy-w/2,w,x,y);
 }
 // a hand reaches in from above and holds the picked-up piece
-const HAND=(()=>{ // a hand pinching the piece between thumb and index finger; the other fingers are curled; strokes are drawn twice (outline, then skin) so the fingers look rounded
-  const line=(d,w)=>`<path d="${d}" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="${w}"/>`;
-  const fingers=[['M14.2 15C14.4 10.4 15.2 6.6 16.4 3.8',5],['M8.6 22C5.2 20 3.8 16.4 4.8 12.8C5.6 10.4 7.2 9 9.4 8.2',5.6]];
-  const sk='#f2c9a0',ol='#b27a52';
-  let h=`<g>`;
-  h+=`<path d="M9.5 38V28.5C8.6 24.6 9.2 21.4 11.4 19.4L22.6 17.2C26.2 17.6 28 20.6 28 25V38Z" fill="${sk}" stroke="${ol}" stroke-width=".9" stroke-linejoin="round"/>`; // back of the hand and wrist
-  for(const [cx,cy,rx,ry,rot] of [[22.4,17.6,3.2,3.7,-12],[25.9,20.4,3,3.5,-4],[27.4,24.6,2.7,3.2,4]])h+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${cx} ${cy})" fill="${sk}" stroke="${ol}" stroke-width=".9"/>`; // curled middle, ring and little finger
-  for(const [d,w] of fingers)h+=`<g stroke="${ol}">${line(d,w+1.3)}</g>`;
-  for(const [d,w] of fingers)h+=`<g stroke="${sk}">${line(d,w)}</g>`;
-  h+=`<path d="M13.6 9.6C14.6 9.2 15.8 9.4 16.4 10" fill="none" stroke="#d9a67c" stroke-width=".7" stroke-linecap="round"/>`; // finger joint
-  h+=`<ellipse cx="16.2" cy="4.6" rx="1.6" ry="1.1" transform="rotate(-72 16.2 4.6)" fill="#fbe7d3" stroke="#d9a67c" stroke-width=".5"/>`; // nail
-  h+=`<path d="M9.5 36H28V44H9.5Z" fill="#53627d" stroke="#3d4a63" stroke-width=".9" stroke-linejoin="round"/>`; // sleeve
-  return h+`</g>`})();
 function addHands(g){
   let b;try{b=g.getBBox()}catch(e){return}
   if(!b||!(b.width>0))return;
@@ -777,7 +741,8 @@ function findSnap(k,conn0){
   const rel=build(f.id,{x:0,y:0,a:0}).end,own=build(f.id,{x:f.x,y:f.y,a:f.a}).end,conn=conn0||snapConns(k);
   const nid=ROT[f.id]||f.id,relN=build(nid,{x:0,y:0,a:0}).end; // the same part driven the other way round: same footprint, entry and exit swapped
   let best=null;const MAXD=60;
-  const consider=(d,fn,pt,from,ra,nosp)=>{if(d>MAXD)return;const sc=d+(ra===undefined?0:Math.abs((((ra-f.a)%360)+540)%360-180)*.25);if(!best||sc<best.sc)best={d,sc,fn,pt,from,nosp}}; // among the joints in reach, one that keeps the piece pointing the way it was held wins over a slightly nearer one that would turn it round // pt = the joint it will click onto, from = the joint on the carried piece that goes there
+  const consider=(d,fn,pt,from,ra,nosp)=>{if(d>(nosp?MAXD:30))return; // joins only where the spark shows (30 cm); farther away it just lies where it is dropped
+   const sc=d+(ra===undefined?0:Math.abs((((ra-f.a)%360)+540)%360-180)*.25);if(!best||sc<best.sc)best={d,sc,fn,pt,from,nosp}}; // among the joints in reach, one that keeps the piece pointing the way it was held wins over a slightly nearer one that would turn it round // pt = the joint it will click onto, from = the joint on the carried piece that goes there
   conn.forEach(c=>{
     if(c.out&&!(c.id&&DEFS[c.id].ghost)){const Q=c.out;consider(Math.hypot(f.x-Q.x,f.y-Q.y),()=>{
       f.x=Q.x;f.y=Q.y;f.a=norm(Q.a);
@@ -800,7 +765,7 @@ function snapFree(k){
   const f=state.free[k];if(!f)return;
   const best=findSnap(k);
   if(best){best.fn();buzz(18);flashT=state.free.includes(f)?'[data-f="'+k+'"]':'[data-i="'+sel+'"]'}
-  else{f.x=Math.round(f.x/5)*5;f.y=Math.round(f.y/5)*5}
+  else{f.x=Math.round(f.x*10)/10;f.y=Math.round(f.y*10)/10} // nothing in reach: it simply lies where it was let go
 }
 // yellow sparks at the joint while a piece is carried close enough to snap, so you can see where it will click on before you let go
 let sparkEl=null,sparkTimer=0,sparkA=null,sparkB=null;
@@ -851,7 +816,7 @@ function removeAt(i){
   if(!DEFS[id].ghost&&i<P.length-1&&P.slice(i+1).some(k=>!DEFS[k].ghost))P[i]=GH[id];else P.splice(i,1);
   while(P.length&&DEFS[P[P.length-1]].ghost)P.pop();
 }
-function del(){if(!state.pieces.length){if(state.free.length){push();state.free.pop();render()}return}push();const i=sel>=0&&sel<state.pieces.length?sel:state.pieces.length-1;removeAt(i);sel=Math.min(i-1,state.pieces.length-1);if(sel<0)sel=-1;render()}
+function del(){if(!state.pieces.length){if(state.free.length){push();state.free.pop();pop();render()}return}push();pop();const i=sel>=0&&sel<state.pieces.length?sel:state.pieces.length-1;removeAt(i);sel=Math.min(i-1,state.pieces.length-1);if(sel<0)sel=-1;render()}
 function undo(){if(!undoS.length)return;redoS.push(snap());restore(undoS.pop());render();if(viewLock)fitLocked()}
 function redo(){if(!redoS.length)return;undoS.push(snap());restore(redoS.pop());render();if(viewLock)fitLocked()}
 function setLanes(n){
@@ -866,7 +831,7 @@ function addCut(){const inp=$('cutmm');if(!inp)return;const mm=Math.round(+inp.v
 $('pal').addEventListener('click',e=>{if(e.target.closest('#cutAdd'))addCut()});
 $('pal').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='cutmm'){e.preventDefault();addCut()}});
 $('bLane').onclick=()=>setLanes(state.lanes===3?5:3);
-$('bUndo').onclick=undo;$('bRedo').onclick=redo;$('bDel').onclick=del;
+$('bUndo').onclick=undo;$('bRedo').onclick=redo;$('bDel').onclick=()=>setTool(tool==='delete'?'move':'delete');
 
 const norm=a=>((a%360)+360)%360;
 function flip(h){
@@ -883,77 +848,127 @@ document.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{
 });
 $('bFlipH').onclick=()=>flip(true);$('bFlipV').onclick=()=>flip(false);
 
-// ---------- random course: a closed loop that winds through the whole board, built from as many corners as possible ----------
-// The loop is first drawn on a coarse grid whose spacing is two corner radii, so every grid turn is a 90-degree corner and every
-// edge is exactly a straight run plus the two half-corners at its ends. The loop starts as a small square and keeps growing
-// into free space until nothing more fits. Then the parts are filled in. The end always meets the start.
-const LOOP={
-  3:{R:54,hw:18,str:[['Str1',54,6],['Chi1',54,.5],['Bri2',54,.4]],plain:'Str1',lan:['Lan1',162],start:['Str2',54],bank:['Ban1',28,'Str1',54],slopes:[['Bri1',54,'Str1']],turn:h=>[['Cor1'+h,'Cor1'+h]],u:['Lan2',108]},
-  5:{R:60,hw:30,str:[['Str3',30,2],['Str4',60,3],['Str5',90,2],['Str6',120,3],['Chi2',120,.5]],plain:null,lan:['Lan4',240],start:null,bank:['Ban2',54,'Str4',60],slopes:[['Bri3',60,'Str4'],['Bri4',120,'Str6']],turn:h=>[['Cor3'+h],['Cor4'+h],['Cor2'+h,'Cor2'+h]],u:['Lan3',0]}
+// ---------- random course ----------
+// Four steps: (1) a small closed loop, or a figure of eight with one crossing, (2) growLoop reshapes it until it fills the board, (3) the parts are put in (changer, bridge, slopes, banks,
+// waves, jumps, a cut straight), (4) every variant is checked for overlaps and part rules, and the best one is used.
+// Rules that always hold: one plain straight before the start and two after it, exactly one lane changer or rainbow changer, all of it closed, and all of it on the board.
+const LOOP={ // U: length of one straight = corner radius; hw: half the track width; lan: lane changer and its length; u: half-turn changer; bank: bank piece; slopes: [slope, the straight it replaces]
+  3:{U:54,hw:18,str:'Str1',cor:'Cor1',start:'Str2',lan:['Lan1',162],u:'Lan2',bank:'Ban1',slopes:[['Bri1','Str1']]},
+  5:{U:60,hw:30,str:'Str4',cor:'Cor2',start:null,lan:['Lan4',240],u:'Lan3',bank:'Ban2',slopes:[['Bri3','Str4'],['Bri4','Str6']]}
 };
+// ---- fills the board: a loop of straights (S) and 45-degree corners (L, R) is reshaped step by step. Every step swaps a short stretch for another one that ends at the same spot and heading,
+// or adds/removes two straights that run in opposite directions, so the loop always stays closed. Longer courses and three-corner turns into a diagonal are preferred. ----
+let WORDS=null;
+function wordTable(){
+  if(WORDS)return WORDS;
+  // exact end points: a + b*(sqrt2/2), in straights
+  const CX=[[1,0],[0,1],[0,0],[0,-1],[-1,0],[0,-1],[0,0],[0,1]],SX=[[0,0],[0,1],[1,0],[0,1],[0,0],[0,-1],[-1,0],[0,-1]],of=new Map(),cls=new Map();
+  const go=(w,h,a,b,c,d)=>{
+    if(w){const k=h+','+a+','+b+','+c+','+d;let g=cls.get(k);if(!g){g=[];cls.set(k,g)}g.push(w);of.set(w,g)}
+    if(w.length>=9)return;const H=((h%8)+8)%8;
+    go(w+'S',h,a+CX[H][0],b+CX[H][1],c+SX[H][0],d+SX[H][1]);
+    for(const s of [1,-1]){if(Math.abs(h+s)>4||(w.length>=4&&w.slice(-4)===(s>0?'RRRR':'LLLL')))continue;const G=(H+s+8)%8; // s=1 turns right on the screen (y points down)
+      go(w+(s>0?'R':'L'),h+s,a+s*(SX[G][0]-SX[H][0]),b+s*(SX[G][1]-SX[H][1]),c+s*(CX[H][0]-CX[G][0]),d+s*(CX[H][1]-CX[G][1]))}};
+  go('',0,0,0,0,0);
+  for(const [w,g] of of)if(g.length<2)of.delete(w);
+  return WORDS=of;
+}
+function growLoop(t,f,o){ // t: tokens, f: 0 free, else a stretch that must stay straight; o: board, lock, ms
+  const U=o.U,hw=o.hw,CL=2*hw+12,CL2=CL*CL,W=o.W,H=o.H,dict=wordTable(),q=Math.PI/4,cs=[],sn=[];for(let i=0;i<8;i++){cs.push(Math.cos(i*q));sn.push(Math.sin(i*q))}
+  const h8=q/2,X=new Float64Array(800),Y=new Float64Array(800),I=new Int16Array(800),la=o.lock?o.lock.a*Math.PI/180:0,lc=Math.cos(la),ls=Math.sin(la),
+    m=hw+1,mx0=o.lock?Math.min(m,o.lock.x):m,mx1=o.lock?Math.max(W-m,o.lock.x):0,my0=o.lock?Math.min(m,o.lock.y):m,my1=o.lock?Math.max(H-m,o.lock.y):0;
+  const val=(t,f)=>{ // -1: does not fit
+    const n=t.length;let x=0,y=0,h=0,k=0,x0=0,x1=0,y0=0,y1=0,len=0,d3=0,run=0,last='',diag=0,fs=0,room=0;
+    if(n>170)return -1;
+    for(let i=0;i<n;i++){const c=t[i];let ex,ey,px,py;
+      if(c==='S'){px=x+cs[h]*U/2;py=y+sn[h]*U/2;ex=x+cs[h]*U;ey=y+sn[h]*U;len+=1.15}
+      else{const s=c==='R'?1:-1,a=h*q,b=a+s*h8,g=a+s*q;px=x+s*U*(Math.sin(b)-sn[h]);py=y+s*U*(cs[h]-Math.cos(b));ex=x+s*U*(Math.sin(g)-sn[h]);ey=y+s*U*(cs[h]-Math.cos(g));h=(h+s+8)%8;len+=.72}
+      if(c==='S'&&!f[i]){if(++fs>=o.nl)room=1}else fs=0; // room for the changer: a free straight stretch, or on 5 lanes a half turn
+      if(c==='S'){if(run===3&&(diag||(h&1)))d3++;diag=h&1;run=0}
+      else if(c===last){if(++run===4&&o.half)room=1}
+      else{if(run===3&&diag)d3++;if(last!=='S'&&last!=='')len-=.55;if(last!=='S')diag=0;run=1} // a corner straight after the opposite corner is a wiggle: allowed, but a straight in between is better
+      last=c;
+      X[k]=px;Y[k]=py;I[k++]=i;X[k]=ex;Y[k]=ey;I[k++]=i;x=ex;y=ey}
+    for(let i=0;i<k;i++){if(o.lock){const a=o.lock.x+X[i]*lc-Y[i]*ls,b=o.lock.y+X[i]*ls+Y[i]*lc;if(a<mx0-.1||a>mx1+.1||b<my0-.1||b>my1+.1)return -1}
+      if(X[i]<x0)x0=X[i];if(X[i]>x1)x1=X[i];if(Y[i]<y0)y0=Y[i];if(Y[i]>y1)y1=Y[i]}
+    const w=x1-x0,hh=y1-y0,A=W-2*m,B=H-2*m;if(!o.lock&&!((w<=A&&hh<=B)||(hh<=A&&w<=B)))return -1;
+    for(let i=0;i<k;i++)for(let j=i+5;j<k;j++){const dx=X[i]-X[j];if(dx>CL||dx<-CL)continue;const dy=Y[i]-Y[j];if(dx*dx+dy*dy>=CL2)continue;
+      const a=I[i],b=I[j];if(b-a<3||a+n-b<3)continue;if((f[a]===2&&f[b]===3)||(f[a]===3&&f[b]===2))continue;return -1}
+    return len+room*12+Math.min(d3,o.want)*3.2+(w+hh)/U*.5};
+  let cur=val(t,f);if(cur<0)return null;
+  let best=cur,bt=t.slice(),bf=f.slice();const t0=performance.now();let T=1.6,it=0;
+  for(;;){
+    if((++it&31)===0){const p=(performance.now()-t0)/o.ms;if(p>=1)break;T=1.6*Math.pow(.06,p)}
+    const n=t.length;let nt=null,nf=null;
+    if(Math.random()<.7){
+      const a=2+Math.floor(Math.random()*8),i=Math.floor(Math.random()*(n-a+1));let ok=true;for(let j=i;j<i+a;j++)if(f[j]){ok=false;break}if(!ok)continue;
+      const w=t.slice(i,i+a).join(''),g=dict.get(w);if(!g)continue;const v=g[Math.floor(Math.random()*g.length)];if(v===w)continue;
+      nt=t.slice(0,i).concat(v.split(''),t.slice(i+a));nf=f.slice(0,i).concat(new Array(v.length).fill(0),f.slice(i+a));
+    }else{ // two straights in opposite directions, both on the same side of the crossing
+      const hd=new Array(n+1),rg=new Array(n+1);let h=0,r=0;for(let i=0;i<n;i++){if(i&&f[i]!==f[i-1]&&(f[i-1]===2||f[i-1]===3))r^=1;hd[i]=h;rg[i]=r;h=(h+(t[i]==='R'?1:t[i]==='L'?7:0))%8}
+      const add=Math.random()<.62,i=Math.floor(Math.random()*n),j=Math.floor(Math.random()*n);if(i===j||(hd[i]+4)%8!==hd[j]||rg[i]!==rg[j])continue;
+      const a=Math.min(i,j),b=Math.max(i,j);
+      if(add){if(!a||[a,b].some(k=>f[k]&&f[k]===f[k-1]))continue;nt=t.slice();nf=f.slice();nt.splice(b,0,'S');nf.splice(b,0,0);nt.splice(a,0,'S');nf.splice(a,0,0)}
+      else{if(t[a]!=='S'||t[b]!=='S'||f[a]||f[b])continue;nt=t.slice();nf=f.slice();nt.splice(b,1);nf.splice(b,1);nt.splice(a,1);nf.splice(a,1)}
+    }
+    if(/L{5}|R{5}/.test(nt.join(''))||(o.side&&nt.find(x=>x!=='S')!==o.side))continue;
+    const v=val(nt,nf);if(v<0||(v<cur&&Math.random()>=Math.exp((v-cur)/T)))continue;
+    t=nt;f=nf;cur=v;if(v>best){best=v;bt=t.slice();bf=f.slice()}
+  }
+  return{t:bt,f:bf};
+}
+// the coarse grid (one step = two straights) on which the first loop is drawn
+const gridOf=()=>{const C=LOOP[state.lanes],n=v=>Math.floor((v*100-2*(C.hw+4))/(2*C.U))+1;return[n(state.bw),n(state.bh)]};
+const boardTooSmall=()=>{const [m,n]=gridOf();return m<2||n<2||(state.lanes===3&&Math.max(m,n)<4)}; // no room for the start stretch and a changer
 function randomCourse(lock){ // lock = {x,y,a}: the start stays exactly there and the loop is built from it
-  const C=LOOP[state.lanes],W=state.bw*100,H=state.bh*100,R=C.R,D=2*R,rnd=n=>Math.floor(Math.random()*n),cache={};
-  const pick=list=>{let t=list.reduce((x,e)=>x+e[2],0),r=Math.random()*t;for(const e of list){r-=e[2];if(r<=0)return e}return list[0]};
+  const C=LOOP[state.lanes],three=!!C.start,U=C.U,W=state.bw*100,H=state.bh*100,big=state.bw>=4&&state.bh>=4,rnd=n=>Math.floor(Math.random()*n),cache={},tries=[];
+  if(boardTooSmall())return null;
   const base=id=>cache[id]||(cache[id]=(()=>{const b=build(id,{x:0,y:0,a:0}),d=[];
     for(let i=0;i<b.pts.length;i++){const p=b.pts[i],q=b.pts[i+1]||p,n=Math.max(1,Math.ceil(Math.hypot(q.x-p.x,q.y-p.y)/6));if(n>40){d.push(p);continue}
       for(let k=0;k<n;k++)d.push({x:p.x+(q.x-p.x)*k/n,y:p.y+(q.y-p.y)*k/n})}
     return{pts:d,end:b.end}})());
-  const place=(id,P)=>{const b=base(id),c=Math.cos(P.a*Math.PI/180),n=Math.sin(P.a*Math.PI/180);
+  const place=(id,P)=>{const b=base(id),c=Math.cos(rad(P.a)),n=Math.sin(rad(P.a));
     return{pts:b.pts.map(p=>({x:P.x+p.x*c-p.y*n,y:P.y+p.x*n+p.y*c})),end:{x:P.x+b.end.x*c-b.end.y*n,y:P.y+b.end.x*n+b.end.y*c,a:P.a+b.end.a}}};
-  const fillRun=len=>{const out=[];let r=len;while(r>.01){const ok=C.str.filter(e=>e[1]<=r+.01);if(!ok.length)return null;out.push(pick(ok)[0]);r-=DEFS[out[out.length-1]].seg[0][1]}return out};
-  const plen=id=>DEFS[id].seg.reduce((x,g)=>x+(g[0]==='s'||g[0]==='w'?g[1]:0),0);
-  // ---- 1. the loop on the grid ----
-  const xb=state.bw>=4&&state.bh>=4?1:0, // on a big board the course may run past the edge of the board: one more grid step each way
-    M0=Math.floor((W-2*(C.hw+4))/D)+1,N0=Math.floor((H-2*(C.hw+4))/D)+1;let M=M0,N=N0;
-  if(M0<2||N0<2)return null;
-  const key=q=>q[0]*64+q[1];
-  // a node may be visited twice only when both passes go straight and cross each other at right angles
-  const okNodes=(c,nodes)=>{
-    for(const nd of nodes){const k=key(nd),ix=[];c.forEach((q,i)=>{if(key(q)===k)ix.push(i)});
-      if(ix.length>2)return false;
-      if(ix.length===2){const ax=[];
-        for(const i of ix){const pv=c[(i+c.length-1)%c.length],nx=c[(i+1)%c.length],cu=c[i],d1=[cu[0]-pv[0],cu[1]-pv[1]],d2=[nx[0]-cu[0],nx[1]-cu[1]];
-          if(d1[0]!==d2[0]||d1[1]!==d2[1])return false;ax.push(d1[0]!==0?'H':'V')}
-        if(ax[0]===ax[1])return false}}
-    return true};
-  const edgesOk=c=>{const st=new Set();for(let k=0;k<c.length;k++){const a=key(c[k]),b=key(c[(k+1)%c.length]),e=a<b?a+'-'+b:b+'-'+a;if(st.has(e))return false;st.add(e)}return true};
-  const crossCount=c=>{const m=new Map();c.forEach(q=>m.set(key(q),(m.get(key(q))||0)+1));return [...m.values()].filter(v=>v>1).length};
-  const roomX=c=>{const L=c.length,at=k=>c[((k%L)+L)%L],dir=k=>{const a=at(k),b=at(k+1);return a[0]+','+a[1]+'>'+(b[0]-a[0])+','+(b[1]-a[1])};
-    const m=new Map();c.forEach((q,i)=>{const k=key(q);if(!m.has(k))m.set(k,[]);m.get(k).push(i)});
-    for(const ix of m.values())if(ix.length===2)for(const i of ix){const d=[-2,-1,0,1].map(o=>{const a=at(i+o),b=at(i+o+1);return(b[0]-a[0])+','+(b[1]-a[1])});if(d.every(v=>v===d[0]))return true}
-    return false};
-  const grow=allowX=>{
-    const i0=rnd(M-1),j0=rnd(N-1);let cyc=[[i0,j0],[i0+1,j0],[i0+1,j0+1],[i0,j0+1]];
+  // ---- 1. the first loop ----
+  // a square on an M x N grid that keeps growing into free cells; returned as tokens, two per grid point
+  const gridLoop=(M,N)=>{
+    const key=q=>q[0]*64+q[1],i0=rnd(M-1),j0=rnd(N-1);let c=[[i0,j0],[i0+1,j0],[i0+1,j0+1],[i0,j0+1]];
     for(;;){
-      const cnt=new Set(cyc.map(key)),nx=crossCount(cyc),nrm=[],crs=[];
-      for(let k=0;k<cyc.length;k++){const u=cyc[k],v=cyc[(k+1)%cyc.length],dx=v[0]-u[0],dy=v[1]-u[1];
-        for(const sg of [1,-1]){const sx=-dy*sg,sy=dx*sg;
-          for(let L=1;L<=(allowX?3:1);L++){
-            const ins=[];for(let j=1;j<=L;j++)ins.push([u[0]+sx*j,u[1]+sy*j]);for(let j=L;j>=1;j--)ins.push([v[0]+sx*j,v[1]+sy*j]);
-            if(ins.some(q=>q[0]<0||q[1]<0||q[0]>=M||q[1]>=N))break;
-            const hit=ins.some(q=>cnt.has(key(q)));
-            if(!hit){nrm.push([k,ins]);continue}
-            if(!allowX||nx>=1)continue;
-            const c2=cyc.slice();c2.splice(k+1,0,...ins);
-            if(okNodes(c2,[u,v,...ins])&&edgesOk(c2))crs.push([k,ins]);
-          }}}
-      if(!nrm.length&&!crs.length)break;
-      const pool=crs.length&&(!nrm.length||Math.random()<.5)?crs:nrm,[k,ins]=pool[rnd(pool.length)];
-      cyc.splice(k+1,0,...ins);
-    }
-    return cyc;
-  };
-  // ---- 2. loop -> corners and straight runs ----
-  const parts=cyc=>{
-    const m=cyc.length,hd=[];
-    for(let k=0;k<m;k++){const u=cyc[k],v=cyc[(k+1)%m],dx=v[0]-u[0],dy=v[1]-u[1];hd.push(dx>0?0:dy>0?1:dx<0?2:3)}
-    const tn=[];for(let k=0;k<m;k++){const d=(hd[k]-hd[(k+m-1)%m]+4)%4;if(d)tn.push({k,hand:d===1?'R':'L'})}
-    const runs=[];
-    for(let i=0;i<tn.length;i++){const a=tn[i],b=tn[(i+1)%tn.length],c=((b.k-a.k)+m)%m||m;
-      runs.push({len:D*(c-1),head:hd[a.k],pieces:null,turnAfter:b.hand})}
-    return {runs,tn}; // run i comes after turn i and before turn i+1
-  };
-  // ---- a loop that crosses itself: one stretch goes up a slope, stays in the air, comes down; the other track passes underneath ----
+      const used=new Set(c.map(key)),opt=[];
+      c.forEach((u,k)=>{const v=c[(k+1)%c.length],dx=v[0]-u[0],dy=v[1]-u[1];
+        for(const s of [1,-1]){const ins=[[u[0]-dy*s,u[1]+dx*s],[v[0]-dy*s,v[1]+dx*s]];
+          if(ins.every(q=>q[0]>=0&&q[1]>=0&&q[0]<M&&q[1]<N&&!used.has(key(q))))opt.push([k,ins])}});
+      if(!opt.length)break;
+      const [k,ins]=opt[rnd(opt.length)];c.splice(k+1,0,...ins)}
+    if(Math.random()<.5)c.reverse(); // both driving directions
+    const m=c.length,hd=k=>{const u=c[(k+m)%m],v=c[(k+1)%m];return v[0]>u[0]?0:v[1]>u[1]?1:v[0]<u[0]?2:3};
+    return c.flatMap((_,k)=>{const d=(hd(k)-hd(k-1)+4)%4,x=d===0?'S':d===1?'R':'L';return[x,x]})};
+  const HOLD4=n=>{const f=new Array(n).fill(0);if(three)f[0]=f[1]=f[2]=f[n-1]=1;return f}; // the start (token 0), the straight before it and the two after it
+  // the two tracks of the crossing (six straights above, two below) keep their places while the two rings grow; the start lies in the ring of hand h
+  const eight=h=>{
+    const S=n=>'S'.repeat(n),cc=h+h,kk=h==='R'?'LL':'RR',e=2+rnd(3),p=rnd(3),e2=rnd(4),p2=rnd(3),first=Math.random()<.5,
+      A=[S(e),S(p),S(2+e),S(p)],B=[S(e2),S(p2),S(2+e2),S(p2)],
+      w=first?'OOOOOO'+A.join(cc)+'UU'+B.slice().reverse().join(kk):'OOOOOO'+B.join(kk)+'UU'+A.slice().reverse().join(cc),
+      at=first?6+e+2+p+2:6+B.join(kk).length+2+p+2,z=at+1+rnd(e-1),r=w.slice(z)+w.slice(0,z),f=HOLD4(r.length);
+    [...r].forEach((x,i)=>{if(x==='O')f[i]=2;else if(x==='U')f[i]=3});
+    return{t:[...r.replace(/[OU]/g,'S')],f}};
+  // ---- 3. the parts ----
+  // letters: L R corners, S straight, Z held for the start, P straight that stays plain, X lane changer, V W half-turn changer, B bank, c cut straight
+  const dress=(t,f)=>{
+    let w=t.map((c,i)=>c!=='S'?c:f[i]===1?'Z':f[i]?'P':'S').join('');
+    const swap=(re,fn)=>{const at=[];let m;re.lastIndex=0;while((m=re.exec(w))){at.push([m.index,m[0]]);re.lastIndex=m.index+1}if(!at.length)return false;const [i,x]=at[rnd(at.length)];w=w.slice(0,i)+fn(x)+w.slice(i+x.length);return true};
+    const lan=()=>swap(new RegExp('S{'+(C.lan[1]/U+1)+'}','g'),()=>'XP'),rb=()=>three?swap(/SS(LLLL|RRRR)SS/g,x=>x[2]==='L'?'V':'W'):swap(/LLLL|RRRR/g,x=>x[0]==='L'?'V':'W');
+    if(!(Math.random()<.7?lan()||rb():rb()||lan()))return null; // every course has a lane changer or a rainbow changer
+    if(Math.random()<.4)swap(/S(LL|RR)S/g,x=>x[1]+(Math.random()<.5?'Pc':'cP')+x[1]);
+    for(let q=0;q<2&&Math.random()<.4;q++)swap(/SLLLLS|SRRRRS/g,x=>'BP'+x.slice(1,5)+'PB');
+    const o=[],cut=cutId(state.lanes,Math.round((U*Math.SQRT2-U)*10));
+    for(let i=0;i<w.length;i++){const c=w[i],roll=three?Math.random():1;
+      if(c==='L'||c==='R'){if(!three&&w[i+1]===c&&w[i-1]!==c&&w[i+2]!==c){o.push((Math.random()<.6?'Cor3':'Cor4')+c);i++}else o.push(C.cor+c)}
+      else if(c==='Z')o.push(C.start);else if(c==='X')o.push(C.lan[0]);else if(c==='V'||c==='W')o.push(C.u+(c==='V'?'L':'R'));else if(c==='c')o.push(cut);else if(c==='B')o.push(C.bank);
+      else if(c==='S'&&roll<.07)o.push('Chi1');else if(c==='S'&&roll<.14&&/[SP]/.test(w[i+1]||'')){o.push('Bri2',C.str);i++}
+      else o.push(C.str)}
+    return o};
+  // a loop that crosses itself: one track goes up a slope, stays in the air and comes down; the other passes underneath
   const placeAll=ids=>{let P={x:0,y:0,a:0};const pl=[];for(const id of ids){const f=place(id,P);pl.push(f);P=f.end}return pl};
   const closePairs=pl=>{
     const occ=new Map(),pairs=[];
@@ -967,7 +982,7 @@ function randomCourse(lock){ // lock = {x,y,a}: the start stays exactly there an
   };
   const okAir=id=>/^(Str[13456]|Cor\d)/.test(id);
   // on 5 lanes the slope is 60 or 120 long: cut some longer plain straights into pieces of those sizes so a slope can take their place
-  const expandIds=ids=>{if(C.plain)return ids;const o=[];let run=0;
+  const expandIds=ids=>{if(three)return ids;const o=[];let run=0;
     const flush=()=>{let n=Math.floor(run/60+1e-6);const odd=Math.round(run-n*60)>=30,ps=[];for(let i=0;i<n;i++)ps.push('Str4');if(odd)ps.splice(rnd(ps.length+1),0,'Str3');o.push(...ps);run=0};
     for(const id of ids){if(/^Str[3456]$/.test(id))run+=DEFS[id].seg[0][1];else{flush();o.push(id)}}
     flush();return o};
@@ -987,7 +1002,7 @@ function randomCourse(lock){ // lock = {x,y,a}: the start stays exactly there an
       for(let ku=1;ku<=9;ku++)for(let kd=1;kd<=9;kd++){
         const u=e0-ku,d=e1+kd;if(u<0||d>=ids.length)continue;
         for(const sp of C.slopes){
-          const sameP=id=>id===sp[2]||(/^(Chi|Bri2)/.test(id)&&DEFS[id].l===DEFS[sp[2]].l);if(!sameP(ids[u])||!sameP(ids[d]))continue; // a wave or jump piece of the same length can be turned into the slope too
+          const sameP=id=>id===sp[1]||(/^(Chi|Bri2)/.test(id)&&DEFS[id].l===DEFS[sp[1]].l);if(!sameP(ids[u])||!sameP(ids[d]))continue; // a wave or jump piece of the same length can be turned into the slope too
           let fine=true;for(let q=u+1;q<d;q++)if(!okAir(ids[q])){fine=false;break}
           for(const g of ground)if(g>=u-1&&g<=d+1)fine=false; // the track underneath must not be part of the raised stretch
           if(!fine)continue;
@@ -1004,16 +1019,16 @@ function randomCourse(lock){ // lock = {x,y,a}: the start stays exactly there an
   };
   // more slope pairs: always an UP and a DOWN of the same piece, in alternating order along the course, so the count stays even
   const extraSlopes=ids=>{
-    const big=state.bw>=4&&state.bh>=4,pairs=big?(Math.random()<.1?0:1+rnd(8)):(Math.random()<.5?0:Math.random()<.6?1:2);if(!pairs)return ids; // on a board of 4 x 4 m or more, 2 or 3 slope pairs are the usual
+    const pairs=big?(Math.random()<.1?0:1+rnd(8)):(Math.random()<.5?0:Math.random()<.6?1:2);if(!pairs)return ids; // on a board of 4 x 4 m or more, 2 or 3 slope pairs are the usual
     const c=expandIds(ids).slice(),n=c.length; // on 5 lanes this cuts long straights into the sizes a slope can replace
-    const okLv=a=>{const L=levOf(a,true);let st=0,m=0;for(let i=0;i<a.length;i++)m=Math.max(m,L[i]);if(m>2)return false;
+    const okLv=a=>{const L=levOf(a,true);let m=0;for(let i=0;i<a.length;i++)m=Math.max(m,L[i]);if(m>2)return false;
       // every UP needs its DOWN
       const k=i=>{const d=DEFS[a[i]];return d&&d.deco==='sl'?(d.rev?-1:1):0};let up=0,dn=0;for(let i=0;i<a.length;i++){if(k(i)>0)up++;else if(k(i)<0)dn++}for(let i=0;i<a.length;i++){const d=DEFS[a[i]],e=DEFS[a[(i+1)%a.length]];if(d.deco==='sl'&&d.rev&&e.deco==='sl')return false}return up===dn};
     for(let t=0;t<pairs;t++){
       const sp=C.slopes[rnd(C.slopes.length)],L0=levOf(c,true),nest=big&&Math.random()<.4;
       // a slope may touch another slope, but never a corner, a bank, a lane changer or the start piece
       const bad=j=>/^(Cor|Ban|Lan|Str2)/.test(c[(j+n)%n]),cand=[];
-      for(let i=0;i<n;i++)if((c[i]===sp[2]||(/^Chi/.test(c[i])&&DEFS[c[i]].l===DEFS[sp[2]].l))&&(nest?L0[i]===1:L0[i]===0)&&!bad(i-1)&&!bad(i+1))cand.push(i); // a wave piece of the same length can be turned into a slope too
+      for(let i=0;i<n;i++)if((c[i]===sp[1]||(/^Chi/.test(c[i])&&DEFS[c[i]].l===DEFS[sp[1]].l))&&(nest?L0[i]===1:L0[i]===0)&&!bad(i-1)&&!bad(i+1))cand.push(i); // a wave piece of the same length can be turned into a slope too
       if(cand.length<2){if(nest)continue;break}
       let done=false;
       for(let tr=0;tr<24&&!done;tr++){
@@ -1023,120 +1038,34 @@ function randomCourse(lock){ // lock = {x,y,a}: the start stays exactly there an
         if(okLv(c)){done=true}else{c[a]=o0;c[b]=o1}}
       if(!done&&!nest)break}
     return c};
-  const tries=[];const t0=performance.now();
-  const budget=state.bw>=4&&state.bh>=4?1800:1000;
-  while(performance.now()-t0<budget||!tries.length){
-    if(performance.now()-t0>5000)break;
-    if(lock){M=2+rnd(M0-1);N=2+rnd(N0-1);if(Math.random()<.25){M=M0;N=N0}} // a fixed start: loops of every size, so one of them fits around it
-    else if(xb&&Math.random()<.35){M=M0+1;N=N0+1}else{M=M0;N=N0} // now and then the grid is one step bigger, so the course reaches a little past the board
-    const wantBridge=Math.random()<(state.bw>=4&&state.bh>=4?.8:.5),cyc=grow(wantBridge);if(cyc.length<4)continue;const hasX=crossCount(cyc)>0;
-    // on a big board a bridge needs room: the track that goes over must run straight for two grid steps on each side of the crossing, so a slope can stand on each side
-    if(wantBridge&&hasX&&state.bw>=4&&state.bh>=4&&!roomX(cyc))continue;
-    const {runs,tn}=parts(cyc),n=runs.length;
-    // fill the runs
-    let ok=true;for(const r of runs){r.pieces=fillRun(r.len);if(!r.pieces){ok=false;break}}
-    if(!ok)continue;
-    const mode=Math.random()<.75?'lan':'u';
-    // lane changer in a long run
-    if(mode==='lan'){
-      const c=[];runs.forEach((r,i)=>{if(r.len>=C.lan[1]-.01)c.push(i)});if(!c.length)continue;
-      const r=runs[c[rnd(c.length)]];const rest=fillRun(r.len-C.lan[1]);if(!rest)continue;
-      r.pieces=rest.concat([C.lan[0]]).sort(()=>Math.random()-.5);
-    }
-    // start piece: first piece of a run that begins with a plain piece
-    let si=-1;
-    if(C.start){const c=[];runs.forEach((r,i)=>{if(r.pieces.length&&r.pieces[0]===C.plain)c.push(i)});
-      if(!c.length)continue;si=c[rnd(c.length)];runs[si].pieces[0]=C.start[0]}
-    else{const c=[];runs.forEach((r,i)=>{if(r.pieces.length)c.push(i)});if(!c.length)continue;si=c[rnd(c.length)]}
-    // helper: take a plain piece of the wanted id out of a run (splitting a bigger plain piece if needed)
-    const takePlain=(r,id,len,from)=>{
-      let k=r.pieces.findIndex((x,ix)=>x===id&&!(r===runs[si]&&ix===0&&C.start));
-      if(k<0&&C.plain===null){ // 5 lanes: split a longer plain straight
-        const alts={Str4:['Str5','Str6'],Str6:[]}[id]||[];
-        for(const a of alts){const q=r.pieces.findIndex(x=>x===a);if(q>=0){const rem=DEFS[a].seg[0][1]-len;const add=rem?fillRunExact(rem):[];if(add){r.pieces.splice(q,1,id,...add);k=q;break}}}
-      }
-      return k;
-    };
-    const fillRunExact=len=>{const o=[];let r=len;while(r>.01){const f=[30,60,90,120].filter(x=>x<=r+.01);const x=f[rnd(f.length)];o.push(x===30?'Str3':x===60?'Str4':x===90?'Str5':'Str6');r-=x}return o};
-    // slopes: one up, one down, same piece
-    const snap=()=>runs.map(r=>r.pieces.slice()),back=sv=>runs.forEach((r,i)=>r.pieces=sv[i]);
-    if(!(wantBridge&&hasX)&&Math.random()<.6){ // no slopes is fine; if there are slopes there is one up and one down
-      const sv=snap(),sp=C.slopes[rnd(C.slopes.length)],ne=runs.map((r,i)=>r.pieces.length?i:-1).filter(i=>i>=0);let a=ne[rnd(ne.length)],b=ne[rnd(ne.length)];
-      if(state.bw>=4&&state.bh>=4&&ne.length>3){const aa=ne[rnd(ne.length-2)],near=ne.filter(i=>i>aa&&i<=aa+3);if(near.length){b=near[rnd(near.length)];a=aa}} // big board: a short raised stretch, so room is left for more pairs
-      
-      const ka=takePlain(runs[a],sp[2],sp[1],0);let good=false;
-      if(ka>=0){runs[a].pieces[ka]=sp[0];const kb=takePlain(runs[b],sp[2],sp[1],0);if(kb>=0){runs[b].pieces[kb]=sp[0]+'~';good=true}}
-      if(!good)back(sv);
-    }
-    // exactly one cut straight: a 45-degree shortcut across one corner.
-    // The shortcut (corner, diagonal, corner) pushes the corner out by s on both axes, so the run before and the run after each give up s = k straights.
-    // The diagonal has to be k*sqrt(2) straights long: m whole straights plus one cut piece for the rest, which is what closes the loop.
-    if(Math.random()<.5){
-      const u=C.bank[3],uid=C.bank[2],hi=CUTMAX[state.lanes],cands=[];
-      for(let i=0;i<n;i++){const r1=runs[i],r2=runs[(i+1)%n];if(r1===r2||!r1.pieces.length||!r2.pieces.length)continue;
-        for(const k of [1,2]){const m=Math.floor(k*Math.SQRT2+1e-9),mm=Math.round((k*u*Math.SQRT2-m*u)*10);if(mm>=CUTMIN&&mm<=hi)cands.push({i,k,m,mm})}}
-      cands.sort(()=>Math.random()-.5);
-      for(const c of cands.slice(0,8)){
-        const sv=snap();let ok=true;
-        for(const r of [runs[c.i],runs[(c.i+1)%n]])for(let q=0;q<c.k&&ok;q++){const k=takePlain(r,uid,u,0);if(k<0)ok=false;else r.pieces.splice(k,1)}
-        if(ok){runs[c.i].cham=c;break}
-        back(sv)}
-    }
-    // build the part list: starting at run si
-    let seq=[],gotU=false;
-    const turnIds=h=>{const o=C.turn(h);return o[rnd(o.length)]};
-    for(let q=0;q<n;q++){const i=(si+q)%n,r=runs[i];
-      r.pieces.sort?0:0;
-      // the turn that ends this run is turn (i+1); with an empty run before it the pair may become a half-turn changer
-      seq.push({run:r.pieces.slice()});
-      seq.push({turn:runs[i].turnAfter,idx:i,cham:!!runs[i].cham});
-    }
-    if(mode==='u'){
-      // find two same-hand turns with nothing between them; a rainbow also needs 2 plain straights on each side
-      const c=[];
-      for(let q=0;q<seq.length;q+=2){const A=seq[q+1],B=seq[(q+3)%seq.length],mid=seq[(q+2)%seq.length];
-        if(q+3>=seq.length)continue;
-        if(A.turn!==B.turn||mid.run.length||A.cham||B.cham)continue;
-        if(C.u[1]===0){c.push(q)}
-        else{const before=seq[q].run,after=seq[q+4]&&seq[q+4].run;
-          if(q===0&&si>=0&&C.start)continue;
-          if(after&&before.length>=2&&after.length>=2&&before.slice(-2).every(x=>x===C.plain)&&after.slice(0,2).every(x=>x===C.plain))c.push(q)}}
-      if(!c.length)continue;
-      const q=c[rnd(c.length)],h=seq[q+1].turn;
-      seq[q+1]={uturn:C.u[0]+h};seq[q+2]={run:[]};seq[q+3]={skip:true};
-      if(C.u[1]){seq[q].run=seq[q].run.slice(0,-2);seq[q+4].run=seq[q+4].run.slice(2)}
-    }
-    // banks: always a pair around a U-turn, mirror images of each other:
-    //   bank, N plain pieces, corner x2, (anything in the middle), corner x2, the same N plain pieces backwards, bank
-    for(let rep=0;rep<3&&Math.random()<(rep?.4:.6);rep++){
-      const okP=id=>/^(Str\d|Chi\d)$/.test(id)&&id!==(C.start&&C.start[0]),
-        rl=r=>r.reduce((x,id)=>x+plen(id),0),bl=C.bank[3],L=seq.length,cand=[];
-      const plainOpts=C.str.map(e=>e[0]).filter(id=>/^(Str\d|Chi\d)$/.test(id));
-      for(let q=0;q<L;q+=2){
-        const bA=seq[q],A=seq[q+1],B=seq[(q+3)%L],aA=seq[(q+4)%L];
-        if((q+4)%L===q||!bA.run||!A.turn||!seq[(q+2)%L].run||!B.turn||!aA.run||A.turn!==B.turn||A.cham||B.cham)continue;
-        if(!bA.run.every(okP)||!aA.run.every(okP))continue;
-        const lb=rl(bA.run),la=rl(aA.run);
-        for(const nn of (Math.random()<.5?[1,2]:[2,1])){
-          const ps=[];for(let k=0;k<nn;k++)ps.push(plainOpts[rnd(plainOpts.length)]);
-          const Lt=bl+rl(ps);if(lb<Lt-.01||la<Lt-.01)continue;
-          const rb=fillRun(lb-Lt),ra=fillRun(la-Lt);if(!rb||!ra)continue;
-          cand.push({bA,aA,ps,rb,ra});break}}
-      if(!cand.length)break;
-      const c=cand[rnd(cand.length)];
-      c.bA.run=c.rb.concat([C.bank[0]],c.ps);c.aA.run=c.ps.slice().reverse().concat([C.bank[0]],c.ra)
-    }
-    const ids=[];
-    for(const e of seq){if(e.skip)continue;if(e.run)ids.push(...e.run);else if(e.uturn)ids.push(e.uturn);else if(e.turn){const ch=runs[e.idx].cham;
-      if(ch){const o=C.turn(e.turn).find(x=>x.length===2),dg=Array(ch.m).fill(C.bank[2]);dg.splice(rnd(dg.length+1),0,cutId(state.lanes,ch.mm));ids.push(o[0],...dg,o[1])}else ids.push(...turnIds(e.turn))}}
-    if(wantBridge&&hasX){const first=bridgeify(ids),big=state.bw>=4&&state.bh>=4,both=[];if(big&&crossCount(cyc)>=2)first.forEach(c=>{bridgeify(c).forEach(d=>both.push(d))});first.concat(both).forEach(c=>{tries.push(extraSlopes(c));if(state.bw>=4&&state.bh>=4)for(let q=0;q<3;q++)tries.push(extraSlopes(c))});if(tries.length>=260)break;continue}
-    tries.push(extraSlopes(ids));if(state.bw>=4&&state.bh>=4)for(let q=0;q<5;q++)tries.push(extraSlopes(ids)); // a few slope variants of the same course, so one with 2-3 pairs can win
-    if(tries.length>=260)break;
-  }
-  // ---- 3. check each candidate on the board: closes, fits, no overlap ----
+  // ---- 1 to 3 together: one loop, several sets of parts ----
+  const fillTries=ms=>{
+    // the first corner after a fixed start turns toward the inside of the board
+    const side=lock?Math.cos(rad(lock.a))*(H/2-lock.y)-Math.sin(rad(lock.a))*(W/2-lock.x):0,hand=Math.abs(side)>25?(side>0?'R':'L'):'',
+      opt={U,hw:C.hw,W,H,lock,ms,nl:C.lan[1]/U+1,half:!three,side:hand,want:Math.max(1,Math.round(W*H/(U*U*137)*(.5+Math.random())*3))},
+      fits=(t,f)=>!(hand&&t.find(x=>x!=='S')!==hand)&&growLoop(t,f,{...opt,ms:0});
+    let t=null,f=null;const use=(t1,f1)=>{t=t1;f=f1};
+    if(three&&Math.random()<.65)for(let q=0;q<40&&!t;q++){const e=eight(hand||(Math.random()<.5?'R':'L'));if(fits(e.t,e.f))use(e.t,e.f)}
+    if(!t){const [M,N]=gridOf();
+      for(let q=0;q<(lock?160:25);q++){
+        const a=lock?gridLoop(2+rnd(M-1),2+rnd(N-1)):gridLoop(M,N),L=a.length,at=[];
+        for(let k=0;k<L;k++)if(three?[-1,0,1,2].every(d=>a[(k+d+L)%L]==='S'):a[k]==='S')at.push(k);
+        at.sort(()=>Math.random()-.5);
+        for(const k of at.slice(0,lock?6:1)){const t1=a.slice(k).concat(a.slice(0,k)),f1=HOLD4(L);if((!t||L>t.length)&&fits(t1,f1))use(t1,f1)}
+        if(t&&(!lock||q>60))break}}
+    if(!t&&three)for(const h of ['LLLL','RRRR']){const t1=[...'SSS'+h+'SSSS'+h+'S'],f1=HOLD4(t1.length);if(fits(t1,f1)){use(t1,f1);break}} // the smallest oval
+    if(!t)return;
+    const r=growLoop(t,f,opt),done=x=>tries.push(extraSlopes(x).map((id,i)=>i&&id===C.start?C.str:id)); // the held straights were marked as start pieces so that nothing took their place
+    for(let q=0;q<10;q++){const x=dress(r.t,r.f);if(!x)continue;
+      if(r.f.includes(2))bridgeify(x).forEach(y=>{done(y);done(y)});else{done(x);done(x);done(x)}}
+  };
+  const t0=performance.now();do fillTries(420);while(performance.now()-t0<(lock?1000:1300));
+  // ---- 4. check each candidate, and place it on the board ----
   const check=ids=>{
-    let P={x:0,y:0,a:0},x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const placed=[],poses=[];
-    for(const id of ids){poses.push({x:P.x,y:P.y,a:P.a});const f=place(id,P);placed.push(f);for(const q of f.pts){if(q.x<x0)x0=q.x;if(q.x>x1)x1=q.x;if(q.y<y0)y0=q.y;if(q.y>y1)y1=q.y}P=f.end}
+    let P={x:0,y:0,a:0};const placed=[],pts=[];
+    for(const id of ids){const f=place(id,P);placed.push(f);pts.push(...f.pts);P=f.end}
+    if(ids.filter(x=>/^Lan/.test(x)).length!==1)return null; // exactly one lane changer or rainbow changer
+    if(three&&[ids.length-1,1,2].some(i=>ids[i]!==C.str))return null; // one straight before the start, two after it
     const ang=((P.a%360)+360)%360;
     if(Math.hypot(P.x,P.y)>.6||(ang>.5&&ang<359.5))return null;
     for(let i=0;i<ids.length;i++){if(DEFS[ids[i]].deco==='sl'&&(/^Cor/.test(ids[(i+1)%ids.length])||/^Cor/.test(ids[(i+ids.length-1)%ids.length])))return null} // no corner may touch a slope, before or after it
@@ -1144,7 +1073,7 @@ function randomCourse(lock){ // lock = {x,y,a}: the start stays exactly there an
     for(let i=0;i<ids.length;i++){const d=DEFS[ids[i]];if(d.deco==='sl'&&d.rev){const n1=ids[(i+1)%ids.length],n2=ids[(i+2)%ids.length];if(!/^(Str[13456]|Cut)/.test(n1)&&!/^(Str[13456]|Cut)/.test(n2))return null}} // after a DOWN, the 1st or 2nd piece must be a straight
     for(let i=0;i<ids.length;i++){if(/^Lan[14]/.test(ids[i])&&!/^Str[13456]$/.test(ids[(i+1)%ids.length]))return null} // in the driving direction a lane changer is always followed straight away by a plain straight
     for(let i=0;i<ids.length;i++){if(DEFS[ids[i]].deco!=='jp')continue;let ok=false;for(let j=1;j<ids.length;j++){const q=ids[(i+j)%ids.length];if(/^Cor/.test(q))break;if(/^(Str[13456]|Cut)/.test(q)){ok=true;break}}if(!ok)return null} // after a jump, a plain straight must come before the next corner (anything else may sit in between)
-    const LV=levOf(ids,true),sl=i=>DEFS[ids[i]].deco==='sl';let cross=false;const under=new Set();
+    const LV=levOf(ids,true),sl=i=>DEFS[ids[i]].deco==='sl';const under=new Set();
     const occ=new Map();
     for(let i=0;i<placed.length;i++){const mine=new Set();
       for(const q of placed[i].pts){const kx=Math.floor(q.x/6),ky=Math.floor(q.y/6);
@@ -1152,83 +1081,59 @@ function randomCourse(lock){ // lock = {x,y,a}: the start stays exactly there an
           if(os)for(const o of os){
             if(o===i||o===i-1||(i===placed.length-1&&o===0))continue;
             // track that passes under a bridge is fine: one of the two is in the air, the other is a flat piece (not a slope)
-            if((LV[i]>LV[o]&&!sl(o)&&!/^Lan/.test(ids[o]))||(LV[o]>LV[i]&&!sl(i)&&!/^Lan/.test(ids[i]))){cross=true;under.add(LV[i]>LV[o]?o:i);continue} // a flat piece may pass under a raised stretch, but never a slope, a lane changer or a rainbow changer: nothing higher goes over those
+            if((LV[i]>LV[o]&&!sl(o)&&!/^Lan/.test(ids[o]))||(LV[o]>LV[i]&&!sl(i)&&!/^Lan/.test(ids[i]))){under.add(LV[i]>LV[o]?o:i);continue} // a flat piece may pass under a raised stretch, but never a slope, a lane changer or a rainbow changer: nothing higher goes over those
             return null}}
         mine.add(kx*4096+ky+2048)}
       mine.forEach(k=>{let a=occ.get(k);if(!a){a=[];occ.set(k,a)}if(a[a.length-1]!==i)a.push(i)})}
     const ug=[...under].sort((a,b)=>a-b);let nx=0;ug.forEach((v,k)=>{if(!k||v-ug[k-1]>3)nx++});
-    return{x0,y0,x1,y1,cross,nx,poses};
+    return{pts,nx,top:Math.max(...LV)};
   };
   let best=null;
-  const big=state.bw>=4&&state.bh>=4;
-  const score=(ids,bb,ww,hh,len,pen)=>ww*hh+len*10-pen+(bb.cross?(big?(bb.nx>=2?900000:600000):7000):0)+(C.plain===null&&ids.some(x=>/^Ban/.test(x))?5000:0)+(C.plain===null&&ids.some(x=>/^Cut/.test(x))?3000:0)+(big?(n=>n>=3?160000+(n-3)*40000:n===2?120000:n===1?60000:0)(ids.filter(x=>DEFS[x].deco==='sl'&&!DEFS[x].rev).length):0)+(big&&Math.max(...levOf(ids,true))>=2?70000:0)+Math.random()*3000;
-  for(const ids of tries){const bb=check(ids);if(!bb)continue;const w=bb.x1-bb.x0,h=bb.y1-bb.y0,len=ids.reduce((x,id)=>x+DEFS[id].l,0);
-    if(lock&&C.start){
-      // the start is fixed: the start piece may sit on any plain straight of the loop, so try each one and keep the place where the loop fits the board best
-      const n2=ids.length,LVl=levOf(ids,true);
-      for(let k=0;k<n2;k++){
-        if(k>0&&(ids[k]!=='Str1'||LVl[k]>0||/^Lan/.test(ids[(k+n2-1)%n2])))continue;
-        const p=bb.poses[k],dA=(lock.a-p.a)*Math.PI/180,co=Math.cos(dA),si=Math.sin(dA),
-          cr=[[bb.x0,bb.y0],[bb.x1,bb.y0],[bb.x0,bb.y1],[bb.x1,bb.y1]].map(([x,y])=>[lock.x+(x-p.x)*co-(y-p.y)*si,lock.y+(x-p.x)*si+(y-p.y)*co]),
-          ax0=Math.min(...cr.map(v=>v[0])),ax1=Math.max(...cr.map(v=>v[0])),ay0=Math.min(...cr.map(v=>v[1])),ay1=Math.max(...cr.map(v=>v[1])),
-          ovr=Math.max(0,4-ax0)+Math.max(0,ax1-(W-4))+Math.max(0,4-ay0)+Math.max(0,ay1-(H-4));
-        { // the first corner met after the start must turn toward the inside of the board
-          let j=-1;for(let q=1;q<=n2;q++){const jj=(k+q)%n2;if(/^Cor/.test(ids[jj])){j=jj;break}}
-          if(j>=0){const pj=bb.poses[j],a2=j+1<n2?bb.poses[j+1].a:360,da=((a2-pj.a)%360+360)%360,
-            th0=(pj.a+(lock.a-p.a))*Math.PI/180,
-            px=lock.x+(pj.x-p.x)*co-(pj.y-p.y)*si,py=lock.y+(pj.x-p.x)*si+(pj.y-p.y)*co,
-            cross=Math.cos(th0)*(H/2-py)-Math.sin(th0)*(W/2-px);
-            if(Math.abs(cross)>25&&((da<180)!==(cross>0)))continue}
-        }
-        const out=Math.max(0,-ax0-.5)+Math.max(0,ax1-W-.5)+Math.max(0,-ay0-.5)+Math.max(0,ay1-H-.5); // past the real board edge: only when no loop fits inside, and then as little as possible
-        if(out>300)continue;
-        const sc=score(ids,bb,ax1-ax0,ay1-ay0,len,ovr*12000)-out*1e7;if(!best||sc>best.sc)best={sc,ids,bb,rot:k}}
-      continue}
-    for(const th of (lock?[((lock.a%360)+360)%360]:[0,90,180,270])){
-      const co=Math.cos(th*Math.PI/180),si=Math.sin(th*Math.PI/180),rc=[[bb.x0,bb.y0],[bb.x1,bb.y0],[bb.x0,bb.y1],[bb.x1,bb.y1]].map(([x,y])=>[x*co-y*si,x*si+y*co]),
-        rx0=Math.min(...rc.map(v=>v[0])),rx1=Math.max(...rc.map(v=>v[0])),ry0=Math.min(...rc.map(v=>v[1])),ry1=Math.max(...rc.map(v=>v[1])),
-        ww=rx1-rx0,hh=ry1-ry0;
-      let ovr,lockOut=0;
-      if(lock){ // the start is fixed, so the board edge decides: inside is best, a little outside is accepted only when the start leaves no other way
-        ovr=Math.max(0,4-(lock.x+rx0))+Math.max(0,lock.x+rx1-(W-4))+Math.max(0,4-(lock.y+ry0))+Math.max(0,lock.y+ry1-(H-4));
-        lockOut=Math.max(0,-(lock.x+rx0)-.5)+Math.max(0,lock.x+rx1-W-.5)+Math.max(0,-(lock.y+ry0)-.5)+Math.max(0,lock.y+ry1-H-.5);if(lockOut>300)continue}
-      else{ovr=Math.max(0,ww-(W-8))+Math.max(0,hh-(H-8));if(xb?(ww>W+.5||hh>H+.5):ovr>0)continue} // at most half a metre past the edge; fitting inside the board always scores better
-      const sc=ww*hh+len*10-ovr*(lock?60:2500)-lockOut*1e7+(bb.cross?(state.bw>=4&&state.bh>=4?(bb.nx>=2?900000:600000):7000):0)+(C.plain===null&&ids.some(x=>/^Ban/.test(x))?5000:0)+(C.plain===null&&ids.some(x=>/^Cut/.test(x))?3000:0)+(state.bw>=4&&state.bh>=4?(n=>n>=3?160000+(n-3)*40000:n===2?120000:n===1?60000:0)(ids.filter(x=>DEFS[x].deco==='sl'&&!DEFS[x].rev).length):0)+(state.bw>=4&&state.bh>=4&&Math.max(...levOf(ids,true))>=2?70000:0)+Math.random()*3000;if(!best||sc>best.sc)best={sc,ids,bb,th,ww,hh}}}
-  if(!best)return null;
-  // put the loop in the middle of the board, rotated so that it fits
-  const {bb,th,ww,hh}=best,c=Math.cos(th*Math.PI/180),n=Math.sin(th*Math.PI/180);
-  const cx=[[bb.x0,bb.y0],[bb.x1,bb.y0],[bb.x0,bb.y1],[bb.x1,bb.y1]].map(([x,y])=>[x*c-y*n,x*n+y*c]);
-  const rx=Math.min(...cx.map(v=>v[0])),ry=Math.min(...cx.map(v=>v[1]));
-  if(lock){let a=best.ids.slice();const r=best.rot||0;if(r){a[0]='Str1';a[r]='Str2';a=a.slice(r).concat(a.slice(0,r))} // the start piece moves to the chosen straight; the old start piece becomes a plain straight
-    return{ids:a,start:{x:lock.x,y:lock.y,a:lock.a}}}
-  return{ids:best.ids,start:{x:(W-ww)/2-rx,y:(H-hh)/2-ry,a:th}};
+  for(const ids of tries){const bb=check(ids);if(!bb)continue;
+    const ups=ids.filter(x=>DEFS[x].deco==='sl'&&!DEFS[x].rev).length;
+    let sc=ids.reduce((x,id)=>x+DEFS[id].l,0)*2500+Math.random()*3000; // longer is better, and so are a bridge, slopes, a third floor
+    if(big)sc+=(bb.nx?600000:0)+[0,60000,120000][ups>2?0:ups]+(ups>2?160000+(ups-3)*40000:0)+(bb.top>1?70000:0);
+    else if(bb.nx)sc+=7000;
+    for(const a of lock?[lock.a]:[0,90]){ // where the course lies when the start points that way
+      const c=Math.cos(rad(a)),n=Math.sin(rad(a));let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+      for(const p of bb.pts){const x=p.x*c-p.y*n,y=p.x*n+p.y*c;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+      const w=x1-x0,h=y1-y0;let out=0;
+      if(lock){const o=[-lock.x-x0,lock.x+x1-W,-lock.y-y0,lock.y+y1-H].map(v=>Math.max(0,v-.5));if(Math.max(...o)>C.hw+1)continue;out=o[0]+o[1]+o[2]+o[3]} // past the edge by half a track at most, and only when a start laid on the edge leaves no other way
+      else if(w>W+.5||h>H+.5)continue;
+      const s=sc+w*h-out*1e7;
+      if(!best||s>best.s)best={s,ids,start:lock?{...lock}:Math.random()<.5?{x:(W-w)/2-x0,y:(H-h)/2-y0,a}:{x:(W+w)/2+x0,y:(H+h)/2+y0,a:a+180}}}} // in the middle of the board, either way round
+  return best&&{ids:best.ids,start:best.start};
 }
-// a start placed on its own (or a start that was already used for a random course) stays where it is: every press builds a new course from that start
-let lockedStart=null,toastT=0;
+// a start piece put down by the person stays where it is: every press builds a new course from it. Starts that the random button chose itself are remembered, and may move with the next press.
+let autoStarts=[];try{const o=localStorage.getItem('m4wd_sfree');autoStarts=JSON.parse(localStorage.getItem('m4wd_auto')||'null')||(o?[o.split(',').slice(0,3).join()]:[])}catch(_){}
+const poseKey=p=>[p.x,p.y,p.a].join();
+function findStart(){ // the start piece on the board, in the course or loose, turned round or not
+  const of=(id,pose)=>{if(id==='Str2')return{x:pose.x,y:pose.y,a:norm(pose.a)};if(id==='Str2~'){const e=build(id,pose).end;return{x:e.x,y:e.y,a:norm(pose.a+180)}}return null};
+  let pose={...state.start};
+  for(const id of state.pieces){const s=of(id,pose);if(s)return s;pose=build(id,pose).end}
+  for(const f of state.free){const s=of(f.id,f);if(s)return s}
+  return null}
+let toastT=0;
 function toast(msg){let e=$('toast');if(!e){e=document.createElement('div');e.id='toast';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=msg;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),3500)}
-$('bRandom').onclick=()=>{
-  const st=state.start,P=state.pieces,same=(a,b)=>a&&Math.abs(a.x-b.x)<.6&&Math.abs(a.y-b.y)<.6&&Math.abs(((a.a-b.a)%360+360)%360)<.6;
-  const startOnly=P.length===1&&P[0]==='Str2'; // only the start piece is on the board
-  const loneFree=!P.length&&state.free.length===1&&state.free[0].id==='Str2'?state.free[0]:null; // the start piece was picked up and put down somewhere: that is the start
-  if(loneFree)lockedStart={x:loneFree.x,y:loneFree.y,a:norm(loneFree.a)};
-  else if(startOnly)lockedStart={x:st.x,y:st.y,a:st.a};
-  else if(!(lockedStart&&same(lockedStart,st)&&P[0]==='Str2'))lockedStart=null;
-  // a fixed start: the course must lie wholly on the board, so keep trying (within a time limit) until one does
-  const outOf=r=>{let P={...r.start},x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;r.ids.forEach((id,i)=>{const b=build(id,P);if(i>0&&i<r.ids.length-1)for(const q of b.pts){if(q.x<x0)x0=q.x;if(q.x>x1)x1=q.x;if(q.y<y0)y0=q.y;if(q.y>y1)y1=q.y}P=b.end}); // the start piece and the piece right before it may stick out: they sit on the board edge itself
-    const tol=(state.lanes===3?18:30)+1; // a start laid right on the edge has its track half-width past the line
-    return Math.max(0,-x0-tol)+Math.max(0,x1-state.bw*100-tol)+Math.max(0,-y0-tol)+Math.max(0,y1-state.bh*100-tol)};
-  let r=null;
-  if(lockedStart){const t0=performance.now();for(let n=0;n<40&&performance.now()-t0<6000;n++){const c=randomCourse(lockedStart);if(c&&outOf(c)===0){r=c;break}}}
-  else r=randomCourse(null);
-  if(!r){if(lockedStart)toast(t('noFit'));return}
-  push();state.pieces=r.ids;state.free=[];state.start={x:Math.round(r.start.x*10)/10,y:Math.round(r.start.y*10)/10,a:r.start.a};if(lockedStart)lockedStart={...state.start};sel=-1;render();buzz(20);
-};
-// reset: both lane layouts, the loose pieces, the start spot and the board size go back to how the page first opens (undo brings it all back)
-$('bReset').onclick=()=>{push();state.lanes=3;state.pieces=[];state.free=[];state.saved={3:[],5:[]};state.savedFree={3:[],5:[]};state.start={x:100,y:100,a:0};sel=-1;buildPalette();render();
+function makeRandom(){
+  if(boardTooSmall()){toast(t('noRoom'));return}
+  const s=state.lanes===3?findStart():null,lock=s&&!autoStarts.includes(poseKey(s))?s:null;let r=null;
+  if(lock){ // facing along an edge direction, a straight and a corner must fit behind the start, and three straights and a corner in front of it
+    const W=state.bw*100,H=state.bh*100,q=lock.a/90,d=[[W-lock.x,lock.x],[H-lock.y,lock.y],[lock.x,W-lock.x],[lock.y,H-lock.y]][Math.round(q)%4];
+    if(Math.abs(q-Math.round(q))<.01&&(d[0]<162+54+18-19||d[1]<54+54+18-19)){toast(t('noFit'));return}}
+  const t0=performance.now();while(!r&&performance.now()-t0<5000)r=randomCourse(lock);
+  if(!r){toast(t(lock?'noFit':'noRoom'));return}
+  push();state.pieces=r.ids;state.free=[];state.start=lock?{...lock}:{x:r1(r.start.x),y:r1(r.start.y),a:r.start.a};
+  if(!lock){autoStarts=[poseKey(state.start),...autoStarts].slice(0,60);try{localStorage.setItem('m4wd_auto',JSON.stringify(autoStarts))}catch(_){}}
+  sel=-1;render();buzz(20);
+}
+let making=false;
+$('bRandom').onclick=()=>{ // it takes a moment, so the button says so first
+  if(making)return;making=true;const b=$('bRandom');b.disabled=true;b.textContent=t('making');
+  setTimeout(()=>{try{makeRandom()}finally{b.textContent=t('random');setTimeout(()=>{making=false;b.disabled=false},0)}},60)};
+// reset: both lane layouts, the loose pieces, and the start spot are cleared; the board size stays (undo brings it all back)
+$('bReset').onclick=()=>{push();state.lanes=3;state.pieces=[];state.free=[];state.saved={3:[],5:[]};state.savedFree={3:[],5:[]};state.start={x:100,y:100,a:0};sel=-1;setTool('move');buildPalette();render();if(viewLock)return;
   const m=$('map');m.scrollLeft=Math.round(m.clientWidth*.3);m.scrollTop=Math.round(m.clientHeight*(innerWidth<=760?0:.2))};
-const zoomBy=f=>{if(viewLock)return;const m=$('map'),r=m.getBoundingClientRect(),svg=$('svg').getBoundingClientRect(),cx=(r.left+r.width/2-svg.left)/zoomV,cy=(r.top+r.height/2-svg.top)/zoomV;
-  zoomV=Math.max(ZMIN,Math.min(ZMAX,zoomV*f));render();
-  const n=$('svg').getBoundingClientRect();m.scrollLeft+=n.left+cx*zoomV-(r.left+r.width/2);m.scrollTop+=n.top+cy*zoomV-(r.top+r.height/2)};
 $('map').addEventListener('wheel',e=>{e.preventDefault();if(viewLock)return;const m=$('map'),svg=$('svg').getBoundingClientRect(),cx=(e.clientX-svg.left)/zoomV,cy=(e.clientY-svg.top)/zoomV,old=zoomV;zoomV=Math.max(ZMIN,Math.min(ZMAX,zoomV*(e.deltaY<0?1.15:1/1.15)));if(zoomV===old)return;render();const n=$('svg').getBoundingClientRect();m.scrollLeft+=n.left+cx*zoomV-e.clientX;m.scrollTop+=n.top+cy*zoomV-e.clientY},{passive:false}); // mouse wheel zooms around the pointer
 // fit: the whole board in view, centred
 function fitFree(){const m=$('map'),cs=getComputedStyle(m),tl=$('tally'),mr0=m.getBoundingClientRect(),
@@ -1252,8 +1157,12 @@ function fitLocked(){
   m.classList.add('lock');m.style.height='';
   const ph=innerWidth<=760,H=Math.max(260,Math.round(innerHeight*(ph?.64:.72))),W=m.clientWidth;
   m.style.height=H+'px';if(W<=0)return;
-  zoomV=Math.floor(Math.min(W/(state.bw*100),H/(state.bh*100))*1000)/1000; // the whole board, exactly to the edge of the view on its tighter side; the other side is left empty
-  render();m.scrollLeft=0;m.scrollTop=0;
+  const th0=$('tally').hidden?0:$('tally').offsetHeight;zoomV=Math.floor(Math.min(W/(state.bw*100),(H-th0)/(state.bh*100))*1000)/1000; // the whole board, exactly to the edge of the view on its tighter side; the other side is left empty
+  lockT=th0;render();
+}
+let lockT=-1; // height of the parts list the locked view was fitted for
+function lockH(){const m=$('map');if(!viewLock||!m.classList.contains('lock'))return;const th1=$('tally').hidden?0:$('tally').offsetHeight;if(th1!==lockT){lockT=th1;fitLocked();return}const H=Math.max(260,Math.round(innerHeight*(innerWidth<=760?.64:.72)));{const th=$('tally').hidden?0:$('tally').offsetHeight,cs=getComputedStyle(m),sr=$('svg').getBoundingClientRect(),h=th+Math.ceil(sr.height+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+parseFloat(cs.borderTopWidth)+parseFloat(cs.borderBottomWidth));if(h>0&&h<H)m.style.height=h+'px'} // the window hugs the board: no grey above or below it
+  m.scrollLeft=0;m.scrollTop=0;
 }
 function unlockView(){const m=$('map');m.classList.remove('lock');m.style.height='';render();m.scrollLeft=Math.round(m.clientWidth*.3);m.scrollTop=Math.round(m.clientHeight*(innerWidth<=760?0:.2))}
 function fitOnce(){viewLock?fitLocked():fitFree()}
@@ -1262,18 +1171,31 @@ const applySize=()=>{
   const g=id=>{let v=parseFloat($(id).value);if(!(v>=1))v=1;if(v>10)v=10;return Math.round(v*2)/2};
   const w=g('bw'),h=g('bh');
   if(w!==state.bw||h!==state.bh){push();state.bw=w;state.bh=h}
-  render()};
+  render();if(viewLock)fitLocked()};
 $('bApply').onclick=applySize;
 ['bw','bh'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();applySize()}}));
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;applyLang()});
 
 // image export: board, parts and the tally, without the editing markers
 function exportSvg(){
-  const c=$('svg').cloneNode(true),k=zoomV*2;
+  const c=$('svg').cloneNode(true),k=2400/(state.bw*100);
   c.querySelectorAll('[data-ui]').forEach(e=>e.remove());c.querySelectorAll('[data-ex]').forEach(e=>e.removeAttribute('style'));
   c.removeAttribute('id');c.removeAttribute('style');
-  c.setAttribute('width',state.bw*100*k);c.setAttribute('height',state.bh*100*k);
-  return{xml:new XMLSerializer().serializeToString(c),w:state.bw*100*k,h:state.bh*100*k};
+  // the meter marks (1 m, 2 m ...) are left out, and the parts list goes into a small box under the board instead of on top of the track
+  const ex=c.querySelector('[data-ex]'),L=[];if(ex){ex.querySelectorAll('text').forEach(x=>L.push(x.textContent));ex.remove()}
+  c.querySelectorAll('text').forEach(x=>{if(/^\d+ m$/.test(x.textContent.trim()))x.remove()});
+  const W0=state.bw*100,H0=state.bh*100;let band=0,box='';
+  if(L.length){
+    const fs=Math.max(15,W0/52),pad=fs*.7,gap=fs*1.4,items=L.slice(1);let x=pad,y=pad+fs*1.2,rows='';
+    rows+=`<text x="${pad}" y="${y}" font-size="${fs*1.1}" font-weight="700">${L[0]}</text>`;y+=fs*1.5;
+    items.forEach(tx=>{const w=[...tx].reduce((v,ch)=>v+(ch>'\u2e7f'?1.02:.68),0)*fs+gap;if(x+w>W0-pad&&x>pad){x=pad;y+=fs*1.45}rows+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${fs}">${tx}</text>`;x+=w});
+    band=y+pad*1.2+fs*.4;
+    box=`<g font-family="Verdana,system-ui,sans-serif" fill="#1b2b28"><rect x="0" y="${H0}" width="${W0}" height="${band+fs}" fill="#fff"/><rect x="1" y="${H0+fs*.6}" width="${W0-2}" height="${band-fs*.6}" rx="6" fill="#fff" stroke="#1b2b28" stroke-opacity=".5"/><g transform="translate(0 ${H0+fs*.6})">${rows}</g></g>`;
+    band+=fs*.6-fs*.4;
+  }
+  if(box){c.setAttribute('viewBox','0 0 '+W0+' '+(H0+band));c.insertAdjacentHTML('beforeend',box)}
+  c.setAttribute('width',W0*k);c.setAttribute('height',(H0+band)*k);
+  return{xml:new XMLSerializer().serializeToString(c),w:W0*k,h:(H0+band)*k};
 }
 function closeOv(){$('ov').hidden=true;$('ovImg').removeAttribute('src')}
 $('ovX').onclick=closeOv;$('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeOv()});
@@ -1289,6 +1211,7 @@ function showImage(mode){
     if(mode==='print')setTimeout(()=>{try{window.print()}catch(e){}},300)};
   const im=new Image();
   im.onload=()=>{
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
     try{const cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d');
       if(mode==='print'){cx.fillStyle='#fff';cx.fillRect(0,0,w,h)}
       cx.drawImage(im,0,0,w,h);show(cv.toDataURL('image/png'))}
@@ -1317,10 +1240,10 @@ function loadShared(sv){
   regCuts(sv);const lanes=sv.lanes,okK=k=>DEFS[k]&&DEFS[k].n===lanes;
   push();state.lanes=lanes;state.pieces=sv.pieces.filter(okK);state.free=sv.free.filter(f=>okK(f.id)&&isFinite(f.x)&&isFinite(f.y)&&isFinite(f.a));
   state.start=isFinite(sv.start.x)&&isFinite(sv.start.y)&&isFinite(sv.start.a)?sv.start:{x:100,y:100,a:0};
-  state.bw=sv.bw>=1&&sv.bw<=10?sv.bw:6;state.bh=sv.bh>=1&&sv.bh<=10?sv.bh:4;sel=-1;
+  state.bw=sv.bw>=1&&sv.bw<=10?sv.bw:8;state.bh=sv.bh>=1&&sv.bh<=10?sv.bh:5;sel=-1;
   $('bw').value=state.bw;$('bh').value=state.bh;buildPalette();render();fitOnce()}
 function pngBlob(){return new Promise((res,rej)=>{const {xml,w,h}=exportSvg(),url=URL.createObjectURL(new Blob([xml],{type:'image/svg+xml'})),im=new Image();
-  im.onload=()=>{try{const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);cv.toBlob(b=>b?res(b):rej(new Error('png')),'image/png')}catch(e){rej(e)}};im.onerror=rej;im.src=url})}
+  im.onload=()=>{try{const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(url);cv.toBlob(b=>b?res(b):rej(new Error('png')),'image/png')}catch(e){rej(e)}};im.onerror=rej;im.src=url})}
 const shMsg=k=>{$('shM').textContent=k?t(k):''};
 async function copyText(x){try{await navigator.clipboard.writeText(x);return true}catch(e){const i=$('shCode');i.focus();i.select();try{return document.execCommand('copy')}catch(_){return false}}}
 function openShare(){shText();$('shCode').value=shareLink();$('shIn').value='';shMsg('');$('shOv').hidden=false;$('shX').focus()}
@@ -1340,7 +1263,7 @@ $('shOpen').onclick=()=>{const sv=unpackState($('shIn').value);if(!sv){shMsg('sh
 $('shIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('shOpen').click()}});
 
 // tools and dragging
-let tool='move',drag=null,rafP=false;
+let tool='move',drag=null;
 // parts that lie outside the board are drawn but the browser does not report them under the finger, so find them by their outline
 function pieceAt(cx,cy){
   const svg=$('svg'),r=svg.getBoundingClientRect(),x=(cx-r.left)/zoomV,y=(cy-r.top)/zoomV;
@@ -1361,8 +1284,7 @@ function nearPiece(cx,cy){
 }
 const POP='transform-box:fill-box;transform-origin:center;';
 const unpress=d=>{if(d&&d.pg&&d.pg.isConnected){d.pg.style.transition='transform .12s ease-out';d.pg.style.transform=''}};
-// one button switches between build and delete; the label always says which mode is on, and in delete mode the button and the board edge turn red
-function setTool(x){x='move';tool=x;$('map').dataset.tool=x}
+function setTool(x){tool=x;$('map').dataset.tool=x;const b=$('bDel');b.setAttribute('aria-pressed',x==='delete'?'true':'false');if(!state.pieces.length&&!state.free.length)b.disabled=x!=='delete'}
 function setFx(){const b=$('bFx');b.setAttribute('aria-pressed',fxOn);b.textContent=t(fxOn?'fxOn':'fxOff');b.title=t('fxTip')}
 $('bFx').onclick=()=>{fxOn=!fxOn;if(!fxOn)loupeStop();try{localStorage.setItem('m4wd_fx',fxOn?'1':'0')}catch(_){}if(!fxOn)sparkAt(null,null);setFx()};
 
@@ -1380,22 +1302,22 @@ function gestMove(){
 }
 $('map').addEventListener('contextmenu',e=>e.preventDefault());
 $('map').addEventListener('pointerdown',e=>{
+  if(making||(e.pointerType==='mouse'&&e.button!==0))return; // only the left mouse button presses pieces
   // the board is redrawn on every move, so a touch must stay bound to the board itself, not to the piece that was pressed
   try{$('map').setPointerCapture(e.pointerId)}catch(_){}
-  if(e.isPrimary){ptrs.clear();gest=null;if(drag){clearTimeout(drag.timer);unpress(drag);drag=null}} // a new first finger always starts clean: a lost pointer-up must never leave the board stuck in two-finger mode
+  if(e.isPrimary){ptrs.clear();gest=null;if(drag){const carried=drag.k==='carry';clearTimeout(drag.timer);unpress(drag);drag=null;if(carried){loupeStop();sparkAt(null,null);render()}}} // a new first finger always starts clean: a lost pointer-up must never leave the board stuck in two-finger mode
   if(viewLock&&ptrs.size>0)return; // screen lock: a second finger does nothing (no pinch, no pan)
   ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(ptrs.size===2){loupeStop();if(drag){clearTimeout(drag.timer);unpress(drag)}drag=null;gestStart();e.preventDefault();return}
+  if(ptrs.size===2){loupeStop();sparkAt(null,null);if(drag){clearTimeout(drag.timer);unpress(drag)}drag=null;gestStart();e.preventDefault();return}
   if(ptrs.size>2||gest)return;
-  if(e.target.closest('[data-start]')){push();drag={k:'start'};e.preventDefault();return}
   const arw=e.target.closest('[data-ar]'),ph=(arw||e.target.closest('[data-i],[data-f]'))?null:(pieceAt(e.clientX,e.clientY)||nearPiece(e.clientX,e.clientY));
   const g=arw?document.querySelector('#svg g[data-i="'+arw.dataset.ar+'"]'):(e.target.closest('[data-i]')||(ph&&ph.dataset.i!==undefined?ph:null)),i=g?+g.dataset.i:-1,gf=e.target.closest('[data-f]')||(ph&&ph.dataset.f!==undefined?ph:null),fi=gf?+gf.dataset.f:-1;
-  if(tool==='delete'){if(fi>=0){push();state.free.splice(fi,1);render()}else if(i>=0){push();removeAt(i);sel=-1;render()}return}
-  const m=$('map'),lockd=false; // raised (2nd and 3rd floor) pieces can be pressed, picked up (long press), flipped and turned like any other piece
-  const dr=drag={k:'track',sx:e.clientX,sy:e.clientY,sl:m.scrollLeft,st:m.scrollTop,moved:false,i:lockd?-1:i,fi,done:false};
+  if(tool==='delete'){if(fi>=0){push();state.free.splice(fi,1);pop();buzz(10);render()}else if(i>=0){push();removeAt(i);sel=-1;pop();buzz(10);render()}return}
+  const m=$('map');
+  const dr=drag={k:'track',sx:e.clientX,sy:e.clientY,sl:m.scrollLeft,st:m.scrollTop,moved:false,i,fi,done:false};
   // press and hold a piece to pick it up: from then on only that piece follows the finger
-  const pg=lockd?null:(gf||g);if(pg&&(i>=0||fi>=0)){pg.style.cssText=POP+'transition:transform .15s ease-out;transform:scale('+LF(2)+')';dr.pg=pg}
-  if(!lockd&&(i>=0||fi>=0))dr.timer=setTimeout(()=>{
+  const pg=gf||g;if(pg&&(i>=0||fi>=0)){pg.style.cssText=POP+'transition:transform .15s ease-out;transform:scale('+LF(2)+')';dr.pg=pg}
+  if(i>=0||fi>=0)dr.timer=setTimeout(()=>{
     if(drag!==dr||dr.moved)return;
     push();
     let k=fi;
@@ -1446,10 +1368,6 @@ window.addEventListener('pointermove',e=>{
     loupeUpdate();
     {const dr0=drag,pv=()=>{if(drag!==dr0||dr0.k!=='carry')return;dr0.tp=performance.now();if(!dr0.conn)dr0.conn=snapConns(dr0.fi);const sn=findSnap(dr0.fi,dr0.conn);dr0.near=!!sn;const sk=sn&&sn.d<=30&&!sn.nosp;sparkAt(sk?liftPt(sn.from):null,sk?sn.pt:null);loupeUpdate()}; // sparks only when the joints are really close, and never at an empty place
       clearTimeout(dr0.tt);if(!dr0.tp||performance.now()-dr0.tp>50)pv();else dr0.tt=setTimeout(pv,55)} // at most every 50 ms, with a last update once the finger stops
-  }else if(drag.k==='start'){
-    const r=$('svg').getBoundingClientRect();
-    const x=Math.round((e.clientX-r.left)/z/5)*5,y=Math.round((e.clientY-r.top)/z/5)*5;
-    state.start.x=Math.max(0,Math.min(state.bw*100,x));state.start.y=Math.max(0,Math.min(state.bh*100,y));if(!rafP){rafP=true;requestAnimationFrame(()=>{rafP=false;render()})}
   }else{
     const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
     if(!drag.moved){if(Math.hypot(dx,dy)<14)return;drag.moved=true;clearTimeout(drag.timer);unpress(drag)}
@@ -1487,7 +1405,6 @@ window.addEventListener('keydown',e=>{
 function start(d){
   try{const l=localStorage.getItem('m4wd.lang');if(l&&I18N[l])lang=l;else{const n=(navigator.language||'ko').slice(0,2);lang=I18N[n]?n:'en'}}catch(e){}
   let saved=d&&d.pieces?d:null;
-  if(/[#&]c=/.test(location.hash)){const sv=unpackState(location.hash);if(sv)saved=sv}
   if(!saved){try{const j=JSON.parse(localStorage.getItem('m4wd.layout2')||'null');if(j&&Array.isArray(j.pieces))saved=j}catch(e){}}
   if(saved){
     regCuts(saved);
@@ -1496,13 +1413,14 @@ function start(d){
     const okF=a=>(Array.isArray(a)?a:[]).filter(f=>f&&DEFS[f.id]&&DEFS[f.id].n===lanes&&isFinite(f.x)&&isFinite(f.y)&&isFinite(f.a));
     const sf=saved.savedFree||{};
     state={lanes,pieces:ok(saved.pieces),free:okF(saved.free),savedFree:{3:(sf[3]||[]).filter(f=>f&&DEFS[f.id]&&DEFS[f.id].n===3),5:(sf[5]||[]).filter(f=>f&&DEFS[f.id]&&DEFS[f.id].n===5)},saved:{3:(sv[3]||[]).filter(k=>DEFS[k]&&DEFS[k].n===3),5:(sv[5]||[]).filter(k=>DEFS[k]&&DEFS[k].n===5)},
-      start:saved.start&&isFinite(saved.start.x)?saved.start:{x:100,y:100,a:0},bw:saved.bw>=1?saved.bw:6,bh:saved.bh>=1?saved.bh:4};
+      start:saved.start&&isFinite(saved.start.x)&&isFinite(saved.start.y)&&isFinite(saved.start.a)?saved.start:{x:100,y:100,a:0},bw:saved.bw>=1?saved.bw:8,bh:saved.bh>=1?saved.bh:5};
   }
   if(innerWidth<=760)zoomV=Math.max(ZMIN,Math.min(2,(innerWidth-40)/(state.bw*100)));
   applyLang();
   // free panning: extra room around the board so it can be dragged in any direction, not only to its own edges
   const mp=$('map'),setPad=()=>{mp.style.setProperty('--px',Math.round(mp.clientWidth*.3)+'px');mp.style.setProperty('--py',innerWidth<=760?'8px':Math.round(mp.clientHeight*.2)+'px')};
   setPad();mp.scrollLeft=Math.round(mp.clientWidth*.3);mp.scrollTop=Math.round(mp.clientHeight*(innerWidth<=760?0:.2));
+  if(/[#&]c=/.test(location.hash)){const sv=unpackState(location.hash);if(sv){loadShared(sv);try{history.replaceState(null,'',location.href.split('#')[0])}catch(_){}}} // undo brings the own course back
   addEventListener('resize',()=>{setPad();if(viewLock)fitLocked()});if(viewLock)setTimeout(fitLocked,60);
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
