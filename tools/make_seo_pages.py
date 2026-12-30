@@ -2,7 +2,7 @@
 """카붐맵 검색용 정적 페이지 생성 (한국·일본 시험). data.json에서만 생성."""
 import json, html, pathlib, datetime
 ROOT=pathlib.Path(__file__).resolve().parent.parent
-BASE='https://bbs1982.github.io/mini4wd-korea-map'
+BASE='https://kaboommap.com'
 def esc(s): return html.escape(str(s or '').replace('무료','').strip())
 def page(title,desc,canonical,body):
     return f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
