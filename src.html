@@ -1033,7 +1033,7 @@ $('evList').innerHTML=list.length?list.map(evRow).join(''):`<p class="empty">${t
 function drawNews(){
 const KN={open:t('nOpen'),upd:t('nUpd')};
 $('newsF').innerHTML=[['all',t('all')],...Object.entries(KN)].map(([k,l])=>`<button class="chip" data-nf="${k}" aria-pressed="${st.nf===k}">${l}</button>`).join('');
-const items=P.filter(p=>!hidden.includes(p.id)).flatMap(p=>[{p:p.id,k:'open',t:p.c},...(p.up-p.c>864e5?[{p:p.id,k:'upd',t:p.up}]:[])]).sort((a,b)=>b.t-a.t).filter(n=>st.nf==='all'||n.k===st.nf).slice(0,25);
+const [bl,bg]=baseLL();const items=P.filter(p=>!hidden.includes(p.id)).flatMap(p=>[{p:p.id,k:'open',t:p.c,km:dist(bl,bg,p.lat,p.lng)},...(p.up-p.c>864e5?[{p:p.id,k:'upd',t:p.up,km:dist(bl,bg,p.lat,p.lng)}]:[])]).sort((a,b)=>a.km-b.km||b.t-a.t).filter(n=>st.nf==='all'||n.k===st.nf).slice(0,25);
 $('news').innerHTML=items.map(n=>{const p=place(n.p);return `<button class="nw" data-p="${n.p}"><div class="row"><span class="tag k-${n.k}">${KN[n.k]}</span>${tags(p)}<span class="src">${ymd(new Date(n.t))}</span></div><h3>${esc(nm(p))}</h3><span class="src">${esc(st.lang==='en'?p.ae:(p.d||p.m||p.a))}</span></button>`}).join('');
 }
 
