@@ -1,1 +1,215 @@
-{"events":[{"date":"2027-01-02","place":"메모리아","time":"15:00","title":"M2B","url":"https://cafe.naver.com/mn4wd/272727"},{"date":"2027-01-02","place":"메모리아","time":"17:00","title":"M1","url":"https://cafe.naver.com/mn4wd/272727"},{"date":"2027-01-03","place":"영도 LPG경기장","time":"15:00","title":"이벤트 레이스 오픈클래스","url":"https://cafe.naver.com/mn4wd/272732"},{"date":"2027-01-03","place":"메모리아","time":"15:00","title":"M2","url":"https://cafe.naver.com/mn4wd/272727"},{"date":"2027-01-03","place":"메모리아","time":"17:00","title":"OPEN CLASS","url":"https://cafe.naver.com/mn4wd/272727"},{"date":"2027-01-06","place":"메모리아","time":"21:00","title":"OPEN","url":"https://cafe.naver.com/mn4wd/272727"},{"date":"2027-01-09","place":"메모리아","time":"15:00","title":"M2B","url":"https://cafe.naver.com/mn4wd/272727"},{"date":"2027-01-09","place":"메모리아","time":"17:00","title":"M1","url":"https://cafe.naver.com/mn4wd/272727"},{"date":"2027-01-10","place":"메모리아","time":"15:00","title":"M2","url":"https://cafe.naver.com/mn4wd/272727"},{"date":"2027-01-10","place":"메모리아","time":"17:00","title":"OPEN CLASS","url":"https://cafe.naver.com/mn4wd/272727"},{"date":"2027-01-13","place":"메모리아","time":"21:00","title":"OPEN","url":"https://cafe.naver.com/mn4wd/272727"},{"date":"2027-01-16","place":"메모리아","time":"15:00","title":"M2B","url":"https://cafe.naver.com/mn4wd/272727"},{"date":"2027-01-16","place":"메모리아","time":"17:00","title":"M1","url":"https://cafe.naver.com/mn4wd/272727"}],"updated":"2026-12-28"}
+{
+  "updated": "2026-12-30",
+  "events": [
+    {
+      "date": "2026-12-30",
+      "time": "",
+      "title": "오늘 2026년 마지막 M1클래스 레이스",
+      "place": "고양 다람쥐경기장",
+      "url": "https://cafe.naver.com/mn4wd/272788"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "",
+      "title": "오픈클래스",
+      "place": "빅박스",
+      "url": "https://cafe.naver.com/mn4wd/272758"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "20:00",
+      "title": "정기레이스 오픈클래스",
+      "place": "수원VXR",
+      "url": "https://cafe.naver.com/mn4wd/272780"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "",
+      "title": "정기레이스 B-MAX / 오픈클래스",
+      "place": "레이싱홀",
+      "url": "https://cafe.naver.com/mn4wd/272779"
+    },
+    {
+      "date": "2027-01-02",
+      "place": "메모리아",
+      "time": "15:00",
+      "title": "M2B",
+      "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-02",
+      "place": "메모리아",
+      "time": "17:00",
+      "title": "M1",
+      "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "",
+      "title": "2027 첫 레이스",
+      "place": "MH",
+      "url": "https://cafe.naver.com/mn4wd/272762"
+    },
+    {
+      "date": "2027-01-03",
+      "place": "메모리아",
+      "time": "15:00",
+      "title": "M2",
+      "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-03",
+      "place": "영도 LPG경기장",
+      "time": "15:00",
+      "title": "이벤트 레이스 오픈클래스",
+      "url": "https://cafe.naver.com/mn4wd/272732"
+    },
+    {
+      "date": "2027-01-03",
+      "place": "메모리아",
+      "time": "17:00",
+      "title": "OPEN CLASS",
+      "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-06",
+      "place": "메모리아",
+      "time": "21:00",
+      "title": "OPEN CLASS",
+      "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-09",
+      "place": "메모리아",
+      "time": "15:00",
+      "title": "M2B",
+      "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-09",
+      "place": "메모리아",
+      "time": "17:00",
+      "title": "M1",
+      "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-10",
+      "place": "메모리아",
+      "time": "15:00",
+      "title": "M2",
+      "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-10",
+      "place": "메모리아",
+      "time": "17:00",
+      "title": "OPEN CLASS",
+      "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-13",
+      "place": "메모리아",
+      "time": "21:00",
+      "title": "OPEN CLASS",
+      "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-16",
+      "place": "메모리아",
+      "time": "15:00",
+      "title": "M2B",
+      "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-16",
+      "place": "메모리아",
+      "time": "17:00",
+      "title": "M1",
+      "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-17",
+      "time": "15:00",
+      "title": "M2",
+      "place": "메모리아",
+      "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-17",
+      "time": "17:00",
+      "title": "OPEN CLASS",
+      "place": "메모리아",
+      "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-20",
+      "time": "21:00",
+      "title": "OPEN CLASS",
+      "place": "메모리아",
+      "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-23",
+      "time": "15:00",
+      "title": "M2B",
+      "place": "메모리아",
+      "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-23",
+      "time": "17:00",
+      "title": "M1",
+      "place": "메모리아",
+      "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-24",
+      "time": "15:00",
+      "title": "M2",
+      "place": "메모리아",
+      "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-24",
+      "time": "17:00",
+      "title": "OPEN CLASS",
+      "place": "메모리아",
+      "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-27",
+      "time": "21:00",
+      "title": "OPEN CLASS",
+      "place": "메모리아",
+      "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-30",
+      "time": "15:00",
+      "title": "M2B",
+      "place": "메모리아",
+      "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-30",
+      "time": "17:00",
+      "title": "M1",
+      "place": "메모리아",
+      "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-31",
+      "time": "15:00",
+      "title": "M2",
+      "place": "메모리아",
+      "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-31",
+      "time": "17:00",
+      "title": "OPEN CLASS",
+      "place": "메모리아",
+      "url": "https://cafe.naver.com/mn4wd/272727"
+    }
+  ]
+}
