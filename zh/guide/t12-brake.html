@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>[Tuning-12] 迷你四驱车（Mini 4WD）刹车系统摩擦力控制及离地间隙设置总结 - Kaboom Map</title><meta name="description" content="[Tuning-12] 迷你四驱车（Mini 4WD）刹车系统摩擦力控制及离地间隙设置总结"><link rel="canonical" href="https://kaboommap.com/zh/guide/t12-brake.html">
+<link rel="alternate" hreflang="ko" href="https://kaboommap.com/ko/guide/t12-brake.html">
+<link rel="alternate" hreflang="en" href="https://kaboommap.com/en/guide/t12-brake.html">
+<link rel="alternate" hreflang="ja" href="https://kaboommap.com/ja/guide/t12-brake.html">
+<link rel="alternate" hreflang="zh-TW" href="https://kaboommap.com/zh-TW/guide/t12-brake.html">
+<link rel="alternate" hreflang="zh-HK" href="https://kaboommap.com/zh-HK/guide/t12-brake.html">
+<link rel="alternate" hreflang="zh" href="https://kaboommap.com/zh/guide/t12-brake.html">
+<link rel="alternate" hreflang="th" href="https://kaboommap.com/th/guide/t12-brake.html">
+<link rel="alternate" hreflang="id" href="https://kaboommap.com/id/guide/t12-brake.html">
+<link rel="alternate" hreflang="tl" href="https://kaboommap.com/tl/guide/t12-brake.html">
+<link rel="alternate" hreflang="ms" href="https://kaboommap.com/ms/guide/t12-brake.html">
+<link rel="alternate" hreflang="vi" href="https://kaboommap.com/vi/guide/t12-brake.html">
+<link rel="alternate" hreflang="it" href="https://kaboommap.com/it/guide/t12-brake.html">
+<link rel="alternate" hreflang="es" href="https://kaboommap.com/es/guide/t12-brake.html">
+<link rel="alternate" hreflang="fr" href="https://kaboommap.com/fr/guide/t12-brake.html">
+<link rel="alternate" hreflang="km" href="https://kaboommap.com/km/guide/t12-brake.html">
+<link rel="alternate" hreflang="ar" href="https://kaboommap.com/ar/guide/t12-brake.html">
+<link rel="alternate" hreflang="x-default" href="https://kaboommap.com/ko/guide/t12-brake.html">
+<meta property="og:title" content="[Tuning-12] 迷你四驱车（Mini 4WD）刹车系统摩擦力控制及离地间隙设置总结"><meta property="og:description" content="[Tuning-12] 迷你四驱车（Mini 4WD）刹车系统摩擦力控制及离地间隙设置总结"><meta property="og:type" content="article"><meta property="og:url" content="https://kaboommap.com/zh/guide/t12-brake.html"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "[Tuning-12] 迷你四驱车（Mini 4WD）刹车系统摩擦力控制及离地间隙设置总结", "inLanguage": "zh", "url": "https://kaboommap.com/zh/guide/t12-brake.html", "publisher": {"@type": "Organization", "name": "Kaboom Map"}}</script><style>body{font-family:sans-serif;max-width:760px;margin:0 auto;padding:20px;line-height:1.7;color:#14213d}img{max-width:100%}a{color:#0d2fa8}</style></head><body><nav style="display:flex;justify-content:flex-end;margin-bottom:12px"><select aria-label="Language" onchange="location.href=this.value" style="min-height:44px;border-radius:99px;padding:6px 12px;font-weight:700"><option value="https://kaboommap.com/ko/guide/t12-brake.html">🇰🇷 한국어</option><option value="https://kaboommap.com/en/guide/t12-brake.html">🇺🇸 English</option><option value="https://kaboommap.com/ja/guide/t12-brake.html">🇯🇵 日本語</option><option value="https://kaboommap.com/zh-TW/guide/t12-brake.html">🇹🇼 繁體中文</option><option value="https://kaboommap.com/zh-HK/guide/t12-brake.html">🇭🇰 繁體中文</option><option value="https://kaboommap.com/zh/guide/t12-brake.html" selected>🇨🇳 简体中文</option><option value="https://kaboommap.com/th/guide/t12-brake.html">🇹🇭 ไทย</option><option value="https://kaboommap.com/id/guide/t12-brake.html">🇮🇩 Indonesia</option><option value="https://kaboommap.com/tl/guide/t12-brake.html">🇵🇭 Filipino</option><option value="https://kaboommap.com/ms/guide/t12-brake.html">🇲🇾 Bahasa Melayu</option><option value="https://kaboommap.com/vi/guide/t12-brake.html">🇻🇳 Tiếng Việt</option><option value="https://kaboommap.com/it/guide/t12-brake.html">🇮🇹 Italiano</option><option value="https://kaboommap.com/es/guide/t12-brake.html">🇪🇸 Español</option><option value="https://kaboommap.com/fr/guide/t12-brake.html">🇨🇦 Français</option><option value="https://kaboommap.com/km/guide/t12-brake.html">🇰🇭 ខ្មែរ</option><option value="https://kaboommap.com/ar/guide/t12-brake.html">🇦🇪 العربية</option></select></nav><p><a href="https://kaboommap.com/#team">← 返回列表</a></p><h1>[Tuning-12] 迷你四驱车（Mini 4WD）刹车系统摩擦力控制及离地间隙设置总结</h1>
+<h2>制动系统的摩擦控制和离地间隙设置</h2>
+<p>刹车并不是无条件的强力停止装置，而是“控制跳跃高度和悬停距离的减速触发器”。</p>
+<p>官方刹车海绵（刹车海绵）特性<br>田宫官方刹车海绵根据颜色和厚度（1mm、2mm、3mm）具有不同的摩擦和减速特性。</p><ul>
+<li>粉色/白色等。 高摩擦系列：与轨道表面的摩擦力强，因此即使在短路段也能明显减速。在陡坡之前或较短的着陆部分是有利的。</li>
+<li>蓝色/黑色等。 中低摩擦系列：减速范围较软，因此用于稍微降低姿态而不明显降低速度。</li></ul>
+<p>离地间隙和接触时间之间的相关性<br>根据田宫迷你四驱官方规定，最小离地间隙必须保持至少1mm。</p><ul>
+<li>前制动：上坡时，离地间隙变窄时，机器前部首先抬起并接触。它通过降低进入速度来缩短距离。</li>
+<li>后制动器：当车后部压在斜坡上时，接触力强。它比车头具有更好的距离控制能力，但如果车头太低或太强，速度会迅速降低，这可能会导致车头俯冲，即车头在斜坡顶部过度弯曲。</li></ul><img src="/ko/guide/t12-diagram.svg" style="max-width:100%"><p>※ 这是AI生成的图像，因此可能与实际外观有所不同。</p>
+<p>官方确认与实际设置提示：官方规定严格执行 1 毫米或以上的最小离地间隙以及防止赛道损坏的规定。在实践中，广泛采用通过对角切割制动海绵边缘（锥形）或在具有不同摩擦力的海绵顶部部分粘贴胶带来微调接触面积和摩擦力的技术。</p>
+<h2>3、实用设置及故障诊断表</h2>
+<p>您应该观察航线模式来决定是否首先修改质量阻尼器或制动器。</p>
+<p><strong>跳跃后飞过着陆点</strong><br>物理原因：进入速度过快导致距离过大<br>第一优先修正点：扩大后刹车海绵面积或更换高摩擦材料（保持离地间隙1mm以上）</p>
+<p><strong>在空中，前部过度弯曲并落在前鼻上（鼻俯）。</strong><br>物理原因：后制动器过度制动，或后重量不足/前重量过大。<br>改装点一：降低后刹车摩擦力，减轻前配重或将后配重向后放置。</p>
+<p><strong>它落在轨道内，但弹起并离开（边界）。</strong><br>物理原因：着陆反力控制故障（质量阻尼器相位不匹配）<br>第1修改点：增加质量阻尼器重量，或微调行程（上下移动范围）</p>
+<p><strong>落地后左右摇晃，进入弯道时翻滚。</strong><br>物理原因：缺乏滚动控制、重心不均<br>第一优先校正点：检查侧质量阻尼器左右对称性，检查滚珠轴承与轮轴间隙</p>
+<p><a href="t11-massdamper-jump.html">上一篇文章 [Tuning-11] 迷你四轮驱动（Mini 4WD）质量阻尼器跳跃着陆控制和振动动力学总结</a> · <a href="t2-nose-dive.html">下一篇文章 [Tuning-2] 迷你四驱车（Mini 4WD）跳跃着陆、前机头卡住、前侧翻问题解决</a></p><p><a href="https://kaboommap.com/#team">返回列表</a></p></body></html>
