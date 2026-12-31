@@ -42,7 +42,7 @@ def translate_batch(texts, lang):
     # 3500자 단위로 묶기
     chunks, cur, cur_len = [], [], 0
     for item in todo:
-        if cur and cur_len + len(item[1]) > 3500:
+        if cur and cur_len + len(item[1]) > 1200:
             chunks.append(cur); cur, cur_len = [], 0
         cur.append(item); cur_len += len(item[1]) + 12
     if cur:
