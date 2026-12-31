@@ -1,33 +1,26 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "events": [
     {
-      "date": "2026-12-30",
+      "date": "2027-01-01",
       "time": "",
-      "title": "오늘 2026년 마지막 M1클래스 레이스",
-      "place": "고양 다람쥐경기장",
-      "url": "https://cafe.naver.com/mn4wd/272788"
+      "title": "티켓레이스 M1[스톡](개인전)",
+      "place": "수원VXR경기장",
+      "url": "https://cafe.naver.com/mn4wd/272779"
     },
     {
-      "date": "2026-12-30",
+      "date": "2027-01-01",
       "time": "",
-      "title": "오픈클래스",
-      "place": "빅박스",
-      "url": "https://cafe.naver.com/mn4wd/272758"
-    },
-    {
-      "date": "2026-12-30",
-      "time": "20:00",
-      "title": "정기레이스 오픈클래스",
-      "place": "수원VXR",
-      "url": "https://cafe.naver.com/mn4wd/272780"
+      "title": "1월1일 레이스 및 마지막 오픈",
+      "place": "팀 언더독 아지트",
+      "url": "https://cafe.naver.com/mn4wd/272792"
     },
     {
       "date": "2027-01-02",
       "time": "",
       "title": "정기레이스 B-MAX / 오픈클래스",
-      "place": "레이싱홀",
-      "url": "https://cafe.naver.com/mn4wd/272779"
+      "place": "대구 레이싱홀",
+      "url": "https://cafe.naver.com/mn4wd/272699"
     },
     {
       "date": "2027-01-02",
@@ -44,11 +37,18 @@
       "url": "https://cafe.naver.com/mn4wd/272727"
     },
     {
+      "date": "2027-01-02",
+      "time": "20:00",
+      "title": "정기레이스 오픈클래스",
+      "place": "수원VXR경기장",
+      "url": "https://cafe.naver.com/mn4wd/272780"
+    },
+    {
       "date": "2027-01-03",
       "time": "",
-      "title": "2027 첫 레이스",
-      "place": "MH",
-      "url": "https://cafe.naver.com/mn4wd/272762"
+      "title": "이벤트경기 M1(스톡) 클래스",
+      "place": "타미야 마리오점",
+      "url": "https://cafe.naver.com/mn4wd/272799"
     },
     {
       "date": "2027-01-03",
@@ -62,7 +62,7 @@
       "place": "영도 LPG경기장",
       "time": "15:00",
       "title": "이벤트 레이스 오픈클래스",
-      "url": "https://cafe.naver.com/mn4wd/272732"
+      "url": "https://cafe.naver.com/mn4wd/272762"
     },
     {
       "date": "2027-01-03",
@@ -77,6 +77,13 @@
       "time": "21:00",
       "title": "OPEN CLASS",
       "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-09",
+      "time": "",
+      "title": "GRAND OPEN 레이스",
+      "place": "MH 대구 미니카 경기장",
+      "url": "https://cafe.naver.com/mn4wd/272826"
     },
     {
       "date": "2027-01-09",
