@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>【Tuning-13】迷你四驅（Mini 4WD）馬達/齒輪比/輪胎外徑匹配策略總結 - Kaboom Map</title><meta name="description" content="【Tuning-13】迷你四驅（Mini 4WD）馬達/齒輪比/輪胎外徑匹配策略總結"><link rel="canonical" href="https://kaboommap.com/zh-HK/guide/t13-matching.html">
+<link rel="alternate" hreflang="ko" href="https://kaboommap.com/ko/guide/t13-matching.html">
+<link rel="alternate" hreflang="en" href="https://kaboommap.com/en/guide/t13-matching.html">
+<link rel="alternate" hreflang="ja" href="https://kaboommap.com/ja/guide/t13-matching.html">
+<link rel="alternate" hreflang="zh-TW" href="https://kaboommap.com/zh-TW/guide/t13-matching.html">
+<link rel="alternate" hreflang="zh-HK" href="https://kaboommap.com/zh-HK/guide/t13-matching.html">
+<link rel="alternate" hreflang="zh" href="https://kaboommap.com/zh/guide/t13-matching.html">
+<link rel="alternate" hreflang="th" href="https://kaboommap.com/th/guide/t13-matching.html">
+<link rel="alternate" hreflang="id" href="https://kaboommap.com/id/guide/t13-matching.html">
+<link rel="alternate" hreflang="tl" href="https://kaboommap.com/tl/guide/t13-matching.html">
+<link rel="alternate" hreflang="ms" href="https://kaboommap.com/ms/guide/t13-matching.html">
+<link rel="alternate" hreflang="vi" href="https://kaboommap.com/vi/guide/t13-matching.html">
+<link rel="alternate" hreflang="it" href="https://kaboommap.com/it/guide/t13-matching.html">
+<link rel="alternate" hreflang="es" href="https://kaboommap.com/es/guide/t13-matching.html">
+<link rel="alternate" hreflang="fr" href="https://kaboommap.com/fr/guide/t13-matching.html">
+<link rel="alternate" hreflang="km" href="https://kaboommap.com/km/guide/t13-matching.html">
+<link rel="alternate" hreflang="ar" href="https://kaboommap.com/ar/guide/t13-matching.html">
+<link rel="alternate" hreflang="x-default" href="https://kaboommap.com/ko/guide/t13-matching.html">
+<meta property="og:title" content="【Tuning-13】迷你四驅（Mini 4WD）馬達/齒輪比/輪胎外徑匹配策略總結"><meta property="og:description" content="【Tuning-13】迷你四驅（Mini 4WD）馬達/齒輪比/輪胎外徑匹配策略總結"><meta property="og:type" content="article"><meta property="og:url" content="https://kaboommap.com/zh-HK/guide/t13-matching.html"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "【Tuning-13】迷你四驅（Mini 4WD）馬達/齒輪比/輪胎外徑匹配策略總結", "inLanguage": "zh-HK", "url": "https://kaboommap.com/zh-HK/guide/t13-matching.html", "publisher": {"@type": "Organization", "name": "Kaboom Map"}}</script><style>body{font-family:sans-serif;max-width:760px;margin:0 auto;padding:20px;line-height:1.7;color:#14213d}img{max-width:100%}a{color:#0d2fa8}</style></head><body><nav style="display:flex;justify-content:flex-end;margin-bottom:12px"><select aria-label="Language" onchange="location.href=this.value" style="min-height:44px;border-radius:99px;padding:6px 12px;font-weight:700"><option value="https://kaboommap.com/ko/guide/t13-matching.html">🇰🇷 한국어</option><option value="https://kaboommap.com/en/guide/t13-matching.html">🇺🇸 English</option><option value="https://kaboommap.com/ja/guide/t13-matching.html">🇯🇵 日本語</option><option value="https://kaboommap.com/zh-TW/guide/t13-matching.html">🇹🇼 繁體中文</option><option value="https://kaboommap.com/zh-HK/guide/t13-matching.html" selected>🇭🇰 繁體中文</option><option value="https://kaboommap.com/zh/guide/t13-matching.html">🇨🇳 简体中文</option><option value="https://kaboommap.com/th/guide/t13-matching.html">🇹🇭 ไทย</option><option value="https://kaboommap.com/id/guide/t13-matching.html">🇮🇩 Indonesia</option><option value="https://kaboommap.com/tl/guide/t13-matching.html">🇵🇭 Filipino</option><option value="https://kaboommap.com/ms/guide/t13-matching.html">🇲🇾 Bahasa Melayu</option><option value="https://kaboommap.com/vi/guide/t13-matching.html">🇻🇳 Tiếng Việt</option><option value="https://kaboommap.com/it/guide/t13-matching.html">🇮🇹 Italiano</option><option value="https://kaboommap.com/es/guide/t13-matching.html">🇪🇸 Español</option><option value="https://kaboommap.com/fr/guide/t13-matching.html">🇨🇦 Français</option><option value="https://kaboommap.com/km/guide/t13-matching.html">🇰🇭 ខ្មែរ</option><option value="https://kaboommap.com/ar/guide/t13-matching.html">🇦🇪 العربية</option></select></nav><p><a href="https://kaboommap.com/#team">← 回傳列表</a></p><h1>【Tuning-13】迷你四驅（Mini 4WD）馬達/齒輪比/輪胎外徑匹配策略總結</h1>
+<h2>馬達/齒輪比/輪胎外徑匹配策略：高速與技術分佈與加速反應</h2>
+<p>在田宮迷你4WD（Mini 4WD/ミニ四駆）中，最高速度和加速響應並不是電機（Motor/モーター）單獨的性能，而是由‘齒輪比（ギヤ比）×輪胎直徑（タイヤ徑）×負載（電流/摩擦力）×負載的摩擦力。即使是同一個電機，如果設定不對，就會在直線達到最高速度之前撞到下一個彎道，或者相反，在上坡前會因扭矩不足而崩潰。</p>
+<h2>1. 三個要素的物理作用和權衡</h2><ul>
+<li>齒輪比：減速馬達轉速與車輪轉速之比（如3.5:1、3.7:1、4:1、4.2:1、5:1）。數字越小，越傾向於理論最高速度，數字越大，越傾向於爬坡/加速扭力。對於單軸（AR/VZ/Super-II 等）和 PRO（MS/MA），可用的齒輪比階梯有所不同。</li>
+<li>輪胎直徑：確定車輪每轉一圈的前進距離 (π × D)。大直徑（如31mm系列）每轉行程距離長，最高速度潛力高，小直徑（如24~26mm系列）增加有效減速比，有利於加速反應和著陸後重新啟動。</li>
+<li>馬達（RPM vs 扭力）：基於田宮馬達指南，在輸入 2.4-3.0V 時，調諧系列分為相對溫和的旋轉/電流帶，dash 系列分為高旋轉/高電流帶。在高負載（大直徑+低齒輪比+陡坡度）時，電流可能會猛增，轉速可能會下降。</li></ul>
+<h2>2.高速課程與技術課程分佈策略</h2>
+<p><strong>高速路線（以直道和平緩路段為主）</strong><br>目標優先：達到並維持最高速度<br>齒輪比方向：3.5:1 ~ 3.7:1居中（PRO為3.5:1 / 3.7:1）<br>輪胎外徑​​方向：大直徑系列（如31mm低摩擦等）<br>馬達性質：高轉速導引（例如 Dash 系列，根據行程長度進行調整）<br>代表風險：落地距離過長、入角速度過快</p>
+<p><strong>技術課程（重點關注連續彎道、斜坡和短著陸）</strong><br>目標優先：出彎加速反應能力與姿態控制<br>齒比方向：4:1~5:1居中（PRO點評4:1系列）<br>輪胎外徑​​方向：小直徑系列（如24~26mm系列）<br>馬達趨勢：扭力/平衡導向（調諧/輕衝等負載反應）<br>代表性風險：直道最高時速不足導致劣勢超車</p><img src="/ko/guide/t13-diagram.svg" style="max-width:100%"><p>※ 這是AI生成的圖像，因此可能與實際外觀有所不同。</p>
+<p>官方確認與實際提示：雖然齒輪比和馬達規格範圍均以官方數據確認，但並沒有規定「3.5：1是高速路線的正確答案」。如果剛起步就有坡度，3.5:1實際上可能會在初始加速時被推後。</p>
+<h2>3. 加速響應因齒輪比×輪胎直徑組合而異</h2><ol>
+<li>低速比（3.5：1）+大直徑：理論最高轉速最高，但由於慣性負載較大，初始反應遲鈍。如果煞車間隙不足，跳躍距離就會變長。</li>
+<li>低傳動比（3.5:1~3.7:1）+小直徑：小直徑常作為一種折衷方案，在保持3.5:1旋轉功率的同時補充有效減速和加速再加速。</li>
+<li>高傳動比（4.2:1~5:1）+小直徑：這是一個以響應性和爬坡性為重中之重的組合。然而，在長直線上，首先達到旋轉極限並阻止最大速度。</li>
+<li>高傳動比+大直徑：可用於穩定直線或確保離地間隙，但作為通用競賽標準，加速度和最高速度往往模糊不清。</li></ol>
+<h2>4.現場配套檢查及回溯檢查點</h2><ul>
+<li>出彎後呆滯：很可能是齒輪比過低或輪胎外徑過大，導致馬達無法進入有效轉動範圍。</li>
+<li>直線下垂：懷疑電池電壓下降、傳動系統摩擦增加或因過載而導致馬達老化/電流損失。</li>
+<li>初學者常見的誤解：「只要匹配齒輪比數字，即使底盤不同，也會以相同的減速比運行」的想法是危險的。您必須先檢查每個底盤的齒輪零件號碼/相容性以及車輪/輪胎規格（Super X/XX專用車輪等）。</li></ul>
+<p><a href="t12-brake.html">上一篇文章 [Tuning-12] 迷你四驅車（Mini 4WD）煞車系統摩擦力控制及離地間隙設定總結</a> · <a href="t2-nose-dive.html">下一篇文章 [Tuning-2] 迷你四輪傳動車（Mini 4WD）跳躍著陸、機頭卡住和前側翻的解決</a></p><p><a href="https://kaboommap.com/#team">返回列表</a></p></body></html>
