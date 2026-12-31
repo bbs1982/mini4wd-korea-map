@@ -51,18 +51,18 @@ def translate_batch(texts, lang):
         joined = '\n[[[SEP]]]\n'.join(
             __import__('functools').reduce(lambda s, p: s.replace(p[0], p[1]), PROTECT, t)
             for _, t, _ in chunk)
-        url = ('https://translate.googleapis.com/translate_a/single?client=gtx&sl=ko&tl='
-               + GT.get(lang, lang) + '&dt=t&q=' + urllib.parse.quote(joined))
-        for attempt in range(4):
+        url = ('https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=ko&tl='
+               + GT.get(lang, lang) + '&q=' + urllib.parse.quote(joined))
+        for attempt in range(8):
             try:
                 req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
                 data = json.loads(urllib.request.urlopen(req, timeout=30).read())
                 break
             except Exception:
-                if attempt == 3:
+                if attempt == 7:
                     raise
-                time.sleep(3 * (attempt + 1))
-        result = ''.join(x[0] for x in data[0] if x and x[0])
+                time.sleep(15 * (attempt + 1))
+        result = data[0] if isinstance(data[0], str) else ''.join(x[0] for x in data[0] if x and x[0])
         parts = re.split(r'\[\[\[SEP\]\]\]', result)
         if len(parts) != len(chunk):
             # 구분자가 깨지면 하나씩 다시
@@ -76,7 +76,8 @@ def translate_batch(texts, lang):
             trail = t[len(t.rstrip()):]
             out[i] = lead + p + trail
             cache[key] = out[i]
-        time.sleep(0.3)
+        time.sleep(0.2)
+        json.dump(cache, open(CACHE_PATH, 'w', encoding='utf-8'), ensure_ascii=False)
     return out
 
 class BodyParser(HTMLParser):
