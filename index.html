@@ -1398,7 +1398,13 @@ en:{t:'📚 Knowledge center',src:'Source',upd:'Updated',items:[
 ['🏁 Race rules','Official races generally require genuine Tamiya parts; chassis, motor, battery specs and course-out rules vary by event. Always check the event notice and official rules before entering.','Tamiya Mini 4WD official','https://www.tamiya.com/english/mini4wd/'],
 ['🌱 Getting started','One kit, AA batteries and basic tools are enough to start. After building, check that the wheels spin freely and battery contacts touch, then run slowly at a nearby track.','Tamiya Mini 4WD official','https://www.tamiya.com/english/mini4wd/'],
 ['🔧 Tuning','Speed comes from the combination of motor, rollers, brakes, gear ratio and tires. Change one thing at a time and keep notes to find your setup.','Tamiya Mini 4WD official','https://www.tamiya.com/english/mini4wd/']]}};
-function drawKnowledge(){const el=$('knowledge');if(!el)return;const k=KN[st.lang]||KN.en;const toc=[['[입문-1] 미니사구 기초 용어 정리','https://kaboommap.com/ko/guide/01-terms.html']];el.innerHTML=`<div class="grid two">${k.items.map((i,idx)=>`<article class="panel"><b>${i[0]} 👆</b><p style="white-space:pre-line">${i[1]}</p>${idx===1?toc.map(t=>`<p><a href="${t[1]}">${t[0]}</a></p>`).join(''):''}<div class="src">${k.src}: <a href="${i[3]}" target="_blank" rel="noopener">${i[2]}</a> · ${k.upd}: 2026-12-22</div></article>`).join('')}</div>`}
+let knCat=null;
+function drawKnowledge(){const el=$('knowledge');if(!el)return;const k=KN[st.lang]||KN.en;
+const tocs=[[],[['[입문-1] 미니사구 기초 용어 정리','https://kaboommap.com/ko/guide/01-terms.html']],[]];
+if(knCat===null){el.innerHTML=`<div class="grid two">${k.items.map((i,idx)=>`<article class="panel" data-kn="${idx}" style="cursor:pointer"><b>${i[0]} 👆</b><p style="white-space:pre-line">${i[1]}</p></article>`).join('')}</div>`;
+el.querySelectorAll('[data-kn]').forEach(c=>c.onclick=()=>{knCat=+c.dataset.kn;drawKnowledge()});return}
+const i=k.items[knCat];el.innerHTML=`<button class="btn ghost" id="knBack" type="button">← 목록</button><article class="panel"><b>${i[0]}</b><p style="white-space:pre-line">${i[1]}</p>${tocs[knCat].map(t=>`<p><a href="${t[1]}">${t[0]}</a></p>`).join('')||'<p>준비 중</p>'}<div class="src">${k.src}: <a href="${i[3]}" target="_blank" rel="noopener">${i[2]}</a> · ${k.upd}: 2026-12-22</div></article>`;
+$('knBack').onclick=()=>{knCat=null;drawKnowledge()}}
 
 function drawTeam(){drawKnowledge()}
 function texts(){
