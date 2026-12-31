@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>【Tuning-10】迷你四驅車（Mini 4WD）驅動系統管理及磨機診斷總結 - Kaboom Map</title><meta name="description" content="【Tuning-10】迷你四驅車（Mini 4WD）驅動系統管理及磨機診斷總結"><link rel="canonical" href="https://kaboommap.com/zh-HK/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="ko" href="https://kaboommap.com/ko/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="en" href="https://kaboommap.com/en/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="ja" href="https://kaboommap.com/ja/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="zh-TW" href="https://kaboommap.com/zh-TW/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="zh-HK" href="https://kaboommap.com/zh-HK/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="zh" href="https://kaboommap.com/zh/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="th" href="https://kaboommap.com/th/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="id" href="https://kaboommap.com/id/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="tl" href="https://kaboommap.com/tl/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="ms" href="https://kaboommap.com/ms/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="vi" href="https://kaboommap.com/vi/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="it" href="https://kaboommap.com/it/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="es" href="https://kaboommap.com/es/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="fr" href="https://kaboommap.com/fr/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="km" href="https://kaboommap.com/km/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="ar" href="https://kaboommap.com/ar/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="x-default" href="https://kaboommap.com/ko/guide/t10-drivetrain.html">
+<meta property="og:title" content="【Tuning-10】迷你四驅車（Mini 4WD）驅動系統管理及磨機診斷總結"><meta property="og:description" content="【Tuning-10】迷你四驅車（Mini 4WD）驅動系統管理及磨機診斷總結"><meta property="og:type" content="article"><meta property="og:url" content="https://kaboommap.com/zh-HK/guide/t10-drivetrain.html"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "【Tuning-10】迷你四驅車（Mini 4WD）驅動系統管理及磨機診斷總結", "inLanguage": "zh-HK", "url": "https://kaboommap.com/zh-HK/guide/t10-drivetrain.html", "publisher": {"@type": "Organization", "name": "Kaboom Map"}}</script><style>body{font-family:sans-serif;max-width:760px;margin:0 auto;padding:20px;line-height:1.7;color:#14213d}img{max-width:100%}a{color:#0d2fa8}</style></head><body><nav style="display:flex;justify-content:flex-end;margin-bottom:12px"><select aria-label="Language" onchange="location.href=this.value" style="min-height:44px;border-radius:99px;padding:6px 12px;font-weight:700"><option value="https://kaboommap.com/ko/guide/t10-drivetrain.html">🇰🇷 한국어</option><option value="https://kaboommap.com/en/guide/t10-drivetrain.html">🇺🇸 English</option><option value="https://kaboommap.com/ja/guide/t10-drivetrain.html">🇯🇵 日本語</option><option value="https://kaboommap.com/zh-TW/guide/t10-drivetrain.html">🇹🇼 繁體中文</option><option value="https://kaboommap.com/zh-HK/guide/t10-drivetrain.html" selected>🇭🇰 繁體中文</option><option value="https://kaboommap.com/zh/guide/t10-drivetrain.html">🇨🇳 简体中文</option><option value="https://kaboommap.com/th/guide/t10-drivetrain.html">🇹🇭 ไทย</option><option value="https://kaboommap.com/id/guide/t10-drivetrain.html">🇮🇩 Indonesia</option><option value="https://kaboommap.com/tl/guide/t10-drivetrain.html">🇵🇭 Filipino</option><option value="https://kaboommap.com/ms/guide/t10-drivetrain.html">🇲🇾 Bahasa Melayu</option><option value="https://kaboommap.com/vi/guide/t10-drivetrain.html">🇻🇳 Tiếng Việt</option><option value="https://kaboommap.com/it/guide/t10-drivetrain.html">🇮🇹 Italiano</option><option value="https://kaboommap.com/es/guide/t10-drivetrain.html">🇪🇸 Español</option><option value="https://kaboommap.com/fr/guide/t10-drivetrain.html">🇨🇦 Français</option><option value="https://kaboommap.com/km/guide/t10-drivetrain.html">🇰🇭 ខ្មែរ</option><option value="https://kaboommap.com/ar/guide/t10-drivetrain.html">🇦🇪 العربية</option></select></nav><p><a href="https://kaboommap.com/#team">← 回傳列表</a></p><h1>【Tuning-10】迷你四驅車（Mini 4WD）驅動系統管理及磨機診斷總結</h1>
+<p>驅動部分相關</p>
+<h2>【高級課程】田宮Mini 4WD傳動系統管理 &amp; </h2>
+<p>進階設定中傳動系統管理的關鍵不是“應用更多零件”，而是“同時減少旋轉損失（阻力）和不必要的遊隙（遊隙）”。馬達產生的旋轉力分為小齒輪、反轉齒輪、冠狀齒輪和螺旋槳軸。如果錯位、異物或不正確的潤滑在通過繼電器傳遞到車輪時累積，則最大速度和電池可持續性會同時降低。</p><img src="/ko/guide/t10-gear.svg" style="max-width:100%"><p>田宮 FM-A 底盤設定齒輪組 15516。來源：田宮</p>
+<h2>1.潤滑油分離原則：油脂與油不混合。</h2>
+<p>實際設定中最常見的錯誤是在驅動接觸面（齒輪/軸）和滾動摩擦面（軸承/孔眼）上使用相同的潤滑劑。</p><ul>
+<li>齒輪/軸潤滑 | F Grease (15383 / 福素樹脂配)<ul><li>主要成分/特性：PTFE（含氟聚合物）配方、PAO 基材、對溫度變化的反應</li><li>適用於：齒輪齒面、軸接觸區域、底盤滑動面</li><li>注意：厚塗會增加黏性阻力。</li></ul></li>
+<li>軸承/孔眼潤滑 |軸承潤滑油（15531）<ul><li></li><li>適用：滾珠軸承，內部有金屬孔眼</li><li>注意：避免在軸承添加潤滑脂。</li></ul></li>
+<li>精準應用輔助|塗油器 (15465)<ul><li>主要成分/特性： 細刷式塗抹器</li><li>應用：齒輪表面薄膜應用</li><li>注意：不是潤滑劑本身</li></ul></li></ul>
+<p>* 絕對禁止使用的區域：輪胎接觸面、滾輪外行駛面。如果油脂或油沾到該區域，將直接導致抓地力下降和賽道污染，根據規定，還可能導致輪胎表面性能變形的問題。</p>
+<p>*官方確認與用戶體驗：F Grease（15383）的PTFE/PAO特性和用途均以官方產品信息確認，但不能保證“只要更換潤滑脂，最高速度一定會提高”，並且體驗會根據裝配精度和塗抹量而有所不同。</p>
+<h2>2.防止軸承規格混淆（620系列）</h2>
+<p>在進階設定中，首先要區分的是，即使名稱中包含“620”，但並非所有產品都具有相同的標準和結構。</p><ul>
+<li>AO-1011 620滾珠軸承：規格為外徑6mm、內徑2mm、厚度2.5mm的滾珠軸承，用於在調整軸周圍間隙的前提下進行設定。</li>
+<li>HG圓孔球軸承（待比較）：外徑6mm、內徑2mm、厚度2mm系列。如果在更換時忽略每個底盤的座椅深度和厚度差異，則會發生軸向約束或間隙。</li>
+<li>氟塗層620鋼軸承：這是一系列經過表面處理的鋼軸承，而不是球軸承，因此必須區分它們的預期用途和預期摩擦特性。</li></ul>
+<h2>3. 現場例行程序：拆卸、清潔、應用、驗證程序</h2>
+<p>步驟1：切斷電源並選擇是否有損壞（維修前需要）<br>斷開電池並打開齒輪蓋後，先檢查齒輪是否缺齒、軸心彎曲、是否有異物進入。潤滑脂無法修復磨損或損壞的零件。<br>- 確認標準：只有透過目視或觸摸沒有缺陷或軸偏心的情況才能進入下一步。</p>
+<p>步驟 2：殘留物去除和材料驗證（避免交叉污染）<br>用棉签或刷子清除先前的油脂和​​灰尘。混合不同類型的潤滑脂會導致難以確定狀況，並避免在樹脂（ABS、聚碳酸酯等）零件上使用強溶劑。<br>- 驗證標準：齒根和軸頸上無腫塊。</p>
+<p>步驟3：薄膜應用與磨合操作（基於F Grease 15383）<br>用塗抹器將其薄而均勻地塗抹在齒輪齒面和底盤接觸面上，組裝後先用手轉動，檢查是否卡住，並通過短時間試運轉塗抹均勻。<br>- 驗證標準：看不到似乎從管中擠出的珠子（粗帶），並且旋轉聲音不刺耳。</p>
+<h2>4. 每個症狀的傳動系統回溯檢查點</h2><ul>
+<li>「爆裂聲」僅出現在某些部分：首先檢查是否有小齒輪壓裝故障、中間齒輪軸磨損、齒輪蓋緊固偏差。</li>
+<li>旋轉輕、里程少：懷疑因潤滑脂黏滯阻力過大、軸承內有異物或底盤扭曲而造成軸向干涉。</li>
+<li>初學者常見的誤解：應避免「將齒輪潤滑脂放入馬達內使其變軟」的方法，因為它會對電氣接觸和旋轉平衡產生負面影響。</li></ul>
+<h2>5. 傳動部分磨噪音（磨、嘯、劈啪）診斷程序</h2>
+<p>注意：請勿將手指或金屬工具放在旋轉的傳動系統/馬達軸上。在齒輪蓋打開的情況下強行空轉可能會導致齒輪齒損壞或底盤損壞。</p>
+<p>關鍵原理：與其“打開電源用耳朵找”，不如“一步步分離元件組，找到聲音消失的點”是最快、最準確的。</p>
+<p>步驟1：斷開電池，先檢查外觀和異物（1至2分鐘）<br>拆下電池並清除齒輪蓋和車輪周圍的頭髮、地毯絨毛、沙子和硬化油脂。<br>- 檢查標準：用手轉動車輪時，檢查卡住或刮擦的感覺是否消失。</p>
+<p>步驟2：斷開馬達後檢查齒輪系的獨立旋轉（2分鐘）<br>拆下馬達後，僅用手轉動副軸齒輪、冠狀齒輪和軸。<br>- 確認標準：若此部分有磨擦聲，則為齒輪缺齒、齒面磨損或齒輪蓋間隙偏差，若安靜，則懷疑馬達/小齒輪。</p>
+<p><br>拆下前後橋軸及傳動軸（プロペラシャfuto）並在平面上滾動或檢查左右軸向間隙。<br></p>
+<p>步驟 4：重新驗證小齒輪位置與齒面（2 分鐘）<br>檢查馬達軸端部和小齒輪是否有裂縫、打滑和偏心後，重新組裝，塗上一層指定的潤滑劑，如 F 潤滑脂 (15383)，並短時間空轉檢查。<br>- 確認標準：在某些角度重複的「咔噠」節奏消失，連續旋轉聲音變得均勻。</p>
+<p>[不。 1 聲音模式可疑區域]</p><ul>
+<li>根據旋轉週期「開裂」：齒輪缺齒/撞齒、毛邊、小齒輪壓裝缺陷 -&gt; 更換相關齒輪，重新壓裝小齒輪</li>
+<li>高音「吱吱/磨牙聲」：軸承/襯套中有異物，與軸/底盤直接干涉 -&gt; 清潔/重新對準，間隙調整</li>
+<li>僅在施加負載時為“暗”：齒輪蓋被抬起或扭曲且未對準 -&gt; 檢查蓋緊固情況和底盤變形</li></ul>
+<h2>6. 來源及驗證日誌</h2><ul>
+<li>[官方|已確認]田宮官方產品頁面（15383 F潤滑脂）<br>- 網址：https://www.tamiya.com/english/products/15383/index.html<br></li>
+<li>[官方|已確認]田宮機器設定指南（基本潤滑/清潔）<br>- 網址：https://www.tamiya.com/japan/cms/mini4wdsettingguide_basic.html<br></li>
+<li>[非官方|需交叉檢查] 潤滑指南/比較說明（15383、15531、15465）<br>- 網址：https://monkeemods.com/blog/tamiya-mini-4wd-lubrication<br>- 重點：油脂分離、輪胎和滾輪不外購</li>
+<li>[非官方|需交叉檢查]軸承標準比較註（AO-1011 620等）<br><br>- 核心：620 厚度（2.5 毫米）和鋼/球區別</li></ul>
+<p>（註：在實際發表的稿件中，建議拍攝各底盤齒輪蓋間隙測量、齒面磨損比較的特寫以及傳動軸直線度檢查切口的照片，並將它們放在正文之間。）</p>
+<p><a href="t1-jump-landing.html">上一篇文章 [Tuning-1] 迷你四輪傳動車（Mini 4WD）跳躍落地彈跳與翻車解決方案總結</a> · <a href="t2-nose-dive.html">下一篇文章 [Tuning-2] 迷你四輪傳動車（Mini 4WD）跳躍著陸、機頭卡住和前側翻的解決</a></p><p><a href="https://kaboommap.com/#team">返回列表</a></p></body></html>

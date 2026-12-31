@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>【Tuning-10】迷你四驱车（Mini 4WD）驱动系统管理及磨音诊断总结 - Kaboom Map</title><meta name="description" content="【Tuning-10】迷你四驱车（Mini 4WD）驱动系统管理及磨音诊断总结"><link rel="canonical" href="https://kaboommap.com/zh/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="ko" href="https://kaboommap.com/ko/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="en" href="https://kaboommap.com/en/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="ja" href="https://kaboommap.com/ja/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="zh-TW" href="https://kaboommap.com/zh-TW/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="zh-HK" href="https://kaboommap.com/zh-HK/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="zh" href="https://kaboommap.com/zh/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="th" href="https://kaboommap.com/th/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="id" href="https://kaboommap.com/id/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="tl" href="https://kaboommap.com/tl/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="ms" href="https://kaboommap.com/ms/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="vi" href="https://kaboommap.com/vi/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="it" href="https://kaboommap.com/it/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="es" href="https://kaboommap.com/es/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="fr" href="https://kaboommap.com/fr/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="km" href="https://kaboommap.com/km/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="ar" href="https://kaboommap.com/ar/guide/t10-drivetrain.html">
+<link rel="alternate" hreflang="x-default" href="https://kaboommap.com/ko/guide/t10-drivetrain.html">
+<meta property="og:title" content="【Tuning-10】迷你四驱车（Mini 4WD）驱动系统管理及磨音诊断总结"><meta property="og:description" content="【Tuning-10】迷你四驱车（Mini 4WD）驱动系统管理及磨音诊断总结"><meta property="og:type" content="article"><meta property="og:url" content="https://kaboommap.com/zh/guide/t10-drivetrain.html"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "【Tuning-10】迷你四驱车（Mini 4WD）驱动系统管理及磨音诊断总结", "inLanguage": "zh", "url": "https://kaboommap.com/zh/guide/t10-drivetrain.html", "publisher": {"@type": "Organization", "name": "Kaboom Map"}}</script><style>body{font-family:sans-serif;max-width:760px;margin:0 auto;padding:20px;line-height:1.7;color:#14213d}img{max-width:100%}a{color:#0d2fa8}</style></head><body><nav style="display:flex;justify-content:flex-end;margin-bottom:12px"><select aria-label="Language" onchange="location.href=this.value" style="min-height:44px;border-radius:99px;padding:6px 12px;font-weight:700"><option value="https://kaboommap.com/ko/guide/t10-drivetrain.html">🇰🇷 한국어</option><option value="https://kaboommap.com/en/guide/t10-drivetrain.html">🇺🇸 English</option><option value="https://kaboommap.com/ja/guide/t10-drivetrain.html">🇯🇵 日本語</option><option value="https://kaboommap.com/zh-TW/guide/t10-drivetrain.html">🇹🇼 繁體中文</option><option value="https://kaboommap.com/zh-HK/guide/t10-drivetrain.html">🇭🇰 繁體中文</option><option value="https://kaboommap.com/zh/guide/t10-drivetrain.html" selected>🇨🇳 简体中文</option><option value="https://kaboommap.com/th/guide/t10-drivetrain.html">🇹🇭 ไทย</option><option value="https://kaboommap.com/id/guide/t10-drivetrain.html">🇮🇩 Indonesia</option><option value="https://kaboommap.com/tl/guide/t10-drivetrain.html">🇵🇭 Filipino</option><option value="https://kaboommap.com/ms/guide/t10-drivetrain.html">🇲🇾 Bahasa Melayu</option><option value="https://kaboommap.com/vi/guide/t10-drivetrain.html">🇻🇳 Tiếng Việt</option><option value="https://kaboommap.com/it/guide/t10-drivetrain.html">🇮🇹 Italiano</option><option value="https://kaboommap.com/es/guide/t10-drivetrain.html">🇪🇸 Español</option><option value="https://kaboommap.com/fr/guide/t10-drivetrain.html">🇨🇦 Français</option><option value="https://kaboommap.com/km/guide/t10-drivetrain.html">🇰🇭 ខ្មែរ</option><option value="https://kaboommap.com/ar/guide/t10-drivetrain.html">🇦🇪 العربية</option></select></nav><p><a href="https://kaboommap.com/#team">← 返回列表</a></p><h1>【Tuning-10】迷你四驱车（Mini 4WD）驱动系统管理及磨音诊断总结</h1>
+<p>驱动部分相关</p>
+<h2>【高级课程】田宫Mini 4WD传动系统管理 &amp; 磨削声音诊断综合指南</h2>
+<p>高级设置中传动系统管理的关键不是“应用更多零件”，而是“同时减少旋转损失（阻力）和不必要的游隙（游隙）”。电机产生的旋转力分为小齿轮、反转齿轮、冠状齿轮和螺旋桨轴。如果错位、异物或不正确的润滑在通过继电器传递到车轮时累积，则最大速度和电池可持续性会同时降低。</p><img src="/ko/guide/t10-gear.svg" style="max-width:100%"><p>田宫 FM-A 底盘设定齿轮组 15516。来源：田宫</p>
+<h2>1、润滑油分离原则：油脂与油不混合。</h2>
+<p>实际设置中最常见的错误是在驱动接触面（齿轮/轴）和滚动摩擦面（轴承/孔眼）上使用相同的润滑剂。</p><ul>
+<li>齿轮/轴润滑 | F Grease (15383 / 福素树脂配)<ul><li>主要成分/特性：PTFE（含氟聚合物）配方、PAO 基料、对温度变化的响应</li><li>适用于：齿轮齿面、轴接触区域、底盘滑动面</li><li>注意：厚涂会增加粘性阻力。</li></ul></li>
+<li>轴承/孔眼润滑 |轴承润滑油（15531）<ul><li>主要成分/性质：低粘度液体油</li><li>适用于：滚珠轴承，内部有金属孔眼</li><li>注意：避免向轴承添加润滑脂。</li></ul></li>
+<li>精准应用辅助|涂油器 (15465)<ul><li>主要成分/特性： 细刷式涂抹器</li><li>应用：齿轮表面薄膜应用</li><li>注意：不是润滑剂本身</li></ul></li></ul>
+<p>* 绝对禁止使用的区域：轮胎接触面、滚轮外行驶面。如果油脂或油沾到该区域，将直接导致抓地力下降和赛道污染，根据规定，还可能导致轮胎表面性能变形的问题。</p>
+<p>*官方确认与用户体验：F Grease（15383）的PTFE/PAO特性和用途均以官方产品信息确认，但不能保证“只要更换润滑脂，最高速度一定会提高”，并且体验会根据装配精度和涂抹量而有所不同。</p>
+<h2>2.防止轴承规格混淆（620系列）</h2>
+<p>在高级设置中，首先要区分的是，即使名称中包含“620”，但并非所有产品都具有相同的标准和结构。</p><ul>
+<li>AO-1011 620滚珠轴承：规格为外径6mm、内径2mm、厚度2.5mm的滚珠轴承，用于在调整轴周围间隙的前提下进行设置。</li>
+<li>HG圆孔球轴承（待比较）：外径6mm、内径2mm、厚度2mm系列。如果在更换时忽略每个底盘的座椅深度和厚度差异，则会发生轴向约束或游隙。</li>
+<li>氟涂层620钢轴承：这是一系列经过表面处理的钢轴承，而不是球轴承，因此必须区分它们的预期用途和预期摩擦特性。</li></ul>
+<h2>3. 现场例行程序：拆卸、清洁、应用、验证程序</h2>
+<p>步骤1：切断电源并选择是否有损坏（维修前需要）<br>断开电池并打开齿轮盖后，首先检查齿轮是否缺齿、轴是否弯曲以及是否有异物进入。润滑脂无法修复磨损或损坏的部件。<br>- 确认标准：只有通过目视或触摸没有缺陷或轴偏心的情况才能进入下一步。</p>
+<p>第 2 步：残留物去除和材料验证（避免交叉污染）<br>用棉签或刷子清除先前的油脂和​​灰尘。混合不同类型的润滑脂会导致难以确定状况，并避免在树脂（ABS、聚碳酸酯等）零件上使用强溶剂。<br>- 验证标准：齿根和轴颈上无肿块。</p>
+<p>步骤3：薄膜应用和磨合操作（基于F Grease 15383）<br><br>- 验证标准：看不到似乎从管中挤出的珠子（粗带），并且旋转声音不刺耳。</p>
+<h2>4. 每个症状的传动系统回溯检查点</h2><ul>
+<li>“爆裂声”仅出现在某些部分：首先检查是否存在小齿轮压装故障、中间齿轮轴磨损以及齿轮盖紧固偏差。</li>
+<li>旋转轻、里程少：怀疑由于润滑脂粘性阻力过大、轴承内有异物或底盘扭曲而造成轴向干涉。</li>
+<li>初学者常见的误解：应避免“如果将齿轮润滑脂放入电机内，它就会变软”的方法，因为它会对电气接触和旋转平衡产生负面影响。</li></ul>
+<h2>5. 传动部分磨噪声（磨、啸、噼啪）诊断程序</h2>
+<p>注意：请勿将手指或金属工具放在旋转的传动系统/电机轴上。在齿轮盖打开的情况下强行空转可能会导致齿轮齿损坏或底盘损坏。</p>
+<p>关键原理：与其“打开电源用耳朵找”，不如“一步步分离元件组，找到声音消失的点”是最快、最准确的。</p>
+<p>步骤1：断开电池，首先检查外观和异物（1至2分钟）<br>拆下电池并清除齿轮盖和车轮周围的头发、地毯绒毛、沙子和硬化油脂。<br>- 检查标准：用手转动车轮时，检查卡住或刮擦的感觉是否消失。</p>
+<p>步骤2：断开电机后检查齿轮系的独立旋转（2分钟）<br>拆下电机后，仅用手转动副轴齿轮、冠状齿轮和轴。<br>- 确认标准：若此部分有磨擦声，则为齿轮缺齿、齿面磨损或齿轮盖间隙偏差，若安静，则怀疑电机/小齿轮。</p>
+<p>步骤 3：检查轴、轴承和传动轴偏心（3 分钟）<br>拆下前后桥轴及传动轴（プロペラシャfuto）并在平面上滚动或检查左右轴向间隙。<br>——验证标准：旋转时不应有上下晃动（偏心），轴承座处不应发出刮擦声。</p>
+<p>步骤 4：重新验证小齿轮位置和齿面（2 分钟）<br>检查电机轴端部和小齿轮是否有裂纹、打滑和偏心后，重新组装，涂上一层指定的​​润滑剂，如 F 润滑脂 (15383)，并短时间空转检查。<br>- 确认标准：在某些角度重复的“咔哒”节奏消失，连续旋转声音变得均匀。</p>
+<p>[不。 1 声音模式可疑区域]</p><ul>
+<li>根据旋转周期“开裂”：齿轮缺齿/撞齿、毛刺、小齿轮压装缺陷 -&gt; 更换相关齿轮，重新压装小齿轮</li>
+<li>高音“吱吱/磨牙声”：轴承/衬套中有异物，与轴/底盘直接干涉 -&gt; 清洁/重新对准，间隙调整</li>
+<li>仅在施加负载时为“暗”：齿轮盖被抬起或扭曲且未对准 -&gt; 检查盖紧固情况和底盘变形</li></ul>
+<h2>6. 来源及验证日志</h2><ul>
+<li>[官方|已确认]田宫官方产品页面（15383 F润滑脂）<br>- 网址：https://www.tamiya.com/english/products/15383/index.html<br>- 核心：PTFE配方，齿轮/轴润滑，温度稳定性</li>
+<li>[官方|已确认]田宫机器设置指南（基本润滑/清洁）<br>- 网址：https://www.tamiya.com/japan/cms/mini4wdsettingguide_basic.html<br>- 要点：谨防过度涂抹，定期清洁</li>
+<li>[非官方|需要交叉检查] 润滑指南/比较说明（15383、15531、15465）<br>- 网址：https://monkeemods.com/blog/tamiya-mini-4wd-lubrication<br>- 要点：油脂分离、轮胎和滚轮不外购</li>
+<li>[非官方 |需要交叉检查]轴承标准比较注释（AO-1011 620等）<br>- 网址：https://note.com/miniyonker/n/n666879ab7f8d?hl=en<br>- 核心：620 厚度（2.5 毫米）和钢/球区别</li></ul>
+<p>（注：在实际发表的稿件中，建议拍摄各底盘齿轮盖间隙测量、齿面磨损比较的特写以及传动轴直线度检查切口的照片，并将它们放在正文之间。）</p>
+<p><a href="t1-jump-landing.html">上一篇文章 [Tuning-1] 迷你四驱车（Mini 4WD）跳跃落地弹跳和侧翻解决方案总结</a> · <a href="t2-nose-dive.html">下一篇文章 [Tuning-2] 迷你四驱车（Mini 4WD）跳跃着陆、前机头卡住、前侧翻问题解决</a></p><p><a href="https://kaboommap.com/#team">返回列表</a></p></body></html>
