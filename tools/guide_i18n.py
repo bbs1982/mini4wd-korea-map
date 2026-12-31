@@ -25,7 +25,7 @@ CACHE_PATH = os.path.join(ROOT, 'tools', 'guide_i18n_cache.json')
 cache = json.load(open(CACHE_PATH, encoding='utf-8')) if os.path.exists(CACHE_PATH) else {}
 
 PROTECT = [('미니사구', 'Mini 4WD'), ('미니카', 'Mini 4WD'), ('타미야', 'Tamiya'),
-           ('카붐맵', 'Kaboom Map'), ('입문-', 'Guide-')]
+           ('카붐맵', 'Kaboom Map'), ('입문-', 'Guide-'), ('튜닝-', 'Tuning-')]
 
 def translate_batch(texts, lang):
     """texts(list[str]) -> 번역 list. 캐시 사용, 한 번에 묶어 요청."""
@@ -117,7 +117,7 @@ class BodyParser(HTMLParser):
 
 def article_files():
     d = os.path.join(ROOT, 'ko', 'guide')
-    return sorted(f for f in os.listdir(d) if re.match(r'\d+-.*\.html$', f))
+    return sorted(f for f in os.listdir(d) if re.match(r'(?:\d+|t\d+)-.*\.html$', f))
 
 def load_article(fname):
     src = open(os.path.join(ROOT, 'ko', 'guide', fname), encoding='utf-8').read()
@@ -204,10 +204,11 @@ def main():
         for idx, art in enumerate(arts):
             translated = translate_batch(art['texts'], code)
             body = render_body(art, code, translated)
+            same=lambda j: 0<=j<len(arts) and arts[j]['file'].startswith('t')==art['file'].startswith('t')
             prev = (f'<a href="{arts[idx-1]["file"]}">{html.escape(nav_words[code][0])} '
-                    f'{html.escape(titles[code][idx-1])}</a>') if idx > 0 else html.escape(nav_words[code][0])
+                    f'{html.escape(titles[code][idx-1])}</a>') if same(idx-1) else html.escape(nav_words[code][0])
             nxt = (f'<a href="{arts[idx+1]["file"]}">{html.escape(nav_words[code][1])} '
-                   f'{html.escape(titles[code][idx+1])}</a>') if idx < len(arts) - 1 else html.escape(nav_words[code][1])
+                   f'{html.escape(titles[code][idx+1])}</a>') if same(idx+1) else html.escape(nav_words[code][1])
             body += (f'<p>{prev} · {nxt}</p>'
                      f'<p><a href="{BASE}/#team">{html.escape(nav_words[code][2])}</a></p>')
             desc_src = next((t.strip() for t in translated if len(t.strip()) > 30), titles[code][idx])
@@ -255,16 +256,19 @@ def update_src(arts, titles):
     path = os.path.join(ROOT, 'src.html')
     s = open(path, encoding='utf-8').read()
     toc = {code: [[titles[code][i], f'{BASE}/{code}/guide/{a["file"]}']
-                  for i, a in enumerate(arts)] for code, _ in LANGS}
+                  for i, a in enumerate(arts) if not a['file'].startswith('t')] for code, _ in LANGS}
+    ttoc = {code: [[titles[code][i], f'{BASE}/{code}/guide/{a["file"]}']
+                  for i, a in enumerate(arts) if a['file'].startswith('t')] for code, _ in LANGS}
     block = ('/* GUIDE_TOC_START (tools/guide_i18n.py 자동 생성) */\n'
              'const GUIDE_TOC=' + json.dumps(toc, ensure_ascii=False) + ';\n'
+             'const TUNING_TOC=' + json.dumps(ttoc, ensure_ascii=False) + ';\n'
              '/* GUIDE_TOC_END */')
     if 'GUIDE_TOC_START' in s:
         s = re.sub(r'/\* GUIDE_TOC_START.*?GUIDE_TOC_END \*/', block, s, flags=re.S)
     else:
         s = s.replace('let knCat=null;', block + '\nlet knCat=null;')
     s = re.sub(r"const tocs=.*;",
-               "const tocs=[[],GUIDE_TOC[st.lang]||GUIDE_TOC.en,[]];", s, count=1)
+               "const tocs=[[],GUIDE_TOC[st.lang]||GUIDE_TOC.en,TUNING_TOC[st.lang]||TUNING_TOC.en];", s, count=1)
     open(path, 'w', encoding='utf-8').write(s)
 
 if __name__ == '__main__':
