@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>[튜닝-11] 미니사구(Mini 4WD) 매스 댐퍼 점프 착지 제어·진동 역학 정리 - Kaboom Map</title><meta name="description" content="[튜닝-11] 미니사구(Mini 4WD) 매스 댐퍼 점프 착지 제어·진동 역학 정리"><link rel="canonical" href="https://kaboommap.com/ko/guide/t11-massdamper-jump.html">
+<link rel="alternate" hreflang="ko" href="https://kaboommap.com/ko/guide/t11-massdamper-jump.html">
+<link rel="alternate" hreflang="en" href="https://kaboommap.com/en/guide/t11-massdamper-jump.html">
+<link rel="alternate" hreflang="ja" href="https://kaboommap.com/ja/guide/t11-massdamper-jump.html">
+<link rel="alternate" hreflang="zh-TW" href="https://kaboommap.com/zh-TW/guide/t11-massdamper-jump.html">
+<link rel="alternate" hreflang="zh-HK" href="https://kaboommap.com/zh-HK/guide/t11-massdamper-jump.html">
+<link rel="alternate" hreflang="zh" href="https://kaboommap.com/zh/guide/t11-massdamper-jump.html">
+<link rel="alternate" hreflang="th" href="https://kaboommap.com/th/guide/t11-massdamper-jump.html">
+<link rel="alternate" hreflang="id" href="https://kaboommap.com/id/guide/t11-massdamper-jump.html">
+<link rel="alternate" hreflang="tl" href="https://kaboommap.com/tl/guide/t11-massdamper-jump.html">
+<link rel="alternate" hreflang="ms" href="https://kaboommap.com/ms/guide/t11-massdamper-jump.html">
+<link rel="alternate" hreflang="vi" href="https://kaboommap.com/vi/guide/t11-massdamper-jump.html">
+<link rel="alternate" hreflang="it" href="https://kaboommap.com/it/guide/t11-massdamper-jump.html">
+<link rel="alternate" hreflang="es" href="https://kaboommap.com/es/guide/t11-massdamper-jump.html">
+<link rel="alternate" hreflang="fr" href="https://kaboommap.com/fr/guide/t11-massdamper-jump.html">
+<link rel="alternate" hreflang="km" href="https://kaboommap.com/km/guide/t11-massdamper-jump.html">
+<link rel="alternate" hreflang="ar" href="https://kaboommap.com/ar/guide/t11-massdamper-jump.html">
+<link rel="alternate" hreflang="x-default" href="https://kaboommap.com/ko/guide/t11-massdamper-jump.html">
+<meta property="og:title" content="[튜닝-11] 미니사구(Mini 4WD) 매스 댐퍼 점프 착지 제어·진동 역학 정리"><meta property="og:description" content="[튜닝-11] 미니사구(Mini 4WD) 매스 댐퍼 점프 착지 제어·진동 역학 정리"><meta property="og:type" content="article"><meta property="og:url" content="https://kaboommap.com/ko/guide/t11-massdamper-jump.html"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "[튜닝-11] 미니사구(Mini 4WD) 매스 댐퍼 점프 착지 제어·진동 역학 정리", "inLanguage": "ko", "url": "https://kaboommap.com/ko/guide/t11-massdamper-jump.html", "publisher": {"@type": "Organization", "name": "Kaboom Map"}}</script><style>body{font-family:sans-serif;max-width:760px;margin:0 auto;padding:20px;line-height:1.7;color:#14213d}img{max-width:100%}a{color:#0d2fa8}</style></head><body><nav style="display:flex;justify-content:flex-end;margin-bottom:12px"><select aria-label="Language" onchange="location.href=this.value" style="min-height:44px;border-radius:99px;padding:6px 12px;font-weight:700"><option value="https://kaboommap.com/ko/guide/t11-massdamper-jump.html" selected>🇰🇷 한국어</option><option value="https://kaboommap.com/en/guide/t11-massdamper-jump.html">🇺🇸 English</option><option value="https://kaboommap.com/ja/guide/t11-massdamper-jump.html">🇯🇵 日本語</option><option value="https://kaboommap.com/zh-TW/guide/t11-massdamper-jump.html">🇹🇼 繁體中文</option><option value="https://kaboommap.com/zh-HK/guide/t11-massdamper-jump.html">🇭🇰 繁體中文</option><option value="https://kaboommap.com/zh/guide/t11-massdamper-jump.html">🇨🇳 简体中文</option><option value="https://kaboommap.com/th/guide/t11-massdamper-jump.html">🇹🇭 ไทย</option><option value="https://kaboommap.com/id/guide/t11-massdamper-jump.html">🇮🇩 Indonesia</option><option value="https://kaboommap.com/tl/guide/t11-massdamper-jump.html">🇵🇭 Filipino</option><option value="https://kaboommap.com/ms/guide/t11-massdamper-jump.html">🇲🇾 Bahasa Melayu</option><option value="https://kaboommap.com/vi/guide/t11-massdamper-jump.html">🇻🇳 Tiếng Việt</option><option value="https://kaboommap.com/it/guide/t11-massdamper-jump.html">🇮🇹 Italiano</option><option value="https://kaboommap.com/es/guide/t11-massdamper-jump.html">🇪🇸 Español</option><option value="https://kaboommap.com/fr/guide/t11-massdamper-jump.html">🇨🇦 Français</option><option value="https://kaboommap.com/km/guide/t11-massdamper-jump.html">🇰🇭 ខ្មែរ</option><option value="https://kaboommap.com/ar/guide/t11-massdamper-jump.html">🇦🇪 العربية</option></select></nav><p><a href="https://kaboommap.com/#team">← 목록으로 돌아가기</a></p><h1>[튜닝-11] 미니사구(Mini 4WD) 매스 댐퍼 점프 착지 제어·진동 역학 정리</h1>
+<h2>매스 댐퍼(Mass Damper) 활용한 점프 착지 제어 및 진동 역학</h2>
+<p>고속 주행 중 슬로프(Slope)와 드래곤백(Dragon Back) 등 점프 구간을 통과할 때 머신이 트랙 밖으로 이탈(Course Out)하는 가장 큰 원인은 ‘공중에서의 자세 붕괴’와 ‘착지 직후 발생하는 반발력(Rebound)’입니다.</p>
+<p>고급 세팅에서는 이 두 가지 문제를 각각 다른 물리 메커니즘으로 제어합니다. 브레이크 시스템(Brake System)은 도약 직전의 진입 속도와 피치(Pitch) 각도를 조절하고, 매스 댐퍼(Mass Damper / マスダンパー)는 착지 충격 에너지를 시간차를 두고 분산시켜 머신이 바닥에 달라붙도록(Stabilization) 만듭니다.</p>
+<h2>1. 매스 댐퍼(Mass Damper)의 제진 원리: 위상차(Phase Lag) 활용</h2>
+<p>일반적인 자동차의 서스펜션이 스프링과 오일 댐퍼로 충격을 흡수한다면, 타미야 미니카의 매스 댐퍼는 관성 질량(Inertial Mass)의 상하 이동을 통해 바운드를 상쇄합니다.</p>
+<p>작동 메커니즘</p><ol>
+<li>도약(Take-off): 머신이 상승하면 관성에 의해 섀시가 위로 향하고, 자유롭게 움직이는 추(Weight)는 핀/스크류(Screw) 상단까지 들뜹니다.</li>
+<li>착지(Impact): 섀시가 트랙 바닥에 닿는 순간, 반발력에 의해 섀시는 다시 위로 튀어 오르려 합니다.</li>
+<li>에너지 상쇄(Counter-action): 바로 그 시점에 늦게 떨어져 내려오는 추(Weight)가 섀시를 아래 방향으로 때려(Impact) 누르면서 상향 반발력을 상쇄합니다.</li></ol><img src="/ko/guide/t11-diagram.svg" style="max-width:100%"><p>※ AI 생성 이미지라 실제 모습과 다를 수 있습니다.</p>
+<p>핵심 원리: 섀시의 상승 반발 타이밍과 추의 하강 타격 타이밍이 정확히 맞물려야 합니다. 추가 너무 가벼우면 제진력이 부족하고, 너무 무거우거나 이동 거리(Stroke)가 너무 길면 착지 후 뒤늦게 충격이 가해져 오히려 차체가 출렁이거나 감속의 원인이 됩니다.</p>
+<h2>장착 위치별 거동 특성 비교</h2>
+<p><strong>사이드 매스 댐퍼 (Side Mass Damper)</strong><br>대표 타미야 부품: Mass Damper Set (15392), Side Mass Damper Set (AR/MA/VZ용)<br>주된 제어 대상: 롤링(좌우 기울어짐) 및 수직 착지 안정<br>특징 및 주의사항: 무게중심이 낮아 코너링 안정성에 유리. 단, 섀시 중앙부 충격 집중 주의</p>
+<p><strong>리어 매스 댐퍼 (Rear Mass Damper)</strong><br>대표 타미야 부품: Block Weight (블록 웨이트, 15459 등), Cylinder Weight (실린더, 15478)<br>주된 제어 대상: 피칭(앞뒤 들림) 억제 및 후미 바운드 제어<br>특징 및 주의사항: 착지 시 뒤쪽이 튀는 현상 억제. 과도하게 무거우면 점프 시 앞이 과하게 숙여짐(노즈 다이브)</p>
+<p><strong>바디/행잉 댐퍼 (Body/Hanging Damper)</strong><br>대표 타미야 부품: 카본/FRP 암(Arm) 조합형 (개조·세팅)<br>주된 제어 대상: 착지 직후 차체 전체를 누르는 즉각적 제진<br>특징 및 주의사항: 바디 자체가 추 역할을 겸하거나 타격 지점을 분산해 효율이 높음. (규정 치수 준수 필수)</p>
+<p><a href="t10-drivetrain.html">이전글 [튜닝-10] 미니사구(Mini 4WD) 구동계 관리·갈리는 소리 진단 정리</a> · <a href="t2-nose-dive.html">다음글 [튜닝-2] 미니사구(Mini 4WD) 점프 착지 앞코 꽂힘·전방 전복 해결 정리</a></p><p><a href="https://kaboommap.com/#team">목록으로 뒤로 가기</a></p></body></html>
