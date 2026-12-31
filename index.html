@@ -1629,7 +1629,7 @@ if(h==='team'||h.startsWith('team/')){show('team');const parts=h.split('/');if(p
 if(VIEWS.includes(h))show(h)}catch(err){bdView='home';bdPost=null;show('map')}}
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('installApp').hidden=true;
 let deferredInstall=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
-$('installApp').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;return}const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);toast(t(ios?'installIos':'installOther'))};
+$('installApp').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;return}const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);if(ios){window.open('install-ios.svg','_blank')}else toast(t('installOther'))};
 $('shareSite').onclick=async()=>{const url='https://kaboommap.com/';
 if(navigator.share){try{await navigator.share({title:t('siteShareTitle'),url});toast(t('shared'))}catch(err){if(err&&err.name!=='AbortError'){try{await navigator.clipboard.writeText(url);toast(t('copied'))}catch(e2){toast(url)}}}}
 else{try{await navigator.clipboard.writeText(url);toast(t('copied'))}catch(err){toast(url)}}};
