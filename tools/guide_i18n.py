@@ -125,6 +125,10 @@ def load_article(fname):
     tokens = p.tokens
     # 기존 이전글/다음글 문단 제거 (자동으로 다시 붙임)
     joined = ''.join(v for _, v in tokens)
+    for _ in range(30):
+        u = html.unescape(joined)
+        if u == joined: break
+        joined = u
     joined = re.sub(r'<nav(?:(?!</nav>).)*</nav>', '', joined, flags=re.S)
     joined = re.sub(r'<p>(?:(?!</p>).)*이전글(?:(?!</p>).)*</p>', '', joined, flags=re.S)
     joined = re.sub(r'<p><a href="https://kaboommap\.com/#team">목록으로 뒤로 가기</a></p>\s*$', '', joined)
