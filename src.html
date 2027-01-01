@@ -1122,7 +1122,7 @@ const TUNING_TOC={"ko": [["[튜닝-1] 미니사구(Mini 4WD) 점프 착지 튕�
 let knCat=null;
 function drawKnowledge(){const el=$('knowledge');if(!el)return;const k=KN[st.lang]||KN.en;
 const tocs=[[],GUIDE_TOC[st.lang]||GUIDE_TOC.en,TUNING_TOC[st.lang]||TUNING_TOC.en];
-if(knCat===null){el.innerHTML=`<div class="grid two">${k.items.map((i,idx)=>`<article class="panel" data-kn="${idx}" style="cursor:pointer"><b>${i[0]} 👆</b><p style="white-space:pre-line">${i[1]}</p></article>`).join('')}</div>`;
+if(knCat===null){el.innerHTML=`<div class="grid two">${k.items.map((i,idx)=>{const toc=tocs[idx];const cnt=toc.length?` · ${toc.length}${st.lang==='ko'?'편':''}`:'';const prev=toc.slice(0,3).map(t=>`<div class="src">· ${esc(t[0])}</div>`).join('');return `<article class="panel" data-kn="${idx}" style="cursor:pointer"><b>${i[0]}${cnt} 👆</b><p style="white-space:pre-line">${i[1]}</p>${prev}</article>`}).join('')}</div>`;
 el.querySelectorAll('[data-kn]').forEach(c=>c.onclick=()=>{knCat=+c.dataset.kn;drawKnowledge()});return}
 const i=k.items[knCat];el.innerHTML=`<button class="btn ghost" id="knBack" type="button">← 목록</button><article class="panel"><b>${i[0]}</b>${tocs[knCat].map(t=>`<p><a href="${t[1]}">${t[0]}</a></p>`).join('')||'<p>준비 중</p>'}<div class="src">${k.src}: <a href="${i[3]}" target="_blank" rel="noopener">${i[2]}</a> · ${k.upd}: 2026-12-22</div></article>`;
 $('knBack').onclick=()=>{knCat=null;drawKnowledge()}}
