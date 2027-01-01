@@ -1471,7 +1471,8 @@ $('base').value=st.base.gps?'gps':String(st.base.i||0);
 $('q').placeholder=t('searchPh');$('q').value=st.q;
 const REG_EN={'서울':'Seoul','경기':'Gyeonggi','인천':'Incheon','부산':'Busan','대구':'Daegu','대전':'Daejeon','광주':'Gwangju','울산':'Ulsan','세종':'Sejong','강원':'Gangwon','충북':'Chungbuk','충남':'Chungnam','전북':'Jeonbuk','전남':'Jeonnam','경북':'Gyeongbuk','경남':'Gyeongnam','제주':'Jeju'};
 const regs=[...new Set(P.filter(p=>(p.cc||'KR')===st.cc).map(p=>p.r).filter(Boolean))].sort((a,b)=>P.filter(p=>p.r===b).length-P.filter(p=>p.r===a).length);
-$('region').innerHTML=`<option value="all">${t('allRegion')}</option>`+regs.map(r=>`<option value="${esc(r)}">${esc(regName(r))} (${P.filter(p=>p.r===r).length})</option>`).join('');
+const REG_LBL={KR:'시도 선택',JP:'도도부현 선택',CN:'성·시 선택',TW:'현·시 선택',HK:'지역 선택',TH:'주 선택',ID:'주 선택',PH:'지역 선택',MY:'주 선택',VN:'성·시 선택',IT:'주 선택',ES:'자치주 선택',FR:'지역 선택',US:'주 선택',AU:'주 선택',CA:'주 선택',NZ:'지역 선택',SG:'지역 선택',KH:'주 선택',AE:'토후국 선택'};
+$('region').innerHTML=`<option value="all">${st.lang==='ko'?(REG_LBL[st.cc]||'지역 선택'):t('allRegion')}</option>`+regs.map(r=>`<option value="${esc(r)}">${esc(regName(r))} (${P.filter(p=>p.r===r).length})</option>`).join('');
 $('region').value=regs.includes(st.region)?st.region:'all';st.region=$('region').value;
 }
 function drawStats(){const el=$('stats');if(!el)return;const vis=P.filter(p=>!hidden.includes(p.id));const regs={};vis.forEach(p=>{if(p.r&&(p.cc||'KR')===st.cc)regs[p.r]=(regs[p.r]||0)+1});const top=Object.entries(regs).sort((a,b)=>b[1]-a[1]).slice(0,5);const wk=events().filter(e=>{const d=new Date(e.d);const n=new Date();return d>=new Date(n.getFullYear(),n.getMonth(),n.getDate())&&d<new Date(n.getFullYear(),n.getMonth(),n.getDate()+7)});const nw=vis.slice().sort((a,b)=>b.c-a.c).slice(0,3);const en=st.lang==='en';
