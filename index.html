@@ -1405,34 +1405,34 @@ const TUNING_TOC={"ko": [["[튜닝-1] 미니사구(Mini 4WD) 점프 착지 튕�
 
 const RULES={ko:[
 {flag:'🇰🇷',name:'한국 규정',desc:'한국타미야 스테이션 챌린지 공식 클래스와 매장 경기 클래스입니다. 자세한 규정은 한국타미야 공식 공지를 확인하세요.',link:'https://tamiya.co.kr',classes:[
-['기본킷','박스 안 부품으로만 설명서대로 조립해 겨루는 입문 클래스입니다.'],
-['M3 · M2B','기초 입문 단계 클래스입니다. 가공 없이 파츠 등급으로 겨룹니다.'],
-['M2','중급 클래스입니다.'],
-['M1 스톡','최상급 클래스입니다. 가공 없이 튜닝 파츠를 장착해 겨룹니다.'],
-['오픈','부품을 자유롭게 개조하는 클래스입니다.'],
-['M.SPEED','고속 주행 전용 클래스입니다.']]},
+['기본킷','박스 안 부품으로만 설명서대로 조립해 겨루는 입문 클래스입니다.','https://tamiya.co.kr'],
+['M3 · M2B','기초 입문 단계 클래스입니다. 가공 없이 파츠 등급으로 겨룹니다.','https://tamiya.co.kr'],
+['M2','중급 클래스입니다.','https://tamiya.co.kr'],
+['M1 스톡','최상급 클래스입니다. 가공 없이 튜닝 파츠를 장착해 겨룹니다.','https://tamiya.co.kr'],
+['오픈','부품을 자유롭게 개조하는 클래스입니다.','https://tamiya.co.kr'],
+['M.SPEED','고속 주행 전용 클래스입니다.','https://tamiya.co.kr']]},
 {flag:'🇯🇵',name:'일본 규정',desc:'타미야 일본 공인경기회 규정입니다. 자세한 규정은 타미야 공식 사이트를 확인하세요.',link:'https://www.tamiya.com/english/mini4wd/',classes:[
-['오픈 클래스','고등학생 이상이 참가하는 공식 클래스입니다.'],
-['트라이얼 클래스','고등학생 이상이 참가하는 클래스입니다.'],
-['주니어 클래스','초등 4학년~중학교 3학년 클래스입니다.'],
-['패밀리 클래스','중학교 3학년까지, 다른 사람이 만든 차로도 참가할 수 있습니다.'],
-['챔피언즈','오픈 클래스 우승자 전용 클래스입니다.'],
-['B-MAX','가공 없이 볼트온 튜닝 파츠를 장착하는 일본 클래스입니다.']]}],
+['오픈 클래스','고등학생 이상이 참가하는 공식 클래스입니다.','https://www.tamiya.com/english/mini4wd/'],
+['트라이얼 클래스','고등학생 이상이 참가하는 클래스입니다.','https://www.tamiya.com/english/mini4wd/'],
+['주니어 클래스','초등 4학년~중학교 3학년 클래스입니다.','https://www.tamiya.com/english/mini4wd/'],
+['패밀리 클래스','중학교 3학년까지, 다른 사람이 만든 차로도 참가할 수 있습니다.','https://www.tamiya.com/english/mini4wd/'],
+['챔피언즈','오픈 클래스 우승자 전용 클래스입니다.','https://www.tamiya.com/english/mini4wd/'],
+['B-MAX','가공 없이 볼트온 튜닝 파츠를 장착하는 일본 클래스입니다.','https://basic-max.com/']]}],
 en:[
 {flag:'🇰🇷',name:'Korea rules',desc:'Tamiya Korea Station Challenge official classes and shop race classes. Check official Tamiya Korea notices for details.',link:'https://tamiya.co.kr',classes:[
-['Box stock','Race with only the parts in the box, built by the manual.'],
-['M3 · M2B','Beginner classes, no cutting, parts grade only.'],
-['M2','Intermediate class.'],
-['M1 Stock','Top class, bolt-on tuning parts without cutting.'],
-['Open','Free modification class.'],
-['M.SPEED','High-speed class.']]},
+['Box stock','Race with only the parts in the box, built by the manual.','https://tamiya.co.kr'],
+['M3 · M2B','Beginner classes, no cutting, parts grade only.','https://tamiya.co.kr'],
+['M2','Intermediate class.','https://tamiya.co.kr'],
+['M1 Stock','Top class, bolt-on tuning parts without cutting.','https://tamiya.co.kr'],
+['Open','Free modification class.','https://tamiya.co.kr'],
+['M.SPEED','High-speed class.','https://tamiya.co.kr']]},
 {flag:'🇯🇵',name:'Japan rules',desc:'Tamiya Japan official race regulations. Check the official Tamiya site for details.',link:'https://www.tamiya.com/english/mini4wd/',classes:[
-['Open class','Official class for high-school age and above.'],
-['Trial class','Class for high-school age and above.'],
-['Junior class','Elementary grade 4 to junior high grade 3.'],
-['Family class','Up to junior high grade 3, cars built by others allowed.'],
-['Champions','Open class winners only.'],
-['B-MAX','Japanese class with bolt-on tuning parts, no cutting.']]}]};
+['Open class','Official class for high-school age and above.','https://www.tamiya.com/english/mini4wd/'],
+['Trial class','Class for high-school age and above.','https://www.tamiya.com/english/mini4wd/'],
+['Junior class','Elementary grade 4 to junior high grade 3.','https://www.tamiya.com/english/mini4wd/'],
+['Family class','Up to junior high grade 3, cars built by others allowed.','https://www.tamiya.com/english/mini4wd/'],
+['Champions','Open class winners only.','https://www.tamiya.com/english/mini4wd/'],
+['B-MAX','Japanese class with bolt-on tuning parts, no cutting.','https://basic-max.com/']]}]};
 let knRule=null;
 let knCat=null;
 function drawKnowledge(){const el=$('knowledge');if(!el)return;const k=KN[st.lang]||KN.en;
@@ -1444,7 +1444,7 @@ if(knCat===0){const rs=RULES[st.lang]||RULES.en;
 if(knRule===null){el.innerHTML=`<button class="btn ghost" id="knBack" type="button">← 목록</button><div class="grid two">${rs.map((r,ri)=>`<article class="panel" data-rule="${ri}" style="cursor:pointer"><b>${r.flag} ${r.name} · ${r.classes.length}${st.lang==='ko'?'개 클래스':''} 👆</b><p>${r.desc}</p>${r.classes.slice(0,3).map(c=>`<div class="src">· ${c[0]}</div>`).join('')}</article>`).join('')}</div>`;
 $('knBack').onclick=()=>{knCat=null;drawKnowledge()};
 el.querySelectorAll('[data-rule]').forEach(c=>c.onclick=()=>{knRule=+c.dataset.rule;drawKnowledge()});return}
-const r=rs[knRule];el.innerHTML=`<button class="btn ghost" id="knBack" type="button">← 목록</button><article class="panel"><b>${r.flag} ${r.name}</b><p>${r.desc}</p>${r.classes.map(c=>`<p><b>${c[0]}</b><br>${c[1]}</p>`).join('')}<div class="src">${k.src}: <a href="${r.link}" target="_blank" rel="noopener">${r.link}</a></div></article>`;
+const r=rs[knRule];el.innerHTML=`<button class="btn ghost" id="knBack" type="button">← 목록</button><article class="panel"><b>${r.flag} ${r.name}</b><p>${r.desc}</p>${r.classes.map(c=>`<p><b>${c[0]}</b><br>${c[1]}${c[2]?` <a href="${c[2]}" target="_blank" rel="noopener">${st.lang==='ko'?'자세한 규정 보기 ›':'Full rules ›'}</a>`:''}</p>`).join('')}<div class="src">${k.src}: <a href="${r.link}" target="_blank" rel="noopener">${r.link}</a></div></article>`;
 $('knBack').onclick=()=>{knRule=null;drawKnowledge()};return}
 el.innerHTML=`<button class="btn ghost" id="knBack" type="button">← 목록</button><article class="panel"><b>${i[0]}</b>${tocs[knCat].map(t=>`<p><a href="${t[1]}">${t[0]}</a></p>`).join('')||'<p>준비 중</p>'}<div class="src">${k.src}: <a href="${i[3]}" target="_blank" rel="noopener">${i[2]}</a> · ${k.upd}: 2026-12-22</div></article>`;
 $('knBack').onclick=()=>{knCat=null;drawKnowledge()}}
