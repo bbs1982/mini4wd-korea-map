@@ -1126,7 +1126,6 @@ const RULES={ko:[
 ['M3 · M2B','기초 입문 단계 클래스입니다. 가공 없이 파츠 등급으로 겨룹니다.'],
 ['M2','중급 클래스입니다.'],
 ['M1 스톡','최상급 클래스입니다. 가공 없이 튜닝 파츠를 장착해 겨룹니다.'],
-['B-MAX','가공 없이 볼트온 튜닝 파츠를 장착하는 클래스입니다. 자세한 건 카페 공지를 확인하세요.'],
 ['오픈','부품을 자유롭게 개조하는 클래스입니다.'],
 ['M.SPEED','고속 주행 전용 클래스입니다.']]},
 {flag:'🇯🇵',name:'일본 규정',desc:'타미야 일본 공인경기회 규정입니다. 자세한 규정은 타미야 공식 사이트를 확인하세요.',link:'https://www.tamiya.com/english/mini4wd/',classes:[
@@ -1134,14 +1133,14 @@ const RULES={ko:[
 ['트라이얼 클래스','고등학생 이상이 참가하는 클래스입니다.'],
 ['주니어 클래스','초등 4학년~중학교 3학년 클래스입니다.'],
 ['패밀리 클래스','중학교 3학년까지, 다른 사람이 만든 차로도 참가할 수 있습니다.'],
-['챔피언즈','오픈 클래스 우승자 전용 클래스입니다.']]}],
+['챔피언즈','오픈 클래스 우승자 전용 클래스입니다.'],
+['B-MAX','가공 없이 볼트온 튜닝 파츠를 장착하는 일본 클래스입니다.']]}],
 en:[
 {flag:'🇰🇷',name:'Korea rules',desc:'Tamiya Korea Station Challenge official classes and shop race classes. Check official Tamiya Korea notices for details.',link:'https://tamiya.co.kr',classes:[
 ['Box stock','Race with only the parts in the box, built by the manual.'],
 ['M3 · M2B','Beginner classes, no cutting, parts grade only.'],
 ['M2','Intermediate class.'],
 ['M1 Stock','Top class, bolt-on tuning parts without cutting.'],
-['B-MAX','Bolt-on tuning parts without cutting. Check cafe notices for details.'],
 ['Open','Free modification class.'],
 ['M.SPEED','High-speed class.']]},
 {flag:'🇯🇵',name:'Japan rules',desc:'Tamiya Japan official race regulations. Check the official Tamiya site for details.',link:'https://www.tamiya.com/english/mini4wd/',classes:[
@@ -1149,7 +1148,8 @@ en:[
 ['Trial class','Class for high-school age and above.'],
 ['Junior class','Elementary grade 4 to junior high grade 3.'],
 ['Family class','Up to junior high grade 3, cars built by others allowed.'],
-['Champions','Open class winners only.']]}]};
+['Champions','Open class winners only.'],
+['B-MAX','Japanese class with bolt-on tuning parts, no cutting.']]}]};
 let knRule=null;
 let knCat=null;
 function drawKnowledge(){const el=$('knowledge');if(!el)return;const k=KN[st.lang]||KN.en;
