@@ -174,7 +174,7 @@ def page(lang, fname, title, desc, body):
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'Article',
                      'headline': title, 'inLanguage': lang,
                      'url': f'{BASE}/{lang}/guide/{fname}',
-                     'publisher': {'@type': 'Organization', 'name': 'Kaboom Map'}},
+                     'publisher': {'@type': 'Organization', 'name': 'Kaboom Map'}, 'datePublished': '2026-12-31', 'dateModified': '2027-01-01'},
                     ensure_ascii=False)
     return (f'<!DOCTYPE html><html lang="{lang}"{rtl}><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -186,7 +186,7 @@ def page(lang, fname, title, desc, body):
             f'<meta property="og:type" content="article">'
             f'<meta property="og:url" content="{BASE}/{lang}/guide/{fname}">'
             f'<script type="application/ld+json">{ld}</script>'
-            f'<style>{STYLE}</style></head><body>{selector(lang, fname)}{body}</body></html>')
+            f'<style>{STYLE}</style></head><body>{selector(lang, fname)}<p style="color:#667085;font-size:14px">2026-12-31 · Updated 2027-01-01</p>{body}</body></html>')
 
 def main():
     arts = [load_article(f) for f in article_files()]
