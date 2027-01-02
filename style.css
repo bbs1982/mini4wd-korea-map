@@ -348,3 +348,17 @@ main{padding:8px 10px}
 main{padding-top:8px}
 }
 @media(min-width:1024px){#siteHeader #langRow{order:9;height:auto;transform:none;padding:0!important;flex:none}}
+
+/* ==== kba: 상단 계정 표시 ==== */
+#acctBar{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;gap:8px;height:36px;padding:0 10px;border-top:1px solid var(--line);min-width:0}
+#acctBar[hidden]{display:none}
+nav.tabs #acctBar button{display:block;min-height:30px;width:auto;padding:4px 10px;font-size:13px;line-height:1.2;box-shadow:none;border-radius:99px}
+nav.tabs #acctBar #acctBarName{min-width:0;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}
+nav.tabs #acctBar #acctBarOut{flex:none;border:1.5px solid var(--line);font-weight:800}
+nav.tabs #acctBar button:disabled{opacity:.5}
+nav.tabs>button[data-v=owner] span{overflow-wrap:anywhere;word-break:break-all}
+nav.tabs>button[data-v=owner]{min-width:0;overflow:hidden}
+body.authed #courseFrame,body.authed #bracketFrame{height:calc(100dvh - 103px)}
+body.authed.big #courseFrame,body.authed.big #bracketFrame{height:100dvh}
+@media(min-width:900px){body.authed .panel:has(>#map){top:112px}}
+@media(min-width:1024px){body.authed #v-map .grid.two>.panel:first-child{top:112px}}
