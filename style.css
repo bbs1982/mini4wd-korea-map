@@ -281,3 +281,5 @@ body.big #courseFrame,body.big #bracketFrame{height:100dvh;min-height:0}
  #v-map .country-flag-wrap{flex:0 1 52%}
 }
 .logo-plate{background:#fff;border-color:rgba(4,17,61,.14)}
+
+[data-share],.share-btn{background:#FEE500!important;color:#191600!important;font-weight:900}
