@@ -1,40 +1,12 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "events": [
     {
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "time": "14:00",
-      "title": "M3 클래스",
-      "place": "일산 49몰",
-      "url": "https://cafe.naver.com/mn4wd/272821"
-    },
-    {
-      "date": "2027-01-01",
-      "time": "16:30",
-      "title": "M2 클래스",
-      "place": "일산 49몰",
-      "url": "https://cafe.naver.com/mn4wd/272821"
-    },
-    {
-      "date": "2027-01-01",
-      "time": "20:00",
-      "title": "오픈클래스 레이스 및 마지막 오픈",
-      "place": "팀 언더독 아지트",
-      "url": "https://cafe.naver.com/mn4wd/272792"
-    },
-    {
-      "date": "2027-01-01",
-      "time": "",
-      "title": "신정 이벤트 타임어택",
-      "place": "마산 경기장",
-      "url": "https://cafe.naver.com/mn4wd/272797"
-    },
-    {
-      "date": "2027-01-01",
-      "time": "",
-      "title": "티켓레이스 M1[스톡](개인전)",
-      "place": "수원VXR경기장",
-      "url": "https://cafe.naver.com/mn4wd/272779"
+      "title": "M2B",
+      "place": "양천빅박스",
+      "url": "https://cafe.naver.com/mn4wd/272892"
     },
     {
       "date": "2027-01-02",
@@ -45,10 +17,31 @@
     },
     {
       "date": "2027-01-02",
+      "time": "15:00",
+      "title": "부산 주말레이스 M2B",
+      "place": "광복점/부산경기장",
+      "url": "https://cafe.naver.com/mn4wd/272886"
+    },
+    {
+      "date": "2027-01-02",
       "place": "메모리아",
       "time": "15:00",
       "title": "M2B",
       "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "15:00",
+      "title": "M2",
+      "place": "퍼즈팩토리",
+      "url": "https://cafe.naver.com/mn4wd/272904"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "16:00",
+      "title": "M3",
+      "place": "양천빅박스",
+      "url": "https://cafe.naver.com/mn4wd/272892"
     },
     {
       "date": "2027-01-02",
@@ -67,9 +60,16 @@
     {
       "date": "2027-01-02",
       "time": "18:00",
-      "title": "새해 첫 이벤트 레이스 M2·M2B CLASS",
+      "title": "새해 첫 이벤트 레이스 튜닝·M2B·M2",
       "place": "인천sn경기장",
       "url": "https://cafe.naver.com/mn4wd/272789"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "18:30",
+      "title": "M1",
+      "place": "퍼즈팩토리",
+      "url": "https://cafe.naver.com/mn4wd/272904"
     },
     {
       "date": "2027-01-02",
@@ -81,9 +81,16 @@
     {
       "date": "2027-01-02",
       "time": "21:30",
-      "title": "1월 경기",
+      "title": "M2B",
       "place": "마산 경기장",
       "url": "https://cafe.naver.com/mn4wd/272797"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "",
+      "title": "토요일레이스 오픈·튜닝·키트",
+      "place": "고양",
+      "url": "https://cafe.naver.com/mn4wd/272903"
     },
     {
       "date": "2027-01-03",
@@ -91,6 +98,13 @@
       "title": "130 기본킷 클래스",
       "place": "일산 49몰",
       "url": "https://cafe.naver.com/mn4wd/272821"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "15:00",
+      "title": "광복GT M2B",
+      "place": "광복점/부산경기장",
+      "url": "https://cafe.naver.com/mn4wd/272886"
     },
     {
       "date": "2027-01-03",
@@ -116,7 +130,7 @@
     {
       "date": "2027-01-03",
       "time": "16:00",
-      "title": "1월 경기",
+      "title": "M1",
       "place": "마산 경기장",
       "url": "https://cafe.naver.com/mn4wd/272797"
     },
@@ -137,7 +151,7 @@
     {
       "date": "2027-01-03",
       "time": "18:00",
-      "title": "새해 첫 이벤트 레이스 M2·M2B CLASS",
+      "title": "새해 첫 이벤트 레이스 튜닝·M2B·M2",
       "place": "인천sn경기장",
       "url": "https://cafe.naver.com/mn4wd/272789"
     },
@@ -151,7 +165,7 @@
     {
       "date": "2027-01-05",
       "time": "20:30",
-      "title": "1월 경기",
+      "title": "M2",
       "place": "마산 경기장",
       "url": "https://cafe.naver.com/mn4wd/272797"
     },
@@ -164,10 +178,24 @@
     },
     {
       "date": "2027-01-09",
+      "time": "15:00",
+      "title": "부산 주말레이스 M2",
+      "place": "광복점/부산경기장",
+      "url": "https://cafe.naver.com/mn4wd/272886"
+    },
+    {
+      "date": "2027-01-09",
       "place": "메모리아",
       "time": "15:00",
       "title": "M2B",
       "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-09",
+      "time": "16:00",
+      "title": "GRAND OPEN 기본킷",
+      "place": "MH 대구 미니카 경기장",
+      "url": "https://cafe.naver.com/mn4wd/272778"
     },
     {
       "date": "2027-01-09",
@@ -178,17 +206,38 @@
     },
     {
       "date": "2027-01-09",
+      "time": "19:00",
+      "title": "GRAND OPEN M2",
+      "place": "MH 대구 미니카 경기장",
+      "url": "https://cafe.naver.com/mn4wd/272778"
+    },
+    {
+      "date": "2027-01-09",
       "time": "21:30",
-      "title": "1월 경기",
+      "title": "M2B",
       "place": "마산 경기장",
       "url": "https://cafe.naver.com/mn4wd/272797"
     },
     {
-      "date": "2027-01-09",
-      "time": "",
-      "title": "GRAND OPEN 레이스",
-      "place": "MH 대구 미니카 경기장",
-      "url": "https://cafe.naver.com/mn4wd/272826"
+      "date": "2027-01-10",
+      "time": "11:00",
+      "title": "M2B CLASS",
+      "place": "진주놀방",
+      "url": "https://cafe.naver.com/mn4wd/272828"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "14:00",
+      "title": "기본킷 CLASS",
+      "place": "진주놀방",
+      "url": "https://cafe.naver.com/mn4wd/272828"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "15:00",
+      "title": "광복GT M2",
+      "place": "광복점/부산경기장",
+      "url": "https://cafe.naver.com/mn4wd/272886"
     },
     {
       "date": "2027-01-10",
@@ -219,16 +268,9 @@
       "url": "https://cafe.naver.com/mn4wd/272727"
     },
     {
-      "date": "2027-01-10",
-      "time": "",
-      "title": "M2B CLASS / 기본킷 CLASS",
-      "place": "진주놀방",
-      "url": "https://cafe.naver.com/mn4wd/272828"
-    },
-    {
       "date": "2027-01-12",
       "time": "20:30",
-      "title": "M2B",
+      "title": "M2",
       "place": "마산 경기장",
       "url": "https://cafe.naver.com/mn4wd/272797"
     },
@@ -238,6 +280,13 @@
       "time": "21:00",
       "title": "OPEN CLASS",
       "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "15:00",
+      "title": "부산 주말레이스 오픈",
+      "place": "광복점/부산경기장",
+      "url": "https://cafe.naver.com/mn4wd/272886"
     },
     {
       "date": "2027-01-16",
@@ -259,6 +308,13 @@
       "title": "M2B",
       "place": "마산 경기장",
       "url": "https://cafe.naver.com/mn4wd/272797"
+    },
+    {
+      "date": "2027-01-17",
+      "time": "15:00",
+      "title": "광복GT 오픈",
+      "place": "광복점/부산경기장",
+      "url": "https://cafe.naver.com/mn4wd/272886"
     },
     {
       "date": "2027-01-17",
@@ -277,7 +333,7 @@
     {
       "date": "2027-01-17",
       "time": "16:00",
-      "title": "M2",
+      "title": "M1",
       "place": "마산 경기장",
       "url": "https://cafe.naver.com/mn4wd/272797"
     },
@@ -289,16 +345,9 @@
       "url": "https://cafe.naver.com/mn4wd/272727"
     },
     {
-      "date": "2027-01-17",
-      "time": "19:00",
-      "title": "OPEN",
-      "place": "마산 경기장",
-      "url": "https://cafe.naver.com/mn4wd/272797"
-    },
-    {
       "date": "2027-01-19",
       "time": "20:30",
-      "title": "M2B",
+      "title": "M2",
       "place": "마산 경기장",
       "url": "https://cafe.naver.com/mn4wd/272797"
     },
@@ -312,9 +361,23 @@
     {
       "date": "2027-01-23",
       "time": "15:00",
+      "title": "부산 주말레이스 M2B",
+      "place": "광복점/부산경기장",
+      "url": "https://cafe.naver.com/mn4wd/272886"
+    },
+    {
+      "date": "2027-01-23",
+      "time": "15:00",
       "title": "M2B",
       "place": "메모리아",
       "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-23",
+      "time": "16:00",
+      "title": "M2B",
+      "place": "MH 대구 미니카 경기장",
+      "url": "https://cafe.naver.com/mn4wd/272778"
     },
     {
       "date": "2027-01-23",
@@ -325,17 +388,38 @@
     },
     {
       "date": "2027-01-23",
+      "time": "19:00",
+      "title": "M2",
+      "place": "MH 대구 미니카 경기장",
+      "url": "https://cafe.naver.com/mn4wd/272778"
+    },
+    {
+      "date": "2027-01-23",
       "time": "21:30",
-      "title": "OPEN",
+      "title": "M2B",
       "place": "마산 경기장",
       "url": "https://cafe.naver.com/mn4wd/272797"
     },
     {
-      "date": "2027-01-23",
-      "time": "",
-      "title": "정기대회",
-      "place": "MH 대구 미니카 경기장",
-      "url": "https://cafe.naver.com/mn4wd/272778"
+      "date": "2027-01-24",
+      "time": "11:00",
+      "title": "M2 CLASS",
+      "place": "진주놀방",
+      "url": "https://cafe.naver.com/mn4wd/272828"
+    },
+    {
+      "date": "2027-01-24",
+      "time": "14:00",
+      "title": "기본킷 CLASS",
+      "place": "진주놀방",
+      "url": "https://cafe.naver.com/mn4wd/272828"
+    },
+    {
+      "date": "2027-01-24",
+      "time": "15:00",
+      "title": "광복GT 오픈",
+      "place": "광복점/부산경기장",
+      "url": "https://cafe.naver.com/mn4wd/272886"
     },
     {
       "date": "2027-01-24",
@@ -354,7 +438,7 @@
     {
       "date": "2027-01-24",
       "time": "16:00",
-      "title": "M2B",
+      "title": "M1",
       "place": "마산 경기장",
       "url": "https://cafe.naver.com/mn4wd/272797"
     },
@@ -366,16 +450,9 @@
       "url": "https://cafe.naver.com/mn4wd/272727"
     },
     {
-      "date": "2027-01-24",
-      "time": "",
-      "title": "M2 CLASS / 기본킷 CLASS",
-      "place": "진주놀방",
-      "url": "https://cafe.naver.com/mn4wd/272828"
-    },
-    {
       "date": "2027-01-26",
       "time": "20:30",
-      "title": "기본킷",
+      "title": "M2",
       "place": "마산 경기장",
       "url": "https://cafe.naver.com/mn4wd/272797"
     },
@@ -403,9 +480,16 @@
     {
       "date": "2027-01-30",
       "time": "21:30",
-      "title": "M2",
+      "title": "M2B",
       "place": "마산 경기장",
       "url": "https://cafe.naver.com/mn4wd/272797"
+    },
+    {
+      "date": "2027-01-30",
+      "time": "",
+      "title": "현대 모터스튜디오 부산 행사",
+      "place": "현대 모터스튜디오 부산",
+      "url": "https://cafe.naver.com/mn4wd/272795"
     },
     {
       "date": "2027-01-31",
@@ -423,10 +507,24 @@
     },
     {
       "date": "2027-01-31",
+      "time": "16:00",
+      "title": "M1",
+      "place": "마산 경기장",
+      "url": "https://cafe.naver.com/mn4wd/272797"
+    },
+    {
+      "date": "2027-01-31",
       "time": "17:00",
       "title": "OPEN CLASS",
       "place": "메모리아",
       "url": "https://cafe.naver.com/mn4wd/272727"
+    },
+    {
+      "date": "2027-01-31",
+      "time": "",
+      "title": "현대 모터스튜디오 부산 행사",
+      "place": "현대 모터스튜디오 부산",
+      "url": "https://cafe.naver.com/mn4wd/272795"
     }
   ]
 }
