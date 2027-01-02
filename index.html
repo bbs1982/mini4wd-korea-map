@@ -504,7 +504,7 @@ body.authed.big #courseFrame,body.authed.big #bracketFrame{height:100dvh}
 <label><input type="radio" name="consentSocialMode" value="new"> <span id="consentNew"></span></label>
 </div>
 <p id="consentCountry" class="consent-country"></p>
-<div class="consent-list">
+<div class="consent-list" id="consentList">
 <label><input type="checkbox" id="cTerms"> <span id="cTermsLbl"></span></label>
 <label><input type="checkbox" id="cPrivacy"> <span id="cPrivacyLbl"></span></label>
 <label><input type="checkbox" id="cOverseas"> <span id="cOverseasLbl"></span></label>
@@ -931,7 +931,7 @@ let consentAction=null;
 function consentCountry(){if(consentAction&&consentAction.country)return consentAction.country;const el=$('sCountry');if(el&&el.value)return parseCountry(el.value);return LANG_COUNTRY[st.lang]||'XX'}
 function consentIsExistingSocial(){return !!(consentAction&&consentAction.provider&&document.querySelector('input[name="consentSocialMode"]:checked')?.value==='existing')}
 function consentAllChecked(){return ['cTerms','cPrivacy','cOverseas','cAge'].every(id=>$(id)&&$(id).checked)}
-function syncConsentConfirm(){const existing=consentIsExistingSocial();$('consentClosed').hidden=SIGNUP_ENABLED||existing;$('consentClosed').textContent=t('cClosed');$('consentConfirm').textContent=existing?t('loginBtn'):t('cConfirm');$('consentConfirm').disabled=!existing&&!consentAllChecked();document.querySelectorAll('.consent-list input').forEach(x=>x.disabled=existing)}
+function syncConsentConfirm(){const existing=consentIsExistingSocial();$('consentClosed').hidden=SIGNUP_ENABLED||existing;$('consentClosed').textContent=t('cClosed');$('consentConfirm').textContent=existing?t('loginBtn'):t('cConfirm');$('consentConfirm').disabled=!existing&&!consentAllChecked();document.querySelectorAll('.consent-list input').forEach(x=>x.disabled=existing);const cl=$('consentList');if(cl)cl.hidden=existing;const cc=$('consentCountry');if(cc)cc.hidden=existing;const lk=document.querySelector('.consent-links');if(lk)lk.hidden=existing}
 function renderConsent(){const cc=consentCountry(),note=COUNTRY_CONSENT_NOTE[cc];$('consentTitle').textContent=t('consentT');$('consentSub').textContent=t('consentSub');$('consentSocial').hidden=!(consentAction&&consentAction.provider);$('consentSocialQ').textContent=t('cSocialQ');$('consentExisting').textContent=t('cExisting');$('consentNew').textContent=t('cNew');$('consentCountry').textContent=cc+' · '+((note&&(note[st.lang]||note.en))||t('cCountryPending'));$('cTermsLbl').textContent=t('cTerms');$('cPrivacyLbl').textContent=t('cPrivacy');$('cOverseasLbl').textContent=t('cOverseas');$('cAgeLbl').textContent=t('cAge');$('consentTermsLink').textContent=t('termsLink');$('consentTermsLink').href='terms.html?lang='+encodeURIComponent(st.lang);$('consentPrivacyLink').textContent=mt(8);$('consentCancel').textContent=t('cCancel');syncConsentConfirm()}
 function openConsent(action){consentAction=action||{type:'preview'};['cTerms','cPrivacy','cOverseas','cAge'].forEach(id=>{$(id).checked=false});const ex=document.querySelector('input[name="consentSocialMode"][value="existing"]');if(ex)ex.checked=true;renderConsent();const d=$('consentDlg');if(d.showModal){if(!d.open)d.showModal()}else d.setAttribute('open','')}
 function socialRedirect(provider){location.href=BE.supabaseUrl.replace(/\/$/,'')+'/auth/v1/authorize?provider='+encodeURIComponent(provider)+'&redirect_to='+encodeURIComponent(location.origin+location.pathname)}
