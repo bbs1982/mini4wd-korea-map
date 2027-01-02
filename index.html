@@ -1328,7 +1328,7 @@ const a=document.createElement('a');a.download=name;a.href=c.toDataURL('image/pn
 
 /* calendar */
 function drawCal(){
-const [y,m]=st.ym,first=new Date(y,m,1),start=new Date(y,m,1-first.getDay()),evs=events(),td=ymd(new Date()),D=t('days');
+const [y,m]=st.ym,first=new Date(y,m,1),start=new Date(y,m,1-first.getDay()),evs=(document.getElementById('calCountry')&&document.getElementById('calCountry').value!=='KR')?[]:events(),td=ymd(new Date()),D=t('days');
 $('mon').innerHTML=t('monN')(y,m+1)+'<div style="font-size:15px;font-weight:700;color:var(--mut);margin-top:2px">'+({ko:'경기장 대회 일정',en:'Track race schedule',ja:'サーキット大会日程','zh-TW':'賽場比賽日程','zh-HK':'賽場比賽日程',zh:'赛场比赛日程',th:'ตารางแข่งสนาม',id:'Jadwal lomba trek',vi:'Lịch đua sân',km:'កាលវិភាគប្រកួតទីលាន',ar:'جدول سباقات الحلبات'}[st.lang]||'Track race schedule')+'</div>';
 let h=D.map((d,i)=>`<div class="h ${i===0?'sun':i===6?'sat':''}">${d}</div>`).join('');
 for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=ymd(d),n=evs.filter(e=>e.d===k).length;
