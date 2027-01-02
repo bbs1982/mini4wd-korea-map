@@ -847,7 +847,6 @@ $('sBody').innerHTML=`
 ${(p.ph||[]).length?'':`<p class="src" style="margin:-8px 0 0">${t('noPh')}</p>`}
 <div class="row sp"><div class="row">${dtags(p)}${needTag(p)}${v?`<span class="tag ok">${t('ver')}</span>`:''}${(()=>{const th=todayHours(p);return th&&th.open!==null?`<span class="${th.open?'open':'closed'}">${th.open?t('open'):t('closed')}</span>`:''})()}</div>
 <div class="row"><button class="repbtn srep" type="button" data-repgo="1" aria-label="${t('repGo')}" aria-controls="repBox" aria-expanded="false">⚠ ${t('repS')}</button><button class="star" data-fav="${id}" aria-pressed="${fv}" aria-label="${t('fav')}">${fv?'★':'☆'}</button><button class="btn ghost" data-share="${id}">${t('share')}</button></div></div>
-<div><button class="repbtn srep" type="button" data-repgo="1" aria-controls="repBox" aria-expanded="false">⚠ ${t('repNone')}</button></div>
 ${st.lang==='en'?`<p style="margin:0;color:var(--mut)">${esc(p.n)}</p>`:''}
 ${st.lang==='ko'&&p.d?`<p style="margin:0;font-weight:700">${esc(p.d)}</p>`:''}
 ${f.length?`<div><h3>${t('feats')}</h3><div class="feat">${f.map(x=>`<span>${t('g')[x]}</span>`).join('')}</div></div>`:''}
