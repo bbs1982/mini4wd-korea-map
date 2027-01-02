@@ -459,6 +459,7 @@ body.big #courseFrame,body.big #bracketFrame{height:100dvh;min-height:0}
 <ol style="margin:0;padding-inline-start:20px;display:grid;gap:6px">
 <li data-t="calOwn1"></li><li data-t="calOwn2"></li><li data-t="calOwn3"></li></ol>
 </div>
+<div class="panel" style="margin-bottom:12px"><div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><label for="calCountry" style="font-weight:800">나라 선택</label><select id="calCountry" style="font-size:16px;padding:8px;border-radius:10px"><option value="KR">한국</option><option value="JP">일본</option><option value="US">미국</option><option value="IT">이탈리아</option><option value="PH">필리핀</option><option value="HK">홍콩</option><option value="TH">태국</option><option value="VN">베트남</option><option value="MY">말레이시아</option><option value="TW">대만</option></select><span class="chips" id="calPeriod"><button type="button" class="chip" data-period="month">이번 달 대회</button><button type="button" class="chip" data-period="week">이번 주 대회</button><button type="button" class="chip" data-period="today">오늘 대회</button></span></div><div id="calList" class="news" style="margin-top:10px"></div></div>
 <div class="grid two">
 <div class="panel">
 <div class="row sp" style="margin-bottom:10px">
@@ -1710,6 +1711,28 @@ fetch('minews.json').then(r=>r.json()).then(items=>{
   h.innerHTML=items.slice(0,4).map(i=>`<a class="stat-line" href="${i.url}" target="_blank" rel="noopener" style="text-decoration:none"><span class="dot" style="background:var(--yel,#f5b301)"></span><span class="st2">[${i.cat}] ${i.title}</span><span class="sd">${i.date.slice(5)}</span></a>`).join('');
   box.appendChild(h);
 }).catch(()=>{});
+</script>
+
+<script>
+(function(){
+  var sel=document.getElementById('calCountry'),list=document.getElementById('calList');
+  if(!sel||!list)return;
+  var period='month';
+  function fmt(d){return d.toISOString().slice(0,10)}
+  function render(){
+    var now=new Date(),from,to;
+    if(period==='today'){from=to=fmt(now)}
+    else if(period==='week'){var s=new Date(now);s.setDate(now.getDate()-now.getDay());var e=new Date(s);e.setDate(s.getDate()+6);from=fmt(s);to=fmt(e)}
+    else{from=fmt(new Date(now.getFullYear(),now.getMonth(),1));to=fmt(new Date(now.getFullYear(),now.getMonth()+1,0))}
+    var evs=(window.DATA&&DATA.events)||[];
+    var rows=evs.filter(function(e){return e.d>=from&&e.d<=to}).slice(0,50);
+    if(sel.value!=='KR'){list.innerHTML='<p class="src">이 나라 대회 일정은 준비 중이에요.</p>';return}
+    list.innerHTML=rows.length?rows.map(function(e){return '<div class="stat-line"><span class="st2">'+e.d+' '+(e.tm||'')+' '+(e.ti||'')+' · '+(e.v||'')+'</span></div>'}).join(''):'<p class="src">이 기간 대회가 없어요.</p>';
+  }
+  sel.addEventListener('change',render);
+  document.querySelectorAll('#calPeriod .chip').forEach(function(b){b.addEventListener('click',function(){period=b.dataset.period;render()})});
+  render();
+})();
 </script>
 </body>
 </html>
