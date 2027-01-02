@@ -417,6 +417,20 @@ body.authed.big #courseFrame,body.authed.big #bracketFrame{height:100dvh}
 @media(min-width:900px){body.authed .panel:has(>#map){top:112px}}
 @media(min-width:1024px){body.authed #v-map .grid.two>.panel:first-child{top:112px}}
 
+/* ==== kbj: 로그인 카드 · 신규 가입 창 ==== */
+.btn.social{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;margin-bottom:8px}
+.btn.social.kakao{background:#FEE500;color:rgba(0,0,0,.85);margin-bottom:10px}
+.social-ic{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:6px}
+.social-ic.g{background:#fff}
+.social-ic img{width:18px;height:18px;object-fit:contain}
+.btn.join{width:100%;border:2px solid var(--blue2);font-weight:900}
+.sign-dlg{border:0;border-radius:20px;padding:0;width:min(92vw,520px);max-height:88dvh;color:var(--ink);background:var(--card);box-shadow:0 18px 60px rgba(0,0,0,.35)}
+.sign-dlg::backdrop{background:rgba(5,10,30,.58)}
+.sign-box{padding:18px;max-height:88dvh;overflow:auto;overscroll-behavior:contain;box-sizing:border-box}
+.sign-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.sign-head h3{font-size:22px;margin:0}
+.sign-head button{min-width:44px;min-height:44px;border:0;background:none;color:inherit;font-size:20px;cursor:pointer}
+
 .item{grid-template-columns:72px minmax(0,1fr);position:relative}
 .item h3{padding-inline-end:80px}
 .item .main{all:unset;display:contents;cursor:pointer}
@@ -493,6 +507,7 @@ body.authed.big #courseFrame,body.authed.big #bracketFrame{height:100dvh}
 <button id="aboutGo" type="button" class="share-site" style="background:var(--yel);color:#111"></button>
 </div></dialog>
 
+<dialog id="signDlg" class="sign-dlg" aria-labelledby="signTitle"><div class="sign-box"><div class="sign-head"><h3 id="signTitle"></h3><button type="button" id="signClose">✕</button></div><div id="signBody"></div></div></dialog>
 <dialog id="consentDlg" class="consent-dlg" aria-labelledby="consentTitle">
 <div class="consent-box">
 <h2 id="consentTitle"></h2>
@@ -581,8 +596,8 @@ body.authed.big #courseFrame,body.authed.big #bracketFrame{height:100dvh}
 </section>
 
 <section class="view" id="v-owner">
-<h2 class="sec" data-t="ownerTitle"></h2>
-<div class="panel" style="margin-bottom:16px;border:2px solid var(--yel)"><h3 style="font-size:20px;margin-bottom:6px" data-t="howT"></h3><p style="margin:0">경기 일정은 <b>운영자가 직접 등록한 대회와 정기 경기</b>를 표시합니다. 사장님 메뉴에서 운영자 인증 뒤 대회를 등록할 수 있어요.</p></div>
+<h2 class="sec" id="ownerHead" data-t="ownerTitle" hidden></h2>
+<div class="panel" id="ownerHow" hidden style="margin-bottom:16px;border:2px solid var(--yel)"><h3 style="font-size:20px;margin-bottom:6px" data-t="howT"></h3><p style="margin:0">경기 일정은 <b>운영자가 직접 등록한 대회와 정기 경기</b>를 표시합니다. 사장님 메뉴에서 운영자 인증 뒤 대회를 등록할 수 있어요.</p></div>
 <div class="grid two">
 <div>
 <div class="panel" id="acctBox"></div>
@@ -715,7 +730,7 @@ const esc=s=>String(s??'').replace(/참가비\s*무료/g,'').replace(/\(\s*무�
 const safeUrl=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'#';
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
-const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)};
+const toast=m=>{const t=$('toast'),h=document.querySelector('dialog[open]')||document.body;if(t.parentNode!==h)h.appendChild(t);t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)};
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 
@@ -939,14 +954,18 @@ async function doEmailSignup(v){try{const j=await authReq('signup',{email:v.emai
 if(j&&j.access_token){setSession(j);let saved=true;try{await bePatch('profiles',j.user.id,{nickname:v.nick,country:v.country})}catch(err){saved=false}
 await fetchProfile();drawOwner();drawTeam();applyAdminTab();
 if(!saved)toast(t('signupSaveFail'));else if(v.joinType==='owner'){toast(t('joinOwnerGo'));const rb=$('reqBox');if(rb)rb.scrollIntoView({behavior:'smooth'})}else toast(t('signedUp'))}
-else toast(t('signupMail'))}catch(err){toast(authErrMsg(err))}}
+else{$('signDlg').close();toast(t('signupMail'))}}catch(err){toast(authErrMsg(err))}}
 async function confirmConsent(){const a=consentAction;if(!a)return;if(a.provider&&consentIsExistingSocial()){consentAction=null;$('consentDlg').close();socialRedirect(a.provider);return}
 if(!consentAllChecked()){toast(t('cNeed'));syncConsentConfirm();return}
 if(!SIGNUP_ENABLED){toast(t('cClosed'));return}
 consentAction=null;$('consentDlg').close();if(a.provider)socialRedirect(a.provider);else if(a.type==='email')await doEmailSignup(a)}
 document.addEventListener('click',e=>{if(e.target.id==='consentPreview')openConsent({type:'preview'});else if(e.target.id==='consentCancel')$('consentDlg').close();else if(e.target.id==='consentConfirm')confirmConsent()});
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#consentDlg'))syncConsentConfirm()});
-$('consentDlg').addEventListener('close',()=>{consentAction=null});
+$('consentDlg').addEventListener('close',()=>{consentAction=null;(document.querySelector('dialog[open]')||document.body).appendChild($('toast'))});
+$('signDlg').addEventListener('cancel',e=>{const m=$('sCountryMenu');if(m&&!m.hidden){e.preventDefault();closeSignupCountryMenu(true)}});
+let signDown=null;$('signDlg').addEventListener('pointerdown',e=>{signDown=e.target});
+$('signDlg').addEventListener('click',e=>{const d=e.currentTarget;if(e.target===d&&signDown===d)d.close()});
+$('signDlg').addEventListener('close',()=>{document.body.appendChild($('toast'));const b=$('signOpen');if(b){b.setAttribute('aria-expanded','false');b.focus({preventScroll:true})}});
 
 const L=()=>T[st.lang];
 const t=k=>{const v=L()[k];return v===undefined?T.en[k]:v};
@@ -1551,19 +1570,19 @@ const SN={wait:['승인 대기','#b07a00'],ok:['승인됨','#0a8a3a'],no:['거�
 function drawPick(){const L=pickLL;$('pick').innerHTML=`<rect width="400" height="720" fill="var(--sea)" rx="12"/><path d="M${KR.map(([g,l])=>X(g).toFixed(1)+' '+Y(l).toFixed(1)).join('L')}Z" fill="var(--land)" stroke="var(--line)" stroke-width="2"/><ellipse cx="${X(126.55)}" cy="${Y(33.95)}" rx="34" ry="16" fill="var(--land)" stroke="var(--line)" stroke-width="2"/>${L?`<path d="M${X(L[1])} ${Y(L[0])}l-12 -19a15 15 0 1 1 24 0z" fill="var(--red)" stroke="#fff" stroke-width="2"/>`:''}`}
 function drawOwner(){
 const roleKey={member:'roleMember',operator:'roleOperator',admin:'roleAdmin'};
+const dlg=$('signDlg');$('ownerHead').hidden=$('ownerHow').hidden=!acct;$('signTitle').textContent=t('signupT');$('signClose').setAttribute('aria-label',t('cCancel'));
+if(acct||!beOn||window.__authPending){if(dlg.open)dlg.close();$('signBody').innerHTML=''}
 if(window.__authPending&&!acct&&window.__acctReady){$('acctBox').innerHTML=`<p class="empty" role="status">${esc(ka('check'))}</p>`;$('reqBox').hidden=true;return}
 if(window.__recovery&&acct){$('acctBox').innerHTML=`<h3 style="font-size:22px">${t('pwNewT')}</h3><form class="form" id="pwNewForm"><label>${t('pwNew')}<input id="pw1" type="password" required minlength="6" autocomplete="new-password"></label><label>${t('pwNew2')}<input id="pw2" type="password" required minlength="6" autocomplete="new-password"></label><button class="btn red" type="submit">${t('pwChange')}</button></form>`}
 else if(acct){const rl=t(roleKey[acct.role]||'roleMember');
 $('acctBox').innerHTML=`<h3 style="font-size:22px;overflow-wrap:anywhere">${esc(window.__acctReady?acctLabel():acct.name)}</h3><p style="margin:4px 0 10px"><span class="tag" style="background:${acct.role==='admin'?'#e8112d':acct.role==='operator'?'#0a8a3a':'#5f6470'}">${esc(rl)}</span> ${esc(acct.email)}</p><p class="src" style="margin:0 0 10px">${t('ownerBelow')}</p><div class="src" style="margin:0 0 10px">${t('myPage')} · ${esc((profile&&profile.region)||'')}${profile&&profile.country?' · '+esc((COUNTRIES.find(c=>c[0]===profile.country)||['',profile.country])[1]+' '+profile.country):''} · ${t('myPosts')} ${posts.filter(p=>p.nick===acct.name).length} · ${t('myReviews')} ${reviews.filter(r=>r.nick===acct.name).length}</div><div class="row"><button class="btn ghost" type="button" id="logout">${t('logoutB')}</button><button class="btn ghost" type="button" id="withdraw">${t('withdrawB')}</button></div>`}
 else if(!beOn){$('acctBox').innerHTML=`<h3 style="font-size:22px">${t('loginT')}</h3><p class="src" style="margin:4px 0 0">${t('noServerLogin')}</p>`}
 else{const jt=window.__joinType==='owner'?'owner':'member';
-$('acctBox').innerHTML=`<div style="border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 16px"><p style="margin:0 0 10px;font-weight:700">${t('sgBenefit')}</p><button class="btn red" type="button" id="sgJump" style="width:100%" onclick="document.getElementById('signForm').scrollIntoView({behavior:'smooth',block:'center'})">${t('sgJump')}</button></div><h3 style="font-size:22px">1. ${t('loginT')}</h3><p class="src" style="margin:4px 0 12px">${t('loginSub')}</p>
-<button class="btn ghost" type="button" id="googleLogin" style="width:100%;margin-bottom:8px">${t('googleB')}</button><button class="btn" type="button" id="kakaoLogin" style="width:100%;margin-bottom:10px;background:#FEE500;color:#191600">${t('kakaoB')}</button><form class="form" id="loginForm"><label>${t('loginIdEmail')}<input id="aEmail" required autocomplete="username"></label><label>${t('password')}<input id="aPw" type="password" required autocomplete="current-password"></label><button class="btn red" type="submit">${t('loginBtn')}</button><button class="btn ghost" type="button" id="pwReset">${t('pwForgot')}</button></form>
-<hr style="border:0;border-top:2px solid var(--line);margin:20px 0 14px"><h3 style="font-size:22px;margin-bottom:10px">2. ${t('signupT')}</h3>
-${SIGNUP_ENABLED?'':`<p class="notice"><b>${t('signupClosed')}</b><br>${t('cClosed')}</p><button class="btn ghost" type="button" id="consentPreview" style="width:100%;margin-bottom:12px">${t('signupPreview')}</button>`}
+$('acctBox').innerHTML=`<h3 style="font-size:22px">${t('loginT')}</h3><p class="src" style="margin:4px 0 12px">${t('loginSub')}</p>
+<button class="btn ghost social" type="button" id="googleLogin"><span class="social-ic g"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></span><span>${t('googleB')}</span></button><button class="btn social kakao" type="button" id="kakaoLogin"><span class="social-ic"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#191600" d="M12 3C6.5 3 2 6.6 2 11c0 2.9 1.9 5.4 4.8 6.8l-1.2 4.4c-.1.4.3.7.7.5l5.2-3.4c.2 0 .3 0 .5 0 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></span><span>${t('kakaoB')}</span></button><form class="form" id="loginForm"><label>ID (${t('loginIdEmail')})<input id="aEmail" required autocomplete="username"></label><label>${t('password')}<input id="aPw" type="password" required autocomplete="current-password"></label><button class="btn red" type="submit">${t('loginBtn')}</button><button class="btn ghost join" type="button" id="signOpen" aria-haspopup="dialog" aria-controls="signDlg" aria-expanded="${dlg.open}">${t('signupT')}</button><button class="btn ghost" type="button" id="pwReset">${t('pwForgot')}</button></form>`;
+if(!dlg.open)$('signBody').innerHTML=`${SIGNUP_ENABLED?'':`<p class="notice"><b>${t('signupClosed')}</b><br>${t('cClosed')}</p><button class="btn ghost" type="button" id="consentPreview" style="width:100%;margin-bottom:12px">${t('signupPreview')}</button>`}
 <div class="chips" id="joinTabs"><button class="chip" type="button" data-join="member" aria-pressed="${jt==='member'}" ${SIGNUP_ENABLED?'':'disabled'}>${t('joinMember')}</button><button class="chip" type="button" data-join="owner" aria-pressed="${jt==='owner'}" ${SIGNUP_ENABLED?'':'disabled'}>${t('joinOwner')}</button></div><p class="src" id="joinNote" style="margin:0 0 10px">${jt==='owner'?t('joinNoteO'):t('joinNoteM')}</p><form class="form" id="signForm"><fieldset ${SIGNUP_ENABLED?'':'disabled'} style="border:0;padding:0;margin:0;display:grid;gap:12px"><label>${t('nickLbl')}<input id="sNick" required maxlength="20" autocomplete="nickname"></label><label>${t('pwLbl')}<input id="sPw" type="password" required minlength="6" autocomplete="new-password"></label><label>${t('emailLbl')}<input id="sEmail" type="email" required autocomplete="email"></label>${signupCountryHtml()}
-<p class="src" style="margin:0"><a href="terms.html?lang=${encodeURIComponent(st.lang)}" target="_blank" rel="noopener">${t('termsLink')}</a> · <a href="privacy.html" target="_blank" rel="noopener">${mt(8)}</a></p><button class="btn red" type="submit">${t('signupBtn')}</button></fieldset></form>
-`}
+<p class="src" style="margin:0"><a href="terms.html?lang=${encodeURIComponent(st.lang)}" target="_blank" rel="noopener">${t('termsLink')}</a> · <a href="privacy.html" target="_blank" rel="noopener">${mt(8)}</a></p><button class="btn red" type="submit">${t('signupBtn')}</button></fieldset></form>`}
 $('reqBox').hidden=!acct;
 const cur=$('cPlace').value;
 $('cPlace').innerHTML=P.slice().sort((a,b)=>a.n.localeCompare(b.n,'ko')).map(p=>`<option value="${p.id}">${esc(p.n)} (${esc(p.r)})</option>`).join('');
@@ -1791,6 +1810,8 @@ else if(d.rhide||d.rok){const r=reports.find(x=>x.id===(d.rhide||d.rok));if(d.rh
 else if(d.hide){if(!hidden.includes(d.hide))hidden.push(d.hide);save('mc-hidden',hidden);refresh();if(beOn&&isAdmin())beReq('hidden_places',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({place_id:d.hide,hidden:true})}).catch(()=>{});toast('지도에서 숨겼어요.')}
 else if(d.unhide){hidden=hidden.filter(x=>x!==d.unhide);save('mc-hidden',hidden);refresh();if(beOn&&isAdmin())beReq('hidden_places?place_id=eq.'+d.unhide,{method:'DELETE',headers:{Prefer:'return=minimal'}}).catch(()=>{});toast('다시 지도에 보여요.')}
 else if(d.rq){document.querySelectorAll('[data-rq]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('claimForm').hidden=d.rq!=='old';$('newForm').hidden=d.rq!=='new'}
+else if(b.id==='signOpen'){const d=$('signDlg');if(!d.open){d.showModal();b.setAttribute('aria-expanded','true');const n=$('sNick');if(n&&!n.matches(':disabled'))n.focus()}}
+else if(b.id==='signClose'){$('signDlg').close()}
 else if(b.id==='kakaoLogin'){openConsent({provider:'kakao'})}
 else if(b.id==='googleLogin'){openConsent({provider:'google'})}
 else if(b.id==='pwReset'){let em=$('aEmail').value.trim();if(!em){toast(t('pwNeed'));$('aEmail').focus();return}try{if(!em.includes('@'))throw new Error('email required');const r=await fetch(BE.supabaseUrl.replace(/\/$/,'')+'/auth/v1/recover',{method:'POST',headers:{apikey:BE.supabaseAnonKey,'Content-Type':'application/json'},body:JSON.stringify({email:em,redirect_to:location.origin+location.pathname})});if(!r.ok)throw new Error('server '+r.status);toast(t('pwResetSent'))}catch(e){toast(t('pwResetFail'))}}
