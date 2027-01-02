@@ -110,6 +110,7 @@
 <button data-v="bracket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h5v4H4zM4 15h5v4H4zM9 7h4v10H9M13 12h4M17 9h3v6h-3"/></svg><span data-t="tBracket"></span></button>
 <button data-v="owner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-t="tOwner"></span></button>
 <button data-v="admin" id="adminTab" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span id="adminLbl" data-t="tAdmin"></span></button>
+<div id="acctBar" hidden><button type="button" id="acctBarName"></button><button type="button" id="acctBarOut"></button></div>
 </nav>
 
 <header id="siteHeader"><div class="in">
@@ -366,7 +367,7 @@ const savePosts=()=>save('mc-posts',posts);
 let session=load('mc-session',null);
 let profile=null;
 let acct=null;
-function syncAcct(){acct=(session&&session.user)?{uid:session.user.id,name:(profile&&profile.nickname)||(session.user.user_metadata&&session.user.user_metadata.nickname)||'member',phone:'',email:session.user.email||(profile&&profile.email)||'',role:(profile&&profile.role)||'member'}:null}
+function syncAcct(){acct=(session&&session.user)?{uid:session.user.id,name:(profile&&profile.nickname)||(session.user.user_metadata&&session.user.user_metadata.nickname)||'member',phone:'',email:session.user.email||(profile&&profile.email)||'',role:(profile&&profile.role)||'member'}:null;if(window.__acctReady)drawAcct()}
 syncAcct();
 let added=load('mc-added',[]);added.forEach(p=>{if(!P.some(x=>x.id===p.id))P.push(p)});
 let pickLL=null;
@@ -625,7 +626,7 @@ drawFilters();drawMap();drawList();drawCal();drawTeam();drawTeams();drawAdmin();
 /* ---- 회원(Supabase Auth) ---- */
 const ROLE_LBL={ko:{member:'일반 회원',operator:'운영자',admin:'최고 관리자'},en:{member:'Member',operator:'Operator',admin:'Admin'}};
 async function authReq(path,body){const r=await fetch(BE.supabaseUrl.replace(/\/$/,'')+'/auth/v1/'+path,{method:'POST',headers:{apikey:BE.supabaseAnonKey,'Content-Type':'application/json'},body:JSON.stringify(body||{})});const tx=await r.text();let j=null;try{j=tx?JSON.parse(tx):null}catch(e){}
-if(!r.ok){const m=(j&&(j.error_description||j.msg||j.message))||('server '+r.status);throw new Error(m)}return j}
+if(!r.ok){const m=(j&&(j.error_description||j.msg||j.message))||('server '+r.status);const er=new Error(m);er.status=r.status;throw er}return j}
 function authErrMsg(e){const m=String(e&&e.message||e);const en=st.lang==='en';
 if(/invalid login credentials/i.test(m))return en?'Email or password is incorrect.':'이메일 또는 비밀번호가 맞지 않아요.';
 if(/already registered|already exists/i.test(m))return en?'This email is already registered. Please log in.':'이미 가입된 이메일이에요. 로그인해 주세요.';
@@ -638,9 +639,10 @@ async function fetchProfile(){profile=null;if(!beOn||!session||!session.user){sy
 try{const rows=await beSelect('profiles','id=eq.'+encodeURIComponent(session.user.id)+'&select=*');profile=(rows&&rows[0])||null;try{const op=await beSelect('operator_places','user_id=eq.'+encodeURIComponent(session.user.id)+'&select=place_id');window.__myPlaces=(op||[]).map(x=>x.place_id)}catch(e2){window.__myPlaces=[]}}catch(e){profile=null}
 syncAcct()}
 async function refreshSession(){if(!session||!session.refresh_token)return false;
-try{const j=await authReq('token?grant_type=refresh_token',{refresh_token:session.refresh_token});setSession(j);return true}catch(e){return false}}
+try{const j=await authReq('token?grant_type=refresh_token',{refresh_token:session.refresh_token});setSession(j);return true}catch(e){window.__refreshDead=e.status===400||e.status===401||e.status===403;return false}}
 async function initAuth(){if(!beOn||!session)return;await fetchProfile();
-if(!profile&&await refreshSession())await fetchProfile();
+if(!profile&&session){__refreshing=__refreshing||refreshSession().finally(()=>__refreshing=null);if(await __refreshing)await fetchProfile();
+else if(window.__refreshDead){clearAuth();toast(t('sessExpired'));return}}
 drawOwner();applyAdminTab()}
 async function updateNickname(nick){if(!nick||!session||!session.user)return;
 for(let i=0;i<3;i++){try{await beReq('profiles?id=eq.'+encodeURIComponent(session.user.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({nickname:nick})});return}catch(e){await new Promise(r=>setTimeout(r,600))}}}
@@ -780,6 +782,38 @@ const kbItem=e=>{const i=e.target.closest('.item');return i&&i.querySelector('.m
 $('list').addEventListener('mouseover',e=>{const id=kbItem(e);if(id)kbHot(id)});
 $('list').addEventListener('focusin',e=>{const id=kbItem(e);if(id)kbHot(id)});
 $('list').addEventListener('mouseleave',()=>kbHot(null));
+/* ==== kba: 로그인 상태 표시 ==== */
+const KBA={ko:{who:'{n}님',check:'로그인 확인 중…',out:'로그아웃 중…',fail:'서버 로그아웃을 확인하지 못했어요. 이 기기에서는 로그아웃했어요.',member:'회원'},
+en:{who:'{n}',check:'Checking sign-in…',out:'Signing out…',fail:'Could not confirm sign-out with the server. You are signed out on this device.',member:'Member'},
+ja:{who:'{n}さん',check:'ログイン確認中…',out:'ログアウト中…',fail:'サーバーのログアウトを確認できませんでした。この端末ではログアウトしました。',member:'会員'},
+zh:{who:'{n}',check:'正在确认登录…',out:'正在退出…',fail:'无法向服务器确认退出。此设备已退出登录。',member:'会员'}};
+const ka=k=>(KBA[st.lang]||KBA[st.lang.split('-')[0]]||KBA.en)[k];
+function acctLabel(){const u=session&&session.user;if(!u)return'';
+const c=load('mc-acct-name',null),n=(profile&&profile.nickname)||(c&&c.uid===u.id&&c.name)||(u.user_metadata&&u.user_metadata.nickname)||(u.email||'').split('@')[0];
+if(profile&&profile.nickname)save('mc-acct-name',{uid:u.id,name:profile.nickname});return n||ka('member')}
+function drawAcct(){const bar=$('acctBar'),tab=document.querySelector('nav.tabs [data-v="owner"] span');if(!bar||!tab)return;
+const on=!!acct,pending=!!window.__authPending&&!on,name=on?acctLabel():'';
+tab.textContent=on?name:pending?ka('check'):t('tOwner');tab.parentNode.title=on?name:'';
+bar.hidden=!on;document.body.classList.toggle('authed',on);
+$('acctBarName').textContent=on?ka('who').replace('{n}',()=>name):'';$('acctBarName').title=name;
+$('acctBarOut').textContent=window.__loggingOut?ka('out'):t('logoutB');
+document.querySelectorAll('#acctBarOut,#logout').forEach(b=>b.disabled=!!window.__loggingOut)}
+function clearAuth(){setSession(null);profile=null;save('mc-acct-name',null);window.__myPlaces=[];window.__recovery=false;myLikes.clear();syncAcct();drawOwner();drawTeam();applyAdminTab()}
+async function doLogout(){if(window.__loggingOut)return;window.__loggingOut=true;drawAcct();
+const tk=session&&session.access_token;let ok=!beOn||!tk;
+if(!ok){const c=new AbortController(),tm=setTimeout(()=>c.abort(),8000);
+try{const r=await fetch(BE.supabaseUrl.replace(/\/$/,'')+'/auth/v1/logout',{method:'POST',headers:{apikey:BE.supabaseAnonKey,Authorization:'Bearer '+tk},signal:c.signal});ok=r.ok||r.status===401||r.status===403}catch(e){}
+clearTimeout(tm)}
+window.__loggingOut=false;clearAuth();toast(ok?t('loggedOut'):ka('fail'))}
+$('acctBarOut').onclick=doLogout;
+$('acctBarName').onclick=()=>show('owner');
+/* 다른 탭에서 로그인·로그아웃했거나 뒤로가기로 돌아온 경우 */
+async function syncFromStorage(){const next=load('mc-session',null),a=session&&session.user&&session.user.id,b=next&&next.user&&next.user.id;
+session=next;if(a===b)return;profile=null;window.__myPlaces=[];myLikes.clear();syncAcct();drawOwner();drawTeam();applyAdminTab();
+if(b){await fetchProfile();drawOwner();drawTeam();applyAdminTab()}}
+addEventListener('storage',e=>{if(e.key==='mc-session'||e.key===null)syncFromStorage()});
+addEventListener('pageshow',e=>{if(e.persisted)syncFromStorage()});
+window.__acctReady=true;
 /* filters + map + list */
 function visible(all){const ok=kbMatcher(),q=st.q.replace(/\s+/g,'').toLowerCase();
 return P.filter(p=>!hidden.includes(p.id)).map(p=>place(p.id)).filter(p=>
@@ -1153,9 +1187,10 @@ const SN={wait:['승인 대기','#b07a00'],ok:['승인됨','#0a8a3a'],no:['거�
 function drawPick(){const L=pickLL;$('pick').innerHTML=`<rect width="400" height="720" fill="var(--sea)" rx="12"/><path d="M${KR.map(([g,l])=>X(g).toFixed(1)+' '+Y(l).toFixed(1)).join('L')}Z" fill="var(--land)" stroke="var(--line)" stroke-width="2"/><ellipse cx="${X(126.55)}" cy="${Y(33.95)}" rx="34" ry="16" fill="var(--land)" stroke="var(--line)" stroke-width="2"/>${L?`<path d="M${X(L[1])} ${Y(L[0])}l-12 -19a15 15 0 1 1 24 0z" fill="var(--red)" stroke="#fff" stroke-width="2"/>`:''}`}
 function drawOwner(){
 const roleKey={member:'roleMember',operator:'roleOperator',admin:'roleAdmin'};
+if(window.__authPending&&!acct&&window.__acctReady){$('acctBox').innerHTML=`<p class="empty" role="status">${esc(ka('check'))}</p>`;$('reqBox').hidden=true;return}
 if(window.__recovery&&acct){$('acctBox').innerHTML=`<h3 style="font-size:22px">${t('pwNewT')}</h3><form class="form" id="pwNewForm"><label>${t('pwNew')}<input id="pw1" type="password" required minlength="6" autocomplete="new-password"></label><label>${t('pwNew2')}<input id="pw2" type="password" required minlength="6" autocomplete="new-password"></label><button class="btn red" type="submit">${t('pwChange')}</button></form>`}
 else if(acct){const rl=t(roleKey[acct.role]||'roleMember');
-$('acctBox').innerHTML=`<h3 style="font-size:22px">${esc(acct.name)}</h3><p style="margin:4px 0 10px"><span class="tag" style="background:${acct.role==='admin'?'#e8112d':acct.role==='operator'?'#0a8a3a':'#5f6470'}">${esc(rl)}</span> ${esc(acct.email)}</p><p class="src" style="margin:0 0 10px">${t('ownerBelow')}</p><div class="src" style="margin:0 0 10px">${t('myPage')} · ${esc((profile&&profile.region)||'')}${profile&&profile.country?' · '+esc((COUNTRIES.find(c=>c[0]===profile.country)||['',profile.country])[1]+' '+profile.country):''} · ${t('myPosts')} ${posts.filter(p=>p.nick===acct.name).length} · ${t('myReviews')} ${reviews.filter(r=>r.nick===acct.name).length}</div><div class="row"><button class="btn ghost" type="button" id="logout">${t('logoutB')}</button><button class="btn ghost" type="button" id="withdraw">${t('withdrawB')}</button></div>`}
+$('acctBox').innerHTML=`<h3 style="font-size:22px;overflow-wrap:anywhere">${esc(window.__acctReady?acctLabel():acct.name)}</h3><p style="margin:4px 0 10px"><span class="tag" style="background:${acct.role==='admin'?'#e8112d':acct.role==='operator'?'#0a8a3a':'#5f6470'}">${esc(rl)}</span> ${esc(acct.email)}</p><p class="src" style="margin:0 0 10px">${t('ownerBelow')}</p><div class="src" style="margin:0 0 10px">${t('myPage')} · ${esc((profile&&profile.region)||'')}${profile&&profile.country?' · '+esc((COUNTRIES.find(c=>c[0]===profile.country)||['',profile.country])[1]+' '+profile.country):''} · ${t('myPosts')} ${posts.filter(p=>p.nick===acct.name).length} · ${t('myReviews')} ${reviews.filter(r=>r.nick===acct.name).length}</div><div class="row"><button class="btn ghost" type="button" id="logout">${t('logoutB')}</button><button class="btn ghost" type="button" id="withdraw">${t('withdrawB')}</button></div>`}
 else if(!beOn){$('acctBox').innerHTML=`<h3 style="font-size:22px">${t('loginT')}</h3><p class="src" style="margin:4px 0 0">${t('noServerLogin')}</p>`}
 else{const jt=window.__joinType==='owner'?'owner':'member';
 $('acctBox').innerHTML=`<div style="border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 16px"><p style="margin:0 0 10px;font-weight:700">${t('sgBenefit')}</p><button class="btn red" type="button" id="sgJump" style="width:100%" onclick="document.getElementById('signForm').scrollIntoView({behavior:'smooth',block:'center'})">${t('sgJump')}</button></div><h3 style="font-size:22px">1. ${t('loginT')}</h3><p class="src" style="margin:4px 0 12px">${t('loginSub')}</p>
@@ -1290,7 +1325,7 @@ function drawTeam(){drawKnowledge()}
 function texts(){
 lmTexts();
 document.documentElement.lang=st.lang;
-document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));if(window.__acctReady)drawAcct();
 $('hTitle').innerHTML=st.lang==='ko'?'<b>세계</b> 타미야 미니카 경기장/매장':st.lang==='ja'?'タミヤ ミニ四駆 <b>世界</b> サーキット＆ショップ':st.lang==='zh'?'田宫迷你四驱 <b>全球</b> 赛场与商店':'Tamiya Mini 4WD <b>World</b> Tracks &amp; Shops';
 $('hSub').textContent=t('sub');$('aboutSlo').textContent=t('slo');$('aboutWhy').textContent=t('why');$('aboutLbl').textContent=st.lang==='ko'?'이야기':'About';$('aboutBtn').setAttribute('aria-label',st.lang==='ko'?'카붐맵 이야기':'About Kaboom Map');$('aboutGo').textContent=st.lang==='ko'?'지도 보러 가기':'Go to the map';
 const ls=document.getElementById('langSel');if(ls)ls.value=st.lang;$('shareLbl').textContent=t('siteShare');$('shareSite').setAttribute('aria-label',t('siteShare'));$('installLbl').textContent=t('appBtn').replace('📱 ','');$('installApp').setAttribute('aria-label',t('appBtn'));const cl=document.getElementById('cafeLink');if(cl){$('cafeLbl').textContent=t('cafeBtn')+' ↗';cl.setAttribute('aria-label',t('cafeBtn'))}
@@ -1396,8 +1431,7 @@ else if(b.id==='kakaoLogin'){openConsent({provider:'kakao'})}
 else if(b.id==='googleLogin'){openConsent({provider:'google'})}
 else if(b.id==='pwReset'){let em=$('aEmail').value.trim();if(!em){toast(t('pwNeed'));$('aEmail').focus();return}try{if(!em.includes('@'))throw new Error('email required');const r=await fetch(BE.supabaseUrl.replace(/\/$/,'')+'/auth/v1/recover',{method:'POST',headers:{apikey:BE.supabaseAnonKey,'Content-Type':'application/json'},body:JSON.stringify({email:em,redirect_to:location.origin+location.pathname})});if(!r.ok)throw new Error('server '+r.status);toast(t('pwResetSent'))}catch(e){toast(t('pwResetFail'))}}
 else if(b.id==='withdraw'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='한 번 더 누르면 탈퇴해요 (개인정보 삭제, 글은 익명 유지)';return}try{const r=await fetch(BE.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/withdraw_cleanup',{method:'POST',headers:{apikey:BE.supabaseAnonKey,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:'{}'});if(!r.ok)throw new Error('server '+r.status)}catch(e){toast('탈퇴 처리에 실패했어요. 다시 시도해 주세요.');return}setSession(null);profile=null;syncAcct();drawOwner();applyAdminTab();toast('탈퇴 처리했어요. 개인정보를 지웠어요.')}
-else if(b.id==='logout'){const tk=session&&session.access_token;setSession(null);profile=null;syncAcct();drawOwner();drawTeam();applyAdminTab();toast(t('loggedOut'));
-if(beOn&&tk)fetch(BE.supabaseUrl.replace(/\/$/,'')+'/auth/v1/logout',{method:'POST',headers:{apikey:BE.supabaseAnonKey,Authorization:'Bearer '+tk}}).catch(()=>{})}
+else if(b.id==='logout'){doLogout()}
 else if(d.tmode){setTmMode(d.tmode);if(d.tmode!=='find')drawTeams()}
 else if(d.tmboard){tmBoardTeam=d.tmboard;setTmMode('board');const z=$('teamZone');if(z)z.scrollIntoView({behavior:'smooth'})}
 else if(d.tmwrite){toast(bdT('roNote'));return}else if(false){if(tmBoardTeam)$('pTeam').value=tmBoardTeam;$('postForm').scrollIntoView({behavior:'smooth'});const ti=$('pTitle');if(ti)ti.focus()}
@@ -1524,10 +1558,11 @@ $('shareSite').onclick=async()=>{const url='https://kaboommap.com/';
 if(navigator.share){try{await navigator.share({title:t('siteShareTitle'),url});toast(t('shared'))}catch(err){if(err&&err.name!=='AbortError'){try{await navigator.clipboard.writeText(url);toast(t('copied'))}catch(e2){toast(url)}}}}
 else{try{await navigator.clipboard.writeText(url);toast(t('copied'))}catch(err){toast(url)}}};
 addEventListener('hashchange',routeHash);
+window.__authPending=beOn&&/access_token=/.test(location.hash);
 kbRead();all();routeHash();beLoad();cafeLoad();initAuth();lmInit();
 if(location.hash.includes('access_token')||location.hash.includes('error')){const q=new URLSearchParams(location.hash.slice(1));const at=q.get('access_token'),rt=q.get('refresh_token'),typ=q.get('type'),err=q.get('error_description')||q.get('error');
-if(err){history.replaceState(null,'',location.pathname+'#owner');show('owner');toast(t('oauthFail')+err)}
-else if(at){fetch(BE.supabaseUrl.replace(/\/$/,'')+'/auth/v1/user',{headers:{apikey:BE.supabaseAnonKey,Authorization:'Bearer '+at}}).then(r=>{if(!r.ok)throw new Error('server '+r.status);return r.json()}).then(async u=>{setSession({access_token:at,refresh_token:rt,user:u});await fetchProfile();if(typ==='recovery')window.__recovery=true;drawOwner();drawTeam();applyAdminTab();history.replaceState(null,'',location.pathname+'#owner');show('owner');const prov=u&&u.app_metadata&&u.app_metadata.provider;toast(typ==='recovery'?t('pwNewT'):prov==='google'?t('oauthGoogle'):prov==='kakao'?t('oauthKakao'):t('oauthOk'))}).catch(()=>{history.replaceState(null,'',location.pathname+'#owner');show('owner');toast(t('oauthFail'))})}}
+if(err){window.__authPending=false;drawAcct();drawOwner();history.replaceState(null,'',location.pathname+'#owner');show('owner');toast(t('oauthFail')+err)}
+else if(at){const authDone=()=>{window.__authPending=false;drawAcct();drawOwner()};setTimeout(()=>{if(window.__authPending)authDone()},10000);fetch(BE.supabaseUrl.replace(/\/$/,'')+'/auth/v1/user',{headers:{apikey:BE.supabaseAnonKey,Authorization:'Bearer '+at}}).then(r=>{if(!r.ok)throw new Error('server '+r.status);return r.json()}).then(async u=>{setSession({access_token:at,refresh_token:rt,user:u});window.__authPending=false;await fetchProfile();if(typ==='recovery')window.__recovery=true;drawOwner();drawTeam();applyAdminTab();history.replaceState(null,'',location.pathname+'#owner');show('owner');const prov=u&&u.app_metadata&&u.app_metadata.provider;toast(typ==='recovery'?t('pwNewT'):prov==='google'?t('oauthGoogle'):prov==='kakao'?t('oauthKakao'):t('oauthOk'))}).catch(()=>{authDone();history.replaceState(null,'',location.pathname+'#owner');show('owner');toast(t('oauthFail'))})}}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
