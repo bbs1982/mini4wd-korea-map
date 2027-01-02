@@ -338,6 +338,13 @@ body.big #courseFrame,body.big #bracketFrame{height:100dvh;min-height:0}
 
 [data-share],.share-btn{background:#FEE500!important;color:#191600!important;font-weight:900}
 
+/* 경기장 시설·영업 시간·주차 */
+.hg{display:grid;gap:6px;padding:8px 0;border-top:1px solid var(--line)}
+.hg .hgT{display:flex;gap:6px;align-items:center}
+.pkimg{display:block;padding:0;border:0;background:none;cursor:zoom-in;max-width:100%}
+.pkimg img{display:block;width:100%;max-width:220px;max-height:160px;object-fit:cover;border-radius:8px}
+.pkimg.big img{max-width:100%;max-height:none;object-fit:contain}
+
 .item{grid-template-columns:72px minmax(0,1fr);position:relative}
 .item h3{padding-inline-end:80px}
 .item .main{all:unset;display:contents;cursor:pointer}
@@ -599,7 +606,7 @@ c:'경기장',s:'매장',k:'캠핑장 트랙',f:'키즈카페 · 체험',all:'�
 near:'가까운 곳',useLoc:'내 주변 경기장 찾기',myLoc:'내 위치',sgBenefit:'회원가입 · 광고·마케팅 동의 없음. 가입하면 게시판 글쓰기, 운영자 인증 요청, 새 장소 등록을 할 수 있어요.',sgJump:'가입하기 ↓',from:'기준',gpsNo:'이 화면에서는 핸드폰 위치를 쓸 수 없어요. 도시를 골라 주세요.',gpsOk:'내 위치를 찾았어요.',
 open:'영업 중',closed:'영업 종료',todayH:'오늘',newT:'NEW',ver:'운영자 인증',route:'Google Maps',
 dir:'가는 길',gmap:'Google Maps',nmap:'네이버 지도',kmap:'카카오맵',addrEn:'영문 주소',hours:'영업시간',noHours:'아직 등록된 영업시간이 없어요. 지도 앱에서 확인하거나, 운영자가 인증 뒤 직접 넣을 수 있어요.',
-info:'정보',fee:'이용료',links:'관련 링크',feats:'시설',up:'다가오는 경기',noEv:'등록된 경기 일정이 없어요.',noPh:'사진은 운영자가 인증 뒤 올릴 수 있어요.',
+info:'정보',fee:'이용료',links:'관련 링크',feats:'특징',facT:'시설',up:'다가오는 경기',noEv:'등록된 경기 일정이 없어요.',noPh:'사진은 운영자가 인증 뒤 올릴 수 있어요.',
 srcN:()=>`네이버 지도 "${SRC.name}" (${SRC.by} 님)`,srcT:'한국타미야 공식 사이트',srcL:'출처',offT:'타미야 공식 정보',ok:{factory:'타미야 플라모델 팩토리',dealer:'타미야 대리점',store:'타미야 공식 취급점',circuit:'타미야 공인 경기장'},storeNote:'취급점은 RC·플라모델 매장도 있어요. 미니카 취급은 매장에 확인하세요.',tel:'전화',offH:'공식 영업시간',revT:'후기',revNone:'아직 후기가 없어요. 첫 후기를 남겨 주세요.',revNick:'닉네임',revStars:'별점',revTxt:'후기 내용',revSend:'후기 남기기',revOk:'후기를 남겼어요.',revCnt:n=>`후기 ${n}개`,chk:'마지막 확인',stOk:'네이버 지도에 등록된 장소',stWarn:'영업 상태 확인 필요',ownEd:'운영자 수정',
 ownT:'이곳 사장님이세요?',ownP:'인증을 요청하면 관리자가 확인 뒤 승인해요.',ownB:'운영자 인증 요청',edT:'운영자 메뉴',edP:'승인된 운영자는 사진과 정보를 직접 고칠 수 있어요.',edB:'정보 · 사진 수정하기',copied:'링크를 복사했어요.',parkT:'주차 안내',bizTel:'업체 연락처',bizTelNone:'아직 등록된 업체 연락처가 없어요.',parkNone:'아직 등록된 주차 정보가 없어요.',parkYes:'주차 안내가 등록되어 있어요. 아래 정보란을 확인해 주세요.',repB:'폐업했거나 정보가 틀렸나요?',repNone:'',repGo:'정보 제보',repS:'제보',repSending:'보내는 중…',repFail:'제보 전송에 실패했어요. 내용을 그대로 뒀으니 다시 눌러 주세요.',repT:'관리자에게 알리기',repWhy:'무슨 문제인가요?',repMemo:'자세한 내용 (선택)',repSend:'알리기',repOk:'알려 주셔서 고마워요. 관리자가 확인할게요.',rs:{closed:'문을 닫았어요',moved:'다른 곳으로 이사했어요',wrong:'정보가 틀려요'},
 calT:'',calWarn:'경기 일정은 참고만 하시고 해당 경기장에 문의하시기 바랍니다.',calOwnT:'트랙 운영자 달력에 올리는 방법',calOwn1:'운영하시는 트랙 인증하시고 자유롭게 일정을 올리실 수 있습니다.',calOwn2:'',calOwn3:'',calOwnNote:'',calSub:'',monN:(y,m)=>`${y}년 ${m}월`,dayN:(m,d)=>`${m}월 ${d}일 경기`,monCnt:(m,n)=>`${m}월 전국 경기 ${n}개`,noDay:'이날은 경기가 없어요.',weekly:w=>`매주 ${w}요일`,ownEv:'운영자 등록',offEv:'한국타미야 공식',cafeEv:'네이버 카페',cfAll:'모든 경기',cfOnly:'대회만',offLink:'한국타미야 공지 보기 ›',cafeLink:'카페 글 보기 ›',
@@ -616,7 +623,7 @@ c:'Circuit',s:'Shop',k:'Campsite track',f:'Kids cafe · experience',all:'All',to
 near:'Nearby',useLoc:'Find nearby',myLoc:'My location',sgBenefit:'Sign-up · no advertising or marketing consent. Members can write posts, request owner verification and register new places.',sgJump:'Sign up ↓',from:'From',gpsNo:'Location is not available in this view. Please pick a city.',gpsOk:'Found your location.',
 open:'Open now',closed:'Closed now',todayH:'Today',newT:'NEW',ver:'Verified owner',route:'Google Maps',
 dir:'Getting there',gmap:'Google Maps',nmap:'Naver Map',kmap:'KakaoMap',addrEn:'Address',hours:'Opening hours',noHours:'No opening hours yet. Check a map app, or the verified owner can add them.',
-info:'Notes (Korean)',fee:'Fee',links:'Links',feats:'Features',up:'Upcoming races',noEv:'No races listed yet.',noPh:'Photos can be added by the verified owner.',
+info:'Notes (Korean)',fee:'Fee',links:'Links',feats:'Features',facT:'Facilities',up:'Upcoming races',noEv:'No races listed yet.',noPh:'Photos can be added by the verified owner.',
 srcN:()=>`Naver Map list "Tamiya Midong Yeojido" (${SRC.by})`,srcT:'Tamiya Korea official website',srcL:'Source',offT:'Official Tamiya info',ok:{factory:'Tamiya Plamodel Factory',dealer:'Tamiya dealer',store:'Official Tamiya retailer',circuit:'Official Tamiya circuit'},storeNote:'Some retailers are RC or model shops. Ask the shop about Mini 4WD stock.',tel:'Phone',offH:'Official opening hours',revT:'Reviews',revNone:'No reviews yet. Be the first to write one.',revNick:'Nickname',revStars:'Rating',revTxt:'Your review',revSend:'Post review',revOk:'Review posted.',revCnt:n=>`${n} reviews`,chk:'Last checked',stOk:'Listed on Naver Map',stWarn:'Operating status needs checking',ownEd:'edited by owner',
 ownT:'Do you run this place?',ownP:'Ask to be verified and the admin will review it.',ownB:'Request owner verification',edT:'Owner menu',edP:'Verified owners can edit photos and details.',edB:'Edit details · photos',copied:'Link copied.',parkT:'Parking',bizTel:'Business contact',bizTelNone:'No business contact registered yet.',parkNone:'No parking information yet.',parkYes:'Parking information is listed below.',repB:'Closed or wrong info?',repNone:'If this place doesn\'t actually exist, please report it.',repGo:'Report info',repS:'Report',repSending:'Sending…',repFail:'Sending failed. Your text is still here — please try again.',repT:'Tell the admin',repWhy:'What is wrong?',repMemo:'Details (optional)',repSend:'Send',repOk:'Thanks! The admin will check it.',rs:{closed:'It has closed',moved:'It has moved',wrong:'Some info is wrong'},
 calT:'Race calendar for all of Korea',calWarn:'Race times are for reference only and may change. Please check with the venue before you go.',calOwnT:'For owners: how to get your race on this calendar',calOwn1:'You can post after operator verification.',calOwn2:'Regular races are shown every week when entered.',calOwn3:'Schedules checked and copied from Naver Mini Kaboom Cafe notices are also shared on this calendar.',calOwnNote:'',calSub:'Races and weekly races registered directly by venue owners, in one calendar.',monN:(y,m)=>new Date(y,m-1,1).toLocaleDateString('en',{year:'numeric',month:'long'}),dayN:(m,d)=>`Races on ${new Date(2000,m-1,d).toLocaleDateString('en',{month:'short',day:'numeric'})}`,monCnt:(m,n)=>`${n} races in ${new Date(2000,m-1,1).toLocaleDateString('en',{month:'long'})}`,noDay:'No races on this day.',weekly:w=>`Every ${w}`,ownEv:'added by owner',offEv:'Tamiya Korea official',cafeEv:'Naver cafe',cfAll:'All races',cfOnly:'Official races only',offLink:'Tamiya Korea notice ›',cafeLink:'Cafe post ›',
@@ -958,10 +965,10 @@ const racingWeekend=()=>{const n=new Date(),dow=n.getDay(),sat=new Date(n.getFul
 const feats=p=>{const g=(p.g||[]).map(x=>x==='5l'?'l5':x);if(weekly().some(r=>r[0]===p.id)&&!g.includes('wk'))g.push('wk');return g};
 
 function hrs(h){if(!h||h==='x')return st.lang==='ko'?'휴무':t('closed');const [a,b]=h.split('-');return `${a}:00 – ${b}:00`}
-function openNow(p){if(!p.h)return null;const n=new Date(),h=p.h[n.getDay()];if(!h||h==='x')return false;const [a,b]=h.split('-').map(Number),x=n.getHours()+n.getMinutes()/60;return x>=a&&x<b}
+function openNow(p){if(!p.h)return null;const n=new Date(),h=p.h[n.getDay()];if(h==='')return null;if(!h||h==='x')return false;const [a,b]=h.split('-').map(Number),x=n.getHours()+n.getMinutes()/60;return x>=a&&x<b}
 const cleanHt=x=>String(x||'').replace(/\\n/g,'\n');
 function todayHours(p){const n=new Date(),dow=n.getDay(),now=n.getHours()*60+n.getMinutes();
-if(p.h){const h=p.h[dow];if(!h||h==='x')return{open:false,text:t('todayH')+' '+(st.lang==='ko'?'휴무':t('closed'))};const[a,b]=h.split('-').map(Number);return{open:now>=a*60&&now<b*60,text:`${t('todayH')} ${a}:00–${b}:00`}}
+if(p.h&&p.h[dow]!==''){const h=p.h[dow];if(!h||h==='x')return{open:false,text:t('todayH')+' '+(st.lang==='ko'?'휴무':t('closed'))};const[a,b]=h.split('-').map(Number);return{open:now>=a*60&&now<b*60,text:`${t('todayH')} ${a}:00–${b}:00`}}
 const ht=p.ht||((p.off||[]).find(o=>o.ht)||{}).ht;if(!ht)return null;
 const DOW={'일':0,'월':1,'화':2,'수':3,'목':4,'금':5,'토':6};
 for(const line of cleanHt(ht).split('\n')){const m=line.match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);if(!m)continue;
@@ -1123,6 +1130,19 @@ $('list').innerHTML=ps.length?ps.map(p=>{const o=openNow(p),fv=favs.includes(p.i
 
 /* detail */
 function parkInfo(p){const lines=[];[p.park,p.pk,p.i,p.m].forEach(x=>{if(typeof x==='string')x.split(/\n+/).forEach(l=>{l=l.trim();if(l&&/주차|parking/i.test(l)&&!lines.includes(l))lines.push(l)})});return lines}
+const FAC=[['el','전기 사용','Power outlets'],['pit','피트석 사용','Pit seating'],['shop','미니카 관련 용품 구매·판매','Mini 4WD goods for sale'],['wc','화장실','Restroom'],['pet','동물 입장 가능','Pets allowed']];
+const facL=x=>st.lang==='ko'?x[1]:x[2];
+const HG=[['wd','평일 (월~금)','Weekdays (Mon–Fri)',[1,2,3,4,5]],['we','주말 (토·일)','Weekend (Sat–Sun)',[6,0]],['ho','공휴일','Public holidays',[]]];
+const hgHas=p=>!!(p.hg&&HG.some(g=>p.hg[g[0]]));
+function hgTable(p,d){return `<table>${HG.filter(g=>p.hg[g[0]]).map(g=>`<tr class="${g[3].includes(d)?'now':''}"><td>${st.lang==='ko'?g[1]:g[2]}${g[3].includes(d)?` (${t('todayH')})`:''}</td><td>${hrs(p.hg[g[0]])}</td></tr>`).join('')}</table>`}
+function parkExtra(p){let s='';if(p.pkp&&/^data:image\//.test(p.pkp))s+=`<button type="button" class="pkimg" data-pkzoom="1" aria-label="${st.lang==='ko'?'주차 안내 사진 크게 보기':'Enlarge parking photo'}"><img src="${esc(p.pkp)}" alt="${st.lang==='ko'?'주차 안내 사진':'Parking photo'}"></button>`;const u=safeUrl(p.pkl);if(p.pkl&&u!=='#')s+=`<p style="margin:6px 0 0"><a href="${esc(u)}" target="_blank" rel="noopener" style="overflow-wrap:anywhere">${st.lang==='ko'?'주차 안내 링크 열기':'Open parking link'}</a></p>`;return s}
+function hgParse(v){const m=/^(\d{1,2})-(\d{1,2})$/.exec(v||'');return v==='x'?{s:'x',a:10,b:20}:m?{s:'o',a:+m[1],b:+m[2]}:{s:'',a:10,b:20}}
+function hgForm(p){const src=p.hg||(p.h?{wd:p.h[1],we:p.h[6],ho:''}:{});return HG.map(g=>{const v=hgParse(src[g[0]]),k=g[0];return `<div class="hg"><b>${g[1]}</b><select class="hgS" data-k="${k}" aria-label="${g[1]}"><option value=""${v.s===''?' selected':''}>모름</option><option value="o"${v.s==='o'?' selected':''}>영업</option><option value="x"${v.s==='x'?' selected':''}>휴무</option></select><span class="hgT"${v.s==='o'?'':' hidden'}><select id="hgA_${k}" aria-label="시작">${Array.from({length:24},(_,i)=>`<option value="${i}"${i===v.a?' selected':''}>${i}시</option>`).join('')}</select> ~ <select id="hgB_${k}" aria-label="종료">${Array.from({length:24},(_,i)=>i+1).map(i=>`<option value="${i}"${i===v.b?' selected':''}>${i}시</option>`).join('')}</select></span></div>`}).join('')}
+function hgRead(){const hg={};for(const g of HG){const k=g[0],s=document.querySelector('.hgS[data-k="'+k+'"]').value;if(s==='o'){const a=+$('hgA_'+k).value,b=+$('hgB_'+k).value;if(b<=a)return false;hg[k]=a+'-'+b}else hg[k]=s}
+const any=HG.some(g=>hg[g[0]]);if(!any)return{hg:null,h:null};const h=[0,1,2,3,4,5,6].map(i=>i>=1&&i<=5?hg.wd:hg.we);return{hg,h}}
+function drawPk(){const e=$('ePkT');if(e)e.innerHTML=draft.pkp?`<div class="ph"><img src="${esc(draft.pkp)}" alt=""><button type="button" data-rmpk="1">삭제</button></div>`:''}
+document.addEventListener('change',async e=>{const x=e.target;if(x.classList&&x.classList.contains('hgS')){const w=x.parentNode.querySelector('.hgT');if(w)w.hidden=x.value!=='o';return}
+if(x.id!=='ePkp')return;const f=x.files&&x.files[0];if(!f)return;try{draft.pkp=await shrink(f,800)}catch(err){toast('사진을 읽지 못했어요.')}x.value='';drawPk()});
 function openPlace(id){
 if(P.some(x=>x.id===id)&&location.hash!=='#place='+id)history.replaceState(null,'','#place='+id);
 const p=place(id),d=new Date().getDay(),ev=events().filter(e=>e.p===id&&e.d>=ymd(new Date())),v=verified(id),o=openNow(p),fv=favs.includes(id),D=t('days'),f=feats(p);
@@ -1135,14 +1155,14 @@ ${(p.ph||[]).length?'':`<p class="src" style="margin:-8px 0 0">${t('noPh')}</p>`
 ${st.lang==='en'?`<p style="margin:0;color:var(--mut)">${esc(p.n)}</p>`:''}
 ${st.lang==='ko'&&p.d?`<p style="margin:0;font-weight:700">${esc(p.d)}</p>`:''}
 ${f.length?`<div><h3>${t('feats')}</h3><div class="feat">${f.map(x=>`<span>${t('g')[x]}</span>`).join('')}</div></div>`:''}
-${qualTags(p)?`<div><h3>${t('qualT')}</h3><div>${qualTags(p)}</div></div>`:''}
+${(p.fac||[]).length?`<div><h3>${t('facT')}</h3><div class="feat">${FAC.filter(x=>p.fac.includes(x[0])).map(x=>`<span>${esc(facL(x))}</span>`).join('')}</div></div>`:''}
 <div><h3>${t('dir')}</h3><p style="margin:0">${esc(p.a)}</p>${p.ae&&p.ae!==p.a?`<p style="margin:2px 0 10px;color:var(--mut)">${esc(p.ae)}</p>`:'<div style="height:8px"></div>'}<div class="row">
 <a class="btn" href="${gDir(p)}" target="_blank" rel="noopener">${t('gmap')}</a>
 <a class="btn ghost" href="${p.sid?`https://m.place.naver.com/place/${encodeURIComponent(p.sid)}/home`:`https://map.naver.com/p/search/${encodeURIComponent(p.a)}`}" target="_blank" rel="noopener">${t('nmap')}</a>
 <a class="btn ghost" href="${p.approx?`https://map.kakao.com/link/search/${encodeURIComponent(p.a)}`:`https://map.kakao.com/link/to/${encodeURIComponent(p.n)},${p.lat},${p.lng}`}" target="_blank" rel="noopener">${t('kmap')}</a></div></div>
-<div><h3>🅿 ${t('parkT')}</h3>${(()=>{const pk=parkInfo(p);return pk.length?`<ul style="margin:0;padding-left:18px">${pk.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:feats(p).includes('pk')?`<p style="margin:0">${t('parkYes')}</p>`:`<p style="margin:0;color:var(--mut)">${t('parkNone')}</p>`})()}</div>
+<div><h3>🅿 ${t('parkT')}</h3>${(()=>{const pk=parkInfo(p);return pk.length?`<ul style="margin:0;padding-left:18px">${pk.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:feats(p).includes('pk')?`<p style="margin:0">${t('parkYes')}</p>`:(p.pkp||p.pkl)?'':`<p style="margin:0;color:var(--mut)">${t('parkNone')}</p>`})()}${parkExtra(p)}</div>
 <div><h3>☎ ${t('bizTel')}</h3>${p.tel?`<a href="tel:${esc(String(p.tel).replace(/[^0-9+]/g,''))}">${esc(p.tel)}</a>`:`<p style="margin:0;color:var(--mut)">${t('bizTelNone')}</p>`}</div>${offBlock(p)}
-<div><h3>${t('hours')}</h3>${p.h?`<table>${[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'now':''}"><td>${D[i]}${i===d?` (${t('todayH')})`:''}</td><td>${hrs(p.h[i])}</td></tr>`).join('')}</table>`:p.ht?`<p style="margin:0;white-space:pre-line">${esc(cleanHt(p.ht))}</p>`:(p.off||[]).some(o=>o.ht)?`<p style="margin:0;white-space:pre-line">${esc(cleanHt(p.off.find(o=>o.ht).ht))}</p><p class="src" style="margin:2px 0 0">${t('offH')}</p>`:`<p style="margin:0">${t('noHours')}</p>`}</div>
+<div><h3>${t('hours')}</h3>${hgHas(p)?hgTable(p,d):p.h?`<table>${[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'now':''}"><td>${D[i]}${i===d?` (${t('todayH')})`:''}</td><td>${hrs(p.h[i])}</td></tr>`).join('')}</table>`:p.ht?`<p style="margin:0;white-space:pre-line">${esc(cleanHt(p.ht))}</p>`:(p.off||[]).some(o=>o.ht)?`<p style="margin:0;white-space:pre-line">${esc(cleanHt(p.off.find(o=>o.ht).ht))}</p><p class="src" style="margin:2px 0 0">${t('offH')}</p>`:`<p style="margin:0">${t('noHours')}</p>`}</div>
 ${p.i||p.m?`<div><h3>${t('info')}</h3><p style="margin:0;white-space:pre-line">${esc(p.i||p.m)}</p>${p.f?`<p style="margin:4px 0 0"><b>${t('fee')}</b> ${esc(p.f)}</p>`:''}</div>`:''}
 ${!(p.h||p.ht||(p.off||[]).some(o=>o.ht))&&!(p.i||p.m)?`<div class="panel"><h3>${t('noInfoT')}</h3><p style="margin:0 0 10px">${t('noInfoP')}</p><button class="btn yel" type="button" data-inqgo="1">${t('inqT')}</button></div>`:''}
 ${p.u?`<div><h3>${t('links')}</h3><a href="${esc(safeUrl(p.u))}" target="_blank" rel="noopener" style="overflow-wrap:anywhere">${esc(p.u)}</a></div>`:''}
@@ -1196,14 +1216,21 @@ function shrink(file,maxPx=1280){return new Promise((ok,no)=>{const r=new FileRe
 let draft=null;
 function openEdit(id){
 const p=place(id);
-draft={ph:(p.ph||[]).slice(),wk:weekly().filter(r=>r[0]===id).map(([,w,tm,ti])=>({w,tm,ti}))};
+draft={pkp:p.pkp||'',ph:(p.ph||[]).slice(),wk:weekly().filter(r=>r[0]===id).map(([,w,tm,ti])=>({w,tm,ti}))};
 $('sTitle').textContent=p.n+' 수정';
 $('sBody').innerHTML=`<form class="form" id="editForm" data-id="${id}">
 <h3>사진 (최대 6장)</h3>
 <div class="thumbs" id="eThumbs"></div>
 <label>사진 올리기<input type="file" id="ePh" accept="image/*" multiple></label>
-<h3>영업시간 (예: 14-22, 휴무는 x)</h3>
-<div class="hrs">${[1,2,3,4,5,6,0].map(i=>`<label>${DAYS[i]}요일<input id="eh${i}" value="${esc(p.h?p.h[i]:'')}" placeholder="모름"></label>`).join('')}</div>
+<h3>시설 (해당하는 것을 눌러 선택)</h3>
+<div class="row">${FAC.map(x=>`<label class="row" style="font-weight:500;gap:4px"><input type="checkbox" class="eFac" value="${x[0]}"${(p.fac||[]).includes(x[0])?' checked':''} style="width:20px;min-height:20px">${x[1]}</label>`).join('')}</div>
+<h3>주차 안내</h3>
+<label>주차 안내 링크 (지도·블로그 등)<input id="ePkl" type="url" inputmode="url" placeholder="https://" value="${esc(p.pkl||'')}"></label>
+<label>주차 안내 사진 (1장)<input type="file" id="ePkp" accept="image/*"></label>
+<div class="thumbs" id="ePkT"></div>
+<h3>영업 시간 (평일·주말·공휴일)</h3>
+<div class="hgs">${hgForm(p)}</div>
+<p class="src" style="margin:0">쉬는 날은 휴무, 시간을 모르면 모름을 고르세요. 모름은 화면에 나오지 않아요.</p>
 <label>소개<textarea id="eInfo">${esc(p.i||p.m)}</textarea></label>
 <label>이용료<input id="eFee" value="${esc(p.f||'')}"></label>
 <label>업체 공개 연락처<input id="eTel" inputmode="tel" maxlength="30" value="${esc(p.tel||'')}" placeholder="예: 02-000-0000"></label><p class="src" style="margin:0">입력하시면 장소 상세에 공개되는 데 동의하신 것으로 봅니다. 개인 휴대전화는 적지 마세요. 비우면 표시되지 않아요.</p>
@@ -1220,7 +1247,7 @@ $('sBody').innerHTML=`<form class="form" id="editForm" data-id="${id}">
 <div class="row">${ET_KEYS.map(k=>`<label class="row" style="font-weight:500;gap:4px"><input type="checkbox" class="eTag" value="${k}" style="width:20px;min-height:20px">${t('et')[k]}</label>`).join('')}</div>
 <div class="row"><button class="btn red" type="submit">저장</button><button class="btn ghost" type="button" data-p="${id}">취소</button></div>
 </form>`;
-drawDraft();
+drawDraft();drawPk();
 $('sheet').classList.add('on');$('sheet').querySelector('.box').scrollTop=0;
 }
 function drawDraft(){
@@ -1557,7 +1584,7 @@ if(navigator.share){try{await navigator.share({title:p.n,text:txt,url});toast(t(
 else{try{await navigator.clipboard.writeText(url);toast(t('copied'))}catch(err){toast(url)}}}
 else if(d.edit)openEdit(d.edit);
 else if(d.claim){close();show('owner');$('cPlace').value=d.claim;(acct?$('cPhone'):($('aEmail')||$('cPhone'))).focus()}
-else if(d.rmph){draft.ph.splice(+d.rmph,1);drawDraft()}
+else if(d.rmph){draft.ph.splice(+d.rmph,1);drawDraft()}else if(d.rmpk){draft.pkp='';drawPk()}else if(d.pkzoom){b.classList.toggle('big')}
 else if(d.rmwk){draft.wk.splice(+d.rmwk,1);drawDraft()}
 else if(b.id==='wAdd'){const n=$('wN').value.trim();if(!n){$('wN').focus();return}draft.wk.push({w:+$('wD').value,tm:$('wT').value,ti:n});$('wN').value='';$('wT').value='';drawDraft()}
 else if(d.ok||d.no||d.undo){const c=claims.find(x=>x.id===(d.ok||d.no||d.undo));c.st=d.ok?'ok':d.no?'no':'wait';if(c.kind==='new'){if(c.st==='ok'&&!added.some(p=>p.id===c.pid)){const np={...c.np,id:c.pid,src:['owner'],c:Date.now(),up:Date.now(),g:[],d:'',m:'',ne:c.np.n,ae:c.np.a};added.push(np);P.push(np)}if(c.st!=='ok'){added=added.filter(p=>p.id!==c.pid);const i=P.findIndex(p=>p.id===c.pid);if(i>=0)P.splice(i,1)}save('mc-added',added);drawMap();drawNews();drawCal()}save('mc-claims2',claims);drawAdmin();drawOwner();drawList();if(beOn&&isAdmin()){bePatch('claims',c.id,{status:c.st==='ok'?'approved':c.st==='no'?'rejected':'pending'});beAudit('claim_'+c.st,c.id,{pid:c.pid||null});if(c.st==='ok'&&c.uid&&c.pid){beReq('operator_places',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:c.uid,place_id:c.pid})}).catch(()=>{});bePatch('profiles',c.uid,{role:'operator'}).catch(()=>{})}}toast(d.ok?'승인했어요. 이제 운영자가 정보를 고칠 수 있어요.':d.no?'거절했어요.':'대기로 되돌렸어요.')}
@@ -1670,13 +1697,15 @@ tips.push(tp);save('mc-tips',tips);e.target.reset();drawAdmin();
 if(beOn){beSend('tips',{name:tp.name,address:tp.addr,memo:tp.memo,status:'pending'}).then(ok=>{if(ok)toast(t('tipOk'))})}else toast(t('tipOk')+' '+t('localOnly'))});
 
 document.addEventListener('submit',e=>{if(e.target.id!=='editForm')return;e.preventDefault();
-const id=e.target.dataset.id,old=edits[id]||{},hv=[0,1,2,3,4,5,6].map(i=>$('eh'+i).value.trim()),h=hv.some(Boolean)?hv.map(x=>x||'x'):null;
+const id=e.target.dataset.id,old=edits[id]||{},hgr=hgRead(),h=hgr?hgr.h:null;
+if(!hgr){toast('영업 시간은 종료 시각이 시작 시각보다 늦어야 해요.');return}
+const pkl=$('ePkl').value.trim();if(pkl&&!/^https:\/\//.test(pkl)){toast('주차 링크는 https:// 로 시작해야 해요.');return}
 const ev=(old.ev||[]).slice();if($('eDate').value&&$('eTi').value.trim()){const ap=($('eApply')?$('eApply').value.trim():'');const tg=[...document.querySelectorAll('.eTag:checked')].map(x=>x.value);if(/^https:\/\//.test(ap)&&!tg.includes('pre'))tg.push('pre');ev.push({d:$('eDate').value,ti:$('eTi').value.trim(),c:$('eC').value.trim(),dl:$('eDl')?$('eDl').value:'',apply:/^https:\/\//.test(ap)?ap:'',tags:tg})};
-const next={...old,h,i:$('eInfo').value.trim(),f:$('eFee').value.trim(),tel:$('eTel').value.trim().slice(0,30),ev,ph:draft.ph,wk:draft.wk,by:1,upd:ymd(new Date())};
+const next={...old,h,hg:hgr.hg,fac:[...document.querySelectorAll('.eFac:checked')].map(x=>x.value),pkl,pkp:draft.pkp||'',i:$('eInfo').value.trim(),f:$('eFee').value.trim(),tel:$('eTel').value.trim().slice(0,30),ev,ph:draft.ph,wk:draft.wk,by:1,upd:ymd(new Date())};
 edits[id]=next;
 if(!save('mc-edits2',edits)){next.ph=draft.ph.slice(0,2);if(!save('mc-edits2',edits)){next.ph=old.ph||[];save('mc-edits2',edits)}toast('사진이 많아 이 기기에 다 저장하지 못했어요.')}else toast('저장했어요.');
 drawMap();drawList();drawCal();openPlace(id);
-if(beOn)beSend('place_edits',{place_id:id,author_id:(session&&session.user&&session.user.id)||null,payload:{h:next.h,i:next.i,f:next.f,tel:next.tel,ev:next.ev,wk:next.wk,ph:(next.ph||[]).filter(x=>x.length<400000).slice(0,2),by:1,upd:next.upd},status:'pending'},t('editPending'))});
+if(beOn)beSend('place_edits',{place_id:id,author_id:(session&&session.user&&session.user.id)||null,payload:{h:next.h,hg:next.hg,fac:next.fac,pkl:next.pkl,pkp:(next.pkp&&next.pkp.length<250000?next.pkp:''),i:next.i,f:next.f,tel:next.tel,ev:next.ev,wk:next.wk,ph:(next.ph||[]).filter(x=>x.length<400000).slice(0,2),by:1,upd:next.upd},status:'pending'},t('editPending'))});
 
 function openAbout(){const d=$('aboutDlg');if(d.showModal){if(!d.open)d.showModal()}else d.setAttribute('open','')}
 function closeAbout(){const d=$('aboutDlg');if(d.open)d.close();else d.removeAttribute('open');if(location.hash==='#about')history.replaceState(null,'','#map')}
