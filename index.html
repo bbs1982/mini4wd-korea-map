@@ -948,9 +948,10 @@ const CAFE_ALIAS={'양천빅박스':'b4078100748','수원vxr경기장':'b4078149
 const cafePlaceId=name=>{const k=cafeNorm(name);if(!k)return undefined;if(CAFE_ALIAS[k])return CAFE_ALIAS[k];const hit=P.find(x=>cafeNorm(x.n)===k||cafeNorm(x.ne)===k);return hit?hit.id:undefined};
 async function cafeLoad(){try{const r=await fetch('cafe-events.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();
 cafeEvs=(Array.isArray(j&&j.events)?j.events:[]).filter(e=>e&&/^\d{4}-\d{2}-\d{2}$/.test(e.date||'')&&e.title).map(e=>({d:e.date,tm:e.time||'',ti:String(e.title),v:String(e.place||''),p:cafePlaceId(e.place),u:String(e.url||'https://cafe.naver.com/mn4wd'),cafe:1,tags:Array.isArray(e.tags)?e.tags:[],dl:e.deadline||e.dl||'',apply:String(e.apply||e.applyUrl||e.entryUrl||'')}));
-drawCal();const pc=document.getElementById('pcCal');if(pc&&pcId)pc.outerHTML=pcCalBlock(pcId)}catch(e){/* 파일이 없어도 달력은 그대로 동작 */}}
+drawCal();if(window.kbCalRender)kbCalRender();const pc=document.getElementById('pcCal');if(pc&&pcId)pc.outerHTML=pcCalBlock(pcId)}catch(e){/* 파일이 없어도 달력은 그대로 동작 */}}
 const events=()=>{const out=[],n=new Date(),W=weekly();for(let i=-45;i<150;i++){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i),k=ymd(d);W.forEach(([p,w,tm,ti,own])=>{if(d.getDay()===w)out.push({p,d:k,tm,ti,wk:w,own})})}
 for(const id in edits)(edits[id].ev||[]).forEach(e=>out.push({...e,p:id,own:1}));(DATA.races||[]).forEach(r=>out.push({...r,off:1}));cafeEvs.forEach(e=>out.push(e));return out.filter(e=>!e.p||!hidden.includes(e.p)).sort((a,b)=>a.d.localeCompare(b.d)||(a.tm||'').localeCompare(b.tm||''))};
+window.kbEvents=()=>events().map(e=>({d:e.d,tm:e.tm||'',ti:e.ti||'',v:e.v||((e.p&&place(e.p))?place(e.p).n:'')}));
 const racingToday=()=>{const k=ymd(new Date());return new Set(events().filter(e=>e.d===k).map(e=>e.p))};
 const racingWeekend=()=>{const n=new Date(),dow=n.getDay(),sat=new Date(n.getFullYear(),n.getMonth(),n.getDate()+(dow===0?-1:6-dow)),days=[ymd(sat),ymd(new Date(sat.getFullYear(),sat.getMonth(),sat.getDate()+1))].filter(k=>k>=ymd(n));return new Set(events().filter(e=>days.includes(e.d)).map(e=>e.p))};
 const feats=p=>{const g=(p.g||[]).map(x=>x==='5l'?'l5':x);if(weekly().some(r=>r[0]===p.id)&&!g.includes('wk'))g.push('wk');return g};
@@ -1020,7 +1021,7 @@ function ccName(c){if(c[0]==='CN'){if(st.lang==='ko')return'중국';if(st.lang==
 function lmTexts(){
 $('country').setAttribute('aria-label',t('ctry'));
 const countryCount=c=>P.filter(x=>!hidden.includes(x.id)&&(x.cc||'KR')===c[0]).length;const selectedCountry=COUNTRIES.find(c=>c[0]===st.cc)||COUNTRIES[0];$('countryName').textContent=`${ccName(selectedCountry)} (${countryCount(selectedCountry)})`;$('countryFlag').src=FLAG_IMG[selectedCountry[0]]||'';$('countryMenu').innerHTML=COUNTRIES.filter(c=>c[0]!=='XX').map(c=>`<button class="country-option" type="button" role="option" data-cc="${c[0]}" aria-selected="${c[0]===st.cc}"><img src="${FLAG_IMG[c[0]]||''}" alt="" width="24" height="16"><span>${esc(ccName(c))} (${countryCount(c)})</span></button>`).join('');$('countryMenu').hidden=true;$('country').setAttribute('aria-expanded','false');
-$('lmNote').textContent=mt(1);$('lmLoc').textContent='◎ '+lx(0);$('lmAll').textContent=lx(1);
+if($('lmNote'))$('lmNote').textContent=mt(1);$('lmLoc').textContent='◎ '+lx(0);$('lmAll').textContent=lx(1);
 const lg=v=>esc(v.split('·')[0].trim().split(' ')[0]);$('lmLegend').innerHTML=['c','s'].map(k=>`<span><i style="background:${COL[k]}"></i>${lg(t(k))}</span>`).join('')+`<span><b>★</b>${lg(t('tamiyaChip'))}</span>`+['k','f'].map(k=>`<span><i style="background:${COL[k]}"></i>${lg(t(k))}</span>`).join('');$('lmMove').textContent=mt(5);['lmMove','lmLoc','lmAll'].forEach(id=>{$(id).title=$(id).textContent});$('ppLink').textContent=mt(8);const tl=$('termsLink');if(tl){tl.textContent=t('termsLink');tl.href='terms.html?lang='+encodeURIComponent(st.lang)}
 const zi=document.querySelector('#lmap .leaflet-control-zoom-in'),zo=document.querySelector('#lmap .leaflet-control-zoom-out');
 [[zi,6],[zo,7]].forEach(([e,i])=>{if(e){e.title=mt(i);e.setAttribute('aria-label',mt(i))}})}
@@ -1718,20 +1719,21 @@ fetch('minews.json').then(r=>r.json()).then(items=>{
   var sel=document.getElementById('calCountry'),list=document.getElementById('calList');
   if(!sel||!list)return;
   var period='month';
-  function fmt(d){return d.toISOString().slice(0,10)}
+  function fmt(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
   function render(){
     var now=new Date(),from,to;
     if(period==='today'){from=to=fmt(now)}
     else if(period==='week'){var s=new Date(now);s.setDate(now.getDate()-now.getDay());var e=new Date(s);e.setDate(s.getDate()+6);from=fmt(s);to=fmt(e)}
     else{from=fmt(new Date(now.getFullYear(),now.getMonth(),1));to=fmt(new Date(now.getFullYear(),now.getMonth()+1,0))}
-    var evs=[];try{evs=DATA.events||[]}catch(e){}
+    var evs=[];try{evs=window.kbEvents?kbEvents():[]}catch(e){}
     var rows=evs.filter(function(e){return e.d>=from&&e.d<=to}).slice(0,50);
     if(sel.value!=='KR'){list.innerHTML='<p class="src">이 나라 대회 일정은 준비 중이에요.</p>';return}
     list.innerHTML=rows.length?rows.map(function(e){return '<div class="stat-line"><span class="st2">'+e.d+' '+(e.tm||'')+' '+(e.ti||'')+' · '+(e.v||'')+'</span></div>'}).join(''):'<p class="src">이 기간 대회가 없어요.</p>';
   }
   sel.addEventListener('change',render);
   document.querySelectorAll('#calPeriod .chip').forEach(function(b){b.addEventListener('click',function(){period=b.dataset.period;render()})});
-  render();
+  window.kbCalRender=render;
+ render();
 })();
 </script>
 </body>
