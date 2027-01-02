@@ -1441,7 +1441,7 @@ fetch('minews.json').then(r=>r.json()).then(items=>{
     if(period==='today'){from=to=fmt(now)}
     else if(period==='week'){var s=new Date(now);s.setDate(now.getDate()-now.getDay());var e=new Date(s);e.setDate(s.getDate()+6);from=fmt(s);to=fmt(e)}
     else{from=fmt(new Date(now.getFullYear(),now.getMonth(),1));to=fmt(new Date(now.getFullYear(),now.getMonth()+1,0))}
-    var evs=(window.DATA&&DATA.events)||[];
+    var evs=[];try{evs=DATA.events||[]}catch(e){}
     var rows=evs.filter(function(e){return e.d>=from&&e.d<=to}).slice(0,50);
     if(sel.value!=='KR'){list.innerHTML='<p class="src">이 나라 대회 일정은 준비 중이에요.</p>';return}
     list.innerHTML=rows.length?rows.map(function(e){return '<div class="stat-line"><span class="st2">'+e.d+' '+(e.tm||'')+' '+(e.ti||'')+' · '+(e.v||'')+'</span></div>'}).join(''):'<p class="src">이 기간 대회가 없어요.</p>';
